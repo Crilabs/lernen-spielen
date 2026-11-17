@@ -362,6 +362,29 @@ test("abgelehnte Datei beim Verlassen der Seite: kein Protokolleintrag, sonst sc
   S.stille();
 });
 
+// Beim Zurück-Navigieren (Haus, „Alle Spiele“) bricht der Browser den laufenden Abruf des Audio-Verzeichnisses ab
+// („TypeError: Failed to fetch“): kein Fehler des Verzeichnisses, kein Protokolleintrag (Prüfstand „zurueck“).
+test("abgebrochener Abruf des Audio-Verzeichnisses beim Verlassen der Seite: kein Protokolleintrag, sonst schon", async (t) => {
+  const zeilen = new Map();
+  globalThis.localStorage = { getItem: (k) => zeilen.get(k) ?? null, setItem: (k, v) => zeilen.set(k, String(v)) };
+  t.after(() => { ohneAudio(); delete globalThis.localStorage; globalThis.window.dispatchEvent(new Event("pageshow")); });
+  fakeAudio({});
+  globalThis.fetch = async () => { throw new TypeError("Failed to fetch"); };
+  let S = await frisch();
+  S.sprich("Hallo");
+  await warte();
+  await warte();
+  assert.match(zeilen.get("protokoll") ?? "", /Audio-Verzeichnis nicht geladen/);
+  zeilen.clear();
+  S = await frisch(); // frisches Modul, damit das Verzeichnis neu abgerufen wird
+  globalThis.window.dispatchEvent(new Event("beforeunload"));
+  S.sprich("Hallo");
+  await warte();
+  await warte();
+  assert.equal(zeilen.get("protokoll") ?? null, null);
+  S.stille();
+});
+
 test("zweites sprich hält die laufende Datei an", async (t) => {
   t.after(ohneAudio);
   fakeAudio({ Eins: { datei: "test/1.mp3" }, Zwei: { datei: "test/2.mp3" } });

@@ -212,18 +212,18 @@ test("Punkt 3: jedes Symbol der Wortart passt auf jedes Wort dieser Wortart, in 
   assert.equal(L.richtigesKaestchen(zwei.karten, new Set([4]), "nomen", 4), null, "ein belegtes Wort nimmt keins mehr");
 });
 
-test("Punkt 4: erst sichtbar ergänzen, kurze Pause, dann vorlesen; der Satz hüpft ruhig und wird danach gelesen", () => {
+test("Punkt 4 und §1: erst sichtbar ergänzen, kurze Pause, dann vorlesen; beim letzten Symbol nur der Satz, alles in 3 s", () => {
   const z = L.ZEIT;
-  assert.ok(z.kreideMs >= 300, "die Ergänzung schreibt sich sichtbar");
-  assert.ok(z.vorLesenMs >= 400 && z.vorLesenMs <= 900, "kurze Pause zwischen Sehen und Hören");
-  assert.ok(z.vorLesenKurzMs >= 250 && z.vorLesenKurzMs <= z.vorLesenMs);
-  assert.ok(z.satzHuepfMs >= 300, "Kofi hüpft die Wörter ruhig ab");
-  assert.ok(z.satzPauseMs >= 400, "zwischen fertigem Satz und Vorlesen eine Pause");
+  assert.ok(z.kreideMs >= 300, "die Ergänzung steht sichtbar, bevor gesprochen wird");
+  assert.ok(z.vorLesenMs >= 200 && z.vorLesenMs <= 900, "kurze Pause zwischen Sehen und Hören");
+  assert.ok(z.vorLesenKurzMs <= z.vorLesenMs);
+  assert.ok(z.satzHuepfMs >= 150, "Kofi hüpft die Wörter im Sprechtempo ab");
   const n = L.probeAblauf("nomen", false);
   assert.deepEqual(n.map((s) => s.schritt), ["zeigen", "pause", "lesen"]);
-  assert.ok(n[0].ms >= z.kreideMs && n[1].ms >= 400);
   assert.deepEqual(L.probeAblauf("verb", false).map((s) => s.schritt), ["zeigen", "zeigen", "pause", "lesen"]);
   assert.ok(L.probeAblauf("nomen", true)[1].ms < L.probeAblauf("nomen", false)[1].ms, "bei der zweiten Probe derselben Art etwas kürzer");
-  assert.deepEqual(L.satzAblauf(3).map((s) => s.schritt), ["huepfen", "huepfen", "huepfen", "pause", "lesen"]);
-  assert.ok(L.satzAblauf(3).filter((s) => s.schritt === "huepfen").every((s) => s.ms >= z.satzHuepfMs));
+  assert.deepEqual(L.probeAblauf("nomen", false, true).map((s) => s.schritt), ["zeigen", "pause"], "letztes Symbol: Ergänzung sehen, dann gleich der ganze Satz, keine Probe vorher");
+  // Ohne Sprechzeit (Ergänzung bis zum Lesebeginn) bleibt für zwei Sätze Sprechen genug Luft unter 3 s.
+  const bisLesen = z.kofiMs + 160 + z.kreideMs + z.vorLesenMs + 250;
+  assert.ok(bisLesen <= 1300, `bis zum Lesen höchstens 1,3 s (${bisLesen})`);
 });

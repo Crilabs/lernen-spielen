@@ -118,28 +118,25 @@ export function witz(seitWitz, nachFehler, woerter, rnd = Math.random) {
 }
 
 /**
- * Die Zeiten von Probe und Satz (ms). Erst sehen, was sich ändert, kurze Pause, dann hören (Rückmeldung 2026-11-17, Punkt 4).
- * kreideMs: so lange schreibt sich die Ergänzung; vorLesenMs: Pause zwischen Sehen und Lesen (kurz bei der zweiten Probe
- * derselben Art); satzHuepfMs: ein Hüpfer über ein Wort des fertigen Satzes; satzPauseMs: Pause, bevor der Satz gelesen wird.
+ * Die Zeiten von Probe und Satz (ms). Erst sehen, was sich ändert, kurze Pause, dann hören (Rückmeldung 2026-11-17, Punkt 4),
+ * und zugleich in 3 s vom Zug bis zur nächsten Aufgabe (Regeln §1): Symbol, Kofis Sprung und die Ergänzung beginnen gleichzeitig;
+ * kreideMs: so lange steht die Ergänzung mindestens, bevor etwas gesprochen wird; vorLesenMs: Pause zwischen Sehen und Lesen
+ * (kurz bei der zweiten Probe derselben Art); satzHuepfMs: Kofis Hüpfer über ein Wort des fertigen Satzes (mit Landung etwa
+ * 330 ms je Wort, das Sprechtempo – er hüpft beim Lesen mit).
  */
-export const ZEIT = Object.freeze({ kreideMs: 380, vorLesenMs: 550, vorLesenKurzMs: 300, satzHuepfMs: 340, satzPauseMs: 500 });
+export const ZEIT = Object.freeze({ symbolMs: 200, kofiMs: 240, kofiKurzMs: 200, kreideMs: 300, vorLesenMs: 300, vorLesenKurzMs: 200, satzHuepfMs: 170 });
 
 /**
- * Der Ablauf der Probe an einem richtig belegten Wort: erst die Ergänzung zeigen (Nomen: das Artikelwort, Verb: ich und du),
- * dann eine Pause, dann vorlesen. @param {"nomen" | "verb" | "adjektiv"} art @param {boolean} kurz
+ * Der Ablauf der Probe an einem richtig belegten Wort: die Ergänzung zeigen (Nomen: das Artikelwort, Verb: ich und du), eine
+ * Pause, dann vorlesen. Ist das Wort das letzte Symbol des Satzes, entfällt das Vorlesen der Probe: Gleich danach wird der ganze
+ * Satz gelesen, ein Satz statt zwei. @param {"nomen" | "verb" | "adjektiv"} art @param {boolean} kurz @param {boolean} [letztes]
  * @returns {{ schritt: "zeigen" | "pause" | "lesen", ms: number }[]}
  */
-export function probeAblauf(art, kurz) {
+export function probeAblauf(art, kurz, letztes = false) {
   const zeigen = { schritt: /** @type {const} */ ("zeigen"), ms: ZEIT.kreideMs };
-  return [...(art === "verb" ? [zeigen, zeigen] : [zeigen]), { schritt: "pause", ms: kurz ? ZEIT.vorLesenKurzMs : ZEIT.vorLesenMs }, { schritt: "lesen", ms: 0 }];
+  return [
+    ...(art === "verb" ? [zeigen, zeigen] : [zeigen]),
+    { schritt: "pause", ms: kurz ? ZEIT.vorLesenKurzMs : ZEIT.vorLesenMs },
+    ...(letztes ? [] : [{ schritt: /** @type {const} */ ("lesen"), ms: 0 }]),
+  ];
 }
-
-/**
- * Der Ablauf am fertigen Satz: Kofi hüpft ruhig Wort für Wort, kurze Pause, dann wird der Satz gelesen.
- * @param {number} woerter @returns {{ schritt: "huepfen" | "pause" | "lesen", ms: number }[]}
- */
-export const satzAblauf = (woerter) => [
-  ...Array.from({ length: woerter }, () => ({ schritt: /** @type {const} */ ("huepfen"), ms: ZEIT.satzHuepfMs })),
-  { schritt: "pause", ms: ZEIT.satzPauseMs },
-  { schritt: "lesen", ms: 0 },
-];

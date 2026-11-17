@@ -29,7 +29,7 @@ import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { wortartAus } from "../../aufgabenarten.js";
 import { verbTeile } from "../../woerter/wortarten.js";
 import { bildSvg, hatBild } from "./bilder.js";
-import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz, anzeige, ZEIT, probeAblauf, satzAblauf } from "./logik.js";
+import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz, anzeige, ZEIT, probeAblauf } from "./logik.js";
 
 sperreTouch();
 
@@ -57,8 +57,8 @@ const ARTEN = [{ art: "wortart", stufen: ["material", "vorstellung", "kopf"] }];
 
 /** Die Folge einer Lösung steht nach der Wirkung noch so lange, dann kommt die nächste Aufgabe (Tippen überspringt). */
 const NACH_WIRKUNG_MS = 80;
-/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Probe sichtbar, Pause, vorgelesen; dann Kofi hüpft den Satz ab, Pause, vorgelesen: Rückmeldung 2026-11-17, Punkt 4). */
-const FOLGE_MAX_MS = 9000;
+/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: höchstens 3 s; Ergänzung sichtbar, Pause, dann ein Satz gelesen, Kofi hüpft mit). */
+const FOLGE_MAX_MS = 3000;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = {
@@ -611,54 +611,49 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     await bisTipp(L, gesagt);
   };
 
-  // 1. Das Symbol setzt sich über das Wort (0,2 s).
+  // 1. Das Symbol setzt sich über das Wort, Kofi hüpft zugleich hinter das Kästchen, und die Ergänzung schreibt sich schon hin
+  //    (das Kind sieht sie, noch bevor etwas gesprochen wird; Punkt 4).
   teil.classList.add("verborgen");
   const chip = neu("div", "eingerastet", `<ls-wortart art="${art}"></ls-wortart>`);
   kasten.querySelector(".symbolplatz")?.replaceChildren(chip);
-  await bewege(chip, [{ transform: "scale(1.25)", opacity: 0.6 }, { transform: "scale(1)", opacity: 1 }], 200, {}, { easing: "ease-out" });
-  if (aus) return;
-
-  // 2. Kofi hüpft hinter das Kästchen (0,45 s).
-  await kofiZu(L, wegMass().mitte(kasten), { ms: kurz ? 240 : 320 });
+  const ablauf = probeAblauf(w.art, kurz, letztes && !ohneSatz);
+  const pauseMs = ablauf.find((x) => x.schritt === "pause")?.ms ?? 0;
+  const chipFertig = bewege(chip, [{ transform: "scale(1.25)", opacity: 0.6 }, { transform: "scale(1)", opacity: 1 }], ZEIT.symbolMs, {}, { easing: "ease-out" });
+  const kofiFertig = kofiZu(L, wegMass().mitte(kasten), { ms: kurz ? ZEIT.kofiKurzMs : ZEIT.kofiMs });
+  if (!L.skip) klang.kreide();
+  const t = w.art === "verb" ? verbTeile(w) : null;
+  probeZeile(kasten, probeKreide(w, t ? "ich" : undefined));
+  if (t) await klappe(L, kasten, t.ich);
+  await Promise.all([chipFertig, kofiFertig]);
   if (aus) return;
   kofiHaltung("zeigen", 140, L);
 
-  // 3. Die Probe in Kreide: erst sehen (die Ergänzung schreibt sich hin), kurze Pause, dann vorlesen (Punkt 4).
-  const ablauf = probeAblauf(w.art, kurz);
-  const pauseMs = ablauf.find((x) => x.schritt === "pause")?.ms ?? 0;
-  if (!L.skip) klang.kreide();
-  if (w.art === "verb") {
-    const t = verbTeile(w);
-    probeZeile(kasten, probeKreide(w, "ich"));
-    await klappe(L, kasten, t.ich);
-    if (aus) return;
+  // 2. Die Probe: Beim Verb kommt das du dazu; die Ergänzung steht, kurze Pause (Sehen), dann – nur bei einem Wort, das nicht
+  //    das letzte ist – vorlesen. Beim letzten wird gleich der ganze Satz gelesen (ein Satz statt zwei).
+  if (t) {
     if (!L.skip) klang.probe(0);
-    await kofiHuepftHier(L);
-    if (aus) return;
-    await warte(100);
-    if (aus) return;
+    const hopp = kofiHuepftHier(L);
     probeZeile(kasten, probeKreide(w, "du"));
     await klappe(L, kasten, t.du);
+    await hopp;
     if (aus) return;
     if (!L.skip) klang.probe(1);
-    await kofiHuepftHier(L);
-    if (aus) return;
   } else {
-    probeZeile(kasten, probeKreide(w));
     await warte(ZEIT.kreideMs);
   }
   if (aus) return;
   await warte(pauseMs);
   if (aus) return;
-  await lies(() => erzaehler.richtig(w));
-  if (aus) return;
-  await warte(200);
-  if (aus) return;
+  const probeLesen = ablauf.some((x) => x.schritt === "lesen");
+  if (probeLesen) {
+    await lies(() => erzaehler.richtig(w));
+    if (aus) return;
+  }
 
-  // 4. Die Kreide verweht, das Symbol drückt sich mit Plopp fest.
+  // 3. Die Kreide verweht, das Symbol drückt sich mit Plopp fest.
   probeZeile(kasten, null);
   endungZurueck(kasten, w);
-  await warte(100);
+  await warte(60);
   if (aus) return;
   if (!L.skip) klang.plopp();
   await bewege(chip, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.5 }, { transform: "scale(1)" }], 150);
@@ -669,7 +664,7 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     return;
   }
 
-  // 5. Der Satz ist fertig: Kofi hüpft die ganze Reihe ab, je Wort ein Hüpfer und ein Ton, das Wort leuchtet.
+  // 4. Der Satz ist fertig: Er wird gelesen, und Kofi hüpft im Sprechtempo Wort für Wort mit, das Wort leuchtet (beides zugleich).
   const lauf2 = L;
   const kasten2 = p?.karten.map((kk) => /** @type {HTMLElement} */ (B.kaesten.get(kk.i))) ?? [];
   let n = 0;
@@ -679,20 +674,17 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     if (nr === wirkungNr && kasten2.length) stelleKofi(wegMass().mitte(kasten2[kasten2.length - 1]));
   };
   offeneWirkungen.add(fertigSchluss);
-  // Kofi hüpft ruhig Wort für Wort, dann eine kurze Pause, dann wird der Satz gelesen.
+  const gelesen = p && nr === wirkungNr ? lies(() => erzaehler.fertig(p)) : Promise.resolve();
   for (const el of kasten2) {
     if (lauf2.skip) break;
     el.classList.add("leuchtet");
     if (!lauf2.skip) klang.huepf(n);
-    await kofiZu(lauf2, wegMass().mitte(el), { ms: Math.max(150, ZEIT.satzHuepfMs - 160), hoch: 3 });
+    await kofiZu(lauf2, wegMass().mitte(el), { ms: ZEIT.satzHuepfMs, hoch: 3 });
     n++;
     el.classList.remove("leuchtet");
   }
   fertigSchluss();
-  if (p && nr === wirkungNr) {
-    await warte(ZEIT.satzPauseMs);
-    await lies(() => erzaehler.fertig(p));
-  }
+  await gelesen;
   if (freude && nr === wirkungNr) freudeKofi(w, p?.karten.map((kk) => kk.wort) ?? []);
   else if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
 }
