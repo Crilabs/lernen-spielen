@@ -152,3 +152,78 @@ test("Hüpftöne steigen; Freude: nie zweimal dieselbe, Sprung frühestens nach 
   assert.equal(L.witz(5, false, lang, () => 0), "fast-umfallen");
   assert.equal(L.witz(5, false, SAETZE.find((x) => x.id === "hund-bellt").woerter, () => 0), null);
 });
+
+// --- Rückmeldung Christian 2026-11-17 (Punkte 1-4) ---------------------------------------------------------------
+
+test("Punkt 1: alle Wörter in Großbuchstaben, die Schreibung verrät die Wortart nicht", () => {
+  assert.equal(L.anzeige("Katze"), "KATZE");
+  assert.equal(L.anzeige("gähnt"), "GÄHNT");
+  assert.equal(L.anzeige("große"), "GROSSE");
+  assert.equal(L.anzeige("der große"), "DER GROSSE");
+  for (const s of SAETZE) {
+    const gesehen = s.woerter.map((w) => L.anzeige(w.wort));
+    for (const g of gesehen) assert.equal(g, g.toUpperCase(), `${s.id} ${g}`);
+    // Nomen und Verb sind in der Anzeige nicht mehr an der Schreibung zu unterscheiden
+    for (const w of s.woerter) assert.ok(!/[a-zäöü]/.test(L.anzeige(w.wort)), `${s.id} ${w.wort}`);
+  }
+});
+
+test("Punkt 2: jedes Wort, das ein Symbol tragen kann, hat ein Bild; „hat ein Bild“ verrät die Wortart nicht", () => {
+  for (const s of SAETZE) {
+    for (const w of s.woerter.filter((x) => x.art === "nomen" || x.art === "verb" || x.art === "adjektiv")) {
+      assert.ok(w.bild, `${s.id} ${w.art} ${w.wort} ohne Bild`);
+      assert.ok(hatBild(/** @type {string} */ (w.bild)), `${s.id} ${w.wort}: Bild ${w.bild} fehlt`);
+    }
+  }
+  for (const x of [...nomen, ...verb, ...adj]) {
+    const p = /** @type {any} */ (L.plan(x, "material"));
+    assert.ok(p.karten.length >= 2, x.key);
+    assert.ok(p.karten.every((k) => k.bild && hatBild(k.bild)), `${x.key}: nicht jede Karte hat ein Bild`);
+    assert.deepEqual(p.karten.map((k) => k.wort.art).filter((a) => a === "nomen" || a === "verb").length > 0, true);
+  }
+  // jedes Bild hat einen eigenen Namen und wird nicht von zwei Wortarten geteilt
+  const nachBild = new Map();
+  for (const s of SAETZE) for (const w of s.woerter) if (w.bild) nachBild.set(w.bild, new Set([...(nachBild.get(w.bild) ?? []), w.art]));
+  for (const [id, arten] of nachBild) assert.equal(arten.size, 1, `Bild ${id} dient mehreren Wortarten`);
+  for (const id of BILD_IDS) assert.match(bildSvg(id), /<svg [\s\S]*<\/svg>$/);
+});
+
+test("Punkt 3: jedes Symbol der Wortart passt auf jedes Wort dieser Wortart, in jeder Reihenfolge", () => {
+  for (const x of [...nomen, ...verb]) {
+    const p = /** @type {any} */ (L.plan(x, "kopf"));
+    for (const art of new Set(p.symbole)) {
+      const ziele = p.karten.filter((k) => k.wort.art === art);
+      // jede Reihenfolge, in der die Symbole auf die Wörter gelegt werden
+      const perm = (/** @type {number[]} */ r) => (r.length < 2 ? [r] : r.flatMap((v, i) => perm([...r.slice(0, i), ...r.slice(i + 1)]).map((q) => [v, ...q])));
+      for (const reihe of perm(ziele.map((_, n) => n))) {
+        const belegt = new Set();
+        reihe.forEach((n) => {
+          const k = ziele[n];
+          assert.equal(L.passt(k, art), true, `${x.key}: ${art} auf ${k.wort.wort}`);
+          assert.equal(L.richtigesKaestchen(p.karten, belegt, art, k.i)?.i, k.i, `${x.key}: ${art} soll auf ${k.wort.wort} passen, auch wenn es nicht das erste freie ist`);
+          belegt.add(k.i);
+        });
+      }
+    }
+  }
+  const zwei = /** @type {any} */ (L.plan(von(nomen, "katze-jagt-ball"), "kopf"));
+  assert.equal(L.richtigesKaestchen(zwei.karten, new Set(), "nomen", 4)?.wort.wort, "Ball", "das erste Dreieck darf auf das zweite Nomen");
+  assert.equal(L.richtigesKaestchen(zwei.karten, new Set(), "nomen", 3), null, "ein Wort anderer Art nimmt es nicht");
+  assert.equal(L.richtigesKaestchen(zwei.karten, new Set([4]), "nomen", 4), null, "ein belegtes Wort nimmt keins mehr");
+});
+
+test("Punkt 4: erst sichtbar ergänzen, kurze Pause, dann vorlesen; der Satz hüpft ruhig und wird danach gelesen", () => {
+  const z = L.ZEIT;
+  assert.ok(z.kreideMs >= 300, "die Ergänzung schreibt sich sichtbar");
+  assert.ok(z.vorLesenMs >= 400 && z.vorLesenMs <= 900, "kurze Pause zwischen Sehen und Hören");
+  assert.ok(z.vorLesenKurzMs >= 250 && z.vorLesenKurzMs <= z.vorLesenMs);
+  assert.ok(z.satzHuepfMs >= 300, "Kofi hüpft die Wörter ruhig ab");
+  assert.ok(z.satzPauseMs >= 400, "zwischen fertigem Satz und Vorlesen eine Pause");
+  const n = L.probeAblauf("nomen", false);
+  assert.deepEqual(n.map((s) => s.schritt), ["zeigen", "pause", "lesen"]);
+  assert.ok(n[0].ms >= z.kreideMs && n[1].ms >= 400);
+  assert.deepEqual(L.probeAblauf("verb", false).map((s) => s.schritt), ["zeigen", "zeigen", "pause", "lesen"]);
+  assert.ok(L.probeAblauf("nomen", true)[1].ms < L.probeAblauf("nomen", false)[1].ms, "bei der zweiten Probe derselben Art etwas kürzer");
+  assert.deepEqual(L.satzAblauf(3).map((s) => s.schritt), ["huepfen", "huepfen", "huepfen", "pause", "lesen"]);
+  assert.ok(L.satzAblauf(3).filter((s) => s.schritt === "huepfen").every((s) => s.ms >= z.satzHuepfMs));
+});

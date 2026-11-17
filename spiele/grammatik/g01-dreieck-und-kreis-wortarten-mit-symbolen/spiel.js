@@ -29,7 +29,7 @@ import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { wortartAus } from "../../aufgabenarten.js";
 import { verbTeile } from "../../woerter/wortarten.js";
 import { bildSvg, hatBild } from "./bilder.js";
-import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz } from "./logik.js";
+import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz, anzeige, ZEIT, probeAblauf, satzAblauf } from "./logik.js";
 
 sperreTouch();
 
@@ -57,8 +57,8 @@ const ARTEN = [{ art: "wortart", stufen: ["material", "vorstellung", "kopf"] }];
 
 /** Die Folge einer Lösung steht nach der Wirkung noch so lange, dann kommt die nächste Aufgabe (Tippen überspringt). */
 const NACH_WIRKUNG_MS = 80;
-/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Probe, dann Kofi hüpft den Satz ab: Idee §1 etwa 2,2 s + 2,5 s). */
-const FOLGE_MAX_MS = 5400;
+/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Probe sichtbar, Pause, vorgelesen; dann Kofi hüpft den Satz ab, Pause, vorgelesen: Rückmeldung 2026-11-17, Punkt 4). */
+const FOLGE_MAX_MS = 9000;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = {
@@ -456,9 +456,9 @@ function leereReihe() {
 
 /** Das Wort im Kästchen; ein Verb mit Stamm und beweglicher Endung (die Probe klappt sie um). @param {any} w */
 function wortHtml(w) {
-  if (w.art !== "verb") return esc(w.wort);
+  if (w.art !== "verb") return esc(anzeige(w.wort));
   const t = verbTeile(w);
-  return `<span class="stamm">${esc(t.stamm)}</span><span class="endung">${esc(t.t)}</span>`;
+  return `<span class="stamm">${esc(anzeige(t.stamm))}</span><span class="endung">${esc(anzeige(t.t))}</span>`;
 }
 
 /** Die Ziele der Symbole: nur die freien Kästchen, solange eine Aufgabe offen ist. */
@@ -528,6 +528,16 @@ let seitHuepfen = 0;
 let seitWitz = 0;
 let nachFehler = false;
 
+/** Wartet, bis `p` erledigt ist, oder bis ein Tipp den Lauf überspringt. @param {Lauf} L @param {Promise<any>} p */
+function bisTipp(L, p) {
+  return new Promise((ok) => {
+    if (L.skip) return ok(undefined);
+    const fertig = () => { L.uhren.delete(fertig); ok(undefined); };
+    L.uhren.add(fertig);
+    p.then(fertig, fertig);
+  });
+}
+
 /** Das Symbol steht flach im Kästchen (kein Knopf, kein Schatten). @param {HTMLElement} kasten @param {string} art */
 function setzeSymbol(kasten, art) {
   const platz = /** @type {HTMLElement} */ (kasten.querySelector(".symbolplatz"));
@@ -543,14 +553,14 @@ function probeZeile(kasten, text) {
     z.classList.remove("da");
     return;
   }
-  z.textContent = text;
+  z.textContent = anzeige(text);
   z.classList.add("da");
 }
 
 /** Das Wort im Kästchen in seine Grundform zurück (die Endung klappt wieder). @param {HTMLElement} kasten @param {any} w */
 function endungZurueck(kasten, w) {
   const e = kasten.querySelector(".endung");
-  if (e && w.art === "verb") e.textContent = verbTeile(w).t;
+  if (e && w.art === "verb") e.textContent = anzeige(verbTeile(w).t);
 }
 
 /** Die Endung eines Verbs umklappen: erst weg, dann die neue (0,2 s). @param {Lauf} L @param {HTMLElement} kasten @param {string} neueEndung */
@@ -559,7 +569,7 @@ async function klappe(L, kasten, neueEndung) {
   if (!e) return;
   const { bewege } = mit(L);
   await bewege(e, [{ transform: "rotateX(0deg)" }, { transform: "rotateX(90deg)" }], 90, {}, { easing: "ease-in" });
-  e.textContent = neueEndung;
+  e.textContent = anzeige(neueEndung);
   await bewege(e, [{ transform: "rotateX(-90deg)" }, { transform: "rotateX(0deg)" }], 110, { transform: "" }, { easing: "ease-out" });
 }
 
@@ -591,6 +601,15 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     }
   };
   offeneWirkungen.add(schliessen);
+  /** Wurde die Wirkung von Anfang an ohne Bewegung gespielt (wenig Bewegung), wird trotzdem gesprochen; ein Tipp, der sie überspringt, spricht nichts mehr. */
+  const vonAnfang = L.skip;
+  /** Spricht und wartet, bis es gesagt ist (ein Tipp bricht das Warten ab). @param {() => Promise<any>} satz */
+  const lies = async (satz) => {
+    if (aus || (!vonAnfang && L.skip)) return;
+    const gesagt = satz();
+    letzterSatz = gesagt;
+    await bisTipp(L, gesagt);
+  };
 
   // 1. Das Symbol setzt sich über das Wort (0,2 s).
   teil.classList.add("verborgen");
@@ -604,7 +623,9 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
   if (aus) return;
   kofiHaltung("zeigen", 140, L);
 
-  // 3. Die Probe in Kreide.
+  // 3. Die Probe in Kreide: erst sehen (die Ergänzung schreibt sich hin), kurze Pause, dann vorlesen (Punkt 4).
+  const ablauf = probeAblauf(w.art, kurz);
+  const pauseMs = ablauf.find((x) => x.schritt === "pause")?.ms ?? 0;
   if (!L.skip) klang.kreide();
   if (w.art === "verb") {
     const t = verbTeile(w);
@@ -614,7 +635,7 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     if (!L.skip) klang.probe(0);
     await kofiHuepftHier(L);
     if (aus) return;
-    await warte(kurz ? 80 : 100);
+    await warte(100);
     if (aus) return;
     probeZeile(kasten, probeKreide(w, "du"));
     await klappe(L, kasten, t.du);
@@ -622,11 +643,16 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     if (!L.skip) klang.probe(1);
     await kofiHuepftHier(L);
     if (aus) return;
-    await warte(kurz ? 80 : 150);
   } else {
     probeZeile(kasten, probeKreide(w));
-    await warte(kurz ? 280 : 450);
+    await warte(ZEIT.kreideMs);
   }
+  if (aus) return;
+  await warte(pauseMs);
+  if (aus) return;
+  await lies(() => erzaehler.richtig(w));
+  if (aus) return;
+  await warte(200);
   if (aus) return;
 
   // 4. Die Kreide verweht, das Symbol drückt sich mit Plopp fest.
@@ -653,16 +679,20 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     if (nr === wirkungNr && kasten2.length) stelleKofi(wegMass().mitte(kasten2[kasten2.length - 1]));
   };
   offeneWirkungen.add(fertigSchluss);
-  if (p) letzterSatz = erzaehler.fertig(p);
+  // Kofi hüpft ruhig Wort für Wort, dann eine kurze Pause, dann wird der Satz gelesen.
   for (const el of kasten2) {
     if (lauf2.skip) break;
     el.classList.add("leuchtet");
     if (!lauf2.skip) klang.huepf(n);
-    await kofiZu(lauf2, wegMass().mitte(el), { ms: 150, hoch: 3 });
+    await kofiZu(lauf2, wegMass().mitte(el), { ms: Math.max(150, ZEIT.satzHuepfMs - 160), hoch: 3 });
     n++;
     el.classList.remove("leuchtet");
   }
   fertigSchluss();
+  if (p && nr === wirkungNr) {
+    await warte(ZEIT.satzPauseMs);
+    await lies(() => erzaehler.fertig(p));
+  }
   if (freude && nr === wirkungNr) freudeKofi(w, p?.karten.map((kk) => kk.wort) ?? []);
   else if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
 }
@@ -813,7 +843,7 @@ function stelleAufgabe(aufgabe, melde, { ohneSatz = false } = {}) {
       B.lage = "loesung";
     }
     neuerLauf();
-    letzterSatz = erzaehler.richtig(k.wort);
+    letzterSatz = Promise.resolve(); // gesprochen wird erst, wenn die Wirkung die Ergänzung gezeigt hat
     const freude = !nachFehler;
     wirkungFertig = wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz }).catch((e) => protokoll(`${SPIEL_ID}: Wirkung: ${e?.message ?? e}`));
     if (letztes) {

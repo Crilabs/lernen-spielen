@@ -126,8 +126,228 @@ const schall = (x, y) => [
   strich(`M${x + 16} ${y - 19} Q${x + 31} ${y} ${x + 16} ${y + 19}`, 2.6),
 ];
 
+
+const HAUT = "#D9A06E";
+const HAAR = "#4A3426";
+const GLAS = "#EAF6FB";
+const WOLKE = "#C9D1DE";
+
+/** Kopf eines Menschen (nur für Tätigkeiten), cx/cy Mitte, r Halbmesser. @returns {Stueck[]} */
+const mkopf = (/** @type {number} */ cx, /** @type {number} */ cy, /** @type {number} */ r) => [
+  el(cx, cy, r, r * 1.08, HAUT),
+  pf(`M${cx - r} ${cy - r * 0.1} Q${cx - r * 1.05} ${cy - r * 1.2} ${cx} ${cy - r * 1.12} Q${cx + r * 1.05} ${cy - r * 1.2} ${cx + r} ${cy - r * 0.1} Q${cx + r * 0.5} ${cy - r * 0.55} ${cx} ${cy - r * 0.55} Q${cx - r * 0.5} ${cy - r * 0.55} ${cx - r} ${cy - r * 0.1} Z`, HAAR, cx - r * 0.3, cy - r * 0.8),
+  punkt(cx - r * 0.38, cy + r * 0.05, r * 0.1),
+  punkt(cx + r * 0.38, cy + r * 0.05, r * 0.1),
+  strich(`M${cx - r * 0.3} ${cy + r * 0.5} Q${cx} ${cy + r * 0.7} ${cx + r * 0.3} ${cy + r * 0.5}`, 1.8),
+];
+/** Ein Mensch aus Strichen: Rumpf, Arme, Beine (je ein Pfad); Kopf bei (kx, ky). @returns {Stueck[]} */
+const mensch = (/** @type {number} */ kx, /** @type {number} */ ky, /** @type {string} */ rumpf, /** @type {string[]} */ arme, /** @type {string[]} */ beine) => [
+  ...beine.map((d) => dick(d, SCHIEFER, 8)),
+  dick(rumpf, KORALLE, 15),
+  ...arme.map((d) => dick(d, HAUT, 6)),
+  ...mkopf(kx, ky, 9),
+];
+/** Wassertropfen mit Spitze oben, Mitte (x, y), Höhe h. @returns {Stueck} */
+const tropfen = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ h) =>
+  pf(`M${x} ${y - h / 2} Q${x + h * 0.42} ${y + h * 0.05} ${x + h * 0.3} ${y + h * 0.28} Q${x} ${y + h * 0.62} ${x - h * 0.3} ${y + h * 0.28} Q${x - h * 0.42} ${y + h * 0.05} ${x} ${y - h / 2} Z`, WASSER, x - h * 0.1, y + h * 0.1);
+/** Ein Blatt im Wind. */
+const blatt = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ s = 1) =>
+  pf(`M${x} ${y} Q${x + 9 * s} ${y - 10 * s} ${x + 18 * s} ${y - 2 * s} Q${x + 8 * s} ${y + 8 * s} ${x} ${y} Z`, BLATT, x + 7 * s, y - 3 * s);
+/** Ein Quadrat mit Pfeilen: aussen (wächst) oder innen (schrumpft). */
+const kasten = (/** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ w, /** @type {string} */ c) => rc(x, y, w, w, 4, c);
+
+/** Aufnahmen der Wörter ohne Tiere und Dinge, die schon ein Bild haben. @type {Record<string, Stueck[]>} */
+const WEITERE = {
+  // Nomen
+  wasser: [
+    el(50, 90, 26, 4, "#D8D2E3"),
+    pf("M24 20 L76 20 L70 88 Q50 94 30 88 Z", GLAS, 38, 36),
+    pf("M27 42 L73 42 L70 88 Q50 94 30 88 Z", WASSER, 40, 60),
+    el(50, 42, 23, 4, heller(WASSER, 0.25)),
+    strich("M34 56 Q36 68 35 78", 2.4, heller(WASSER, 0.6)),
+    tropfen(86, 30, 14),
+  ],
+  milch: [
+    el(50, 92, 28, 4, "#D8D2E3"),
+    rc(26, 36, 48, 56, 3, WEISS),
+    pf("M26 36 L40 14 L60 14 L74 36 Z", heller(WASSER, 0.35), 44, 24),
+    rc(40, 8, 20, 8, 2, KORALLE),
+    rc(32, 50, 36, 26, 4, WASSER),
+    tropfen(50, 63, 18),
+  ],
+  teller: [
+    el(50, 80, 40, 6, "#D8D2E3"),
+    el(50, 62, 44, 22, WEISS),
+    el(50, 62, 32, 13, CREME),
+    strich("M20 58 Q34 52 46 53", 2, WEISS),
+  ],
+  tisch: [
+    rc(12, 44, 9, 46, 2, HOLZ_DUNKEL),
+    rc(79, 44, 9, 46, 2, HOLZ_DUNKEL),
+    rc(6, 32, 88, 14, 4, HOLZ),
+    n("M16 38 L40 38 M52 40 L84 40", HOLZ),
+  ],
+  zaun: [
+    el(50, 92, 46, 5, WIESE),
+    rc(6, 56, 88, 7, 2, HOLZ_DUNKEL),
+    rc(6, 74, 88, 7, 2, HOLZ_DUNKEL),
+    ...[10, 30, 50, 70].map((x) => pf(`M${x} 90 L${x} 30 L${x + 10} 18 L${x + 20} 30 L${x + 20} 90 Z`, HOLZ, x + 6, 44)),
+  ],
+  durst: [
+    el(50, 90, 26, 4, "#D8D2E3"),
+    pf("M24 20 L76 20 L70 88 Q50 94 30 88 Z", GLAS, 38, 36),
+    el(50, 82, 16, 3, heller(WASSER, 0.2)),
+    tropfen(50, 36, 14),
+    strich("M32 30 Q34 50 33 66", 2.2, WEISS),
+    strich("M80 10 Q88 6 94 14 M82 20 Q88 18 92 24", 2.4),
+  ],
+  hunger: [
+    el(50, 52, 34, 34, WEISS),
+    el(50, 52, 23, 23, CREME),
+    rc(6, 24, 4, 50, 2, SCHIEFER),
+    rc(2, 22, 12, 22, 3, SCHIEFER),
+    pf("M90 24 Q98 36 92 52 L92 74 L86 74 L86 24 Z", SCHIEFER, 90, 40),
+  ],
+  wind: [
+    strich("M6 34 H58 Q74 34 74 22 Q74 12 64 12", 3.2),
+    strich("M6 52 H74 Q90 52 90 62 Q90 72 80 72", 3.2),
+    strich("M14 70 H44 Q56 70 56 80 Q56 88 48 88", 3.2),
+    blatt(66, 40, 1),
+    blatt(20, 22, 0.8),
+  ],
+  sonne: [
+    ...Array.from({ length: 8 }, (_, i) => {
+      const w = (i * Math.PI) / 4;
+      return dick(`M${(50 + Math.cos(w) * 33).toFixed(1)} ${(50 + Math.sin(w) * 33).toFixed(1)} L${(50 + Math.cos(w) * 46).toFixed(1)} ${(50 + Math.sin(w) * 46).toFixed(1)}`, SONNE, 6);
+    }),
+    el(50, 50, 24, 24, SONNE),
+  ],
+  regen: [
+    ...[22, 42, 62].map((x, i) => tropfen(x + 4 * i, 76 + (i % 2) * 6, 13)),
+    tropfen(80, 78, 13),
+    el(34, 36, 18, 14, WOLKE),
+    el(56, 30, 22, 18, WOLKE),
+    el(76, 38, 15, 12, WOLKE),
+    rc(24, 36, 60, 14, 7, WOLKE),
+  ],
+  // Verben
+  rauschen: [
+    pf("M42 94 L44 56 L56 56 L58 94 Z", HOLZ, 46, 72),
+    el(30, 52, 19, 17, BLATT),
+    el(66, 50, 19, 17, BLATT),
+    el(46, 32, 25, 22, WIESE),
+    strich("M76 20 Q86 30 76 40 M84 14 Q98 30 84 46", 2.6),
+    blatt(70, 76, 0.9),
+    blatt(10, 80, 0.8),
+  ],
+  stehen: [
+    el(50, 92, 22, 4, "#D8D2E3"),
+    ...mensch(50, 20, "M50 36 L50 60", ["M50 42 L38 62", "M50 42 L62 62"], ["M50 60 L44 90", "M50 60 L56 90"]),
+  ],
+  liegen: [
+    rc(4, 80, 92, 10, 4, WIESE),
+    ...mensch(20, 68, "M32 72 L60 72", ["M38 72 L46 64 L56 66"], ["M60 72 L88 74"]),
+  ],
+  jagen: [
+    ...katzenkopf(34, 52, 22),
+    ...ball(80, 60, 15),
+    strich("M2 40 L8 40 M0 54 L6 54 M2 68 L9 68", 3),
+    strich("M60 52 L66 52 M60 62 L64 62", 2.4),
+  ],
+  holen: [
+    ...hundekopf(46, 40, 25),
+    ...ball(46, 76, 13),
+    strich("M10 86 L24 86 M80 86 L94 86", 3),
+  ],
+  trinken: [
+    ...mkopf(34, 50, 24).slice(0, 2),
+    strich("M18 50 Q23 46 28 50", 2.4),
+    strich("M40 50 Q45 46 50 50", 2.4),
+    pf("M52 30 L82 30 L78 82 Q67 86 56 82 Z", GLAS, 60, 44),
+    pf("M54 48 L81 48 L78 82 Q67 86 56 82 Z", WASSER, 60, 62),
+    pf("M44 54 Q56 58 54 66 Q48 70 42 64 Z", HAUT, 46, 60),
+  ],
+  rennen: [
+    el(52, 92, 26, 4, "#D8D2E3"),
+    ...mensch(46, 20, "M46 36 L54 60", ["M48 42 L64 50", "M48 42 L32 52"], ["M54 60 L72 72 L68 90", "M54 60 L38 74 L22 80"]),
+    strich("M4 38 L16 38 M2 52 L12 52", 3),
+  ],
+  springen: [
+    el(50, 92, 16, 3, "#D8D2E3"),
+    ...mensch(50, 16, "M50 30 L50 54", ["M50 36 L36 18", "M50 36 L64 18"], ["M50 54 L40 72", "M50 54 L60 72"]),
+    strich("M14 84 Q20 62 32 56 M86 84 Q80 62 68 56", 2.6),
+  ],
+  haben: [
+    el(50, 40, 20, 20, SONNE),
+    strich("M38 32 Q40 26 46 24", 2.6, heller(SONNE, 0.6)),
+    pf("M8 70 Q30 60 52 66 Q78 62 92 52 Q96 60 88 72 Q66 92 36 90 Q16 88 8 70 Z", HAUT, 40, 74),
+    n("M54 70 Q70 70 82 62", HAUT),
+  ],
+  wehen: [
+    rc(14, 8, 6, 84, 2, HOLZ_DUNKEL),
+    pf("M20 14 Q42 6 58 16 Q76 26 94 16 L94 50 Q76 60 58 50 Q42 42 20 50 Z", ROT, 40, 24),
+    n("M20 32 Q42 24 58 34 Q76 44 94 34", ROT),
+    strich("M30 70 H60 Q72 70 72 78 Q72 86 64 86", 2.8),
+  ],
+  scheinen: [
+    pf("M30 36 L84 90 L56 90 L24 44 Z", "#FFF1B8", 46, 70),
+    ...Array.from({ length: 8 }, (_, i) => {
+      const w = (i * Math.PI) / 4;
+      return dick(`M${(24 + Math.cos(w) * 22).toFixed(1)} ${(24 + Math.sin(w) * 22).toFixed(1)} L${(24 + Math.cos(w) * 32).toFixed(1)} ${(24 + Math.sin(w) * 32).toFixed(1)}`, SONNE, 5);
+    }),
+    el(24, 24, 15, 15, SONNE),
+    rc(4, 88, 92, 8, 3, WIESE),
+  ],
+  tropfen: [
+    rc(14, 6, 72, 10, 4, HOLZ_DUNKEL),
+    tropfen(50, 34, 20),
+    el(50, 88, 34, 6, WASSER),
+    strich("M26 88 Q50 80 74 88", 2, heller(WASSER, 0.6)),
+    strich("M38 88 Q50 85 62 88", 2, WEISS),
+  ],
+  // Adjektive
+  gross: [
+    kasten(14, 16, 62, WASSER),
+    kasten(80, 62, 14, heller(WASSER, 0.35)),
+    strich("M6 12 L6 84 M2 18 L6 12 L10 18 M2 78 L6 84 L10 78", 2.8),
+    strich("M20 92 H72 M26 88 L20 92 L26 96 M66 88 L72 92 L66 96", 2.8),
+  ],
+  klein: [
+    kasten(8, 6, 62, "#E4DEEF"),
+    kasten(56, 58, 26, WASSER),
+    strich("M40 40 L52 52 M42 52 L52 52 L52 42", 2.6),
+    strich("M96 46 L86 56 M96 56 L86 56 L86 46", 2.6),
+  ],
+  rot: [
+    dick("M10 58 Q30 30 52 52 T90 40", ROT, 26),
+    strich("M16 54 Q30 38 44 50", 3, heller(ROT, 0.5)),
+    dick("M60 92 L88 70", HOLZ, 7),
+    pf("M50 84 L62 94 L54 100 Q42 96 44 88 Z", ROT, 52, 90),
+  ],
+  alt: [
+    el(50, 74, 36, 14, HOLZ_DUNKEL),
+    pf("M14 40 L14 74 Q50 92 86 74 L86 40 Z", HOLZ, 30, 60),
+    el(50, 40, 36, 14, CREME),
+    n("M50 40 m-6 0 a6 3 0 1 0 12 0 a6 3 0 1 0 -12 0", HOLZ_DUNKEL),
+    n("M50 40 m-16 0 a16 7 0 1 0 32 0 a16 7 0 1 0 -32 0", HOLZ_DUNKEL),
+    n("M50 40 m-26 0 a26 10.5 0 1 0 52 0 a26 10.5 0 1 0 -52 0", HOLZ_DUNKEL),
+    n("M22 52 L22 70 M40 58 L40 78 M64 58 L64 78 M78 52 L78 70", HOLZ_DUNKEL),
+  ],
+  heiss: [
+    pf("M50 6 Q70 28 84 52 Q92 80 66 92 Q50 98 34 92 Q8 80 18 52 Q26 36 38 22 Q40 36 48 40 Q54 24 50 6 Z", ROT, 40, 50),
+    pf("M50 44 Q66 62 68 76 Q66 90 50 92 Q34 90 32 76 Q36 62 50 44 Z", SONNE, 44, 70),
+    pf("M50 66 Q58 76 56 84 Q52 90 46 86 Q42 78 50 66 Z", heller(SONNE, 0.5), 50, 78),
+  ],
+  rund: [
+    dick("M50 12 A38 38 0 1 1 49.9 12", WASSER, 14),
+    dick("M50 12 A38 38 0 1 1 49.9 12", heller(WASSER, 0.3), 6),
+    pf("M84 14 L96 30 L78 32 Z", TINTE_DUNKEL, 86, 24),
+  ],
+};
+
 /** @type {Record<string, Stueck[]>} */
 const BILDER = {
+  ...WEITERE,
   ball: ball(),
   katze: [
     dick("M70 86 Q96 80 90 52", FELL_KATZE, 9),

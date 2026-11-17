@@ -39,16 +39,25 @@ export function plan(aufgabe, stufe = "material") {
 export const passt = (karte, symbol) => karte.wort.art === symbol;
 
 /**
- * Das Wort, auf das das nächste Symbol gehört (für Hilfe 2 und den Prüfstand): das erste unbelegte Kästchen, das zum
- * Symbol passt. @param {Karte[]} karten @param {Set<number>} belegt @param {string} symbol
+ * Das Wort, auf das ein Symbol gehört. Ohne `i`: das erste unbelegte Kästchen, das zum Symbol passt (für Hilfe 2 und den
+ * Prüfstand). Mit `i`: genau dieses Kästchen, wenn es frei ist und passt – jedes Dreieck passt auf jedes Nomen, jeder Kreis
+ * auf jedes Verb, in jeder Reihenfolge (Rückmeldung 2026-11-17, Punkt 3).
+ * @param {Karte[]} karten @param {Set<number>} belegt @param {string} symbol @param {number} [i]
  */
-export const richtigesKaestchen = (karten, belegt, symbol) => karten.find((k) => !belegt.has(k.i) && passt(k, symbol)) ?? null;
+export const richtigesKaestchen = (karten, belegt, symbol, i) =>
+  karten.find((k) => (i === undefined || k.i === i) && !belegt.has(k.i) && passt(k, symbol)) ?? null;
 
 /**
  * Kästchen, an denen Hilfe 1 die Probe zeigt: die unbelegten Inhaltswörter, an denen ein anderes Symbol etwas täte (die
  * Gegenprobe). @param {Karte[]} karten @param {Set<number>} belegt
  */
 export const probeKaesten = (karten, belegt) => karten.filter((k) => !belegt.has(k.i) && k.wort.art && INHALT.has(k.wort.art));
+
+/**
+ * Wie ein Wort auf dem Hof steht: alles in Großbuchstaben (Rückmeldung 2026-11-17, Punkt 1), damit die Schreibung die
+ * Wortart nicht verrät („Katze“ und „gähnt“ sehen gleich aus; ß wird SS). @param {string} text
+ */
+export const anzeige = (text) => text.toLocaleUpperCase("de-DE");
 
 /** Sprechtext der Probe am richtigen Wort (die Wirkung): „Die Katze.“, „Ich gähne, du gähnst.“ @param {Wort} w */
 export const richtigText = (w) => probeText(w) ?? "";
@@ -107,3 +116,30 @@ export function witz(seitWitz, nachFehler, woerter, rnd = Math.random) {
   if (woerter.some((w) => w.art === "verb" && w.wort === "gähnt")) return "gaehnen";
   return woerter.length > 4 ? "fast-umfallen" : null;
 }
+
+/**
+ * Die Zeiten von Probe und Satz (ms). Erst sehen, was sich ändert, kurze Pause, dann hören (Rückmeldung 2026-11-17, Punkt 4).
+ * kreideMs: so lange schreibt sich die Ergänzung; vorLesenMs: Pause zwischen Sehen und Lesen (kurz bei der zweiten Probe
+ * derselben Art); satzHuepfMs: ein Hüpfer über ein Wort des fertigen Satzes; satzPauseMs: Pause, bevor der Satz gelesen wird.
+ */
+export const ZEIT = Object.freeze({ kreideMs: 380, vorLesenMs: 550, vorLesenKurzMs: 300, satzHuepfMs: 340, satzPauseMs: 500 });
+
+/**
+ * Der Ablauf der Probe an einem richtig belegten Wort: erst die Ergänzung zeigen (Nomen: das Artikelwort, Verb: ich und du),
+ * dann eine Pause, dann vorlesen. @param {"nomen" | "verb" | "adjektiv"} art @param {boolean} kurz
+ * @returns {{ schritt: "zeigen" | "pause" | "lesen", ms: number }[]}
+ */
+export function probeAblauf(art, kurz) {
+  const zeigen = { schritt: /** @type {const} */ ("zeigen"), ms: ZEIT.kreideMs };
+  return [...(art === "verb" ? [zeigen, zeigen] : [zeigen]), { schritt: "pause", ms: kurz ? ZEIT.vorLesenKurzMs : ZEIT.vorLesenMs }, { schritt: "lesen", ms: 0 }];
+}
+
+/**
+ * Der Ablauf am fertigen Satz: Kofi hüpft ruhig Wort für Wort, kurze Pause, dann wird der Satz gelesen.
+ * @param {number} woerter @returns {{ schritt: "huepfen" | "pause" | "lesen", ms: number }[]}
+ */
+export const satzAblauf = (woerter) => [
+  ...Array.from({ length: woerter }, () => ({ schritt: /** @type {const} */ ("huepfen"), ms: ZEIT.satzHuepfMs })),
+  { schritt: "pause", ms: ZEIT.satzPauseMs },
+  { schritt: "lesen", ms: 0 },
+];

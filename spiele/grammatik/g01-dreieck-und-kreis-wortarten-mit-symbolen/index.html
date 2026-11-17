@@ -51,7 +51,7 @@
   /* Die Probe in Kreide über dem Wort: erst leer, dann schreibt sie sich hin und verweht wieder. */
   .probe {
     height: 5.8rem; display: flex; align-items: center; justify-content: center; white-space: nowrap;
-    font-size: min(5.6rem, 19cqw); line-height: 1; color: #3E7FB0; opacity: 0; transform: translateY(0.6rem);
+    font-size: min(5.6rem, 19cqw); line-height: 1; color: #3E7FB0; opacity: 0; transform: translateY(0.6rem); transition: opacity 0.3s ease-out, transform 0.3s ease-out;
   }
   .probe.da { opacity: 1; transform: none; }
   .wort { display: flex; align-items: baseline; justify-content: center; white-space: nowrap; font-size: min(6.8rem, 22cqw); line-height: 1; padding-bottom: 0.2rem; }
