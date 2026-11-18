@@ -19,7 +19,9 @@ test("Daten: jeder Satz hat Wörter mit Wortart, Nomen mit Artikel, Verben mit g
   assert.ok(SAETZE.length >= 30);
   assert.equal(new Set(SAETZE.map((s) => s.id)).size, SAETZE.length);
   for (const s of SAETZE) {
-    assert.equal(s.text, `${s.woerter.map((w) => w.wort).join(" ")}.`, s.id);
+    const roh = s.woerter.map((w) => w.wort).join(" ");
+    assert.match(s.text, /[.?]$/, s.id);
+    assert.equal(s.text.slice(0, -1), `${roh[0].toUpperCase()}${roh.slice(1)}`, s.id);
     for (const w of s.woerter) {
       if (w.art === "nomen") assert.ok(["der", "die", "das"].includes(/** @type {string} */ (w.artikel)) && w.grundform === w.wort, `${s.id} ${w.wort}`);
       if (w.art === "verb") {
@@ -53,7 +55,7 @@ test("Proben als Sprechtext: Nomen das Paar, Verb ich und du, Adjektiv Artikel, 
   assert.equal(probeText(s.woerter[1]), "Die Katze.");
   assert.equal(probeText(s.woerter[2]), "Ich gähne, du gähnst.");
   assert.equal(probeText(s.woerter[0]), null);
-  assert.equal(probeText(SAETZE.find((x) => x.id === "grosser-hund-bellt").woerter[1]), "Der große Hund.");
+  assert.equal(probeText(SAETZE.find((x) => x.id === "grosser-hund-bellt").woerter.find((w) => w.art === "adjektiv")), "Der große Hund.");
   assert.equal(danebenText("nomen", s.woerter[2]), "Der gähnt?");
   assert.equal(danebenText("verb", s.woerter[1]), "Ich Katze?");
   assert.equal(danebenText("nomen", s.woerter[0]), "Der die?");
@@ -61,10 +63,13 @@ test("Proben als Sprechtext: Nomen das Paar, Verb ich und du, Adjektiv Artikel, 
 
 test("plan: material zeigt nur Inhaltswörter einzeln mit Bild, ein Symbol je Wort der Wortart", () => {
   const p = /** @type {any} */ (L.plan(von(nomen, "katze-gaehnt"), "material"));
-  assert.deepEqual(p.karten.map((k) => [k.i, k.wort.wort, k.bild]), [[1, "Katze", "katze"], [2, "gähnt", "gaehnen"]]);
+  assert.deepEqual(p.karten.map((k) => [k.i, k.wort.wort, k.bild]).sort((a, b) => a[0] - b[0]), [[1, "Katze", "katze"], [2, "gähnt", "gaehnen"]], "dieselben Wörter, nur in gemischter Reihe");
+  assert.deepEqual(L.plan(von(nomen, "katze-gaehnt"), "material").karten.map((k) => k.i), p.karten.map((k) => k.i), "dieselbe Aufgabe mischt sich immer gleich");
+  const satz = /** @type {any} */ (L.plan({ ...von(nomen, "sonne-scheint"), daten: { ...von(nomen, "sonne-scheint").daten, reihenfolge: "satz" } }, "material"));
+  assert.deepEqual(satz.karten.map((k) => k.wort.wort), ["scheint", "Sonne"], "Satzreihenfolge für die Einführung");
   assert.deepEqual(p.symbole, ["nomen"]);
   const zwei = /** @type {any} */ (L.plan(von(nomen, "katze-jagt-ball"), "material"));
-  assert.deepEqual(zwei.karten.map((k) => k.wort.wort), ["Katze", "jagt", "Ball"]);
+  assert.deepEqual(zwei.karten.map((k) => k.wort.wort).sort(), ["Ball", "Katze", "jagt"]);
   assert.deepEqual(zwei.symbole, ["nomen", "nomen"]);
 });
 
@@ -117,7 +122,7 @@ test("Kreide der Probe: Artikelwort, ich, du, Artikel und Adjektiv", () => {
   assert.equal(L.probeKreide(n.woerter[1]), "die");
   assert.equal(L.probeKreide(n.woerter[2], "ich"), "ich");
   assert.equal(L.probeKreide(n.woerter[2], "du"), "du");
-  assert.equal(L.probeKreide(SAETZE.find((x) => x.id === "roter-ball-rollt").woerter[1]), "der rote");
+  assert.equal(L.probeKreide(SAETZE.find((x) => x.id === "roter-ball-rollt").woerter.find((w) => w.art === "adjektiv")), "der rote");
   assert.equal(L.probeKreide(n.woerter[0]), "");
 });
 
@@ -226,4 +231,78 @@ test("Punkt 4 und §1: erst sichtbar ergänzen, kurze Pause, dann vorlesen; beim
   // Ohne Sprechzeit (Ergänzung bis zum Lesebeginn) bleibt für zwei Sätze Sprechen genug Luft unter 3 s.
   const bisLesen = z.kofiMs + 160 + z.kreideMs + z.vorLesenMs + 250;
   assert.ok(bisLesen <= 1300, `bis zum Lesen höchstens 1,3 s (${bisLesen})`);
+});
+
+// --- Runde 2: Schwierigkeit (Stellung), Bilder, Hüpfer ---------------------------------------------------------------
+
+test("Schwierigkeit: die Stellung verrät die Wortart nicht – keine feste Stelle löst die Aufgaben (Dreieck aufs erste, Kreis aufs zweite Wort)", () => {
+  for (const ziel of ["nomen", "verb"]) {
+    const liste = aufgabenVon({ art: "wortart", ziel: [ziel] });
+    for (const stufe of ["material", "vorstellung", "kopf"]) {
+      const treffer = [0, 0, 0, 0, 0, 0];
+      const stellen = new Set();
+      for (const x of liste) {
+        const p = /** @type {any} */ (L.plan(x, stufe));
+        p.karten.forEach((/** @type {any} */ k, /** @type {number} */ q) => {
+          if (k.wort.art === ziel) { treffer[q]++; stellen.add(q); }
+        });
+      }
+      const anteil = treffer.map((t) => t / liste.length);
+      assert.ok(Math.max(...anteil) <= 0.7, `${ziel} ${stufe}: eine feste Stelle löst ${Math.round(Math.max(...anteil) * 100)} % der Aufgaben (${anteil.map((a) => a.toFixed(2))})`);
+      assert.ok(stellen.size >= 3, `${ziel} ${stufe}: nur ${stellen.size} verschiedene Stellen`);
+    }
+  }
+  // die zwei Strategien aus der Prüfung: „Dreieck aufs erste Wort, Kreis aufs zweite“ (nomen vorn) und umgekehrt
+  const vorn = aufgabenVon({ art: "wortart", ziel: ["nomen"] }).filter((x) => /** @type {any} */ (L.plan(x, "material")).karten[0].wort.art === "nomen").length;
+  const zweitesVerb = aufgabenVon({ art: "wortart", ziel: ["verb"] }).filter((x) => /** @type {any} */ (L.plan(x, "material")).karten[1].wort.art === "verb").length;
+  assert.ok(vorn < nomen.length * 0.7 && zweitesVerb < verb.length * 0.7, `material: erstes Wort Nomen ${vorn}/${nomen.length}, zweites Wort Verb ${zweitesVerb}/${verb.length}`);
+  // Sätze: nicht alle in der Reihe Artikel, Nomen, Verb
+  const muster = new Set(SAETZE.map((s) => s.woerter.map((w) => (w.art ?? "f")[0]).join("")));
+  assert.ok(muster.size >= 8, `nur ${muster.size} verschiedene Satzmuster`);
+  assert.ok(SAETZE.filter((s) => s.woerter[0].art === "artikel").length <= SAETZE.length * 0.5, "höchstens die Hälfte beginnt mit dem Artikel");
+  assert.ok(SAETZE.some((s) => s.text.endsWith("?")) && SAETZE.some((s) => s.woerter[0].art === "verb"), "auch Fragen mit dem Verb vorn");
+});
+
+test("Einführung: Kofi und das Kind legen aufs zweite Wort, nicht aufs erste", () => {
+  for (const [art, vor, du] of [["nomen", "sonne-scheint", "ball-rollt"], ["verb", "katze-gaehnt", "ball-huepft"]]) {
+    for (const id of [vor, du]) {
+      const x = /** @type {any} */ ({ key: `wortart:${art}:${id}`, daten: { ziel: [art], kopfZiel: [art], reihenfolge: "satz" } });
+      const p = /** @type {any} */ (L.plan(x, "material"));
+      assert.equal(p.karten.findIndex((/** @type {any} */ k) => k.wort.art === art), 1, `${art} ${id}`);
+    }
+  }
+});
+
+test("Bilder: Menschen sind Kinder der Runde (kein Strichmännchen), jedes Bild ein eigener Name", () => {
+  for (const id of ["stehen", "liegen", "rennen", "springen", "haben"]) {
+    assert.ok(hatBild(id), id);
+    const svg = bildSvg(id);
+    assert.match(svg, /data-kind="(ela|lena)"/, `${id}: ein Kind der Runde`);
+    assert.match(svg, /data-gelenk="kopf"/, id);
+  }
+  for (const id of ["wasser", "durst", "rund", "alt"]) assert.ok(hatBild(id) && !/data-kind/.test(bildSvg(id)), id);
+  assert.notEqual(bildSvg("wasser"), bildSvg("durst"));
+  assert.equal(new Set(BILD_IDS).size, BILD_IDS.length);
+});
+
+test("Kofis Hüpfer richten sich nach der Länge der Aufnahme: nicht schneller als die Stimme, Summe = Dauer, Sprung höchstens 420 ms", () => {
+  for (const [woerter, dauer] of [[["Zum", "Baum", "springt", "die", "Katze"], 2000], [["Bellt", "der", "Hund"], 1200], [["Hund", "bellt"], 1500], [["Ball"], 900]]) {
+    const plan = L.huepfPlan(woerter, dauer);
+    assert.equal(plan.length, woerter.length);
+    const summe = plan.reduce((a, b) => a + b.hopp + b.halt, 0);
+    assert.ok(Math.abs(summe - dauer) < 1, `Summe ${summe} statt ${dauer}`);
+    for (const x of plan) assert.ok(x.hopp <= 420 + 1e-9 && x.hopp > 0 && x.halt >= 0);
+  }
+  assert.deepEqual(L.huepfPlan([], 1000), []);
+});
+
+test("Letztes Symbol: der Satz beginnt früh genug, damit er (höchstens 28 Zeichen, etwa 2 s) vor der nächsten Aufgabe zu Ende ist", () => {
+  for (const s of SAETZE) assert.ok(s.text.length <= 28, `${s.id}: ${s.text.length} Zeichen`);
+  const z = L.ZEIT;
+  const ablauf = L.probeAblauf("nomen", false, true);
+  assert.deepEqual(ablauf.map((s) => s.schritt), ["zeigen", "pause"]);
+  const beginn = z.kofiMs + ablauf[0].ms + ablauf[1].ms;
+  assert.ok(beginn <= 500, `Satz beginnt nach ${beginn} ms`);
+  assert.ok(280 + beginn + 2000 + 200 <= 3000, "Zug (Ziehen etwa 280 ms), Beginn, Aufnahme und Übergang bleiben unter 3 s");
+  assert.ok(z.kreideMs >= 300 && beginn >= 400, "die Ergänzung steht schon seit dem Zug und ist vor dem Sprechen zu sehen");
 });

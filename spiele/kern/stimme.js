@@ -387,6 +387,48 @@ async function sprichSystem(text, tempo, hoehe, meine) {
   });
 }
 
+/** @type {Map<string, Promise<number | null>>} Schlüssel → Dauer der Aufnahme in ms (oder null) */
+const dauern = new Map();
+
+/**
+ * Wie lange die erzeugte Aufnahme eines Textes dauert (ms), damit ein Spiel Bewegung an die Stimme koppeln kann; null ohne
+ * Aufnahme (Systemstimme) oder wenn sie sich nicht laden lässt. Lädt nur die Metadaten und merkt sich das Ergebnis (ein
+ * Aufruf beim Stellen der Aufgabe wärmt zugleich den Abruf der Datei vor).
+ * @param {string} text @param {string} [variante]
+ * @returns {Promise<number | null>}
+ */
+export function dauerMs(text, variante = "") {
+  const schluessel = audioSchluessel(text, variante);
+  let p = dauern.get(schluessel);
+  if (!p) {
+    p = ladeAudioIndex().then((index) => {
+      const url = index.get(schluessel);
+      if (!url || !kannAudio()) return null;
+      return new Promise((ok) => {
+        try {
+          const a = new Audio();
+          const t = setTimeout(() => ok(null), 4000);
+          a.preload = "auto";
+          a.onloadedmetadata = () => {
+            clearTimeout(t);
+            ok(Number.isFinite(a.duration) ? Math.round(a.duration * 1000) : null);
+          };
+          a.onerror = () => {
+            clearTimeout(t);
+            ok(null);
+          };
+          a.src = url;
+          a.load?.();
+        } catch {
+          ok(null);
+        }
+      });
+    });
+    dauern.set(schluessel, p);
+  }
+  return p;
+}
+
 /** Bricht laufende Sprache ab; ein wartendes sprich löst mit "abgebrochen" auf. */
 export function stille() {
   welle += 1;

@@ -1,8 +1,12 @@
 // Die Kreidebilder von G01 (Stufe material): ein kleines Bild je Wort, flach im Stil der Runde (figuren.md §4: Kontur nur
 // um die Silhouette, Schatten in Stufen, feine Nähte im dunklen Ton der Fläche). Jedes Bild steht in einem Feld
 // 0 0 100 100 und ist naturgetreu (G11, Regeln „Bilder bleiben wahr“): Tiere sehen aus wie Tiere, keines trägt ein
-// Menschengesicht. Nur dieses Spiel braucht sie, deshalb liegen sie im Spielordner.
+// Menschengesicht. Wo ein Mensch etwas tut (stehen, liegen, rennen, springen, haben), ist es ein Kind der Runde (Figuren-
+// Baukasten, spiele/runde/), kein Strichmännchen. Nur dieses Spiel braucht die Bilder, deshalb liegen sie im Spielordner.
 import { form, flach, naht, zusammen, zeichner, dunkler, heller } from "../../start/zeichnen.js";
+import "../../runde/runde.js";
+import { pose } from "../../runde/pose.js";
+import { zeichnePose } from "../../runde/zeichne.js";
 
 const TINTE_DUNKEL = "#3B2A6B";
 const ROT = "#F26B5B";
@@ -159,13 +163,16 @@ const kasten = (/** @type {number} */ x, /** @type {number} */ y, /** @type {num
 /** Aufnahmen der Wörter ohne Tiere und Dinge, die schon ein Bild haben. @type {Record<string, Stueck[]>} */
 const WEITERE = {
   // Nomen
+  // Wasserhahn mit Strahl und Pfütze: das Wasser selbst, kein Glas (das Glas gehört zum Durst).
   wasser: [
-    el(50, 90, 26, 4, "#D8D2E3"),
-    pf("M24 20 L76 20 L70 88 Q50 94 30 88 Z", GLAS, 38, 36),
-    pf("M27 42 L73 42 L70 88 Q50 94 30 88 Z", WASSER, 40, 60),
-    el(50, 42, 23, 4, heller(WASSER, 0.25)),
-    strich("M34 56 Q36 68 35 78", 2.4, heller(WASSER, 0.6)),
-    tropfen(86, 30, 14),
+    rc(2, 12, 58, 14, 5, SCHIEFER),
+    rc(48, 22, 18, 20, 4, SCHIEFER),
+    rc(20, 4, 24, 8, 4, ROT),
+    pf("M53 42 L62 42 L64 80 L51 80 Z", WASSER, 56, 56),
+    strich("M55 46 Q56 60 55 74", 2.2, heller(WASSER, 0.6)),
+    el(58, 86, 36, 9, WASSER),
+    strich("M34 86 Q58 78 82 86", 2, heller(WASSER, 0.6)),
+    tropfen(86, 52, 12),
   ],
   milch: [
     el(50, 92, 28, 4, "#D8D2E3"),
@@ -193,13 +200,18 @@ const WEITERE = {
     rc(6, 74, 88, 7, 2, HOLZ_DUNKEL),
     ...[10, 30, 50, 70].map((x) => pf(`M${x} 90 L${x} 30 L${x + 10} 18 L${x + 20} 30 L${x + 20} 90 Z`, HOLZ, x + 6, 44)),
   ],
+  // Leeres Glas in der Hitze, ein Tropfen noch in der Luft: es fehlt Wasser.
   durst: [
     el(50, 90, 26, 4, "#D8D2E3"),
-    pf("M24 20 L76 20 L70 88 Q50 94 30 88 Z", GLAS, 38, 36),
-    el(50, 82, 16, 3, heller(WASSER, 0.2)),
-    tropfen(50, 36, 14),
-    strich("M32 30 Q34 50 33 66", 2.2, WEISS),
-    strich("M80 10 Q88 6 94 14 M82 20 Q88 18 92 24", 2.4),
+    pf("M24 28 L76 28 L70 88 Q50 94 30 88 Z", GLAS, 38, 42),
+    n("M36 34 L40 80", "#C9D6DD"),
+    ...Array.from({ length: 5 }, (_, i) => {
+      const w = (i * Math.PI) / 4 - Math.PI / 2 + Math.PI / 8;
+      return dick(`M${(84 + Math.cos(w) * 11).toFixed(1)} ${(16 + Math.sin(w) * 11).toFixed(1)} L${(84 + Math.cos(w) * 17).toFixed(1)} ${(16 + Math.sin(w) * 17).toFixed(1)}`, SONNE, 3.4);
+    }),
+    el(84, 16, 8, 8, SONNE),
+    tropfen(50, 12, 14),
+    strich("M12 40 Q6 48 12 56 Q18 64 12 72", 2.4),
   ],
   hunger: [
     el(50, 52, 34, 34, WEISS),
@@ -240,14 +252,6 @@ const WEITERE = {
     blatt(70, 76, 0.9),
     blatt(10, 80, 0.8),
   ],
-  stehen: [
-    el(50, 92, 22, 4, "#D8D2E3"),
-    ...mensch(50, 20, "M50 36 L50 60", ["M50 42 L38 62", "M50 42 L62 62"], ["M50 60 L44 90", "M50 60 L56 90"]),
-  ],
-  liegen: [
-    rc(4, 80, 92, 10, 4, WIESE),
-    ...mensch(20, 68, "M32 72 L60 72", ["M38 72 L46 64 L56 66"], ["M60 72 L88 74"]),
-  ],
   jagen: [
     ...katzenkopf(34, 52, 22),
     ...ball(80, 60, 15),
@@ -266,22 +270,6 @@ const WEITERE = {
     pf("M52 30 L82 30 L78 82 Q67 86 56 82 Z", GLAS, 60, 44),
     pf("M54 48 L81 48 L78 82 Q67 86 56 82 Z", WASSER, 60, 62),
     pf("M44 54 Q56 58 54 66 Q48 70 42 64 Z", HAUT, 46, 60),
-  ],
-  rennen: [
-    el(52, 92, 26, 4, "#D8D2E3"),
-    ...mensch(46, 20, "M46 36 L54 60", ["M48 42 L64 50", "M48 42 L32 52"], ["M54 60 L72 72 L68 90", "M54 60 L38 74 L22 80"]),
-    strich("M4 38 L16 38 M2 52 L12 52", 3),
-  ],
-  springen: [
-    el(50, 92, 16, 3, "#D8D2E3"),
-    ...mensch(50, 16, "M50 30 L50 54", ["M50 36 L36 18", "M50 36 L64 18"], ["M50 54 L40 72", "M50 54 L60 72"]),
-    strich("M14 84 Q20 62 32 56 M86 84 Q80 62 68 56", 2.6),
-  ],
-  haben: [
-    el(50, 40, 20, 20, SONNE),
-    strich("M38 32 Q40 26 46 24", 2.6, heller(SONNE, 0.6)),
-    pf("M8 70 Q30 60 52 66 Q78 62 92 52 Q96 60 88 72 Q66 92 36 90 Q16 88 8 70 Z", HAUT, 40, 74),
-    n("M54 70 Q70 70 82 62", HAUT),
   ],
   wehen: [
     rc(14, 8, 6, 84, 2, HOLZ_DUNKEL),
@@ -324,24 +312,37 @@ const WEITERE = {
     dick("M60 92 L88 70", HOLZ, 7),
     pf("M50 84 L62 94 L54 100 Q42 96 44 88 Z", ROT, 52, 90),
   ],
+  // Altes Häuschen: schiefes Dach, graue Bretter, Risse, Moos, Spinnweben (kein Holzstück, das war „Holz“).
   alt: [
-    el(50, 74, 36, 14, HOLZ_DUNKEL),
-    pf("M14 40 L14 74 Q50 92 86 74 L86 40 Z", HOLZ, 30, 60),
-    el(50, 40, 36, 14, CREME),
-    n("M50 40 m-6 0 a6 3 0 1 0 12 0 a6 3 0 1 0 -12 0", HOLZ_DUNKEL),
-    n("M50 40 m-16 0 a16 7 0 1 0 32 0 a16 7 0 1 0 -32 0", HOLZ_DUNKEL),
-    n("M50 40 m-26 0 a26 10.5 0 1 0 52 0 a26 10.5 0 1 0 -52 0", HOLZ_DUNKEL),
-    n("M22 52 L22 70 M40 58 L40 78 M64 58 L64 78 M78 52 L78 70", HOLZ_DUNKEL),
+    el(50, 93, 42, 4, WIESE),
+    pf("M14 48 L86 46 L88 92 L12 92 Z", "#A89B8A", 30, 64),
+    n("M14 62 L87 60 M13 76 L88 75", "#7D7366"),
+    n("M30 48 L30 92 M62 47 L62 92", "#7D7366"),
+    pf("M2 54 L44 14 L98 52 L88 54 L46 26 L12 58 Z", HOLZ_DUNKEL, 30, 34),
+    el(68, 33, 9, 4, BLATT),
+    el(30, 40, 7, 3, BLATT),
+    rc(70, 8, 8, 18, 2, "#7D7366"),
+    rc(38, 62, 18, 30, 2, HOLZ_DUNKEL),
+    el(52, 78, 1.8, 1.8, HOLZ),
+    rc(64, 58, 18, 16, 2, "#5B6472"),
+    strich("M62 60 L84 72 M62 72 L84 60", 3, HOLZ),
+    strich("M16 66 L22 72 L18 80 L26 86", 2.2, "#5C5348"),
+    strich("M14 50 Q24 52 26 62 M14 50 Q18 56 14 66 M14 50 Q26 50 34 56", 1.6, WEISS),
   ],
   heiss: [
     pf("M50 6 Q70 28 84 52 Q92 80 66 92 Q50 98 34 92 Q8 80 18 52 Q26 36 38 22 Q40 36 48 40 Q54 24 50 6 Z", ROT, 40, 50),
     pf("M50 44 Q66 62 68 76 Q66 90 50 92 Q34 90 32 76 Q36 62 50 44 Z", SONNE, 44, 70),
     pf("M50 66 Q58 76 56 84 Q52 90 46 86 Q42 78 50 66 Z", heller(SONNE, 0.5), 50, 78),
   ],
+  // Kugel neben einem Würfel: rund und eckig nebeneinander (ein Ring mit Pfeil las sich als „drehen“).
   rund: [
-    dick("M50 12 A38 38 0 1 1 49.9 12", WASSER, 14),
-    dick("M50 12 A38 38 0 1 1 49.9 12", heller(WASSER, 0.3), 6),
-    pf("M84 14 L96 30 L78 32 Z", TINTE_DUNKEL, 86, 24),
+    el(68, 92, 26, 4, "#D8D2E3"),
+    el(26, 90, 22, 3.6, "#D8D2E3"),
+    el(68, 58, 30, 30, WASSER),
+    el(58, 46, 11, 8, heller(WASSER, 0.5)),
+    pf("M8 60 L32 60 L32 88 L8 88 Z", "#B8AECB", 16, 68),
+    pf("M8 60 L16 50 L40 50 L32 60 Z", heller("#B8AECB", 0.3), 22, 55),
+    pf("M32 60 L40 50 L40 78 L32 88 Z", dunkler("#B8AECB", 0.18), 36, 68),
   ],
 };
 
@@ -424,16 +425,50 @@ const BILDER = {
   ],
 };
 
+// --- Kinder der Runde als Bild (stehen, liegen, rennen, springen, haben) -------------------------------------------------
+/** Boden unter den Füßen der Figur (Feld 320 × 280, Füße bei 160/254). */
+const BODEN = `<ellipse cx="160" cy="258" rx="58" ry="9" fill="#D8D2E3"/>`;
+/**
+ * Ein Kind der Runde in einer Pose, mit Schatten, als Bild. `box`: Ausschnitt des Feldes (x y breite höhe).
+ * @param {string} kind @param {"dreiviertel" | "profil"} ansicht @param {string} haltung
+ * @param {(p: ReturnType<typeof pose>) => void} [f] @param {{ box?: string, davor?: string, boden?: string }} [o]
+ */
+function kindBild(kind, ansicht, haltung, f, { box = "50 0 220 280", davor = "", boden = BODEN } = {}) {
+  const p = pose(kind, haltung, ansicht);
+  f?.(p);
+  const figur = zeichnePose(kind, p, { haltung, ohneLuft: true }).replace("<svg class=\"runde\"", "<svg x=\"0\" y=\"0\" width=\"320\" height=\"280\" class=\"runde\"");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box}" overflow="visible" aria-hidden="true" focusable="false">${boden}${figur}${davor}</svg>`;
+}
+/** Ein Geschenk, das beide Hände halten (haben): rote Schachtel, gelbes Band. */
+const GESCHENK = `<g stroke="#3B2A6B" stroke-width="4" stroke-linejoin="round"><rect x="128" y="132" width="64" height="48" rx="5" fill="#F26B5B"/><rect x="153" y="132" width="14" height="48" fill="#F2C14E"/><path d="M160 132 Q142 108 134 124 Q132 134 160 132 Q188 134 186 124 Q178 108 160 132 Z" fill="#F2C14E" stroke-linejoin="round"/></g>`;
+/** Rennen im Profil: weiter Schritt, Arme angewinkelt, leicht nach vorn gelehnt, die Füße über dem Boden. @param {ReturnType<typeof pose>} p */
+const renne = (p) => {
+  Object.assign(p.winkel, { "bein-vorn": -58, "bein-vorn-unten": 52, "bein-hinten": 38, "bein-hinten-unten": 72, "arm-vorn-oben": -38, "arm-vorn-unten": -40, "arm-hinten-oben": 42, "arm-hinten-unten": -30, koerper: -6 });
+  p.versatz = [0, -14];
+  p.gesicht = "freuen-klein";
+};
+/** @type {Record<string, () => string>} Bilder der Verben, in denen ein Mensch etwas tut */
+const FIGUREN = {
+  stehen: () => kindBild("ela", "dreiviertel", "stehen"),
+  liegen: () => kindBild("lena", "dreiviertel", "stehen", (p) => { p.winkel.koerper = -90; p.versatz = [112, -8]; p.gesicht = "freuen-klein"; }, {
+    box: "0 80 320 200", boden: `<ellipse cx="160" cy="262" rx="115" ry="9" fill="#D8D2E3"/>`,
+  }),
+  rennen: () => kindBild("ela", "profil", "stehen", renne, { box: "40 0 240 280", boden: `<ellipse cx="160" cy="258" rx="62" ry="8" fill="#D8D2E3"/>` }),
+  springen: () => kindBild("lena", "dreiviertel", "freuen-gross", (p) => { p.versatz = [0, -54]; }, { box: "50 -30 220 310", boden: `<ellipse cx="160" cy="258" rx="40" ry="6" fill="#D8D2E3"/>` }),
+  haben: () => kindBild("ela", "dreiviertel", "tragen", undefined, { davor: GESCHENK }),
+};
+
 const zz = zeichner("g01bild", 2);
 
 /** Gibt es zu dieser Kennung ein Bild? @param {string | null | undefined} id */
-export const hatBild = (id) => !!id && Object.hasOwn(BILDER, id);
+export const hatBild = (id) => !!id && (Object.hasOwn(BILDER, id) || Object.hasOwn(FIGUREN, id));
 
 /** Alle Kennungen. */
-export const BILD_IDS = Object.keys(BILDER);
+export const BILD_IDS = [...Object.keys(BILDER), ...Object.keys(FIGUREN)];
 
 /** Das Bild als SVG-Text (Feld 0 0 100 100, aria-hidden). @param {string} id */
 export function bildSvg(id) {
+  if (Object.hasOwn(FIGUREN, id)) return FIGUREN[id]();
   const teile = BILDER[id];
   if (!teile) throw new Error(`G01: kein Bild „${id}“`);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 104 104" aria-hidden="true" focusable="false">${zz.guss(zusammen(...teile))}</svg>`;

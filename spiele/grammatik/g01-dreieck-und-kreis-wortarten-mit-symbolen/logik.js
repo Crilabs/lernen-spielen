@@ -14,21 +14,51 @@ const INHALT = new Set(["nomen", "verb", "adjektiv"]);
  */
 
 /**
+ * Eine feste Zufallsfolge zu einem Text (Rückmeldung 2026-11-17, Schwierigkeit): Dieselbe Aufgabe mischt sich immer gleich
+ * (neu stellen, Einführung und Test sehen dieselbe Reihe), verschiedene Aufgaben mischen sich verschieden.
+ * @param {string} text @returns {() => number}
+ */
+function festerZufall(text) {
+  let h = 2166136261;
+  for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** @template T @param {T[]} liste @param {() => number} rnd @returns {T[]} */
+function mische(liste, rnd) {
+  const a = [...liste];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/**
  * Was auf dem Hof liegt: die Kästchen mit ihren Wörtern und die Symbole auf dem Tablett.
- * material: nur die Inhaltswörter, einzeln, mit Kreidebild, ein Symbol (die Wortart des Themas).
+ * material: nur die Inhaltswörter, einzeln, mit Kreidebild, ein Symbol (die Wortart des Themas); die Reihe ist gemischt
+ * (fest je Aufgabe), sonst verriete die Stelle die Wortart. `reihenfolge: "satz"` lässt sie in Satzreihenfolge (Einführung).
  * vorstellung: der Satz ohne Bilder, die Wortart des Themas. kopf: der Satz, dazu die Wortarten aus `kopfZiel`
  * (tunwoerter: auch die Nomen). Je Wort der Wortart ein Symbol.
- * @param {{ key: string, daten?: { ziel?: string[], kopfZiel?: string[] } }} aufgabe @param {string} [stufe]
+ * @param {{ key: string, daten?: { ziel?: string[], kopfZiel?: string[], reihenfolge?: "satz" | "gemischt" } }} aufgabe @param {string} [stufe]
+ * @param {{ reihenfolge?: "satz" | "gemischt" }} [o]
  * @returns {Plan | null}
  */
-export function plan(aufgabe, stufe = "material") {
+export function plan(aufgabe, stufe = "material", { reihenfolge = "gemischt" } = {}) {
   const a = wortartAus(aufgabe?.key);
   const s = a ? satzMit(a.id) : null;
   if (!a || !s) return null;
+  reihenfolge = aufgabe.daten?.reihenfolge ?? reihenfolge;
   const ziele = stufe === "kopf" ? aufgabe.daten?.kopfZiel ?? aufgabe.daten?.ziel ?? [a.ziel] : aufgabe.daten?.ziel ?? [a.ziel];
   const arten = SYMBOLE.filter((x) => ziele.includes(x));
   const woerter = s.woerter.map((wort, i) => ({ i, wort, bild: stufe === "material" ? wort.bild ?? null : null }));
-  const karten = stufe === "material" ? woerter.filter((k) => k.wort.art && INHALT.has(k.wort.art)) : woerter;
+  const inhalt = stufe === "material" ? woerter.filter((k) => k.wort.art && INHALT.has(k.wort.art)) : woerter;
+  const karten = stufe === "material" && reihenfolge === "gemischt" ? mische(inhalt, festerZufall(a.key + "c")) : inhalt;
   const symbole = /** @type {("nomen" | "verb" | "adjektiv")[]} */ (
     arten.flatMap((art) => karten.filter((k) => k.wort.art === art).map(() => art))
   );
@@ -121,22 +151,43 @@ export function witz(seitWitz, nachFehler, woerter, rnd = Math.random) {
  * Die Zeiten von Probe und Satz (ms). Erst sehen, was sich ändert, kurze Pause, dann hören (Rückmeldung 2026-11-17, Punkt 4),
  * und zugleich in 3 s vom Zug bis zur nächsten Aufgabe (Regeln §1): Symbol, Kofis Sprung und die Ergänzung beginnen gleichzeitig;
  * kreideMs: so lange steht die Ergänzung mindestens, bevor etwas gesprochen wird; vorLesenMs: Pause zwischen Sehen und Lesen
- * (kurz bei der zweiten Probe derselben Art); satzHuepfMs: Kofis Hüpfer über ein Wort des fertigen Satzes (mit Landung etwa
- * 330 ms je Wort, das Sprechtempo – er hüpft beim Lesen mit).
+ * (kurz bei der zweiten Probe derselben Art); satzHuepfMs: Mindestdauer von Kofis Hüpfer über ein Wort des fertigen Satzes (sonst richten
+ * sich die Hüpfer nach der Länge der Aufnahme, `huepfPlan`); letztesZeigenMs/letztesPauseMs: beim letzten Symbol steht die
+ * Ergänzung schon seit dem Zug, und der ganze Satz beginnt früh, damit er vor der nächsten Aufgabe zu Ende ist (Sätze bis 28
+ * Zeichen, etwa 2 s).
  */
-export const ZEIT = Object.freeze({ symbolMs: 200, kofiMs: 240, kofiKurzMs: 200, kreideMs: 300, vorLesenMs: 300, vorLesenKurzMs: 200, satzHuepfMs: 170 });
+export const ZEIT = Object.freeze({ symbolMs: 200, kofiMs: 240, kofiKurzMs: 200, kreideMs: 300, vorLesenMs: 300, vorLesenKurzMs: 200, satzHuepfMs: 170, letztesZeigenMs: 60, letztesPauseMs: 140 });
 
 /**
  * Der Ablauf der Probe an einem richtig belegten Wort: die Ergänzung zeigen (Nomen: das Artikelwort, Verb: ich und du), eine
- * Pause, dann vorlesen. Ist das Wort das letzte Symbol des Satzes, entfällt das Vorlesen der Probe: Gleich danach wird der ganze
- * Satz gelesen, ein Satz statt zwei. @param {"nomen" | "verb" | "adjektiv"} art @param {boolean} kurz @param {boolean} [letztes]
+ * Pause, dann vorlesen. Ist das Wort das letzte Symbol des Satzes, entfällt das Vorlesen der Probe und die Pause ist kurz: Gleich danach wird der ganze
+ * Satz gelesen, ein Satz statt zwei (Schritte nur zeigen und Pause, kein „lesen“). @param {"nomen" | "verb" | "adjektiv"} art @param {boolean} kurz @param {boolean} [letztes]
  * @returns {{ schritt: "zeigen" | "pause" | "lesen", ms: number }[]}
  */
 export function probeAblauf(art, kurz, letztes = false) {
+  if (letztes) return [{ schritt: /** @type {const} */ ("zeigen"), ms: ZEIT.letztesZeigenMs }, { schritt: /** @type {const} */ ("pause"), ms: ZEIT.letztesPauseMs }];
   const zeigen = { schritt: /** @type {const} */ ("zeigen"), ms: ZEIT.kreideMs };
   return [
     ...(art === "verb" ? [zeigen, zeigen] : [zeigen]),
     { schritt: "pause", ms: kurz ? ZEIT.vorLesenKurzMs : ZEIT.vorLesenMs },
-    ...(letztes ? [] : [{ schritt: /** @type {const} */ ("lesen"), ms: 0 }]),
+    { schritt: /** @type {const} */ ("lesen"), ms: 0 },
   ];
+}
+
+/**
+ * Kofis Hüpfer über die Wörter des fertigen Satzes, an die Länge der Aufnahme gekoppelt (Rückmeldung 2026-11-17, Punkt 4):
+ * Er hüpft nicht schneller als die Stimme, jedes Wort bekommt seinen Teil der Sprechzeit nach Länge des Wortes. `hopp` ist
+ * die Dauer des Sprungs, `halt` die Zeit, die Kofi am Wort bleibt (bis das Wort gesprochen ist). Die Summe ist `dauer`.
+ * @param {string[]} woerter die Wörter, über die er hüpft @param {number} dauer Länge der Aufnahme in ms
+ * @returns {{ hopp: number, halt: number }[]}
+ */
+export function huepfPlan(woerter, dauer) {
+  if (!woerter.length) return [];
+  const gewicht = woerter.map((w) => Math.max(2, w.length));
+  const summe = gewicht.reduce((a, b) => a + b, 0);
+  return gewicht.map((g) => {
+    const teil = (dauer * g) / summe;
+    const hopp = Math.min(teil, Math.max(ZEIT.satzHuepfMs, Math.min(420, teil * 0.8)));
+    return { hopp, halt: Math.max(0, teil - hopp) };
+  });
 }

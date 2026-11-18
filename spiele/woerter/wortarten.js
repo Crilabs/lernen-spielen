@@ -30,48 +30,59 @@ const verb = (wort, grundform, ich, du, bild) => ({ wort, art: "verb", grundform
 /** @param {string} wort @param {"der" | "die" | "das"} artikel @param {string} n @param {string} [bild] @returns {Wort} */
 const adj = (wort, artikel, n, bild) => ({ wort, art: "adjektiv", artikel, nomen: n, ...(bild ? { bild } : {}) });
 
-/** @param {string} id @param {0 | 1 | 2} schwierigkeit @param {Wort[]} woerter @returns {Satz} */
-const satz = (id, schwierigkeit, woerter) => ({ id, schwierigkeit, text: `${woerter.map((w) => w.wort).join(" ")}.`, woerter });
+/**
+ * Der Satz als Text: erstes Wort groß (auch ein Verb am Anfang einer Frage), am Ende Punkt oder, bei „frage“, Fragezeichen.
+ * @param {string} id @param {0 | 1 | 2} schwierigkeit @param {Wort[]} woerter @param {boolean} [frage] @returns {Satz}
+ */
+const satz = (id, schwierigkeit, woerter, frage = false) => {
+  const roh = woerter.map((w) => w.wort).join(" ");
+  return { id, schwierigkeit, text: `${roh[0].toUpperCase()}${roh.slice(1)}${frage ? "?" : "."}`, woerter };
+};
+
+// Die Stellung der Wörter wechselt von Satz zu Satz (Rückmeldung 2026-11-17, Schwierigkeit): Nomen und Verb stehen nicht immer
+// an derselben Stelle, damit „erstes Wort Nomen, zweites Verb“ nichts löst. Muster: Artikel-Nomen-Verb („Die Katze gähnt.“),
+// Zeitwort vorn („Heute scheint die Sonne.“), Ort vorn („Unter dem Baum liegt der Hund.“), Ding vorn („Den Ball holt der Hund.“),
+// Frage („Bellt der Hund?“). Kein Satz ist länger als 28 Zeichen (etwa 2 s Aufnahme): Er muss zu Ende sein, bevor die nächste Aufgabe kommt. Die Wörter stehen so, wie sie mitten im Satz stehen; ein Satzanfang schreibt satz() groß.
 
 /** @type {Satz[]} */
 export const SAETZE = [
   // 0: kurz, mit Bild
   satz("katze-gaehnt", 0, [art("Die"), nomen("Katze", "die", "katze"), verb("gähnt", "gähnen", "gähne", "gähnst", "gaehnen")]),
-  satz("hund-bellt", 0, [art("Der"), nomen("Hund", "der", "hund"), verb("bellt", "bellen", "belle", "bellst", "bellen")]),
-  satz("ball-rollt", 0, [art("Der"), nomen("Ball", "der", "ball"), verb("rollt", "rollen", "rolle", "rollst", "rollen")]),
-  satz("hund-gaehnt", 0, [art("Der"), nomen("Hund", "der", "hund"), verb("gähnt", "gähnen", "gähne", "gähnst", "gaehnen")]),
-  satz("katze-miaut", 0, [art("Die"), nomen("Katze", "die", "katze"), verb("miaut", "miauen", "miaue", "miaust", "miauen")]),
+  satz("hund-bellt", 0, [verb("bellt", "bellen", "belle", "bellst", "bellen"), art("der"), nomen("Hund", "der", "hund")], true),
+  satz("ball-rollt", 0, [fw("dann"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), art("der"), nomen("Ball", "der", "ball")]),
+  satz("hund-gaehnt", 0, [fw("heute"), verb("gähnt", "gähnen", "gähne", "gähnst", "gaehnen"), art("der"), nomen("Hund", "der", "hund")]),
+  satz("katze-miaut", 0, [verb("miaut", "miauen", "miaue", "miaust", "miauen"), art("die"), nomen("Katze", "die", "katze")], true),
   satz("ball-huepft", 0, [art("Der"), nomen("Ball", "der", "ball"), verb("hüpft", "hüpfen", "hüpfe", "hüpfst", "huepfen")]),
-  satz("apfel-rollt", 0, [art("Der"), nomen("Apfel", "der", "apfel"), verb("rollt", "rollen", "rolle", "rollst", "rollen")]),
+  satz("apfel-rollt", 0, [fw("jetzt"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), art("der"), nomen("Apfel", "der", "apfel")]),
   // 1: länger oder ohne Bild
-  satz("baum-rauscht", 1, [art("Der"), nomen("Baum", "der", "baum"), verb("rauscht", "rauschen", "rausche", "rauschst", "rauschen")]),
-  satz("haus-steht", 1, [art("Das"), nomen("Haus", "das", "haus"), verb("steht", "stehen", "stehe", "stehst", "stehen")]),
+  satz("baum-rauscht", 1, [fw("draußen"), verb("rauscht", "rauschen", "rausche", "rauschst", "rauschen"), art("der"), nomen("Baum", "der", "baum")]),
+  satz("haus-steht", 1, [fw("dort"), verb("steht", "stehen", "stehe", "stehst", "stehen"), art("das"), nomen("Haus", "das", "haus")]),
   satz("tasse-steht", 1, [art("Die"), nomen("Tasse", "die", "tasse"), verb("steht", "stehen", "stehe", "stehst", "stehen")]),
-  satz("schuh-liegt", 1, [art("Der"), nomen("Schuh", "der", "schuh"), verb("liegt", "liegen", "liege", "liegst", "liegen")]),
+  satz("schuh-liegt", 1, [fw("hier"), verb("liegt", "liegen", "liege", "liegst", "liegen"), art("der"), nomen("Schuh", "der", "schuh")]),
   satz("katze-jagt-ball", 1, [art("Die"), nomen("Katze", "die", "katze"), verb("jagt", "jagen", "jage", "jagst", "jagen"), art("den"), nomen("Ball", "der", "ball")]),
-  satz("hund-holt-ball", 1, [art("Der"), nomen("Hund", "der", "hund"), verb("holt", "holen", "hole", "holst", "holen"), art("den"), nomen("Ball", "der", "ball")]),
-  satz("hund-trinkt-wasser", 1, [art("Der"), nomen("Hund", "der", "hund"), verb("trinkt", "trinken", "trinke", "trinkst", "trinken"), nomen("Wasser", "das", "wasser")]),
-  satz("katze-trinkt-milch", 1, [art("Die"), nomen("Katze", "die", "katze"), verb("trinkt", "trinken", "trinke", "trinkst", "trinken"), nomen("Milch", "die", "milch")]),
-  satz("hund-rennt-haus", 1, [art("Der"), nomen("Hund", "der", "hund"), verb("rennt", "rennen", "renne", "rennst", "rennen"), fw("zum"), nomen("Haus", "das", "haus")]),
-  satz("ball-rollt-baum", 1, [art("Der"), nomen("Ball", "der", "ball"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), fw("zum"), nomen("Baum", "der", "baum")]),
-  satz("katze-springt-baum", 1, [art("Die"), nomen("Katze", "die", "katze"), verb("springt", "springen", "springe", "springst", "springen"), fw("auf"), art("den"), nomen("Baum", "der", "baum")]),
-  satz("hund-liegt-baum", 1, [art("Der"), nomen("Hund", "der", "hund"), verb("liegt", "liegen", "liege", "liegst", "liegen"), fw("unter"), art("dem"), nomen("Baum", "der", "baum")]),
-  satz("apfel-liegt-teller", 1, [art("Der"), nomen("Apfel", "der", "apfel"), verb("liegt", "liegen", "liege", "liegst", "liegen"), fw("auf"), art("dem"), nomen("Teller", "der", "teller")]),
-  satz("tasse-steht-tisch", 1, [art("Die"), nomen("Tasse", "die", "tasse"), verb("steht", "stehen", "stehe", "stehst", "stehen"), fw("auf"), art("dem"), nomen("Tisch", "der", "tisch")]),
-  satz("hund-springt-zaun", 1, [art("Der"), nomen("Hund", "der", "hund"), verb("springt", "springen", "springe", "springst", "springen"), fw("über"), art("den"), nomen("Zaun", "der", "zaun")]),
+  satz("hund-holt-ball", 1, [art("den"), nomen("Ball", "der", "ball"), verb("holt", "holen", "hole", "holst", "holen"), art("der"), nomen("Hund", "der", "hund")]),
+  satz("hund-trinkt-wasser", 1, [fw("dann"), verb("trinkt", "trinken", "trinke", "trinkst", "trinken"), art("der"), nomen("Hund", "der", "hund"), nomen("Wasser", "das", "wasser")]),
+  satz("katze-trinkt-milch", 1, [verb("trinkt", "trinken", "trinke", "trinkst", "trinken"), art("die"), nomen("Katze", "die", "katze"), nomen("Milch", "die", "milch")], true),
+  satz("hund-rennt-haus", 1, [fw("zum"), nomen("Haus", "das", "haus"), verb("rennt", "rennen", "renne", "rennst", "rennen"), art("der"), nomen("Hund", "der", "hund")]),
+  satz("ball-rollt-baum", 1, [fw("zum"), nomen("Baum", "der", "baum"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), art("der"), nomen("Ball", "der", "ball")]),
+  satz("katze-springt-baum", 1, [fw("zum"), nomen("Baum", "der", "baum"), verb("springt", "springen", "springe", "springst", "springen"), art("die"), nomen("Katze", "die", "katze")]),
+  satz("hund-liegt-baum", 1, [fw("unterm"), nomen("Baum", "der", "baum"), verb("liegt", "liegen", "liege", "liegst", "liegen"), art("der"), nomen("Hund", "der", "hund")]),
+  satz("teller-steht", 1, [fw("hier"), verb("steht", "stehen", "stehe", "stehst", "stehen"), art("der"), nomen("Teller", "der", "teller")]),
+  satz("tasse-steht-tisch", 1, [fw("am"), nomen("Tisch", "der", "tisch"), verb("steht", "stehen", "stehe", "stehst", "stehen"), art("die"), nomen("Tasse", "die", "tasse")]),
+  satz("hund-springt-zaun", 1, [fw("am"), nomen("Zaun", "der", "zaun"), verb("springt", "springen", "springe", "springst", "springen"), art("der"), nomen("Hund", "der", "hund")]),
   // 2: Nomen, die man nicht anfassen kann
-  satz("hund-hat-durst", 2, [art("Der"), nomen("Hund", "der", "hund"), verb("hat", "haben", "habe", "hast", "haben"), nomen("Durst", "der", "durst")]),
+  satz("hund-hat-durst", 2, [nomen("Durst", "der", "durst"), verb("hat", "haben", "habe", "hast", "haben"), art("der"), nomen("Hund", "der", "hund")]),
   satz("katze-hat-hunger", 2, [art("Die"), nomen("Katze", "die", "katze"), verb("hat", "haben", "habe", "hast", "haben"), nomen("Hunger", "der", "hunger")]),
-  satz("wind-weht", 2, [art("Der"), nomen("Wind", "der", "wind"), verb("weht", "wehen", "wehe", "wehst", "wehen")]),
-  satz("sonne-scheint", 2, [art("Die"), nomen("Sonne", "die", "sonne"), verb("scheint", "scheinen", "scheine", "scheinst", "scheinen")]),
-  satz("regen-tropft", 2, [art("Der"), nomen("Regen", "der", "regen"), verb("tropft", "tropfen", "tropfe", "tropfst", "tropfen")]),
+  satz("wind-weht", 2, [fw("draußen"), verb("weht", "wehen", "wehe", "wehst", "wehen"), art("der"), nomen("Wind", "der", "wind")]),
+  satz("sonne-scheint", 2, [fw("heute"), verb("scheint", "scheinen", "scheine", "scheinst", "scheinen"), art("die"), nomen("Sonne", "die", "sonne")]),
+  satz("regen-tropft", 2, [verb("tropft", "tropfen", "tropfe", "tropfst", "tropfen"), art("der"), nomen("Regen", "der", "regen")], true),
   // Adjektive (Kl. 2, wiewoerter; das Thema hat noch keine Aufgaben, die Daten tragen es)
-  satz("grosser-hund-bellt", 1, [art("Der"), adj("große", "der", "Hund", "gross"), nomen("Hund", "der", "hund"), verb("bellt", "bellen", "belle", "bellst", "bellen")]),
+  satz("grosser-hund-bellt", 1, [fw("dort"), verb("bellt", "bellen", "belle", "bellst", "bellen"), art("der"), adj("große", "der", "Hund", "gross"), nomen("Hund", "der", "hund")]),
   satz("kleine-katze-gaehnt", 1, [art("Die"), adj("kleine", "die", "Katze", "klein"), nomen("Katze", "die", "katze"), verb("gähnt", "gähnen", "gähne", "gähnst", "gaehnen")]),
-  satz("roter-ball-rollt", 1, [art("Der"), adj("rote", "der", "Ball", "rot"), nomen("Ball", "der", "ball"), verb("rollt", "rollen", "rolle", "rollst", "rollen")]),
-  satz("altes-haus-steht", 1, [art("Das"), adj("alte", "das", "Haus", "alt"), nomen("Haus", "das", "haus"), verb("steht", "stehen", "stehe", "stehst", "stehen")]),
+  satz("roter-ball-rollt", 1, [fw("jetzt"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), art("der"), adj("rote", "der", "Ball", "rot"), nomen("Ball", "der", "ball")]),
+  satz("altes-haus-steht", 1, [fw("hier"), verb("steht", "stehen", "stehe", "stehst", "stehen"), art("das"), adj("alte", "das", "Haus", "alt"), nomen("Haus", "das", "haus")]),
   satz("heisse-tasse-steht", 1, [art("Die"), adj("heiße", "die", "Tasse", "heiss"), nomen("Tasse", "die", "tasse"), verb("steht", "stehen", "stehe", "stehst", "stehen")]),
-  satz("runder-apfel-rollt", 1, [art("Der"), adj("runde", "der", "Apfel", "rund"), nomen("Apfel", "der", "apfel"), verb("rollt", "rollen", "rolle", "rollst", "rollen")]),
+  satz("runder-apfel-rollt", 1, [fw("dann"), verb("rollt", "rollen", "rolle", "rollst", "rollen"), art("der"), adj("runde", "der", "Apfel", "rund"), nomen("Apfel", "der", "apfel")]),
 ];
 
 /** Die Wortarten, die ein Symbol tragen (D1; der Artikel hat seine Handlung in G09). */

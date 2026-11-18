@@ -23,13 +23,13 @@ import { ziehbar, zurueck } from "../../rahmen/ziehen.js";
 import { meldePruefSchnittstelle, selektor, testbetrieb } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
-import { sprich } from "../../kern/stimme.js";
+import { sprich, dauerMs } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { wortartAus } from "../../aufgabenarten.js";
 import { verbTeile } from "../../woerter/wortarten.js";
 import { bildSvg, hatBild } from "./bilder.js";
-import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz, anzeige, ZEIT, probeAblauf } from "./logik.js";
+import { plan, passt, richtigesKaestchen, probeKaesten, richtigText, falschText, probeKreide, bildWechsel, huepfTon, naechsteFreude, witz, anzeige, ZEIT, probeAblauf, huepfPlan } from "./logik.js";
 
 sperreTouch();
 
@@ -109,7 +109,7 @@ const einleitung = {
   nomen: {
     gemalt: (/** @type {any} */ o) => blase.sage("Kofi hat Wörter auf den Hof gemalt.", o),
     symbol: (/** @type {any} */ o) => blase.sage("Hier liegt das Nomen-Dreieck.", o),
-    legt: (/** @type {any} */ o) => blase.sage("Kofi legt es über Katze.", o),
+    legt: (/** @type {any} */ o) => blase.sage("Kofi legt es über Sonne.", o),
     probiert: (/** @type {any} */ o) => blase.sage("Er probiert: Passt der, die oder das davor?", o),
     bleibt: (/** @type {any} */ o) => blase.sage("Das Dreieck bleibt liegen.", o),
     jetztDu: (/** @type {any} */ o) => blase.sage("Jetzt du: Leg das Dreieck über Ball.", o),
@@ -121,7 +121,7 @@ const einleitung = {
     legt: (/** @type {any} */ o) => blase.sage("Kofi legt ihn über gähnt.", o),
     probiert: (/** @type {any} */ o) => blase.sage("Er probiert: ich gähne, du gähnst?", o),
     bleibt: (/** @type {any} */ o) => blase.sage("Der Kreis bleibt liegen.", o),
-    jetztDu: (/** @type {any} */ o) => blase.sage("Jetzt du: Leg den Kreis über rollt.", o),
+    jetztDu: (/** @type {any} */ o) => blase.sage("Jetzt du: Leg den Kreis über hüpft.", o),
     lernen: (/** @type {any} */ o) => blase.sage("So findest du die Verben.", o),
   },
   rutscht: (/** @type {any} */ o) => blase.sage("Passt es nicht, rutscht es zurück.", o),
@@ -475,6 +475,8 @@ function legeReihe(p) {
   leereReihe();
   B.p = p;
   B.lage = "start";
+  // Die Aufnahme des Satzes schon laden: Kofis Hüpfer am Ende richten sich nach ihrer Länge.
+  if (TEXTE?.satz?.[p.satz]) void dauerMs(TEXTE.satz[p.satz]);
   for (const k of p.karten) {
     const el = neu("div", "kaestchen");
     el.id = `k-${k.i}`;
@@ -587,20 +589,22 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
   const kasten = /** @type {HTMLElement} */ (B.kaesten.get(k.i));
   const w = k.wort;
   let aus = false;
-  const schliessen = () => {
+  /** @param {boolean} [mitKofi] Kofi an sein Wort stellen (beim Satz hüpft er noch, dann bleibt er, wo er ist) */
+  const schliessen = (mitKofi = true) => {
     if (aus) return;
     aus = true;
     setzeSymbol(kasten, art);
     probeZeile(kasten, null);
     endungZurueck(kasten, w);
     teil.classList.add("verborgen");
-    offeneWirkungen.delete(schliessen);
-    if (nr === wirkungNr) {
+    offeneWirkungen.delete(abschluss);
+    if (mitKofi && nr === wirkungNr) {
       stelleKofi(wegMass().mitte(kasten));
       kofiHaltung("stehen", 0);
     }
   };
-  offeneWirkungen.add(schliessen);
+  const abschluss = () => schliessen();
+  offeneWirkungen.add(abschluss);
   /** Wurde die Wirkung von Anfang an ohne Bewegung gespielt (wenig Bewegung), wird trotzdem gesprochen; ein Tipp, der sie überspringt, spricht nichts mehr. */
   const vonAnfang = L.skip;
   /** Spricht und wartet, bis es gesagt ist (ein Tipp bricht das Warten ab). @param {() => Promise<any>} satz */
@@ -639,7 +643,7 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     if (aus) return;
     if (!L.skip) klang.probe(1);
   } else {
-    await warte(ZEIT.kreideMs);
+    await warte(ablauf[0].ms);
   }
   if (aus) return;
   await warte(pauseMs);
@@ -649,44 +653,64 @@ async function wirkungRichtig(k, art, teil, { letztes, freude, kurz, ohneSatz })
     await lies(() => erzaehler.richtig(w));
     if (aus) return;
   }
+  if (letztes && !ohneSatz) return satzSchluss();
 
   // 3. Die Kreide verweht, das Symbol drückt sich mit Plopp fest.
-  probeZeile(kasten, null);
-  endungZurueck(kasten, w);
-  await warte(60);
-  if (aus) return;
-  if (!L.skip) klang.plopp();
-  await bewege(chip, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.5 }, { transform: "scale(1)" }], 150);
+  await kreideWeg();
   if (aus) return;
   schliessen();
-  if (!letztes || ohneSatz) {
-    if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
-    return;
+  if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
+
+  /** Die Kreide verweht, das Symbol drückt sich mit Plopp fest (ohne Kofi). */
+  async function kreideWeg() {
+    probeZeile(kasten, null);
+    endungZurueck(kasten, w);
+    await warte(60);
+    if (aus) return;
+    if (!L.skip) klang.plopp();
+    await bewege(chip, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.5 }, { transform: "scale(1)" }], 150);
   }
 
-  // 4. Der Satz ist fertig: Er wird gelesen, und Kofi hüpft im Sprechtempo Wort für Wort mit, das Wort leuchtet (beides zugleich).
-  const lauf2 = L;
-  const kasten2 = p?.karten.map((kk) => /** @type {HTMLElement} */ (B.kaesten.get(kk.i))) ?? [];
-  let n = 0;
-  const fertigSchluss = () => {
-    for (const el of kasten2) el.classList.remove("leuchtet");
-    offeneWirkungen.delete(fertigSchluss);
-    if (nr === wirkungNr && kasten2.length) stelleKofi(wegMass().mitte(kasten2[kasten2.length - 1]));
-  };
-  offeneWirkungen.add(fertigSchluss);
-  const gelesen = p && nr === wirkungNr ? lies(() => erzaehler.fertig(p)) : Promise.resolve();
-  for (const el of kasten2) {
-    if (lauf2.skip) break;
-    el.classList.add("leuchtet");
-    if (!lauf2.skip) klang.huepf(n);
-    await kofiZu(lauf2, wegMass().mitte(el), { ms: ZEIT.satzHuepfMs, hoch: 3 });
-    n++;
-    el.classList.remove("leuchtet");
+  /**
+   * 4. Der Satz ist fertig (letztes Symbol): Er wird gleich gelesen, die Kreide verweht und das Symbol rastet dabei ein, und
+   * Kofi hüpft Wort für Wort mit – nicht schneller als die Stimme, an die Länge der Aufnahme gekoppelt; das Wort leuchtet.
+   * Der Satz ist zu Ende, bevor die nächste Aufgabe kommt (Regeln §1).
+   */
+  async function satzSchluss() {
+    const lauf2 = L;
+    const kasten2 = p?.karten.map((kk) => /** @type {HTMLElement} */ (B.kaesten.get(kk.i))) ?? [];
+    const fertigSchluss = () => {
+      for (const el of kasten2) el.classList.remove("leuchtet");
+      offeneWirkungen.delete(fertigSchluss);
+      if (nr === wirkungNr && kasten2.length) stelleKofi(wegMass().mitte(kasten2[kasten2.length - 1]));
+    };
+    offeneWirkungen.add(fertigSchluss);
+    const text = p ? TEXTE?.satz?.[p.satz] : undefined;
+    const dauer = (text ? await dauerMs(text) : null) ?? Math.max(1000, (text?.length ?? 15) * 70);
+    if (aus) return;
+    const gelesen = p && nr === wirkungNr ? lies(() => erzaehler.fertig(p)) : Promise.resolve();
+    const festgelegt = kreideWeg().then(() => { if (!aus) schliessen(false); });
+    const huepfe = huepfPlan((p?.karten ?? []).map((kk) => kk.wort.wort), dauer);
+    // Jedes Wort hat seinen Zeitpunkt in der Sprechzeit; Kofi hält ihn ein (kein Aufsummieren der Hüpfzeiten, die Landung
+    // dauert etwas länger als der Sprung), damit er mit der Stimme fertig wird und nicht danach.
+    let n = 0;
+    let frist = Date.now();
+    for (const el of kasten2) {
+      if (lauf2.skip) break;
+      frist += huepfe[n].hopp + huepfe[n].halt;
+      el.classList.add("leuchtet");
+      if (!lauf2.skip) klang.huepf(n);
+      await kofiZu(lauf2, wegMass().mitte(el), { ms: huepfe[n].hopp, hoch: 3 });
+      if (!lauf2.skip) await warte(Math.max(0, frist - Date.now()));
+      n++;
+      el.classList.remove("leuchtet");
+    }
+    fertigSchluss();
+    await festgelegt;
+    await gelesen;
+    if (freude && nr === wirkungNr) freudeKofi(w, p?.karten.map((kk) => kk.wort) ?? []);
+    else if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
   }
-  fertigSchluss();
-  await gelesen;
-  if (freude && nr === wirkungNr) freudeKofi(w, p?.karten.map((kk) => kk.wort) ?? []);
-  else if (nr === wirkungNr) kofiHaltung("stehen", 200, L);
 }
 
 /** Die Freude nach einer richtigen Antwort: zwei bis drei Varianten, nie zweimal dieselbe; ab und zu ein Witz. @param {any} w @param {any[]} woerter */
@@ -851,15 +875,18 @@ function stelleAufgabe(aufgabe, melde, { ohneSatz = false } = {}) {
     return s ? { s, k: richtigesKaestchen(p.karten, B.belegt, s.art) } : null;
   };
 
-  /** Der Sonnenring auf dem nächsten Symbol und seinem Wort. @returns {HTMLElement | null} das Kästchen */
+  /**
+   * Der Sonnenring auf dem nächsten Symbol und auf allen freien Wörtern, auf die es passt (nicht nur auf dem ersten: jedes
+   * Nomen ist gleich richtig). @returns {HTMLElement | null} eines dieser Kästchen (zufällig), dort zeigt Kofi
+   */
   const markiereNaechstes = () => {
     ohneMarkierung();
     const n = naechstes();
     if (!n || !n.k) return null;
-    const kasten = /** @type {HTMLElement} */ (B.kaesten.get(n.k.i));
+    const alle = p.karten.filter((k) => !B.belegt.has(k.i) && passt(k, n.s.art)).map((k) => /** @type {HTMLElement} */ (B.kaesten.get(k.i)));
     n.s.el.classList.add("markiert");
-    kasten.classList.add("markiert");
-    return kasten;
+    for (const el of alle) el.classList.add("markiert");
+    return alle[Math.floor(Math.random() * alle.length)] ?? null;
   };
 
   /** Lösung mit Begründung (L12): Kofi hüpft hinter das Wort und zeigt darauf, Symbol und Wort bekommen den Sonnenring. */
@@ -990,7 +1017,7 @@ async function bereiteAufgabe(aufgabe) {
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// Eine kleine Geschichte: die Reihe, das Tablett, das Wort, das Symbol – je mit dem Sonnenring; Kofi legt es über „Katze“
+// Eine kleine Geschichte: die Reihe, das Tablett, das Wort, das Symbol – je mit dem Sonnenring; Kofi legt es über „Sonne“
 // bzw. „gähnt“ und macht die Probe; dann legt das Kind selbst das Symbol über „Ball“ bzw. „rollt“. Nicht gebucht.
 
 /** Die Einführung: Sätze, Hilfe und Zug für den Prüfstand (rahmen/einfuehrung-lauf.js). */
@@ -1004,7 +1031,7 @@ E.verbindeTippen(document, { ausser: [hilfe, pause, leiste] });
 let variante = /** @type {"nomen" | "verb"} */ ("nomen");
 
 /** @param {string} key @param {string[]} ziel @returns {{ ziel: { key: string, daten: any }, stufe: string }} */
-const material = (key, ziel) => ({ ziel: { key, daten: { ziel, kopfZiel: ziel } }, stufe: "material" });
+const material = (key, ziel) => ({ ziel: { key, daten: { ziel, kopfZiel: ziel, reihenfolge: "satz" } }, stufe: "material" });
 
 /**
  * Die Einführung im echten Spielbild. Mit `r` gilt sie danach als gesehen, und die Rundenzeit beginnt.
@@ -1014,9 +1041,10 @@ function einfuehrung(r) {
   const art = variante;
   const e = einleitung[art];
   const satz = E.satz;
-  // Kofi macht es an „Katze“ bzw. „gähnt“ vor, das Kind übernimmt „Ball“ bzw. „rollt“.
-  const vorKey = `wortart:${art}:katze-gaehnt`;
-  const duKey = `wortart:${art}:ball-rollt`;
+  // Kofi macht es an „Sonne“ bzw. „gähnt“ vor, das Kind übernimmt „Ball“ bzw. „hüpft“; beide Wörter stehen an zweiter Stelle,
+  // die Einführung legt also nicht aufs erste Wort (Rückmeldung 2026-11-17, Schwierigkeit).
+  const vorKey = `wortart:${art}:${art === "nomen" ? "sonne-scheint" : "katze-gaehnt"}`;
+  const duKey = `wortart:${art}:${art === "nomen" ? "ball-rollt" : "ball-huepft"}`;
   /** Nummer des Wortes der Wortart im Satz. @param {string} key */
   const wortNr = (key) => plan(material(key, [art]).ziel, "material")?.karten.find((k) => k.wort.art === art)?.i ?? 0;
   const vorWort = wortNr(vorKey);
