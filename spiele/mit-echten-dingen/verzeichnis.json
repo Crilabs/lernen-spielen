@@ -54,6 +54,24 @@
    "datei": "schreiben/adjektiv-in-nominalgruppe-klein.md",
    "foto": "schreiben/bilder/adjektiv-in-nominalgruppe-klein.webp"
   },
+  "alle-loesungen-finden": {
+   "fach": "mathe",
+   "name": "Alle finden",
+   "titel": "Sind das alle?",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Kleidung für morgen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Arme und Beine"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/alle-loesungen-finden.md",
+   "foto": "mathe/bilder/alle-loesungen-finden.webp"
+  },
   "au-schreiben": {
    "fach": "schreiben",
    "name": "au schreiben",

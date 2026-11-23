@@ -8606,5 +8606,425 @@
   "thema": [
    "plus-bis-100"
   ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 82,
+  "ausgabe": 51184,
+  "einheit": "tokens",
+  "menge": 5873288,
+  "notiz": "mehrere-loesungen, alle-loesungen-finden, geordnet-probieren, zerlegungen-ordnen: Recherche und Schreiben",
+  "cache_lesen": 5608014,
+  "cache_schreiben": 214008,
+  "themen": 4,
+  "thema": [
+   "mehrere-loesungen",
+   "alle-loesungen-finden",
+   "geordnet-probieren",
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 516,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "mehrere-loesungen.png",
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ],
+  "usage": {
+   "input_tokens": 516,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 516
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2272
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 527,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 527,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 527
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2283
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 534,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "geordnet-probieren.png",
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ],
+  "usage": {
+   "input_tokens": 534,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 534
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2290
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 540,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegungen-ordnen.png",
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ],
+  "usage": {
+   "input_tokens": 540,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 540
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2296
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 582,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 582,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 582
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2338
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 603,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegungen-ordnen.png",
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ],
+  "usage": {
+   "input_tokens": 603,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 603
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2359
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 8903,
+  "einheit": "tokens",
+  "menge": 626671,
+  "notiz": "mehrere-loesungen, Prüfung Runde 1",
+  "cache_lesen": 534091,
+  "cache_schreiben": 83657,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 12577,
+  "einheit": "tokens",
+  "menge": 1088077,
+  "notiz": "geordnet-probieren, Prüfung Runde 1",
+  "cache_lesen": 989275,
+  "cache_schreiben": 86195,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 10313,
+  "einheit": "tokens",
+  "menge": 723252,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 1",
+  "cache_lesen": 628205,
+  "cache_schreiben": 84712,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 11719,
+  "einheit": "tokens",
+  "menge": 924387,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 1",
+  "cache_lesen": 823252,
+  "cache_schreiben": 89390,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 8801,
+  "einheit": "tokens",
+  "menge": 566910,
+  "notiz": "mehrere-loesungen, Prüfung Runde 2",
+  "cache_lesen": 477632,
+  "cache_schreiben": 80459,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11355,
+  "einheit": "tokens",
+  "menge": 824965,
+  "notiz": "geordnet-probieren, Prüfung Runde 2",
+  "cache_lesen": 717307,
+  "cache_schreiben": 96281,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 8967,
+  "einheit": "tokens",
+  "menge": 742795,
+  "notiz": "mehrere-loesungen, Prüfung Runde 3",
+  "cache_lesen": 635665,
+  "cache_schreiben": 98143,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 11007,
+  "einheit": "tokens",
+  "menge": 664792,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 2",
+  "cache_lesen": 570521,
+  "cache_schreiben": 83244,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 601,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 601,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 601
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2357
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 10339,
+  "einheit": "tokens",
+  "menge": 649391,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 2",
+  "cache_lesen": 544724,
+  "cache_schreiben": 94310,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 8812,
+  "einheit": "tokens",
+  "menge": 601169,
+  "notiz": "geordnet-probieren, Prüfung Runde 3",
+  "cache_lesen": 512440,
+  "cache_schreiben": 79899,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11402,
+  "einheit": "tokens",
+  "menge": 730888,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 3",
+  "cache_lesen": 634266,
+  "cache_schreiben": 85198,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 10431,
+  "einheit": "tokens",
+  "menge": 842288,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 3",
+  "cache_lesen": 742604,
+  "cache_schreiben": 89229,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
  }
 ]
