@@ -1906,7 +1906,7 @@
       "voraussetzungen": [
         "verdoppeln-bis-10"
       ],
-      "aufgaben": null,
+      "aufgaben": { "art": "gerade", "thema": "gerade-ungerade", "von": 1, "bis": 20 },
       "stufen": [
         "material",
         "vorstellung",
@@ -3689,7 +3689,7 @@
       "voraussetzungen": [
         "gerade-ungerade"
       ],
-      "aufgaben": null,
+      "aufgaben": { "art": "gerade", "thema": "gerade-ungerade-begruenden", "von": 1, "bis": 20 },
       "stufen": [
         "material",
         "vorstellung",

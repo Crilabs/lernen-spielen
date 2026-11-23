@@ -26,6 +26,9 @@
 //              punkte, baender, reihe }   (Zeichen mit dem Finger schreiben, Strichfolge; Selbst schreiben S18). striche: Linienzüge
 //              in Haus-Einheiten (ein Band 100 hoch), punkte: Tupfer (i). Spezifikation { art: "schreiben", zeichen: ["l", "i"] };
 //              Vorlagen in spiele/woerter/schriftzeichen.js. Schwünge zeigt das Spiel auf vorstellung und kopf als Reihe.
+//   gerade     "gerade:gerade-ungerade:47"   daten { n, thema }   (Brief zur geraden oder ungeraden Seite wischen; Paare bilden M01)
+//              Spezifikation { art: "gerade", thema, von, bis } (alle Zahlen von bis bis, 1 bis 99). Der Schlüssel trägt das Thema, denn
+//              dieselbe Zahl dient mehreren Themen (gerade-ungerade, gerade-ungerade-begruenden), und jede Aufgabe gehört zu genau einem.
 //   schreibschrift  "schreib:schreibschrift-n-m:nun"   daten { wort, thema }   (ein Wort in Schreibschrift in einem Zug schreiben;
 //              Leuchtschrift S20). Spezifikation { art: "schreibschrift", thema: "schreibschrift-n-m", woerter: ["n", "m", "nun"] }
 //              (kleine Buchstaben a–z, ä, ö, ü, ß; die Wörter stammen aus den Beispielen des Themas). Der Schlüssel trägt das
@@ -48,6 +51,7 @@ export const ZIEL_MS = {
   artikel: 6000, // Annahme (Entwurf G09): Wort ansehen, Plättchen ziehen; darüber gilt der Artikel als nicht sicher
   verbform: 6000, // Annahme (Entwurf G02): Streifen ansehen, Plättchen ziehen oder die Form schreiben
   wortart: 12000, // Annahme (Entwurf G01): je Symbol etwa 4 s (ziehen und Probe), bis zu drei Symbole je Satz
+  gerade: 4000, // Annahme (Entwurf M01): Zahl ansehen, auf die Einerziffer schauen, wischen; darüber gilt es als mühsam gelöst
   schreiben: 8000, // Annahme (Entwurf S18): Zeichen ansehen, schreiben, Ela fährt; darüber gilt es als mühsam geschrieben
 };
 
@@ -112,6 +116,12 @@ export function verbformAus(key) {
 export function wortartAus(key) {
   const m = /^wortart:(nomen|verb|adjektiv):([a-z-]+)$/.exec(String(key ?? ""));
   return m && satzMit(m[2]) ? { key: m[0], ziel: m[1], id: m[2] } : null;
+}
+
+/** "gerade:gerade-ungerade:47" → { thema: "gerade-ungerade", n: 47 }, sonst null. */
+export function geradeAus(key) {
+  const m = /^gerade:([a-z]+(?:-[a-z]+)*):(\d{1,2})$/.exec(String(key ?? ""));
+  return m && Number(m[2]) >= 1 ? { thema: m[1], n: Number(m[2]) } : null;
 }
 
 /** "schreib:schreibschrift-n-m:nun" → { thema: "schreibschrift-n-m", wort: "nun" }, sonst null. */
@@ -215,6 +225,12 @@ export function aufgabenVon(spec) {
       const personen = spec.ziel === "grundform" ? PERSONEN_GRUNDFORM : PERSONEN;
       return verben.flatMap((v) => personen.map((p) => verbformAufgabe(spec.ziel, v.id, p))).filter((x) => x !== null);
     }
+    case "gerade": {
+      const { von, bis } = spec;
+      const thema = String(spec.thema ?? "");
+      if (!Number.isInteger(von) || !Number.isInteger(bis) || von < 1 || bis > 99 || von > bis || !geradeAus(`gerade:${thema}:${von}`)) return [];
+      return Array.from({ length: bis - von + 1 }, (_, i) => ({ key: `gerade:${thema}:${von + i}`, art: "gerade", daten: { n: von + i, thema } }));
+    }
     case "wortart": {
       const ziel = Array.isArray(spec.ziel) ? spec.ziel : [];
       const kopfZiel = Array.isArray(spec.kopf) ? spec.kopf : ziel;
@@ -255,6 +271,8 @@ export function schwierigkeit(aufgabe) {
   if (aufgabe.art === "zerlegung") return Math.min(d.a, d.b);
   if (aufgabe.art === "menge") return d.n;
   if (aufgabe.art === "zahlwort") return zahlwortSchwer(d.n);
+  // gerade: 1 bis 9 Plättchen allein (0), Zehnerstange mit Einern bis 20 (1), darüber entscheidet nur die Einerziffer (2); die leere Einerstelle (10, 20 …) ist eine Stufe schwerer
+  if (aufgabe.art === "gerade") return (d.n < 10 ? 0 : d.n <= 20 ? 1 : 2) + (d.n >= 10 && d.n % 10 === 0 ? 1 : 0);
   if (aufgabe.art === "artikel") return wortMit(d.bild)?.schwierigkeit ?? 1;
   // verbform: ich und du verraten ihre Endung am Fürwort (0); er, sie, wir (1); ihr und sie (Mehrzahl) teilen die Endung (2)
   if (aufgabe.art === "verbform") return d.ziel === "grundform" ? (d.grundform.endsWith("eln") ? 2 : 1) : { ich: 0, du: 0, er: 1, sie: 1, wir: 1, ihr: 2, "sie-pl": 2 }[/** @type {"ich"} */ (d.person)] ?? 1;

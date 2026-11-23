@@ -154,6 +154,36 @@ test("zahlwort: Schwierigkeit (Einer zuerst ist schwer), Zielzeit, darstellbar n
   assert.equal(darstellbar(a[43], { art: "mal" }), false);
 });
 
+// --- gerade (Paare bilden M01, Idee docs/spiele/mathe/m01-paare-bilden.md §8) ---------------------------------
+test("gerade: alle Zahlen von bis bis, der Schlüssel trägt das Thema, ungültige Angaben ergeben nichts", async () => {
+  const { geradeAus } = await import("../spiele/aufgabenarten.js");
+  const g = aufgabenVon({ art: "gerade", thema: "gerade-ungerade", von: 1, bis: 20 });
+  assert.deepEqual(g.map((a) => a.key), Array.from({ length: 20 }, (_, i) => `gerade:gerade-ungerade:${1 + i}`));
+  assert.deepEqual(g[0], { key: "gerade:gerade-ungerade:1", art: "gerade", daten: { n: 1, thema: "gerade-ungerade" } });
+  const b = aufgabenVon({ art: "gerade", thema: "gerade-ungerade-begruenden", von: 1, bis: 20 });
+  assert.equal(b[6].key, "gerade:gerade-ungerade-begruenden:7");
+  assert.ok(g.every((a) => !b.some((x) => x.key === a.key)), "dieselbe Zahl dient zwei Themen, die Schlüssel unterscheiden sich");
+  assert.deepEqual(aufgabenVon({ art: "gerade", thema: "x", von: 21, bis: 99 }).length, 79);
+  assert.deepEqual(aufgabenVon({ art: "gerade", thema: "x", von: 0, bis: 5 }), []);
+  assert.deepEqual(aufgabenVon({ art: "gerade", thema: "x", von: 5, bis: 100 }), []);
+  assert.deepEqual(aufgabenVon({ art: "gerade", thema: "x", von: 9, bis: 8 }), []);
+  assert.deepEqual(aufgabenVon({ art: "gerade", von: 1, bis: 5 }), []);
+  assert.deepEqual(geradeAus("gerade:gerade-ungerade:47"), { thema: "gerade-ungerade", n: 47 });
+  assert.equal(geradeAus("gerade:gerade-ungerade:0"), null);
+  assert.equal(geradeAus("zahl:17"), null);
+  assert.equal(geradeAus("gerade:Thema:5"), null);
+});
+test("gerade: Schwierigkeit (Plättchen, Zehnerstange, nur die Einerziffer, leere Einerstelle), Zielzeit, darstellbar nach Zahlenraum", () => {
+  const s = (n) => schwierigkeit({ art: "gerade", daten: { n, thema: "t" } });
+  assert.deepEqual([1, 9, 11, 19, 21, 47, 99].map(s), [0, 0, 1, 1, 2, 2, 2]);
+  assert.deepEqual([10, 20, 30].map(s), [2, 2, 3]);
+  assert.equal(ZIEL_MS.gerade, 4000);
+  const a = aufgabenVon({ art: "gerade", thema: "t", von: 1, bis: 99 });
+  assert.equal(darstellbar(a[6], { art: "gerade", zahlen: [1, 20] }), true);
+  assert.equal(darstellbar(a[46], { art: "gerade", zahlen: [1, 20] }), false);
+  assert.equal(darstellbar(a[46], { art: "zahlwort", zahlen: [1, 99] }), false);
+});
+
 // --- artikel (Werkzeugwand G09, Idee docs/spiele/grammatik/g09-der-die-das-artikel.md §8) -------------------
 test("artikel: 18 Werkzeuge, je sechs mit der, die, das; Schlüssel artikel:<id>, daten mit Wort, Artikel, Bild", async () => {
   const { artikelAus } = await import("../spiele/aufgabenarten.js");
