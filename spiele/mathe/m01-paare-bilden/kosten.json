@@ -1,0 +1,113 @@
+[
+ {
+  "datum": "2026-11-23",
+  "phase": "idee",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 21764,
+  "einheit": "tokens",
+  "menge": 986365,
+  "notiz": "Spielbau idee",
+  "cache_lesen": 857027,
+  "cache_schreiben": 107550
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 318,
+  "ausgabe": 200615,
+  "einheit": "tokens",
+  "menge": 56264863,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 53144714,
+  "cache_schreiben": 2919216
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 844,
+  "einheit": "tokens",
+  "menge": 181811,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 35765,
+  "cache_schreiben": 145194
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 15064,
+  "einheit": "tokens",
+  "menge": 1121360,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 993020,
+  "cache_schreiben": 113250
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 3454,
+  "einheit": "tokens",
+  "menge": 725953,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 583498,
+  "cache_schreiben": 138981
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 3305,
+  "notiz": "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 4791,
+  "ausgabe": 1372,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spielbild.webp",
+  "usage": {
+   "input_tokens": 4791,
+   "input_tokens_details": {
+    "image_tokens": 4320,
+    "text_tokens": 471
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6163
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "geparkt",
+  "posten": "status",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "keine",
+  "menge": 0,
+  "notiz": "Freigabe nötig: Einer als einzelne Plättchen in Paaren statt Perlenstäbchen (Regel 2026-11-16) – einverstanden, und welche Farbe (Vorschlag Montessori-Rot)?"
+ }
+]
