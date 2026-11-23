@@ -187,5 +187,18 @@
    },
    "total_tokens": 6238
   }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 7171,
+  "einheit": "tokens",
+  "menge": 879884,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 689974,
+  "cache_schreiben": 182715
  }
 ]
