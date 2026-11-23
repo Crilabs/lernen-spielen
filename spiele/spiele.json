@@ -26,7 +26,7 @@
       "beschreibung": "Das Kind hört ein Zahlwort und tippt die Ziffern auf einen Umschlag. Timo rollt die Häuserreihe entlang zu genau dieser Hausnummer; in der Tür steht die Zahl als Perlenstäbe (goldene Zehnerstäbe, die Einer als farbiges Stäbchen). Ein Zahlendreher führt zu einem anderen Haus, und man sieht, wie weit es weg ist.",
       "arten": [{ "art": "zahlwort", "zahlen": [0, 20], "stufen": ["material", "vorstellung", "kopf"] }],
       "regal": null },
-    { "id": "paare", "titel": "Zu zweit", "thema": "Gerade und ungerade", "kategorie": "mathe",
+    { "id": "paare", "probe": true, "titel": "Zu zweit", "thema": "Gerade und ungerade", "kategorie": "mathe",
       "symbol": "mathe/m01-paare-bilden/symbol.svg", "bild": "mathe/m01-paare-bilden/spielbild.webp", "datei": "mathe/m01-paare-bilden/index.html",
       "text": "Brief zur passenden Seite wischen, Kofi bringt ihn hin.",
       "beschreibung": "Kofi fährt Post aus: links wohnen gerade, rechts ungerade Hausnummern. Das Kind wischt den Brief auf eine Seite. Auf dem Brief stehen die Zehner als goldene Zehnerstangen und die Einer als Plättchen in Paaren; bleibt eins allein, ist die Zahl ungerade. Auf der anderen Seite hält Kofi bei der Nachbarnummer, und die Plättchen zeigen, warum.",
