@@ -5748,5 +5748,3283 @@
   "thema": [
    "schwung-zickzack"
   ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 534,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "schreiben-mit-anlauttabelle.png",
+  "themen": 1,
+  "thema": [
+   "schreiben-mit-anlauttabelle"
+  ],
+  "usage": {
+   "input_tokens": 534,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 534
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2290
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 524,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "laute-am-wortanfang.png",
+  "themen": 1,
+  "thema": [
+   "laute-am-wortanfang"
+  ],
+  "usage": {
+   "input_tokens": 524,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 524
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2280
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 515,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "laute-in-mitte-und-ende.png",
+  "themen": 1,
+  "thema": [
+   "laute-in-mitte-und-ende"
+  ],
+  "usage": {
+   "input_tokens": 515,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 515
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2271
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 524,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "ei-schreiben.png",
+  "themen": 1,
+  "thema": [
+   "ei-schreiben"
+  ],
+  "usage": {
+   "input_tokens": 524,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 524
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2280
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 526,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "au-schreiben.png",
+  "themen": 1,
+  "thema": [
+   "au-schreiben"
+  ],
+  "usage": {
+   "input_tokens": 526,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 526
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2282
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 50,
+  "ausgabe": 23224,
+  "einheit": "tokens",
+  "menge": 2481589,
+  "notiz": "schreiben-mit-anlauttabelle, Recherche und Schreiben",
+  "cache_lesen": 2326944,
+  "cache_schreiben": 131371,
+  "themen": 1,
+  "thema": [
+   "schreiben-mit-anlauttabelle"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 52,
+  "ausgabe": 17235,
+  "einheit": "tokens",
+  "menge": 2343177,
+  "notiz": "laute-am-wortanfang, Recherche und Schreiben",
+  "cache_lesen": 2210216,
+  "cache_schreiben": 115674,
+  "themen": 1,
+  "thema": [
+   "laute-am-wortanfang"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 46,
+  "ausgabe": 15442,
+  "einheit": "tokens",
+  "menge": 2061400,
+  "notiz": "laute-in-mitte-und-ende, Recherche und Schreiben",
+  "cache_lesen": 1936910,
+  "cache_schreiben": 109002,
+  "themen": 1,
+  "thema": [
+   "laute-in-mitte-und-ende"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 12768,
+  "einheit": "tokens",
+  "menge": 2079575,
+  "notiz": "ei-schreiben, Recherche und Schreiben",
+  "cache_lesen": 1960827,
+  "cache_schreiben": 105932,
+  "themen": 1,
+  "thema": [
+   "ei-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 14860,
+  "einheit": "tokens",
+  "menge": 2225053,
+  "notiz": "au-schreiben, Recherche und Schreiben",
+  "cache_lesen": 2096269,
+  "cache_schreiben": 113876,
+  "themen": 1,
+  "thema": [
+   "au-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 8566,
+  "einheit": "tokens",
+  "menge": 645242,
+  "notiz": "schreiben-mit-anlauttabelle, Prüfung R1",
+  "cache_lesen": 561777,
+  "cache_schreiben": 74877,
+  "themen": 1,
+  "thema": [
+   "schreiben-mit-anlauttabelle"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 6949,
+  "einheit": "tokens",
+  "menge": 626473,
+  "notiz": "schreiben-mit-anlauttabelle, Prüfung R2",
+  "cache_lesen": 556363,
+  "cache_schreiben": 63143,
+  "themen": 1,
+  "thema": [
+   "schreiben-mit-anlauttabelle"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 7203,
+  "einheit": "tokens",
+  "menge": 519837,
+  "notiz": "laute-am-wortanfang, Prüfung R1",
+  "cache_lesen": 441848,
+  "cache_schreiben": 70768,
+  "themen": 1,
+  "thema": [
+   "laute-am-wortanfang"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 7551,
+  "einheit": "tokens",
+  "menge": 453080,
+  "notiz": "laute-am-wortanfang, Prüfung R2",
+  "cache_lesen": 402228,
+  "cache_schreiben": 43285,
+  "themen": 1,
+  "thema": [
+   "laute-am-wortanfang"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 9429,
+  "einheit": "tokens",
+  "menge": 455020,
+  "notiz": "laute-in-mitte-und-ende, Prüfung R1",
+  "cache_lesen": 376743,
+  "cache_schreiben": 68832,
+  "themen": 1,
+  "thema": [
+   "laute-in-mitte-und-ende"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 6309,
+  "einheit": "tokens",
+  "menge": 450344,
+  "notiz": "laute-in-mitte-und-ende, Prüfung R2",
+  "cache_lesen": 404624,
+  "cache_schreiben": 39395,
+  "themen": 1,
+  "thema": [
+   "laute-in-mitte-und-ende"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 8424,
+  "einheit": "tokens",
+  "menge": 609200,
+  "notiz": "ei-schreiben, Prüfung R1",
+  "cache_lesen": 528063,
+  "cache_schreiben": 72693,
+  "themen": 1,
+  "thema": [
+   "ei-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 7164,
+  "einheit": "tokens",
+  "menge": 605546,
+  "notiz": "ei-schreiben, Prüfung R2",
+  "cache_lesen": 556613,
+  "cache_schreiben": 41749,
+  "themen": 1,
+  "thema": [
+   "ei-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 6305,
+  "einheit": "tokens",
+  "menge": 598138,
+  "notiz": "ei-schreiben, Prüfung R3",
+  "cache_lesen": 550770,
+  "cache_schreiben": 41043,
+  "themen": 1,
+  "thema": [
+   "ei-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 7118,
+  "einheit": "tokens",
+  "menge": 664899,
+  "notiz": "au-schreiben, Prüfung R1",
+  "cache_lesen": 589431,
+  "cache_schreiben": 68328,
+  "themen": 1,
+  "thema": [
+   "au-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 15122,
+  "einheit": "tokens",
+  "menge": 2155587,
+  "notiz": "plus-0-und-1, Recherche und Schreiben",
+  "cache_lesen": 2024099,
+  "cache_schreiben": 116318,
+  "themen": 1,
+  "thema": [
+   "plus-0-und-1"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 46,
+  "ausgabe": 17017,
+  "einheit": "tokens",
+  "menge": 2086648,
+  "notiz": "plus-2-und-3, Recherche und Schreiben",
+  "cache_lesen": 1960850,
+  "cache_schreiben": 108735,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 50,
+  "ausgabe": 18939,
+  "einheit": "tokens",
+  "menge": 2340649,
+  "notiz": "plus-mit-5, Recherche und Schreiben",
+  "cache_lesen": 2208318,
+  "cache_schreiben": 113342,
+  "themen": 1,
+  "thema": [
+   "plus-mit-5"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 54,
+  "ausgabe": 22894,
+  "einheit": "tokens",
+  "menge": 2687901,
+  "notiz": "tauschaufgaben-bis-10, Recherche und Schreiben",
+  "cache_lesen": 2537909,
+  "cache_schreiben": 127044,
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 44,
+  "ausgabe": 19232,
+  "einheit": "tokens",
+  "menge": 2124527,
+  "notiz": "plus-bis-10-gemischt, Recherche und Schreiben",
+  "cache_lesen": 1981173,
+  "cache_schreiben": 124078,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 528,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-0-und-1.png",
+  "themen": 1,
+  "thema": [
+   "plus-0-und-1"
+  ],
+  "usage": {
+   "input_tokens": 528,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 528
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2284
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 506,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "tauschaufgaben-bis-10.png",
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ],
+  "usage": {
+   "input_tokens": 506,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 506
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2262
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 499,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-10-gemischt.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ],
+  "usage": {
+   "input_tokens": 499,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 499
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2255
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 509,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-2-und-3.png",
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ],
+  "usage": {
+   "input_tokens": 509,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 509
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2265
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 540,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-mit-5.png",
+  "themen": 1,
+  "thema": [
+   "plus-mit-5"
+  ],
+  "usage": {
+   "input_tokens": 540,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 540
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2296
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 529,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-10-gemischt.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ],
+  "usage": {
+   "input_tokens": 529,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 529
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2285
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 8726,
+  "einheit": "tokens",
+  "menge": 760656,
+  "notiz": "plus-0-und-1, Prüfung Runde 1",
+  "cache_lesen": 666806,
+  "cache_schreiben": 85102,
+  "themen": 1,
+  "thema": [
+   "plus-0-und-1"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 13089,
+  "einheit": "tokens",
+  "menge": 675450,
+  "notiz": "plus-2-und-3, Prüfung Runde 1",
+  "cache_lesen": 567822,
+  "cache_schreiben": 94521,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11484,
+  "einheit": "tokens",
+  "menge": 845957,
+  "notiz": "plus-mit-5, Prüfung Runde 1",
+  "cache_lesen": 738848,
+  "cache_schreiben": 95603,
+  "themen": 1,
+  "thema": [
+   "plus-mit-5"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 9720,
+  "einheit": "tokens",
+  "menge": 614536,
+  "notiz": "tauschaufgaben-bis-10, Prüfung Runde 1",
+  "cache_lesen": 520885,
+  "cache_schreiben": 83913,
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 12215,
+  "einheit": "tokens",
+  "menge": 863429,
+  "notiz": "plus-bis-10-gemischt, Prüfung Runde 1",
+  "cache_lesen": 756412,
+  "cache_schreiben": 94780,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 543,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-10-gemischt.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ],
+  "usage": {
+   "input_tokens": 543,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 543
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2299
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 8517,
+  "einheit": "tokens",
+  "menge": 596433,
+  "notiz": "tauschaufgaben-bis-10, Prüfung Runde 2",
+  "cache_lesen": 505846,
+  "cache_schreiben": 82052,
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 10409,
+  "einheit": "tokens",
+  "menge": 603900,
+  "notiz": "plus-bis-10-gemischt, Prüfung Runde 2",
+  "cache_lesen": 509734,
+  "cache_schreiben": 83739,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 12980,
+  "einheit": "tokens",
+  "menge": 560427,
+  "notiz": "plus-2-und-3, Prüfung Runde 2",
+  "cache_lesen": 455356,
+  "cache_schreiben": 92075,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 11362,
+  "einheit": "tokens",
+  "menge": 875164,
+  "notiz": "tauschaufgaben-bis-10, Prüfung Runde 3",
+  "cache_lesen": 776962,
+  "cache_schreiben": 86816,
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 10755,
+  "einheit": "tokens",
+  "menge": 1017107,
+  "notiz": "tauschaufgaben-bis-10, Überarbeitung",
+  "cache_lesen": 990938,
+  "cache_schreiben": 15396,
+  "themen": 1,
+  "thema": [
+   "tauschaufgaben-bis-10"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 16898,
+  "einheit": "tokens",
+  "menge": 1671412,
+  "notiz": "plus-2-und-3, Überarbeitung",
+  "cache_lesen": 1522817,
+  "cache_schreiben": 131667,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 16212,
+  "einheit": "tokens",
+  "menge": 1304593,
+  "notiz": "plus-bis-10-gemischt, Überarbeitung",
+  "cache_lesen": 1142525,
+  "cache_schreiben": 145834,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 12928,
+  "einheit": "tokens",
+  "menge": 796246,
+  "notiz": "plus-bis-10-gemischt, Prüfung Runde 3",
+  "cache_lesen": 692467,
+  "cache_schreiben": 90829,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 28,
+  "ausgabe": 13503,
+  "einheit": "tokens",
+  "menge": 1008072,
+  "notiz": "plus-2-und-3, Prüfung Runde 3",
+  "cache_lesen": 903687,
+  "cache_schreiben": 90854,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 536,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "silben-schwingen-beim-schreiben.png",
+  "themen": 1,
+  "thema": [
+   "silben-schwingen-beim-schreiben"
+  ],
+  "usage": {
+   "input_tokens": 536,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 536
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2292
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 540,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "silbe-hat-selbstlaut.png",
+  "themen": 1,
+  "thema": [
+   "silbe-hat-selbstlaut"
+  ],
+  "usage": {
+   "input_tokens": 540,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 540
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2296
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 526,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "endung-e.png",
+  "themen": 1,
+  "thema": [
+   "endung-e"
+  ],
+  "usage": {
+   "input_tokens": 526,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 526
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2282
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 531,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "endung-en.png",
+  "themen": 1,
+  "thema": [
+   "endung-en"
+  ],
+  "usage": {
+   "input_tokens": 531,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 531
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2287
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 530,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "endung-er.png",
+  "themen": 1,
+  "thema": [
+   "endung-er"
+  ],
+  "usage": {
+   "input_tokens": 530,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 530
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2286
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 572,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "endung-er.png",
+  "themen": 1,
+  "thema": [
+   "endung-er"
+  ],
+  "usage": {
+   "input_tokens": 572,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 572
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2328
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 54,
+  "ausgabe": 17705,
+  "einheit": "tokens",
+  "menge": 2608944,
+  "notiz": "silben-schwingen-beim-schreiben, Recherche und Schreiben",
+  "cache_lesen": 2463401,
+  "cache_schreiben": 127784,
+  "themen": 1,
+  "thema": [
+   "silben-schwingen-beim-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 46,
+  "ausgabe": 17534,
+  "einheit": "tokens",
+  "menge": 2012440,
+  "notiz": "silbe-hat-selbstlaut, Recherche und Schreiben",
+  "cache_lesen": 1884409,
+  "cache_schreiben": 110451,
+  "themen": 1,
+  "thema": [
+   "silbe-hat-selbstlaut"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 64,
+  "ausgabe": 18990,
+  "einheit": "tokens",
+  "menge": 2988349,
+  "notiz": "endung-e, Recherche und Schreiben",
+  "cache_lesen": 2732943,
+  "cache_schreiben": 236352,
+  "themen": 1,
+  "thema": [
+   "endung-e"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 54,
+  "ausgabe": 15669,
+  "einheit": "tokens",
+  "menge": 2615435,
+  "notiz": "endung-en, Recherche und Schreiben",
+  "cache_lesen": 2478001,
+  "cache_schreiben": 121711,
+  "themen": 1,
+  "thema": [
+   "endung-en"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 60,
+  "ausgabe": 20083,
+  "einheit": "tokens",
+  "menge": 2897554,
+  "notiz": "endung-er, Recherche und Schreiben",
+  "cache_lesen": 2632676,
+  "cache_schreiben": 244735,
+  "themen": 1,
+  "thema": [
+   "endung-er"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 6678,
+  "einheit": "tokens",
+  "menge": 403895,
+  "notiz": "silben-schwingen-beim-schreiben, Prüfung R1",
+  "cache_lesen": 321225,
+  "cache_schreiben": 75980,
+  "themen": 1,
+  "thema": [
+   "silben-schwingen-beim-schreiben"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 6824,
+  "einheit": "tokens",
+  "menge": 466081,
+  "notiz": "silbe-hat-selbstlaut, Prüfung R1",
+  "cache_lesen": 388585,
+  "cache_schreiben": 70656,
+  "themen": 1,
+  "thema": [
+   "silbe-hat-selbstlaut"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 6259,
+  "einheit": "tokens",
+  "menge": 497045,
+  "notiz": "endung-e, Prüfung R1",
+  "cache_lesen": 404294,
+  "cache_schreiben": 86476,
+  "themen": 1,
+  "thema": [
+   "endung-e"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 7922,
+  "einheit": "tokens",
+  "menge": 651026,
+  "notiz": "endung-en, Prüfung R1",
+  "cache_lesen": 565503,
+  "cache_schreiben": 77581,
+  "themen": 1,
+  "thema": [
+   "endung-en"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 8712,
+  "einheit": "tokens",
+  "menge": 467106,
+  "notiz": "endung-er, Prüfung R1",
+  "cache_lesen": 385667,
+  "cache_schreiben": 72713,
+  "themen": 1,
+  "thema": [
+   "endung-er"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 10,
+  "ausgabe": 5221,
+  "einheit": "tokens",
+  "menge": 316760,
+  "notiz": "endung-e, Prüfung R2",
+  "cache_lesen": 267603,
+  "cache_schreiben": 43926,
+  "themen": 1,
+  "thema": [
+   "endung-e"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 6460,
+  "einheit": "tokens",
+  "menge": 382342,
+  "notiz": "endung-er, Prüfung R2",
+  "cache_lesen": 335223,
+  "cache_schreiben": 40647,
+  "themen": 1,
+  "thema": [
+   "endung-er"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 556,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "mengen-5.png",
+  "themen": 1,
+  "thema": [
+   "mengen-5"
+  ],
+  "usage": {
+   "input_tokens": 556,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 556
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2312
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 582,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zehnerfeld-fuenf-und-noch.png",
+  "themen": 1,
+  "thema": [
+   "zehnerfeld-fuenf-und-noch"
+  ],
+  "usage": {
+   "input_tokens": 582,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 582
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2338
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 589,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zwanzigerfeld.png",
+  "themen": 1,
+  "thema": [
+   "zwanzigerfeld"
+  ],
+  "usage": {
+   "input_tokens": 589,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 589
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2345
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 562,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "menge-bild-ziffer.png",
+  "themen": 1,
+  "thema": [
+   "menge-bild-ziffer"
+  ],
+  "usage": {
+   "input_tokens": 562,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 562
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2318
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 570,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "menge-bild-ziffer.png",
+  "themen": 1,
+  "thema": [
+   "menge-bild-ziffer"
+  ],
+  "usage": {
+   "input_tokens": 570,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 570
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2326
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 613,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zahl-in-vielen-formen.png",
+  "themen": 1,
+  "thema": [
+   "zahl-in-vielen-formen"
+  ],
+  "usage": {
+   "input_tokens": 613,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 613
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2369
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 606,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zahl-in-vielen-formen.png",
+  "themen": 1,
+  "thema": [
+   "zahl-in-vielen-formen"
+  ],
+  "usage": {
+   "input_tokens": 606,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 606
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2362
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 44,
+  "ausgabe": 15191,
+  "einheit": "tokens",
+  "menge": 1964531,
+  "notiz": "mengen-5, Recherche und Schreiben",
+  "cache_lesen": 1835801,
+  "cache_schreiben": 113495,
+  "themen": 1,
+  "thema": [
+   "mengen-5"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 19450,
+  "einheit": "tokens",
+  "menge": 2155591,
+  "notiz": "zehnerfeld-fuenf-und-noch, Recherche und Schreiben",
+  "cache_lesen": 2020310,
+  "cache_schreiben": 115783,
+  "themen": 1,
+  "thema": [
+   "zehnerfeld-fuenf-und-noch"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 20245,
+  "einheit": "tokens",
+  "menge": 2176679,
+  "notiz": "zwanzigerfeld, Recherche und Schreiben",
+  "cache_lesen": 2046989,
+  "cache_schreiben": 109397,
+  "themen": 1,
+  "thema": [
+   "zwanzigerfeld"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 42,
+  "ausgabe": 22237,
+  "einheit": "tokens",
+  "menge": 1816827,
+  "notiz": "menge-bild-ziffer, Recherche und Schreiben",
+  "cache_lesen": 1678618,
+  "cache_schreiben": 115930,
+  "themen": 1,
+  "thema": [
+   "menge-bild-ziffer"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 58,
+  "ausgabe": 19928,
+  "einheit": "tokens",
+  "menge": 2829251,
+  "notiz": "zahl-in-vielen-formen, Recherche und Schreiben",
+  "cache_lesen": 2687487,
+  "cache_schreiben": 121778,
+  "themen": 1,
+  "thema": [
+   "zahl-in-vielen-formen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 6692,
+  "einheit": "tokens",
+  "menge": 575522,
+  "notiz": "mengen-5, Prüfung Runde 1",
+  "cache_lesen": 480005,
+  "cache_schreiben": 88809,
+  "themen": 1,
+  "thema": [
+   "mengen-5"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 6639,
+  "einheit": "tokens",
+  "menge": 533602,
+  "notiz": "zehnerfeld-fuenf-und-noch, Prüfung Runde 1",
+  "cache_lesen": 446688,
+  "cache_schreiben": 80259,
+  "themen": 1,
+  "thema": [
+   "zehnerfeld-fuenf-und-noch"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 7232,
+  "einheit": "tokens",
+  "menge": 885821,
+  "notiz": "zwanzigerfeld, Prüfung Runde 1",
+  "cache_lesen": 789517,
+  "cache_schreiben": 89048,
+  "themen": 1,
+  "thema": [
+   "zwanzigerfeld"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 9262,
+  "einheit": "tokens",
+  "menge": 721351,
+  "notiz": "menge-bild-ziffer, Prüfung Runde 1",
+  "cache_lesen": 629173,
+  "cache_schreiben": 82896,
+  "themen": 1,
+  "thema": [
+   "menge-bild-ziffer"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 7576,
+  "einheit": "tokens",
+  "menge": 618593,
+  "notiz": "zahl-in-vielen-formen, Prüfung Runde 1",
+  "cache_lesen": 521798,
+  "cache_schreiben": 89201,
+  "themen": 1,
+  "thema": [
+   "zahl-in-vielen-formen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 9772,
+  "einheit": "tokens",
+  "menge": 827921,
+  "notiz": "zahl-in-vielen-formen, Prüfung Runde 2",
+  "cache_lesen": 768563,
+  "cache_schreiben": 49566,
+  "themen": 1,
+  "thema": [
+   "zahl-in-vielen-formen"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 568,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "schrittweise-rechenstrich.png",
+  "themen": 1,
+  "thema": [
+   "schrittweise-rechenstrich"
+  ],
+  "usage": {
+   "input_tokens": 568,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 568
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2324
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 594,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "stellenweise-rechnen.png",
+  "themen": 1,
+  "thema": [
+   "stellenweise-rechnen"
+  ],
+  "usage": {
+   "input_tokens": 594,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 594
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2350
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 591,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "hilfsaufgabe-plus-minus.png",
+  "themen": 1,
+  "thema": [
+   "hilfsaufgabe-plus-minus"
+  ],
+  "usage": {
+   "input_tokens": 591,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 591
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2347
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 11746,
+  "einheit": "tokens",
+  "menge": 540703,
+  "notiz": "schrittweise-rechenstrich, Prüfung Runde 1",
+  "cache_lesen": 446015,
+  "cache_schreiben": 82928,
+  "themen": 1,
+  "thema": [
+   "schrittweise-rechenstrich"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 12671,
+  "einheit": "tokens",
+  "menge": 544920,
+  "notiz": "stellenweise-rechnen, Prüfung Runde 1",
+  "cache_lesen": 446818,
+  "cache_schreiben": 85417,
+  "themen": 1,
+  "thema": [
+   "stellenweise-rechnen"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 15100,
+  "einheit": "tokens",
+  "menge": 677372,
+  "notiz": "hilfsaufgabe-plus-minus, Prüfung Runde 1",
+  "cache_lesen": 575872,
+  "cache_schreiben": 86382,
+  "themen": 1,
+  "thema": [
+   "hilfsaufgabe-plus-minus"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 11450,
+  "einheit": "tokens",
+  "menge": 833584,
+  "notiz": "schrittweise-rechenstrich, Prüfung Runde 2",
+  "cache_lesen": 734616,
+  "cache_schreiben": 87498,
+  "themen": 1,
+  "thema": [
+   "schrittweise-rechenstrich"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 12965,
+  "einheit": "tokens",
+  "menge": 1013015,
+  "notiz": "stellenweise-rechnen, Prüfung Runde 2",
+  "cache_lesen": 907318,
+  "cache_schreiben": 92708,
+  "themen": 1,
+  "thema": [
+   "stellenweise-rechnen"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 28,
+  "ausgabe": 13958,
+  "einheit": "tokens",
+  "menge": 1197875,
+  "notiz": "hilfsaufgabe-plus-minus, Prüfung Runde 2",
+  "cache_lesen": 1088097,
+  "cache_schreiben": 95792,
+  "themen": 1,
+  "thema": [
+   "hilfsaufgabe-plus-minus"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 136,
+  "ausgabe": 67309,
+  "einheit": "tokens",
+  "menge": 9964289,
+  "notiz": "schrittweise-rechenstrich, stellenweise-rechnen, hilfsaufgabe-plus-minus: Recherche, Schreiben, Überarbeitung, Steuerung",
+  "cache_lesen": 9671967,
+  "cache_schreiben": 224877,
+  "themen": 3,
+  "thema": [
+   "schrittweise-rechenstrich",
+   "stellenweise-rechnen",
+   "hilfsaufgabe-plus-minus"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 550,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zweistellig-ohne-uebergang.png",
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-ohne-uebergang"
+  ],
+  "usage": {
+   "input_tokens": 550,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 550
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2306
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 534,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-einer-ohne-uebergang-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-einer-ohne-uebergang-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 534,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 534
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2290
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 512,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zehnerzahlen-plus-minus.png",
+  "themen": 1,
+  "thema": [
+   "zehnerzahlen-plus-minus"
+  ],
+  "usage": {
+   "input_tokens": 512,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 512
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2268
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 552,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zehner-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-zehner-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 552,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 552
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2308
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 554,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zehnerzahlen-plus-minus.png",
+  "themen": 1,
+  "thema": [
+   "zehnerzahlen-plus-minus"
+  ],
+  "usage": {
+   "input_tokens": 554,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 554
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2310
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 596,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zweistellig-ohne-uebergang.png",
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-ohne-uebergang"
+  ],
+  "usage": {
+   "input_tokens": 596,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 596
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2352
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 595,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zehnerzahlen-plus-minus.png",
+  "themen": 1,
+  "thema": [
+   "zehnerzahlen-plus-minus"
+  ],
+  "usage": {
+   "input_tokens": 595,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 595
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2351
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 654,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zehner-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-zehner-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 654,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 654
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2410
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 642,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zweistellig-ohne-uebergang.png",
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-ohne-uebergang"
+  ],
+  "usage": {
+   "input_tokens": 642,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 642
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2398
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 24,
+  "ausgabe": 16692,
+  "einheit": "tokens",
+  "menge": 1042191,
+  "notiz": "plus-zehner-bis-100, Prüfung Runde 1",
+  "cache_lesen": 929298,
+  "cache_schreiben": 96177,
+  "themen": 1,
+  "thema": [
+   "plus-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 14,
+  "ausgabe": 12175,
+  "einheit": "tokens",
+  "menge": 509423,
+  "notiz": "plus-zehner-bis-100, Prüfung Runde 2",
+  "cache_lesen": 414843,
+  "cache_schreiben": 82391,
+  "themen": 1,
+  "thema": [
+   "plus-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 16,
+  "ausgabe": 16244,
+  "einheit": "tokens",
+  "menge": 759295,
+  "notiz": "plus-einer-ohne-uebergang-bis-100, Prüfung Runde 1",
+  "cache_lesen": 641361,
+  "cache_schreiben": 101674,
+  "themen": 1,
+  "thema": [
+   "plus-einer-ohne-uebergang-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 14,
+  "ausgabe": 12102,
+  "einheit": "tokens",
+  "menge": 650700,
+  "notiz": "zehnerzahlen-plus-minus, Prüfung Runde 1",
+  "cache_lesen": 540886,
+  "cache_schreiben": 97698,
+  "themen": 1,
+  "thema": [
+   "zehnerzahlen-plus-minus"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 14,
+  "ausgabe": 10367,
+  "einheit": "tokens",
+  "menge": 650879,
+  "notiz": "zehnerzahlen-plus-minus, Prüfung Runde 2",
+  "cache_lesen": 543088,
+  "cache_schreiben": 97410,
+  "themen": 1,
+  "thema": [
+   "zehnerzahlen-plus-minus"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 12,
+  "ausgabe": 11924,
+  "einheit": "tokens",
+  "menge": 537392,
+  "notiz": "plus-zweistellig-ohne-uebergang, Prüfung Runde 1",
+  "cache_lesen": 432497,
+  "cache_schreiben": 92959,
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-ohne-uebergang"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 138,
+  "ausgabe": 71812,
+  "einheit": "tokens",
+  "menge": 11646755,
+  "notiz": "4 Plus-Themen bis 100, Recherche, Schreiben, Überarbeitung, Steuerung",
+  "cache_lesen": 11322351,
+  "cache_schreiben": 252454,
+  "themen": 4,
+  "thema": [
+   "zehnerzahlen-plus-minus",
+   "plus-zehner-bis-100",
+   "plus-einer-ohne-uebergang-bis-100",
+   "plus-zweistellig-ohne-uebergang"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 546,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "ergaenzen-zum-zehner.png",
+  "themen": 1,
+  "thema": [
+   "ergaenzen-zum-zehner"
+  ],
+  "usage": {
+   "input_tokens": 546,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 546
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2302
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 581,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "ergaenzen-zum-zehner.png",
+  "themen": 1,
+  "thema": [
+   "ergaenzen-zum-zehner"
+  ],
+  "usage": {
+   "input_tokens": 581,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 581
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2337
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 16,
+  "ausgabe": 8951,
+  "einheit": "tokens",
+  "menge": 558866,
+  "notiz": "ergaenzen-zum-zehner, Prüfung Runde 1",
+  "cache_lesen": 469613,
+  "cache_schreiben": 80286,
+  "themen": 1,
+  "thema": [
+   "ergaenzen-zum-zehner"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 16,
+  "ausgabe": 11472,
+  "einheit": "tokens",
+  "menge": 590884,
+  "notiz": "ergaenzen-zum-zehner, Prüfung Runde 2",
+  "cache_lesen": 505821,
+  "cache_schreiben": 73575,
+  "themen": 1,
+  "thema": [
+   "ergaenzen-zum-zehner"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 564,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "ergaenzen-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "ergaenzen-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 564,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 564
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2320
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 573,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "ergaenzen-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "ergaenzen-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 573,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 573
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2329
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 12,
+  "ausgabe": 14798,
+  "einheit": "tokens",
+  "menge": 515605,
+  "notiz": "ergaenzen-bis-100, Prüfung Runde 1",
+  "cache_lesen": 405243,
+  "cache_schreiben": 95552,
+  "themen": 1,
+  "thema": [
+   "ergaenzen-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 18,
+  "ausgabe": 19857,
+  "einheit": "tokens",
+  "menge": 843534,
+  "notiz": "ergaenzen-bis-100, Prüfung Runde 2",
+  "cache_lesen": 720627,
+  "cache_schreiben": 103032,
+  "themen": 1,
+  "thema": [
+   "ergaenzen-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 579,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-ueber-den-zehner-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 579,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 579
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2335
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 606,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-ueber-den-zehner-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 606,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 606
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2362
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 594,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-ueber-den-zehner-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 594,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 594
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2350
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 10,
+  "ausgabe": 7133,
+  "einheit": "tokens",
+  "menge": 345128,
+  "notiz": "plus-ueber-den-zehner-bis-100, Prüfung Runde 1",
+  "cache_lesen": 267747,
+  "cache_schreiben": 70238,
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 18,
+  "ausgabe": 10810,
+  "einheit": "tokens",
+  "menge": 622979,
+  "notiz": "plus-ueber-den-zehner-bis-100, Prüfung Runde 2",
+  "cache_lesen": 537380,
+  "cache_schreiben": 74771,
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 18,
+  "ausgabe": 13574,
+  "einheit": "tokens",
+  "menge": 633021,
+  "notiz": "plus-ueber-den-zehner-bis-100, Prüfung Runde 3",
+  "cache_lesen": 541664,
+  "cache_schreiben": 77765,
+  "themen": 1,
+  "thema": [
+   "plus-ueber-den-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 218,
+  "ausgabe": 88670,
+  "einheit": "tokens",
+  "menge": 20282751,
+  "notiz": "ergaenzen-zum-zehner, ergaenzen-bis-100, plus-ueber-den-zehner-bis-100: Recherche, Schreiben, Überarbeitung, Fotos, Steuerung",
+  "cache_lesen": 19921878,
+  "cache_schreiben": 271985,
+  "themen": 3,
+  "thema": [
+   "ergaenzen-zum-zehner",
+   "ergaenzen-bis-100",
+   "plus-ueber-den-zehner-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 529,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-30.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ],
+  "usage": {
+   "input_tokens": 529,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 529
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2285
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 588,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-30.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ],
+  "usage": {
+   "input_tokens": 588,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 588
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2344
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 572,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-30.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ],
+  "usage": {
+   "input_tokens": 572,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 572
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2328
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 74,
+  "ausgabe": 34935,
+  "einheit": "tokens",
+  "menge": 4600952,
+  "notiz": "plus-bis-30, Recherche und Schreiben",
+  "cache_lesen": 4400294,
+  "cache_schreiben": 165649,
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 15525,
+  "einheit": "tokens",
+  "menge": 919331,
+  "notiz": "plus-bis-30, Prüfung Runde 1",
+  "cache_lesen": 809815,
+  "cache_schreiben": 93967,
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 18196,
+  "einheit": "tokens",
+  "menge": 1239996,
+  "notiz": "plus-bis-30, Prüfung Runde 2",
+  "cache_lesen": 1124302,
+  "cache_schreiben": 97468,
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 16744,
+  "einheit": "tokens",
+  "menge": 906290,
+  "notiz": "plus-bis-30, Prüfung Runde 3",
+  "cache_lesen": 798201,
+  "cache_schreiben": 91321,
+  "themen": 1,
+  "thema": [
+   "plus-bis-30"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 542,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-zweistellig-mit-uebergang.png",
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-mit-uebergang"
+  ],
+  "usage": {
+   "input_tokens": 542,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 542
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2298
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 74,
+  "ausgabe": 48772,
+  "einheit": "tokens",
+  "menge": 4928989,
+  "notiz": "plus-zweistellig-mit-uebergang, Recherche und Schreiben",
+  "cache_lesen": 4699535,
+  "cache_schreiben": 180608,
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-mit-uebergang"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 14789,
+  "einheit": "tokens",
+  "menge": 1168979,
+  "notiz": "plus-zweistellig-mit-uebergang, Prüfung Runde 1",
+  "cache_lesen": 1069542,
+  "cache_schreiben": 84618,
+  "themen": 1,
+  "thema": [
+   "plus-zweistellig-mit-uebergang"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 577,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "plus-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 577,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 577
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2333
+  }
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 68,
+  "ausgabe": 37999,
+  "einheit": "tokens",
+  "menge": 3769300,
+  "notiz": "plus-bis-100, Recherche und Schreiben",
+  "cache_lesen": 3590191,
+  "cache_schreiben": 141042,
+  "themen": 1,
+  "thema": [
+   "plus-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 15426,
+  "einheit": "tokens",
+  "menge": 741423,
+  "notiz": "plus-bis-100, Prüfung Runde 1",
+  "cache_lesen": 636865,
+  "cache_schreiben": 89112,
+  "themen": 1,
+  "thema": [
+   "plus-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 82,
+  "ausgabe": 51184,
+  "einheit": "tokens",
+  "menge": 5873288,
+  "notiz": "mehrere-loesungen, alle-loesungen-finden, geordnet-probieren, zerlegungen-ordnen: Recherche und Schreiben",
+  "cache_lesen": 5608014,
+  "cache_schreiben": 214008,
+  "themen": 4,
+  "thema": [
+   "mehrere-loesungen",
+   "alle-loesungen-finden",
+   "geordnet-probieren",
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 516,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "mehrere-loesungen.png",
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ],
+  "usage": {
+   "input_tokens": 516,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 516
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2272
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 527,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 527,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 527
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2283
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 534,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "geordnet-probieren.png",
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ],
+  "usage": {
+   "input_tokens": 534,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 534
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2290
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 540,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegungen-ordnen.png",
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ],
+  "usage": {
+   "input_tokens": 540,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 540
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2296
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 582,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 582,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 582
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2338
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 603,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegungen-ordnen.png",
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ],
+  "usage": {
+   "input_tokens": 603,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 603
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2359
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 8903,
+  "einheit": "tokens",
+  "menge": 626671,
+  "notiz": "mehrere-loesungen, Prüfung Runde 1",
+  "cache_lesen": 534091,
+  "cache_schreiben": 83657,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 12577,
+  "einheit": "tokens",
+  "menge": 1088077,
+  "notiz": "geordnet-probieren, Prüfung Runde 1",
+  "cache_lesen": 989275,
+  "cache_schreiben": 86195,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 10313,
+  "einheit": "tokens",
+  "menge": 723252,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 1",
+  "cache_lesen": 628205,
+  "cache_schreiben": 84712,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 11719,
+  "einheit": "tokens",
+  "menge": 924387,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 1",
+  "cache_lesen": 823252,
+  "cache_schreiben": 89390,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 8801,
+  "einheit": "tokens",
+  "menge": 566910,
+  "notiz": "mehrere-loesungen, Prüfung Runde 2",
+  "cache_lesen": 477632,
+  "cache_schreiben": 80459,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11355,
+  "einheit": "tokens",
+  "menge": 824965,
+  "notiz": "geordnet-probieren, Prüfung Runde 2",
+  "cache_lesen": 717307,
+  "cache_schreiben": 96281,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 8967,
+  "einheit": "tokens",
+  "menge": 742795,
+  "notiz": "mehrere-loesungen, Prüfung Runde 3",
+  "cache_lesen": 635665,
+  "cache_schreiben": 98143,
+  "themen": 1,
+  "thema": [
+   "mehrere-loesungen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 11007,
+  "einheit": "tokens",
+  "menge": 664792,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 2",
+  "cache_lesen": 570521,
+  "cache_schreiben": 83244,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 601,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "alle-loesungen-finden.png",
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ],
+  "usage": {
+   "input_tokens": 601,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 601
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2357
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 10339,
+  "einheit": "tokens",
+  "menge": 649391,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 2",
+  "cache_lesen": 544724,
+  "cache_schreiben": 94310,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 8812,
+  "einheit": "tokens",
+  "menge": 601169,
+  "notiz": "geordnet-probieren, Prüfung Runde 3",
+  "cache_lesen": 512440,
+  "cache_schreiben": 79899,
+  "themen": 1,
+  "thema": [
+   "geordnet-probieren"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11402,
+  "einheit": "tokens",
+  "menge": 730888,
+  "notiz": "zerlegungen-ordnen, Prüfung Runde 3",
+  "cache_lesen": 634266,
+  "cache_schreiben": 85198,
+  "themen": 1,
+  "thema": [
+   "zerlegungen-ordnen"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 10431,
+  "einheit": "tokens",
+  "menge": 842288,
+  "notiz": "alle-loesungen-finden, Prüfung Runde 3",
+  "cache_lesen": 742604,
+  "cache_schreiben": 89229,
+  "themen": 1,
+  "thema": [
+   "alle-loesungen-finden"
+  ]
  }
 ]

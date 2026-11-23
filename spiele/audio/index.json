@@ -646,6 +646,61 @@
    "h": "5e9f58eb7a",
    "gehoert": true
   },
+  "Acht": {
+   "datei": "livia/a908cd34f831.mp3",
+   "h": "e6d6d7f86e",
+   "gehoert": false
+  },
+  "Acht gleich drei plus fünf.": {
+   "datei": "livia/fdbe535da861.mp3",
+   "h": "e60dad2b3b",
+   "gehoert": false
+  },
+  "Acht gleich eins plus sieben.": {
+   "datei": "livia/848d1e2019f8.mp3",
+   "h": "5555d1f266",
+   "gehoert": false
+  },
+  "Acht gleich fünf plus drei.": {
+   "datei": "livia/010decc1164b.mp3",
+   "h": "3fedf2ed7b",
+   "gehoert": false
+  },
+  "Acht gleich sechs plus zwei.": {
+   "datei": "livia/d65fb47fdc5e.mp3",
+   "h": "07644ff6e8",
+   "gehoert": false
+  },
+  "Acht gleich sieben plus eins.": {
+   "datei": "livia/a699fe34a42e.mp3",
+   "h": "e89b9831d5",
+   "gehoert": false
+  },
+  "Acht gleich vier plus vier.": {
+   "datei": "livia/d2005ba4c9ab.mp3",
+   "h": "d0dfc136e2",
+   "gehoert": false
+  },
+  "Acht gleich zwei plus sechs.": {
+   "datei": "livia/392adb4a389c.mp3",
+   "h": "0205012c6d",
+   "gehoert": false
+  },
+  "Acht Glühwürmchen haben keine Perle.": {
+   "datei": "livia/91903b86bb0f.mp3",
+   "h": "e4ff6a60dd",
+   "gehoert": false
+  },
+  "Acht Glühwürmchen, acht Perlen.": {
+   "datei": "livia/8b8d873ed08a.mp3",
+   "h": "549b36c7fe",
+   "gehoert": false
+  },
+  "Acht Perlen bleiben dunkel.": {
+   "datei": "livia/6ee70bd20224.mp3",
+   "h": "d9c0524ac0",
+   "gehoert": false
+  },
   "Acht Perlen.": {
    "datei": "florian/a26ba183fa9d.mp3",
    "h": "ad467df35c",
@@ -659,6 +714,11 @@
   "acht, in einem Zug.": {
    "datei": "livia/9116a12eae74.mp3",
    "h": "e5bf936642",
+   "gehoert": false
+  },
+  "Acht?": {
+   "datei": "livia/5d4d9f329e5a.mp3",
+   "h": "cc483f92a2",
    "gehoert": false
   },
   "acht.": {
@@ -681,6 +741,21 @@
    "h": "454c1f2552",
    "gehoert": false
   },
+  "Achtzehn": {
+   "datei": "livia/ddc091277660.mp3",
+   "h": "e43bb89c2a",
+   "gehoert": false
+  },
+  "Achtzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/82dc61a138ee.mp3",
+   "h": "92a06d9cf8",
+   "gehoert": false
+  },
+  "Achtzehn Glühwürmchen, achtzehn Perlen.": {
+   "datei": "livia/be783be4654c.mp3",
+   "h": "0c4a334f1d",
+   "gehoert": false
+  },
   "Achtzehn minus acht ist zehn.": {
    "datei": "florian/51be0b3e8aff.mp3",
    "h": "234afb21ad",
@@ -699,6 +774,16 @@
   "Achtzehn minus zehn.": {
    "datei": "florian/f95ec82356f7.mp3",
    "h": "3154ece557",
+   "gehoert": false
+  },
+  "Achtzehn Perlen bleiben dunkel.": {
+   "datei": "livia/df4559f128cf.mp3",
+   "h": "030b3f85d7",
+   "gehoert": false
+  },
+  "Achtzehn?": {
+   "datei": "livia/07ea2334acb3.mp3",
+   "h": "961fe69b77",
    "gehoert": false
   },
   "Achtzehn.": {
@@ -746,14 +831,14 @@
    "h": "b680e2478e",
    "gehoert": false
   },
+  "Alle Perlen gehen unter.": {
+   "datei": "livia/d2580d95c463.mp3",
+   "h": "3d29741d18",
+   "gehoert": false
+  },
   "Alle Räume": {
    "datei": "florian/030b55aa2102.mp3",
    "h": "9c12a31dca",
-   "gehoert": false
-  },
-  "Alle sind zu zweit.": {
-   "datei": "livia/5f7ea41a1454.mp3",
-   "h": "1603c4eb00",
    "gehoert": false
   },
   "Alle Spiele": {
@@ -1136,6 +1221,11 @@
    "h": "f63f121ebf",
    "gehoert": false
   },
+  "Auf dem Schild steht vier plus zwei.": {
+   "datei": "livia/d666a76e0c36.mp3",
+   "h": "60f636ff8e",
+   "gehoert": false
+  },
   "Auf dem Spaziergang begegnen Ida und Papa einer Frau mit einem schwarz-weißen Hund. Ida möchte ihn gern streicheln. Zuerst fragt sie die Frau, ob sie darf. Die Frau sagt ja. Jetzt darf der Hund entscheiden. Ida kommt langsam von der Seite näher. Sie hält ihm die Hand tief hin, mit dem Handrücken nach vorn. Der Hund schnuppert daran. Er bleibt locker stehen und wedelt ruhig. Er möchte Kontakt. Ginge er weg, würde Ida ihn in Ruhe lassen. Einen Hund ohne seinen Menschen streichelt man nie. Auch nicht hinter einem Zaun oder im Auto.": {
    "datei": "livia/81a5d89110d4.mp3",
    "hand": true,
@@ -1179,6 +1269,11 @@
   "Auf einmal schieben sich dunkle Wolken vor die Sonne. Der Wind frischt auf. Lotta macht sich auf den Heimweg. Doch die Sonne ist nicht mehr zu sehen.": {
    "datei": "florian/fc41a7179a17.mp3",
    "h": "c01d01f85a",
+   "gehoert": false
+  },
+  "Auf jede Perle setzt sich ein Glühwürmchen.": {
+   "datei": "livia/f14ad3e93a1b.mp3",
+   "h": "417f41f255",
    "gehoert": false
   },
   "Auf sein lautes Bellen": {
@@ -1366,16 +1461,6 @@
    "h": "9f799fd68c",
    "gehoert": false
   },
-  "Bei Acht bleibt keins allein.": {
-   "datei": "livia/b1e6308276e8.mp3",
-   "h": "f84a458b03",
-   "gehoert": false
-  },
-  "Bei Achtzehn bleibt keins allein.": {
-   "datei": "livia/81c9d7ee71b8.mp3",
-   "h": "c5a09272c9",
-   "gehoert": false
-  },
   "Bei allen Versuchen gilt eine wichtige Regel: Schau nie direkt in die Sonne. Auch nicht kurz, und auch nicht, um sie zu suchen. Schon wenige Sekunden können die Augen für immer schädigen. Das Tückische ist: Es tut nicht weh. Darum merkt man den Schaden nicht sofort. Kinderaugen sind dabei besonders empfindlich. Für einen Regenbogen musst du die Sonne nie anschauen. Er steht ja immer auf der anderen Seite des Himmels, gegenüber der Sonne. Du drehst der Sonne einfach den Rücken zu und schaust nach vorn. Genau so macht es Aylin. Sie spürt die Sonne warm im Nacken und sucht den Regen vor sich.": {
    "datei": "livia/bb441738b6d3.mp3",
    "h": "525976cbff",
@@ -1386,39 +1471,14 @@
    "h": "0964f5d11e",
    "gehoert": false
   },
-  "Bei Drei bleibt eins allein.": {
-   "datei": "livia/e48ff8f8120f.mp3",
-   "h": "91b9f69b27",
-   "gehoert": false
-  },
-  "Bei Dreizehn bleibt eins allein.": {
-   "datei": "livia/477f090a928b.mp3",
-   "h": "619399539a",
-   "gehoert": false
-  },
   "Bei einem doppelten Regenbogen gibt es noch etwas zu entdecken. Schau auf den Himmel zwischen den beiden Bögen. Dort ist er dunkler als drumherum. Wie ein graues Band liegt er zwischen den zwei bunten Streifen. Aylin hat das dunkle Band am Himmel entdeckt. Erst hat sie gedacht, dort hängt eine dunklere Wolke. Aber das Band folgt genau der Form der Bögen. Es gehört zum doppelten Regenbogen dazu. Such es beim nächsten doppelten Regenbogen einmal! Viele Menschen schauen nur auf die Farben. Das dunkle Band bemerken sie nie.": {
    "datei": "livia/e254f78b1d27.mp3",
    "h": "19064530ec",
    "gehoert": false
   },
-  "Bei Eins bleibt eins allein.": {
-   "datei": "livia/74dabc344698.mp3",
-   "h": "72d8f8394e",
-   "gehoert": false
-  },
-  "Bei Elf bleibt eins allein.": {
-   "datei": "livia/52d553f030e0.mp3",
-   "h": "445384a7e9",
-   "gehoert": false
-  },
-  "Bei Fünf bleibt eins allein.": {
-   "datei": "livia/c4dfac557f3d.mp3",
-   "h": "3111c7d7e5",
-   "gehoert": false
-  },
-  "Bei Fünfzehn bleibt eins allein.": {
-   "datei": "livia/f7e981fbeda8.mp3",
-   "h": "1eb4abeef5",
+  "Bei einer anderen Zahl bremst Kofi.": {
+   "datei": "livia/cee2f897ed39.mp3",
+   "h": "8e73d0b1bb",
    "gehoert": false
   },
   "Bei großen Zahlen geht es genauso. Ela legt die Einer zu den Einern.": {
@@ -1429,66 +1489,6 @@
   "Bei großen Zahlen geht es genauso. Kofi nimmt die Einer von den Einern.": {
    "datei": "florian/eccc4470797f.mp3",
    "h": "e54a2163b2",
-   "gehoert": false
-  },
-  "Bei Neun bleibt eins allein.": {
-   "datei": "livia/ad13d184824b.mp3",
-   "h": "3b5ab6ffa1",
-   "gehoert": false
-  },
-  "Bei Neunzehn bleibt eins allein.": {
-   "datei": "livia/73b24a6821c1.mp3",
-   "h": "0e26e62c09",
-   "gehoert": false
-  },
-  "Bei Sechs bleibt keins allein.": {
-   "datei": "livia/f792c169cc00.mp3",
-   "h": "6aab1e6f50",
-   "gehoert": false
-  },
-  "Bei Sechzehn bleibt keins allein.": {
-   "datei": "livia/7ec2b3554ea9.mp3",
-   "h": "de7ee655cb",
-   "gehoert": false
-  },
-  "Bei Sieben bleibt eins allein.": {
-   "datei": "livia/55ccd7b181b4.mp3",
-   "h": "320e2e6314",
-   "gehoert": false
-  },
-  "Bei Siebzehn bleibt eins allein.": {
-   "datei": "livia/f8ce557a5922.mp3",
-   "h": "70b537aeba",
-   "gehoert": false
-  },
-  "Bei Vier bleibt keins allein.": {
-   "datei": "livia/2aaab1b4fcac.mp3",
-   "h": "f0e7c84e18",
-   "gehoert": false
-  },
-  "Bei Vierzehn bleibt keins allein.": {
-   "datei": "livia/28612d0a696f.mp3",
-   "h": "fe27531768",
-   "gehoert": false
-  },
-  "Bei Zehn bleibt keins allein.": {
-   "datei": "livia/a2cb266727c8.mp3",
-   "h": "f5b0737e69",
-   "gehoert": false
-  },
-  "Bei Zwanzig bleibt keins allein.": {
-   "datei": "livia/0099c33f68b5.mp3",
-   "h": "d57f95666f",
-   "gehoert": false
-  },
-  "Bei Zwei bleibt keins allein.": {
-   "datei": "livia/c35082967e28.mp3",
-   "h": "7c127d0508",
-   "gehoert": false
-  },
-  "Bei Zwölf bleibt keins allein.": {
-   "datei": "livia/577f0ebd08dd.mp3",
-   "h": "2e489af3e0",
    "gehoert": false
   },
   "Beide Teile zusammen sind so lang wie der ganze Stab. Keine Perle fehlt.": {
@@ -1616,9 +1616,19 @@
    "h": "5d069aeaf2",
    "gehoert": false
   },
+  "Blitzblick": {
+   "datei": "livia/87815d532178.mp3",
+   "h": "9085758694",
+   "gehoert": false
+  },
   "Blitzrechnen": {
    "datei": "florian/253da3e9fa58.mp3",
    "h": "aac7b7037a",
+   "gehoert": false
+  },
+  "Blitzrechnen kannst du.": {
+   "datei": "livia/94561ee76e58.mp3",
+   "h": "3c82587dbe",
    "gehoert": false
   },
   "Blitzwörter": {
@@ -1751,11 +1761,6 @@
    "h": "4969a950b0",
    "gehoert": false
   },
-  "Da bleibt immer eins allein.": {
-   "datei": "livia/51042f567179.mp3",
-   "h": "aa1239926c",
-   "gehoert": false
-  },
   "Da bringt eine Forscherin eine Kiste. Selin darf einen Knochen hochheben. Er ist schwer wie ein Stein. In Millionen Jahren ist er zu Stein geworden.": {
    "datei": "florian/3ed2fd882fcc.mp3",
    "h": "e07f726f0f",
@@ -1764,11 +1769,6 @@
   "Da riecht Lotta den Duft der Tänzerin. Unter ihr liegt eine Wiese voller Löwenzahn. In der Mitte der Blüten leuchtet für Lotta ein Fleck. Menschen können seine Farbe nicht sehen.": {
    "datei": "florian/38ed117c43c7.mp3",
    "h": "69c8bcb918",
-   "gehoert": false
-  },
-  "Da steht alles in Paaren.": {
-   "datei": "livia/af4cd7a37d1b.mp3",
-   "h": "bf1b1a08cf",
    "gehoert": false
   },
   "da, in einem Zug.": {
@@ -1801,6 +1801,11 @@
    "h": "728625f790",
    "gehoert": false
   },
+  "dann die": {
+   "datei": "livia/17bd86a2d37c.mp3",
+   "h": "680f37c200",
+   "gehoert": false
+  },
   "Dann drei bei Ela, sieben bei Kofi. Kofi hat wieder mehr Platz.": {
    "datei": "livia/601bad09797f.mp3",
    "hand": true,
@@ -1809,11 +1814,6 @@
   "Dann fährt Timo zu diesem Haus.": {
    "datei": "florian/f0c0b1d48af0.mp3",
    "h": "fc37f0ee9a",
-   "gehoert": false
-  },
-  "Dann hält Kofi bei einer anderen Nummer.": {
-   "datei": "livia/6c6a89da85e6.mp3",
-   "h": "bc7e70a4fc",
    "gehoert": false
   },
   "Dann nimmt sie den Rest vom Zehnerstab.": {
@@ -1844,6 +1844,11 @@
   "Dann tippe auf den Knopf neben der Null.": {
    "datei": "florian/0712f985b401.mp3",
    "h": "98a6ac9da1",
+   "gehoert": false
+  },
+  "Dann tippt er auf den Haken.": {
+   "datei": "livia/2cf57fb748f6.mp3",
+   "h": "83d823942b",
    "gehoert": false
   },
   "Daran knüpf ich an": {
@@ -3106,6 +3111,11 @@
    "h": "90c89f7023",
    "gehoert": false
   },
+  "Der Pfeilknopf löscht eine Ziffer.": {
+   "datei": "livia/45de03321c21.mp3",
+   "h": "7662afd6d5",
+   "gehoert": false
+  },
   "Der Pinsel.": {
    "datei": "florian/541860036724.mp3",
    "h": "185698841c",
@@ -4081,6 +4091,111 @@
    "h": "bc5372727f",
    "gehoert": false
   },
+  "Die Insel liegt bei Nummer Acht.": {
+   "datei": "livia/a5a52bdf4f83.mp3",
+   "h": "4ad7fba4ed",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Achtzehn.": {
+   "datei": "livia/e4d8a5eae4cd.mp3",
+   "h": "20f264ac24",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Drei.": {
+   "datei": "livia/e60fa4cb8c22.mp3",
+   "h": "176fc54d97",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Dreizehn.": {
+   "datei": "livia/6b4855111a12.mp3",
+   "h": "560aac33bf",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Eins.": {
+   "datei": "livia/9aa46dbcfac8.mp3",
+   "h": "9780edfac9",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Elf.": {
+   "datei": "livia/218c234688ca.mp3",
+   "h": "b697855a30",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Fünf.": {
+   "datei": "livia/7872fa1cec24.mp3",
+   "h": "cbaf472da4",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Fünfzehn.": {
+   "datei": "livia/33e9edab6736.mp3",
+   "h": "92f015850f",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Neun.": {
+   "datei": "livia/0c8479c0144d.mp3",
+   "h": "a3482b3409",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Neunzehn.": {
+   "datei": "livia/545f42fd9380.mp3",
+   "h": "f58c1e1b0d",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Null.": {
+   "datei": "livia/8c73db8d0b12.mp3",
+   "h": "9d8461dd25",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Sechs.": {
+   "datei": "livia/4578b40b879f.mp3",
+   "h": "5ef9c7bd1e",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Sechzehn.": {
+   "datei": "livia/b22bffe5d8e6.mp3",
+   "h": "a66a398884",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Sieben.": {
+   "datei": "livia/a560088d7c4b.mp3",
+   "h": "70dd01f237",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Siebzehn.": {
+   "datei": "livia/972f7cd08753.mp3",
+   "h": "356e69f4a0",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Vier.": {
+   "datei": "livia/a2f57493b855.mp3",
+   "h": "8f5145b8d8",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Vierzehn.": {
+   "datei": "livia/69c447266086.mp3",
+   "h": "d087346898",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Zehn.": {
+   "datei": "livia/9f83afbeb9b8.mp3",
+   "h": "d1790c916d",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Zwanzig.": {
+   "datei": "livia/d8b1bcc08a31.mp3",
+   "h": "19fe666d1c",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Zwei.": {
+   "datei": "livia/d5ae6056424b.mp3",
+   "h": "bf072dc887",
+   "gehoert": false
+  },
+  "Die Insel liegt bei Nummer Zwölf.": {
+   "datei": "livia/aca294c108dd.mp3",
+   "h": "d46ff9cd85",
+   "gehoert": false
+  },
   "Die Kälber, wenn sie rufen": {
    "datei": "livia/cf364cb85d8a.mp3",
    "h": "4ad95abb16",
@@ -4311,6 +4426,11 @@
    "h": "fbe6d680e7",
    "gehoert": false
   },
+  "Die Perlen legen sich aufs Wasser.": {
+   "datei": "livia/b340d2dc3603.mp3",
+   "h": "b685a8fb34",
+   "gehoert": false
+  },
   "Die Perlen sind weg. Der Zehnerstab bleibt ganz.": {
    "datei": "florian/aa89ff96e47e.mp3",
    "h": "d04060d48f",
@@ -4506,69 +4626,19 @@
    "h": "72ec63850b",
    "gehoert": false
   },
-  "Die Zehner gehen auf. Schau auf die Acht.": {
-   "datei": "livia/ca0ae8bc49cc.mp3",
-   "h": "b447df6da4",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Drei.": {
-   "datei": "livia/4eccb871d625.mp3",
-   "h": "9df18a25dc",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Eins.": {
-   "datei": "livia/016a0d6eb9b8.mp3",
-   "h": "1c4e2c4120",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Fünf.": {
-   "datei": "livia/8da9896cd793.mp3",
-   "h": "15de7e01cb",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Neun.": {
-   "datei": "livia/ba394c1bc383.mp3",
-   "h": "f84d3ed8a3",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Null.": {
-   "datei": "livia/5484d95635af.mp3",
-   "h": "45f2ef1203",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Sechs.": {
-   "datei": "livia/2e0e507d0f64.mp3",
-   "h": "7ed14630da",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Sieben.": {
-   "datei": "livia/365209736e95.mp3",
-   "h": "f22c86baa1",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Vier.": {
-   "datei": "livia/1e4f6bd6addb.mp3",
-   "h": "7c8a59d9fb",
-   "gehoert": false
-  },
-  "Die Zehner gehen auf. Schau auf die Zwei.": {
-   "datei": "livia/b67316f534c5.mp3",
-   "h": "1fd52f8e36",
-   "gehoert": false
-  },
   "Die Zehner tippst du hier.": {
    "datei": "florian/67eb8f81c285.mp3",
    "h": "32bafdbd06",
    "gehoert": true
   },
-  "Die Zehnerstange hat fünf Paare.": {
-   "datei": "livia/9e7616d49b0f.mp3",
-   "h": "15c27759b7",
-   "gehoert": false
-  },
   "Die Zehnerstangen kommen in dieses Feld.": {
    "datei": "florian/e666c03f26a9.mp3",
    "h": "1322e93bef",
+   "gehoert": false
+  },
+  "Die Zeile kommt in die Liste.": {
+   "datei": "livia/912fca7237e5.mp3",
+   "h": "f76e75ee5b",
    "gehoert": false
   },
   "Die Zunge allein erkennt jede Sorte": {
@@ -4601,9 +4671,19 @@
    "h": "6cb8721bab",
    "gehoert": false
   },
+  "Diese Perlen sind noch frei.": {
+   "datei": "livia/45c729eaf06d.mp3",
+   "h": "118d180fdc",
+   "gehoert": false
+  },
   "Diese zwei Stäbe sind zusammen so lang wie der lange Stab. Leg sie in die Rinne.": {
    "datei": "florian/88c31975448e.mp3",
    "h": "f00837e953",
+   "gehoert": false
+  },
+  "Dieser Stab füllt die Lücke.": {
+   "datei": "livia/f45cf5717974.mp3",
+   "h": "9d03665a0f",
    "gehoert": false
   },
   "Dieser Stab ist so lang wie die freie Stelle. Leg ihn hinein.": {
@@ -4721,6 +4801,46 @@
    "h": "7ca157489b",
    "gehoert": false
   },
+  "Drei": {
+   "datei": "livia/7234a56fa6fd.mp3",
+   "h": "5583a82003",
+   "gehoert": false
+  },
+  "Drei gleich eins plus zwei.": {
+   "datei": "livia/e2a301ed1e04.mp3",
+   "h": "9b9a0877e3",
+   "gehoert": false
+  },
+  "Drei gleich zwei plus eins.": {
+   "datei": "livia/1de591c34acc.mp3",
+   "h": "c17f4c3785",
+   "gehoert": false
+  },
+  "Drei Glühwürmchen haben keine Perle.": {
+   "datei": "livia/ea78f35aff2c.mp3",
+   "h": "0f44396f4b",
+   "gehoert": false
+  },
+  "Drei Glühwürmchen, drei Perlen.": {
+   "datei": "livia/26051792e3a0.mp3",
+   "h": "60c209108d",
+   "gehoert": false
+  },
+  "Drei Lichter in einer Reihe.": {
+   "datei": "livia/1750c677a86c.mp3",
+   "h": "2f7f3cd995",
+   "gehoert": false
+  },
+  "Drei Perlen bleiben dunkel.": {
+   "datei": "livia/7fd19a60d102.mp3",
+   "h": "96aa3bacef",
+   "gehoert": false
+  },
+  "Drei Perlen rutschen zu ihm.": {
+   "datei": "livia/f30c2be83d4e.mp3",
+   "h": "74ea635a92",
+   "gehoert": false
+  },
   "Drei Perlen.": {
    "datei": "florian/5e364f74bc52.mp3",
    "h": "2ed8c57593",
@@ -4729,6 +4849,11 @@
   "Drei und zehn.": {
    "datei": "florian/024e1df82492.mp3",
    "h": "c5f89b530b",
+   "gehoert": false
+  },
+  "Drei?": {
+   "datei": "livia/0f2357530f07.mp3",
+   "h": "6fc8164ee4",
    "gehoert": false
   },
   "Drei.": {
@@ -4761,6 +4886,21 @@
    "h": "b780417828",
    "gehoert": false
   },
+  "Dreizehn": {
+   "datei": "livia/4aec5ce53b49.mp3",
+   "h": "3f8e86b81d",
+   "gehoert": false
+  },
+  "Dreizehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/4ae6c568d35d.mp3",
+   "h": "ea73ff458e",
+   "gehoert": false
+  },
+  "Dreizehn Glühwürmchen, dreizehn Perlen.": {
+   "datei": "livia/f837c1d18485.mp3",
+   "h": "933ac98efd",
+   "gehoert": false
+  },
   "Dreizehn minus drei ist zehn.": {
    "datei": "florian/b4d4a51109ce.mp3",
    "h": "a760d35541",
@@ -4779,6 +4919,16 @@
   "Dreizehn minus zehn.": {
    "datei": "florian/f9b19217b73a.mp3",
    "h": "8e56794357",
+   "gehoert": false
+  },
+  "Dreizehn Perlen bleiben dunkel.": {
+   "datei": "livia/01f273574ef6.mp3",
+   "h": "5fa3cb52fc",
+   "gehoert": false
+  },
+  "Dreizehn?": {
+   "datei": "livia/007e29540bdd.mp3",
+   "h": "ed5714ce43",
    "gehoert": false
   },
   "Dreizehn.": {
@@ -4976,6 +5126,11 @@
    "h": "7f76624e70",
    "gehoert": false
   },
+  "Du tippst die Zahl.": {
+   "datei": "livia/07996272391a.mp3",
+   "h": "7802303586",
+   "gehoert": false
+  },
   "Du tupfe.": {
    "datei": "livia/db637fb7034a.mp3",
    "h": "3abab4c9b2",
@@ -5091,6 +5246,16 @@
    "h": "fb4dec3782",
    "gehoert": false
   },
+  "Ein Glühwürmchen hat keine Perle.": {
+   "datei": "livia/112ee4a1b7c5.mp3",
+   "h": "ce855dce45",
+   "gehoert": false
+  },
+  "Ein Glühwürmchen, eine Perle.": {
+   "datei": "livia/55e76fa8af07.mp3",
+   "h": "c2dfb05336",
+   "gehoert": false
+  },
   "Ein großer, starker Bulle": {
    "datei": "livia/c30b189d35de.mp3",
    "h": "1444a9e3cf",
@@ -5115,6 +5280,11 @@
    "datei": "livia/010ef0f87758.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Ein Licht in einer Reihe.": {
+   "datei": "livia/70d83d46cbc5.mp3",
+   "h": "689a68bccb",
+   "gehoert": false
   },
   "Ein paar Monate sind vergangen. Das Kalb ist gewachsen und hat eine Speckschicht bekommen. Eines Tages schwimmt Mira los, immer weiter nach Süden. Ihr Kalb bleibt dicht an ihrer Seite. Sie schwimmen Tag und Nacht, Woche um Woche. Mira hat seit Monaten fast nichts gefressen. Trotzdem schwimmt sie weiter und weiter, an der langen Küste Australiens vorbei. Was glaubst du: Warum macht Mira diese weite Reise?": {
    "datei": "livia/57c6f68955f6.mp3",
@@ -5216,6 +5386,11 @@
    "h": "e45a4b0001",
    "gehoert": false
   },
+  "Eine Perle bleibt dunkel.": {
+   "datei": "livia/ffb051a98fc6.mp3",
+   "h": "8e416a9c57",
+   "gehoert": false
+  },
   "Eine Perle schläft bei Ela. Neun Perlen schlafen bei Kofi. Bei Kofi wird es eng.": {
    "datei": "livia/f8344ce7f180.mp3",
    "hand": true,
@@ -5281,6 +5456,36 @@
    "hand": true,
    "gehoert": true
   },
+  "Eine volle Fünf und noch": {
+   "datei": "livia/0636b052bff6.mp3",
+   "h": "324e791fbe",
+   "gehoert": false
+  },
+  "Eine volle Reihe und noch drei.": {
+   "datei": "livia/a0f871b8e6ef.mp3",
+   "h": "396265816b",
+   "gehoert": false
+  },
+  "Eine volle Reihe und noch eins.": {
+   "datei": "livia/ea018512ba9e.mp3",
+   "h": "dbd1ad2e90",
+   "gehoert": false
+  },
+  "Eine volle Reihe und noch fünf.": {
+   "datei": "livia/df82dd124830.mp3",
+   "h": "aa305395dc",
+   "gehoert": false
+  },
+  "Eine volle Reihe und noch vier.": {
+   "datei": "livia/e0ecdba1b64e.mp3",
+   "h": "79d8874b1a",
+   "gehoert": false
+  },
+  "Eine volle Reihe und noch zwei.": {
+   "datei": "livia/d0acef6c9316.mp3",
+   "h": "10abc946d6",
+   "gehoert": false
+  },
   "Eine zuckende Schwanzspitze ist ein frühes Stopp-Zeichen. Dann hört man auf und nimmt die Hand ruhig weg.": {
    "datei": "livia/5c110f45abe9.mp3",
    "h": "d1479ffaab",
@@ -5331,14 +5536,19 @@
    "h": "e68665633e",
    "gehoert": false
   },
-  "Eins bleibt übrig.": {
-   "datei": "livia/30faceb7d421.mp3",
-   "h": "9845f2488b",
+  "Eins": {
+   "datei": "livia/1d2aa60cca76.mp3",
+   "h": "ef13aa0643",
    "gehoert": false
   },
   "Eins und zehn.": {
    "datei": "florian/ec30e6dfbb3f.mp3",
    "h": "ffa65246a9",
+   "gehoert": false
+  },
+  "Eins?": {
+   "datei": "livia/e4ea20e99d89.mp3",
+   "h": "79b4212fad",
    "gehoert": false
   },
   "eins.": {
@@ -5476,6 +5686,21 @@
    "hand": true,
    "gehoert": true
   },
+  "Elf": {
+   "datei": "livia/234ac699c962.mp3",
+   "h": "e4606cdb5b",
+   "gehoert": false
+  },
+  "Elf Glühwürmchen haben keine Perle.": {
+   "datei": "livia/c9aabf01e51b.mp3",
+   "h": "8001ba36bc",
+   "gehoert": false
+  },
+  "Elf Glühwürmchen, elf Perlen.": {
+   "datei": "livia/a2dec51e09ee.mp3",
+   "h": "0eefeb1946",
+   "gehoert": false
+  },
   "Elf minus eins ist zehn.": {
    "datei": "florian/260c6442e9fc.mp3",
    "h": "26b6ccf74c",
@@ -5494,6 +5719,16 @@
   "Elf minus zehn.": {
    "datei": "florian/241afda8b738.mp3",
    "h": "b9c4d3ac52",
+   "gehoert": false
+  },
+  "Elf Perlen bleiben dunkel.": {
+   "datei": "livia/530f2f31151d.mp3",
+   "h": "78b0a372fb",
+   "gehoert": false
+  },
+  "Elf?": {
+   "datei": "livia/7fb954b4d134.mp3",
+   "h": "8b7b926649",
    "gehoert": false
   },
   "Elf.": {
@@ -5559,6 +5794,11 @@
   "Er … tupfen.": {
    "datei": "livia/9720b86946c3.mp3",
    "h": "5c8dc75ad9",
+   "gehoert": false
+  },
+  "Er bastelt daraus eine Leuchtkette.": {
+   "datei": "livia/e2d6d90c20c2.mp3",
+   "h": "3301bb96be",
    "gehoert": false
   },
   "Er baue.": {
@@ -5684,6 +5924,11 @@
   "Er malt.": {
    "datei": "livia/3aade054ad9a.mp3",
    "h": "eebe9ee26f",
+   "gehoert": false
+  },
+  "Er passt genau in die Lücke.": {
+   "datei": "livia/4b569bae2e42.mp3",
+   "h": "e3722ddaa6",
    "gehoert": false
   },
   "Er probiert: ich gähne, du gähnst?": {
@@ -5831,6 +6076,11 @@
    "h": "344ddfa6a3",
    "gehoert": false
   },
+  "Erst die": {
+   "datei": "livia/111250409921.mp3",
+   "h": "242a96dba5",
+   "gehoert": false
+  },
   "Erst die Eins, dann die Acht.": {
    "datei": "florian/8175334bc97d.mp3",
    "h": "22e097f4a0",
@@ -5966,6 +6216,11 @@
    "h": "694e5986aa",
    "gehoert": false
   },
+  "Es geht nichts weg.": {
+   "datei": "livia/a09d83463d10.mp3",
+   "h": "44e0573cec",
+   "gehoert": false
+  },
   "Es gibt noch einen Grund, warum es weniger Elefanten gibt. Die Stoßzähne bestehen aus Elfenbein. Manche Menschen jagen Elefanten heimlich, um das Elfenbein zu verkaufen. Das ist verboten, und diese Menschen heißen Wilderer. Fast überall auf der Welt ist der Handel mit Elfenbein verboten. Darum kauft man keinen Schmuck und keine Figuren aus Elfenbein. In Schutzgebieten passen Ranger auf die Elefanten auf. Sie kennen die Familien und fahren jeden Tag durch das Gebiet. Zuris Familie lebt in so einem Schutzgebiet.": {
    "datei": "livia/4ee1570c55ff.mp3",
    "hand": true,
@@ -6010,6 +6265,11 @@
    "datei": "livia/7acc1660648e.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Es kommt nichts dazu.": {
+   "datei": "livia/9391ef310849.mp3",
+   "h": "19d018a616",
+   "gehoert": false
   },
   "Es sind Blumen, und auch das Gras fehlt! Im Jura gab es noch keine Blumen. Blütenpflanzen kamen erst in der Kreidezeit dazu. Auch Wiesen gab es nicht. Gras kam erst in der Kreidezeit auf und war lange selten. Ein Dinosaurier auf einer bunten Blumenwiese ist also eine Erfindung. Manche Pflanzen von damals kannst du heute noch finden. Schachtelhalme wachsen am Wegrand oder am Bach. Fühl einmal ihre Stängel, sie sind rau und haben Glieder. Farne und Ginkgobäume gibt es bei uns auch. Diese Pflanzen haben eine sehr lange Geschichte.": {
    "datei": "livia/cd9202eacdd4.mp3",
@@ -6109,6 +6369,11 @@
   "Fast-Verdoppeln": {
    "datei": "florian/4aab8edc49a3.mp3",
    "h": "c3a9e11ed9",
+   "gehoert": false
+  },
+  "Fehlt eine Perle, sucht ein Glühwürmchen.": {
+   "datei": "livia/d8688fad7460.mp3",
+   "h": "7ff524d045",
    "gehoert": false
   },
   "Fertig": {
@@ -6231,10 +6496,55 @@
    "hand": true,
    "gehoert": true
   },
+  "Fünf": {
+   "datei": "livia/02c3318533ef.mp3",
+   "h": "0e7a38e2c9",
+   "gehoert": false
+  },
   "Fünf bei Ela, fünf bei Kofi. Beide Häuser sind gleich voll.": {
    "datei": "livia/587b9b0f6ac9.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Fünf gleich drei plus zwei.": {
+   "datei": "livia/b4844ede5a2c.mp3",
+   "h": "87bb37585c",
+   "gehoert": false
+  },
+  "Fünf gleich eins plus vier.": {
+   "datei": "livia/748966a91032.mp3",
+   "h": "585d12fb14",
+   "gehoert": false
+  },
+  "Fünf gleich vier plus eins.": {
+   "datei": "livia/ef6b2cedc82e.mp3",
+   "h": "1aae4ad200",
+   "gehoert": false
+  },
+  "Fünf gleich zwei plus drei.": {
+   "datei": "livia/686b721396b3.mp3",
+   "h": "705b2610de",
+   "gehoert": false
+  },
+  "Fünf Glühwürmchen haben keine Perle.": {
+   "datei": "livia/d742aae23a5c.mp3",
+   "h": "8139e45e36",
+   "gehoert": false
+  },
+  "Fünf Glühwürmchen, fünf Perlen.": {
+   "datei": "livia/7360f51d8a64.mp3",
+   "h": "3241105655",
+   "gehoert": false
+  },
+  "Fünf Lichter in einer Reihe.": {
+   "datei": "livia/cc86b3d11df8.mp3",
+   "h": "d220c2334f",
+   "gehoert": false
+  },
+  "Fünf Perlen bleiben dunkel.": {
+   "datei": "livia/0216226d0f9a.mp3",
+   "h": "7a7fe037c9",
+   "gehoert": false
   },
   "Fünf Perlen.": {
    "datei": "florian/cbf1692d6b5a.mp3",
@@ -6244,6 +6554,11 @@
   "Fünf und zehn.": {
    "datei": "florian/4332d99df0bc.mp3",
    "h": "beed5abdf2",
+   "gehoert": false
+  },
+  "Fünf?": {
+   "datei": "livia/81f390e7ae1e.mp3",
+   "h": "2748bf842d",
    "gehoert": false
   },
   "Fünf.": {
@@ -6259,6 +6574,21 @@
   "Fünferreihe kannst du.": {
    "datei": "florian/14c7775af46a.mp3",
    "h": "f7673e93ef",
+   "gehoert": false
+  },
+  "Fünfzehn": {
+   "datei": "livia/326914dad380.mp3",
+   "h": "1a8d062d87",
+   "gehoert": false
+  },
+  "Fünfzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/ca72d8a3ab5b.mp3",
+   "h": "039d85ff14",
+   "gehoert": false
+  },
+  "Fünfzehn Glühwürmchen, fünfzehn Perlen.": {
+   "datei": "livia/8ffc8df90592.mp3",
+   "h": "76ec67f834",
    "gehoert": false
   },
   "Fünfzehn minus fünf ist zehn.": {
@@ -6279,6 +6609,16 @@
   "Fünfzehn minus zehn.": {
    "datei": "florian/cadcdb2f8479.mp3",
    "h": "c29ac1e8ac",
+   "gehoert": false
+  },
+  "Fünfzehn Perlen bleiben dunkel.": {
+   "datei": "livia/85b37b087a93.mp3",
+   "h": "208b0fa7c3",
+   "gehoert": false
+  },
+  "Fünfzehn?": {
+   "datei": "livia/a9b15a78b47e.mp3",
+   "h": "873594fa42",
    "gehoert": false
   },
   "Fünfzehn.": {
@@ -6496,19 +6836,9 @@
    "h": "fec441f607",
    "gehoert": false
   },
-  "Gerade oder ungerade, warum kannst du.": {
-   "datei": "livia/7b626e0ab51f.mp3",
-   "h": "11632f0e15",
-   "gehoert": false
-  },
   "Gerade und ungerade": {
    "datei": "florian/73ddbbced051.mp3",
    "h": "86ed69f2ce",
-   "gehoert": false
-  },
-  "Gerade und ungerade kannst du.": {
-   "datei": "livia/9f7f008ead0e.mp3",
-   "h": "25f03074e6",
    "gehoert": false
   },
   "Gerader Kellerstab": {
@@ -6581,9 +6911,19 @@
    "h": "430a6bd5ab",
    "gehoert": false
   },
+  "Gleich": {
+   "datei": "livia/4f34ce6ebcb0.mp3",
+   "h": "e564f6aebd",
+   "gehoert": false
+  },
   "Gleich große Gruppen": {
    "datei": "florian/cd0346a6acfa.mp3",
    "h": "3fdddcd8ee",
+   "gehoert": false
+  },
+  "Gleich hebt er kurz den Deckel.": {
+   "datei": "livia/f67ed5a1f418.mp3",
+   "h": "8b37c52d1d",
    "gehoert": false
   },
   "Gleich ist für heute Schluss.": {
@@ -6889,11 +7229,6 @@
   "Hier ist ein Trick, für den du nur deine Hand brauchst. Kreuze Zeigefinger und Mittelfinger. Der Mittelfinger liegt jetzt über dem Zeigefinger. Nun streich mit den gekreuzten Fingerspitzen ganz sanft über deine Nasenspitze. Beide Finger berühren die Nase gleichzeitig, jeder an einer anderen Seite. Was spürst du? Amara muss lachen. Es fühlt sich an, als hätte sie zwei Nasen! Ihre Finger liegen in einer Lage, die sie sonst nie haben. Darum glaubt das Gehirn: Das sind zwei Dinge!": {
    "datei": "livia/957edf3c7e46.mp3",
    "h": "c17e9d8ceb",
-   "gehoert": false
-  },
-  "Hier ist Nummer Drei.": {
-   "datei": "livia/b6e225466831.mp3",
-   "h": "10471b97ee",
    "gehoert": false
   },
   "Hier liegen acht Perlen.": {
@@ -8161,6 +8496,11 @@
    "h": "dafd31bc0c",
    "gehoert": false
   },
+  "In der Luft teilt er sich.": {
+   "datei": "livia/ea76dfd882a2.mp3",
+   "h": "c09955b118",
+   "gehoert": false
+  },
   "In der Mongolei, in der Wüste Gobi, fand man ein ganz besonderes Fossil. Ein Dinosaurier namens Citipati sitzt auf einem Nest voller Eier. Die Eier liegen im Kreis. Seine Arme liegen ausgebreitet über dem Rand des Nestes. Genau so sitzen heute Vögel auf ihren Eiern. Vielleicht wärmte Citipati seine Eier, vielleicht beschützte er sie. Darüber denken die Fachleute noch nach. Sicher ist: Hier sieht man einen Dinosaurier, der sich um sein Gelege kümmert. Das Bild zeigt, wie man sich das heute vorstellt.": {
    "datei": "livia/7802ea1e02cb.mp3",
    "hand": true,
@@ -8441,6 +8781,11 @@
    "h": "d169df55a6",
    "gehoert": false
   },
+  "Jetzt du: fünf plus eins.": {
+   "datei": "livia/db9528d47356.mp3",
+   "h": "866f12a884",
+   "gehoert": false
+  },
   "Jetzt du: Hier liegt die Säge.": {
    "datei": "florian/5751f4886a36.mp3",
    "h": "f98a4619aa",
@@ -8459,6 +8804,16 @@
   "Jetzt du. Du sagst zu Kofi: du …": {
    "datei": "livia/50d3233c4751.mp3",
    "h": "410e65c69a",
+   "gehoert": false
+  },
+  "Jetzt du. Tippe auf diese Perle.": {
+   "datei": "livia/4652b6f6b378.mp3",
+   "h": "f3ee116bcb",
+   "gehoert": false
+  },
+  "Jetzt du. Tippe auf diesen Stab.": {
+   "datei": "livia/a7c88e77b087.mp3",
+   "h": "d7c8c2d974",
    "gehoert": false
   },
   "Jetzt fährt Lena nur auf Tipp vor.": {
@@ -8546,6 +8901,11 @@
    "h": "9de75c6a42",
    "gehoert": false
   },
+  "Jetzt liegt dichter Nebel.": {
+   "datei": "livia/64d2325145a1.mp3",
+   "h": "0c165a43d1",
+   "gehoert": false
+  },
   "Jetzt macht Amara einen Versuch. Papa hat einen Apfel und eine Birne in kleine Stücke geschnitten. Amara macht die Augen zu und hält sich mit zwei Fingern die Nase zu. Papa gibt ihr ein Stück in die Hand. Sie kaut. Es ist süß und saftig. Dann bekommt sie ein zweites Stück. Auch das ist süß und saftig. Welches war der Apfel, welches die Birne? Was glaubst du: Kann Amara mit zugehaltener Nase schmecken, was sie gerade isst?": {
    "datei": "livia/789ebdc32e53.mp3",
    "h": "bb60963046",
@@ -8629,6 +8989,11 @@
   "Jetzt tippe auf Fertig.": {
    "datei": "florian/dc6827f2b24c.mp3",
    "h": "7f564147a8",
+   "gehoert": false
+  },
+  "Jetzt tippst du die Zahl.": {
+   "datei": "livia/7dc06d2d4cf6.mp3",
+   "h": "b097903e46",
    "gehoert": false
   },
   "Jetzt tippst du.": {
@@ -8836,6 +9201,11 @@
    "h": "60952a68a3",
    "gehoert": false
   },
+  "Kleine Zahlen dazu kannst du.": {
+   "datei": "livia/36bc9ae35554.mp3",
+   "h": "3748e3438e",
+   "gehoert": false
+  },
   "kleine.": {
    "datei": "livia/2507842fb477.mp3",
    "h": "cdd1b20d65",
@@ -8876,134 +9246,24 @@
    "h": "5d809bba2d",
    "gehoert": false
   },
-  "Kofi fährt heute die Post aus.": {
-   "datei": "livia/5f02457f4ed2.mp3",
-   "h": "7b69618b0c",
-   "gehoert": false
-  },
-  "Kofi fährt nach links.": {
-   "datei": "livia/86369908d223.mp3",
-   "h": "bff1e40fa7",
-   "gehoert": false
-  },
   "Kofi freut sich mit dir.": {
    "datei": "florian/862830f16aba.mp3",
    "h": "df5e193f3f",
    "gehoert": false
   },
-  "Kofi hält bei Nummer Acht.": {
-   "datei": "livia/534090580052.mp3",
-   "h": "2780152a5a",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Achtzehn.": {
-   "datei": "livia/10d497abf222.mp3",
-   "h": "6d77c02bf2",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Drei.": {
-   "datei": "livia/5d742970bc0f.mp3",
-   "h": "2688057c55",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Dreizehn.": {
-   "datei": "livia/de2db61ed22d.mp3",
-   "h": "b7ab50cabf",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Eins.": {
-   "datei": "livia/9a28c93d5f04.mp3",
-   "h": "f5fed166b2",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Einundzwanzig.": {
-   "datei": "livia/7fd9bf952667.mp3",
-   "h": "618a4b282e",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Elf.": {
-   "datei": "livia/b1982a34200c.mp3",
-   "h": "d2ae810566",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Fünf.": {
-   "datei": "livia/9281a0b181fe.mp3",
-   "h": "9d954f5ff5",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Fünfzehn.": {
-   "datei": "livia/04b24066f5e0.mp3",
-   "h": "f62fd6df85",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Neun.": {
-   "datei": "livia/8582601dfd9a.mp3",
-   "h": "574684720a",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Neunzehn.": {
-   "datei": "livia/667da64f738b.mp3",
-   "h": "2b60c13e90",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Sechs.": {
-   "datei": "livia/7f8cbf9b3fc6.mp3",
-   "h": "2aa2184053",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Sechzehn.": {
-   "datei": "livia/c99e530c79c4.mp3",
-   "h": "c86e359c29",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Sieben.": {
-   "datei": "livia/59b2feaf21f4.mp3",
-   "h": "589a92c0d6",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Siebzehn.": {
-   "datei": "livia/24571138b554.mp3",
-   "h": "4fe7393988",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Vier.": {
-   "datei": "livia/2dd4af85c8c6.mp3",
-   "h": "7af845103a",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Vierzehn.": {
-   "datei": "livia/1556eb0c75d9.mp3",
-   "h": "a0be41bc14",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Zehn.": {
-   "datei": "livia/66c8da1426b8.mp3",
-   "h": "2492b6acff",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Zwanzig.": {
-   "datei": "livia/3ef0292ce8a1.mp3",
-   "h": "d7094039f3",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Zwei.": {
-   "datei": "livia/04163b17748c.mp3",
-   "h": "5d34702df5",
-   "gehoert": false
-  },
-  "Kofi hält bei Nummer Zwölf.": {
-   "datei": "livia/db0691c5d256.mp3",
-   "h": "551557ea13",
-   "gehoert": false
-  },
-  "Kofi hat einen Brief für Nummer Vier.": {
-   "datei": "livia/c136cd277158.mp3",
-   "h": "0ba97f800c",
+  "Kofi hält jetzt die Schnur.": {
+   "datei": "livia/0646457ca9f3.mp3",
+   "h": "762467626e",
    "gehoert": false
   },
   "Kofi hat einen langen und einen kurzen Stab. Daraus baut er eine Brücke.": {
    "datei": "florian/d8a9ec31d454.mp3",
    "h": "3f781d7a94",
+   "gehoert": false
+  },
+  "Kofi hat Glühwürmchen in seinem Glas.": {
+   "datei": "livia/86150b63fa64.mp3",
+   "h": "efff2a4ddd",
    "gehoert": false
   },
   "Kofi hat Wörter auf den Hof gemalt.": {
@@ -9026,9 +9286,29 @@
    "h": "37c22c0f18",
    "gehoert": false
   },
+  "Kofi legt Tücher über die Perlen.": {
+   "datei": "livia/5ce5dff40935.mp3",
+   "h": "d49f4a48c3",
+   "gehoert": false
+  },
   "Kofi nimmt den ganzen Zehnerstab weg. Übrig bleibt der kleine Stab.": {
    "datei": "florian/421620ce750a.mp3",
    "h": "ffa007e79b",
+   "gehoert": false
+  },
+  "Kofi nimmt die Tücher weg.": {
+   "datei": "livia/0d948703cd3a.mp3",
+   "h": "31aec82d51",
+   "gehoert": false
+  },
+  "Kofi öffnet das Glas noch einmal.": {
+   "datei": "livia/5930e364e3fe.mp3",
+   "h": "21767f9fd8",
+   "gehoert": false
+  },
+  "Kofi rennt sechs Perlen weit und springt.": {
+   "datei": "livia/6d64a55c6717.mp3",
+   "h": "8653fa89e5",
    "gehoert": false
   },
   "Kofi schaut dich an.": {
@@ -9039,6 +9319,21 @@
   "Kofi springt über den kleinen Bach.": {
    "datei": "florian/d0067abd1974.mp3",
    "h": "4e94bf57a7",
+   "gehoert": false
+  },
+  "Kofi tippt auf die dritte Perle.": {
+   "datei": "livia/8d2d0d816ce8.mp3",
+   "h": "0d90bb1385",
+   "gehoert": false
+  },
+  "Kofi tippt die Sechs.": {
+   "datei": "livia/a21b25d97f7b.mp3",
+   "h": "a97b57f990",
+   "gehoert": false
+  },
+  "Kofi will zur Insel im Nebel.": {
+   "datei": "livia/205d273df0b5.mp3",
+   "h": "a0f4ce704f",
    "gehoert": false
   },
   "Kofi zeigt auf das Wort.": {
@@ -9331,6 +9626,11 @@
    "h": "58e506dcde",
    "gehoert": false
   },
+  "Lena fängt beide Teile.": {
+   "datei": "livia/70b81cd023f7.mp3",
+   "h": "cd243dd059",
+   "gehoert": false
+  },
   "Lena fängt oben an.": {
    "datei": "livia/373c4b1c0b37.mp3",
    "h": "a7d52b6658",
@@ -9349,6 +9649,11 @@
   "Lena hat ein Pferd.": {
    "datei": "florian/824a8851f6c9.mp3",
    "h": "50ca750ec9",
+   "gehoert": false
+  },
+  "Lena hebt das Tuch.": {
+   "datei": "livia/54ed39471ad6.mp3",
+   "h": "7f25d170ea",
    "gehoert": false
   },
   "Lena hüpft nur ein Stäbchen.": {
@@ -9379,6 +9684,21 @@
   "Lena nimmt ein paar Perlen weg. Sie nimmt sie vom kleinen Stab.": {
    "datei": "florian/a0fb6f7e571d.mp3",
    "h": "1bbaf4370f",
+   "gehoert": false
+  },
+  "Lena schiebt die Treppe ins Regal.": {
+   "datei": "livia/55a52baaa036.mp3",
+   "h": "79fd420816",
+   "gehoert": false
+  },
+  "Lena tippt auf diesen Stab.": {
+   "datei": "livia/4addb32dbaae.mp3",
+   "h": "a254c9c4dd",
+   "gehoert": false
+  },
+  "Lena übt einen Zaubertrick.": {
+   "datei": "livia/6713e183e541.mp3",
+   "h": "49c6a11dd8",
    "gehoert": false
   },
   "Lena wischt die Kette weg.": {
@@ -9489,11 +9809,6 @@
   "Links und rechts": {
    "datei": "florian/3fc4c69b5a16.mp3",
    "h": "cdb204da1e",
-   "gehoert": false
-  },
-  "Links wohnen die geraden Zahlen.": {
-   "datei": "livia/fda005206d3f.mp3",
-   "h": "67708f5acf",
    "gehoert": false
   },
   "Liter und Milliliter": {
@@ -10011,6 +10326,11 @@
    "h": "b245109df2",
    "gehoert": false
   },
+  "Minus": {
+   "datei": "livia/02b11141c2e4.mp3",
+   "h": "bcb7f79831",
+   "gehoert": false
+  },
   "Minus bis zum vollen Zehner": {
    "datei": "florian/6e43a4a66229.mp3",
    "h": "39a8d1eb99",
@@ -10019,6 +10339,11 @@
   "Minus gemischt": {
    "datei": "florian/08be567d2ffc.mp3",
    "h": "95e323bfe7",
+   "gehoert": false
+  },
+  "Minus gemischt kannst du.": {
+   "datei": "livia/f59dfc6e7860.mp3",
+   "h": "1911ed9ac9",
    "gehoert": false
   },
   "Minus im ganz großen Raum": {
@@ -10556,6 +10881,66 @@
    "h": "63866ef5e1",
    "gehoert": false
   },
+  "Neun": {
+   "datei": "livia/4bb1b0f36360.mp3",
+   "h": "8a1bbfc1c5",
+   "gehoert": false
+  },
+  "Neun gleich acht plus eins.": {
+   "datei": "livia/bf94319ca292.mp3",
+   "h": "cc7d202c22",
+   "gehoert": false
+  },
+  "Neun gleich drei plus sechs.": {
+   "datei": "livia/9604dd88eff9.mp3",
+   "h": "dfa362ea93",
+   "gehoert": false
+  },
+  "Neun gleich eins plus acht.": {
+   "datei": "livia/d48b25db2c98.mp3",
+   "h": "28b1324e6e",
+   "gehoert": false
+  },
+  "Neun gleich fünf plus vier.": {
+   "datei": "livia/74c8ec857b10.mp3",
+   "h": "0353d71075",
+   "gehoert": false
+  },
+  "Neun gleich sechs plus drei.": {
+   "datei": "livia/2db892fcdfa0.mp3",
+   "h": "6994a9e3ab",
+   "gehoert": false
+  },
+  "Neun gleich sieben plus zwei.": {
+   "datei": "livia/4ae836312384.mp3",
+   "h": "1faee7e7b1",
+   "gehoert": false
+  },
+  "Neun gleich vier plus fünf.": {
+   "datei": "livia/a5d2c31578a0.mp3",
+   "h": "bd62ab5936",
+   "gehoert": false
+  },
+  "Neun gleich zwei plus sieben.": {
+   "datei": "livia/0fee15d01949.mp3",
+   "h": "a12abf12b8",
+   "gehoert": false
+  },
+  "Neun Glühwürmchen haben keine Perle.": {
+   "datei": "livia/3ec83f505fd0.mp3",
+   "h": "62df67f2c0",
+   "gehoert": false
+  },
+  "Neun Glühwürmchen, neun Perlen.": {
+   "datei": "livia/0461745c02fb.mp3",
+   "h": "385f0d8a09",
+   "gehoert": false
+  },
+  "Neun Perlen bleiben dunkel.": {
+   "datei": "livia/c4f7c6d008fb.mp3",
+   "h": "930abc2180",
+   "gehoert": false
+  },
   "Neun Perlen.": {
    "datei": "florian/074173abbbb8.mp3",
    "h": "35cda2b410",
@@ -10564,6 +10949,11 @@
   "Neun und zehn.": {
    "datei": "florian/9834b8b776a7.mp3",
    "h": "efbe57e154",
+   "gehoert": false
+  },
+  "Neun?": {
+   "datei": "livia/d8b848a2fdca.mp3",
+   "h": "b1e6bfdca8",
    "gehoert": false
   },
   "Neun.": {
@@ -10579,6 +10969,21 @@
   "Neunerreihe kannst du.": {
    "datei": "florian/6dcf3f49b7a3.mp3",
    "h": "b7bd90c40f",
+   "gehoert": false
+  },
+  "Neunzehn": {
+   "datei": "livia/b39bdabc8ad5.mp3",
+   "h": "bfe276cc06",
+   "gehoert": false
+  },
+  "Neunzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/ab328dd1c9ff.mp3",
+   "h": "01dd11984c",
+   "gehoert": false
+  },
+  "Neunzehn Glühwürmchen, neunzehn Perlen.": {
+   "datei": "livia/97e372d32be1.mp3",
+   "h": "9c56eeab7e",
    "gehoert": false
   },
   "Neunzehn minus neun ist zehn.": {
@@ -10599,6 +11004,16 @@
   "Neunzehn minus zehn.": {
    "datei": "florian/f676f4f53ba4.mp3",
    "h": "7ebb6dcd07",
+   "gehoert": false
+  },
+  "Neunzehn Perlen bleiben dunkel.": {
+   "datei": "livia/c1c9a5feaa6e.mp3",
+   "h": "bbb8582dc5",
+   "gehoert": false
+  },
+  "Neunzehn?": {
+   "datei": "livia/f8d4b6f37949.mp3",
+   "h": "0ae30359c3",
    "gehoert": false
   },
   "Neunzehn.": {
@@ -10646,9 +11061,19 @@
    "h": "644094ed0f",
    "gehoert": false
   },
+  "Nichts dazu oder Nachbarzahl kannst du.": {
+   "datei": "livia/060caec01d4c.mp3",
+   "h": "4cedf395c7",
+   "gehoert": false
+  },
   "Nichts weg, Vorgänger, alles weg": {
    "datei": "florian/3fb9ece85cad.mp3",
    "h": "ba7a136432",
+   "gehoert": false
+  },
+  "Nichts weg, Vorgänger, alles weg kannst du.": {
+   "datei": "livia/7dd021d18145.mp3",
+   "h": "c704e2c9c3",
    "gehoert": false
   },
   "Nichts, sie toben nur herum": {
@@ -10751,6 +11176,16 @@
    "h": "55b87ceb40",
    "gehoert": false
   },
+  "Null": {
+   "datei": "livia/109085beaaa8.mp3",
+   "h": "d39bfec000",
+   "gehoert": false
+  },
+  "Null?": {
+   "datei": "livia/f696120bc6fd.mp3",
+   "h": "079de5050a",
+   "gehoert": false
+  },
   "Null.": {
    "datei": "florian/25efd5d77f71.mp3",
    "h": "40999818df",
@@ -10774,106 +11209,6 @@
   "Nullen in großen Zahlen": {
    "datei": "florian/50b69d6bcb8c.mp3",
    "h": "eb7e84f4da",
-   "gehoert": false
-  },
-  "Nummer Acht wohnt auf der geraden Seite.": {
-   "datei": "livia/814c4c626c4d.mp3",
-   "h": "ee20dfd182",
-   "gehoert": false
-  },
-  "Nummer Achtzehn wohnt auf der geraden Seite.": {
-   "datei": "livia/b438a60faa1e.mp3",
-   "h": "39e4bceb92",
-   "gehoert": false
-  },
-  "Nummer Drei wohnt auf der ungeraden Seite.": {
-   "datei": "livia/1d51db4e8087.mp3",
-   "h": "27624ef791",
-   "gehoert": false
-  },
-  "Nummer Dreizehn wohnt auf der ungeraden Seite.": {
-   "datei": "livia/bcb5d68f7a11.mp3",
-   "h": "897af55b81",
-   "gehoert": false
-  },
-  "Nummer Eins wohnt auf der ungeraden Seite.": {
-   "datei": "livia/e0ff609acf2e.mp3",
-   "h": "47b8692832",
-   "gehoert": false
-  },
-  "Nummer Elf wohnt auf der ungeraden Seite.": {
-   "datei": "livia/208f78a0090c.mp3",
-   "h": "e568209d34",
-   "gehoert": false
-  },
-  "Nummer Fünf wohnt auf der ungeraden Seite.": {
-   "datei": "livia/54542d7400a2.mp3",
-   "h": "d66595fe11",
-   "gehoert": false
-  },
-  "Nummer Fünfzehn wohnt auf der ungeraden Seite.": {
-   "datei": "livia/08ecfb50c4fa.mp3",
-   "h": "9763a25c3a",
-   "gehoert": false
-  },
-  "Nummer Neun wohnt auf der ungeraden Seite.": {
-   "datei": "livia/7f6960916bd0.mp3",
-   "h": "af17cc58c2",
-   "gehoert": false
-  },
-  "Nummer Neunzehn wohnt auf der ungeraden Seite.": {
-   "datei": "livia/067f442618ac.mp3",
-   "h": "8f003e32a7",
-   "gehoert": false
-  },
-  "Nummer Sechs wohnt auf der geraden Seite.": {
-   "datei": "livia/aea555cf226d.mp3",
-   "h": "661d07ab60",
-   "gehoert": false
-  },
-  "Nummer Sechzehn wohnt auf der geraden Seite.": {
-   "datei": "livia/1fda4285fbd0.mp3",
-   "h": "73df944003",
-   "gehoert": false
-  },
-  "Nummer Sieben wohnt auf der ungeraden Seite.": {
-   "datei": "livia/7c244136f243.mp3",
-   "h": "823456f878",
-   "gehoert": false
-  },
-  "Nummer Siebzehn wohnt auf der ungeraden Seite.": {
-   "datei": "livia/ad17e7bf7bd0.mp3",
-   "h": "5d40dad6e0",
-   "gehoert": false
-  },
-  "Nummer Vier wohnt auf der geraden Seite.": {
-   "datei": "livia/1ca738aab7a4.mp3",
-   "h": "2c8f9ee7ed",
-   "gehoert": false
-  },
-  "Nummer Vierzehn wohnt auf der geraden Seite.": {
-   "datei": "livia/13b48a235254.mp3",
-   "h": "bd9f619345",
-   "gehoert": false
-  },
-  "Nummer Zehn wohnt auf der geraden Seite.": {
-   "datei": "livia/f853418828db.mp3",
-   "h": "6bd2d53621",
-   "gehoert": false
-  },
-  "Nummer Zwanzig wohnt auf der geraden Seite.": {
-   "datei": "livia/87e939b21228.mp3",
-   "h": "e283a3f8a7",
-   "gehoert": false
-  },
-  "Nummer Zwei wohnt auf der geraden Seite.": {
-   "datei": "livia/8ae763388f70.mp3",
-   "h": "7987d3158d",
-   "gehoert": false
-  },
-  "Nummer Zwölf wohnt auf der geraden Seite.": {
-   "datei": "livia/66bc4fa9d420.mp3",
-   "h": "39131119e6",
    "gehoert": false
   },
   "Nun fehlt noch etwas zu fressen. Was glaubst du: Was hat Plateosaurus gefressen?": {
@@ -10951,6 +11286,56 @@
    "h": "5c29709919",
    "gehoert": false
   },
+  "Oben voll, unten acht.": {
+   "datei": "livia/9663389767d3.mp3",
+   "h": "946921a1fa",
+   "gehoert": false
+  },
+  "Oben voll, unten drei.": {
+   "datei": "livia/401ce0412b34.mp3",
+   "h": "1203544a8d",
+   "gehoert": false
+  },
+  "Oben voll, unten eins.": {
+   "datei": "livia/97e38fd758a9.mp3",
+   "h": "ccdc34fd05",
+   "gehoert": false
+  },
+  "Oben voll, unten fünf.": {
+   "datei": "livia/55b2a57810d9.mp3",
+   "h": "f871c58d49",
+   "gehoert": false
+  },
+  "Oben voll, unten neun.": {
+   "datei": "livia/698c86c79502.mp3",
+   "h": "ab7834664e",
+   "gehoert": false
+  },
+  "Oben voll, unten sechs.": {
+   "datei": "livia/17ecb2b2487c.mp3",
+   "h": "99118ee725",
+   "gehoert": false
+  },
+  "Oben voll, unten sieben.": {
+   "datei": "livia/4b2b18f0c20c.mp3",
+   "h": "06128b64bb",
+   "gehoert": false
+  },
+  "Oben voll, unten vier.": {
+   "datei": "livia/4621ffc32090.mp3",
+   "h": "dceccda44a",
+   "gehoert": false
+  },
+  "Oben voll, unten zehn.": {
+   "datei": "livia/a72f71bef46c.mp3",
+   "h": "37be547c4b",
+   "gehoert": false
+  },
+  "Oben voll, unten zwei.": {
+   "datei": "livia/5f2b616095fb.mp3",
+   "h": "c3689a8379",
+   "gehoert": false
+  },
   "Oben weiter": {
    "datei": "florian/d4db93e17b09.mp3",
    "h": "0ca9c7ab55",
@@ -10999,11 +11384,6 @@
   "Oder er nimmt den anderen Teil weg.": {
    "datei": "florian/88556b11a33b.mp3",
    "h": "c58ad5018a",
-   "gehoert": false
-  },
-  "Oder tipp den Brief an, dann die Seite.": {
-   "datei": "livia/cb347bccfe3e.mp3",
-   "h": "a70387403c",
    "gehoert": false
   },
   "Offene und geschlossene Silbe": {
@@ -11191,6 +11571,11 @@
    "h": "6b86067a9c",
    "gehoert": false
   },
+  "Passt er nicht, siehst du es gleich.": {
+   "datei": "livia/47ea53c33d24.mp3",
+   "h": "65e896c484",
+   "gehoert": false
+  },
   "Passt es nicht, rutscht es zurück.": {
    "datei": "florian/9668c0ccec4e.mp3",
    "h": "f19b3f1569",
@@ -11266,6 +11651,11 @@
    "h": "335d5dbee3",
    "gehoert": false
   },
+  "Plus": {
+   "datei": "livia/2d05d0f179ce.mp3",
+   "h": "98c17c154a",
+   "gehoert": false
+  },
   "Plus bis zum Ziel": {
    "datei": "florian/3ec16aa32021.mp3",
    "h": "8f55bbe225",
@@ -11279,6 +11669,11 @@
   "Plus gemischt": {
    "datei": "florian/d09ded9a42ff.mp3",
    "h": "b8c3c5c326",
+   "gehoert": false
+  },
+  "Plus gemischt kannst du.": {
+   "datei": "livia/80869d54056c.mp3",
+   "h": "5be0b7ec25",
    "gehoert": false
   },
   "Plus im ganz großen Raum": {
@@ -11611,11 +12006,6 @@
    "h": "f2b66e8b57",
    "gehoert": false
   },
-  "Rechts wohnen die ungeraden Zahlen.": {
-   "datei": "livia/6c6df4273f49.mp3",
-   "h": "068c60751a",
-   "gehoert": false
-  },
   "Regel-Wächter": {
    "datei": "florian/2a5ba5fae5a1.mp3",
    "h": "48e02d80c9",
@@ -11851,50 +12241,10 @@
    "h": "81eb8a7cef",
    "gehoert": false
   },
-  "Schau auf das Plättchen.": {
-   "datei": "livia/d0d92d216d76.mp3",
-   "h": "c9f9e4131a",
-   "gehoert": false
-  },
-  "Schau auf die acht Plättchen.": {
-   "datei": "livia/f3e416f50950.mp3",
-   "h": "70c6f8540e",
-   "gehoert": false
-  },
-  "Schau auf die drei Plättchen.": {
-   "datei": "livia/68205189d8f0.mp3",
-   "h": "a52c942c41",
-   "gehoert": false
-  },
-  "Schau auf die fünf Plättchen.": {
-   "datei": "livia/3b318bedd083.mp3",
-   "h": "465ce4bb00",
-   "gehoert": false
-  },
   "Schau auf die Gesichter der Großen. Nilas Mutter und ihre Tanten haben keine Stoßzähne. Bei Asiatischen Elefanten haben die Weibchen meist keine oder nur ganz kleine. Auch manche Männchen haben keine. Nilas Mutter hat rosa Flecken an Rüssel, Stirn und Ohren. Solche Flecken haben manche Asiatische Elefanten. Und Nila selbst? Sie ist ganz schön haarig. Auf Kopf und Rücken wachsen ihr viele braune Haare. Asiatische Elefantenkinder sind besonders behaart.": {
    "datei": "livia/d0f39ee071ec.mp3",
    "hand": true,
    "gehoert": true
-  },
-  "Schau auf die neun Plättchen.": {
-   "datei": "livia/51c45a109c33.mp3",
-   "h": "7a62028403",
-   "gehoert": false
-  },
-  "Schau auf die sechs Plättchen.": {
-   "datei": "livia/aaf21ab445e7.mp3",
-   "h": "e95c119df6",
-   "gehoert": false
-  },
-  "Schau auf die sieben Plättchen.": {
-   "datei": "livia/67abcfc774f1.mp3",
-   "h": "de9beee7b9",
-   "gehoert": false
-  },
-  "Schau auf die vier Plättchen.": {
-   "datei": "livia/6b6ec5a68471.mp3",
-   "h": "49ee74c60c",
-   "gehoert": false
   },
   "Schau auf die Zahl. Vorne steht der Zehner. Hinten stehen die Einer vom kleinen Stab.": {
    "datei": "florian/60d81c3ba894.mp3",
@@ -11904,11 +12254,6 @@
   "Schau auf die Zahl. Vorne steht, wie viele Zehnerstäbe es sind. Hinten stehen die Einer.": {
    "datei": "florian/6653877e7aa4.mp3",
    "h": "f79615ad1e",
-   "gehoert": false
-  },
-  "Schau auf die zwei Plättchen.": {
-   "datei": "livia/8d5bf78b2304.mp3",
-   "h": "2a21b796d8",
    "gehoert": false
   },
   "Schau beim nächsten Regenbogen ganz genau hin. Siehst du Striche zwischen den Farben? Die gibt es nicht. Die Farben fließen sanft ineinander. Aus Rot wird langsam Orange, aus Orange langsam Gelb. Darum ist es gar nicht so einfach, die Farben zu zählen. Wie viele es sind, haben Menschen miteinander abgemacht. Viele Bücher sagen: sieben Farben. Sie zählen zwischen Blau und Violett noch ein dunkles Blau mit. Das heißt Indigo. Andere Bücher sagen: sechs Farben. Du darfst selbst zählen. Aylin zählt im Regenbogen über der Stadt sechs Farben. Ihre Oma zählt sieben. Beide haben genau hingeschaut.": {
@@ -11940,6 +12285,11 @@
    "datei": "livia/866e3256a83a.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Schau genau hin.": {
+   "datei": "livia/9091a713158f.mp3",
+   "h": "5a53b628aa",
+   "gehoert": false
   },
   "Schau in einen Spiegel und mach ein staunendes Gesicht. Was bewegt sich? Die Augenbrauen gehen hoch, die Stirn bekommt Falten, der Mund geht auf. Jetzt lach einmal. Die Wangen heben sich, und neben den Augen entstehen kleine Fältchen. Und nun rümpf die Nase. In deinem Gesicht stecken mehr als vierzig kleine Muskeln. Sie bewegen Stirn, Augen, Nase und Mund. So zeigt dein Gesicht, ob du dich freust, staunst oder ärgerst. Ein Lächeln verstehen Menschen auf der ganzen Welt, ganz ohne Worte.": {
    "datei": "livia/636d1c4e26b7.mp3",
@@ -12151,6 +12501,51 @@
    "h": "98fd5f8db9",
    "gehoert": false
   },
+  "Sechs": {
+   "datei": "livia/ad2d539622a5.mp3",
+   "h": "da2a16322a",
+   "gehoert": false
+  },
+  "Sechs gleich drei plus drei.": {
+   "datei": "livia/a293a4337fa8.mp3",
+   "h": "2abf58b354",
+   "gehoert": false
+  },
+  "Sechs gleich eins plus fünf.": {
+   "datei": "livia/cb60128591e9.mp3",
+   "h": "f32d4efc2a",
+   "gehoert": false
+  },
+  "Sechs gleich fünf plus eins.": {
+   "datei": "livia/09f6803abc63.mp3",
+   "h": "720b30c2e8",
+   "gehoert": false
+  },
+  "Sechs gleich vier plus zwei.": {
+   "datei": "livia/c8d4c84f2b48.mp3",
+   "h": "5869912e09",
+   "gehoert": false
+  },
+  "Sechs gleich zwei plus vier.": {
+   "datei": "livia/a659f83eda36.mp3",
+   "h": "9bcde10ac9",
+   "gehoert": false
+  },
+  "Sechs Glühwürmchen haben keine Perle.": {
+   "datei": "livia/20a79491ead1.mp3",
+   "h": "bbfff448d0",
+   "gehoert": false
+  },
+  "Sechs Glühwürmchen, sechs Perlen.": {
+   "datei": "livia/818ba97bece9.mp3",
+   "h": "01d5a0a861",
+   "gehoert": false
+  },
+  "Sechs Perlen bleiben dunkel.": {
+   "datei": "livia/06e84ed0eaa9.mp3",
+   "h": "9d51ee7764",
+   "gehoert": false
+  },
   "Sechs Perlen.": {
    "datei": "florian/da5e0aa5172c.mp3",
    "h": "9b8480cd59",
@@ -12166,6 +12561,11 @@
    "h": "d2f62d61ba",
    "gehoert": false
   },
+  "Sechs?": {
+   "datei": "livia/07aa6b7a7a0f.mp3",
+   "h": "afa8e461e5",
+   "gehoert": false
+  },
   "Sechs.": {
    "datei": "florian/7b8c3a0cbdff.mp3",
    "h": "ab20891491",
@@ -12179,6 +12579,21 @@
   "Sechserreihe kannst du.": {
    "datei": "florian/833425bcc2c8.mp3",
    "h": "f7abc951f0",
+   "gehoert": false
+  },
+  "Sechzehn": {
+   "datei": "livia/2764d4b7dd9f.mp3",
+   "h": "836bddeeaa",
+   "gehoert": false
+  },
+  "Sechzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/fc277eb827a7.mp3",
+   "h": "844ddbb4f6",
+   "gehoert": false
+  },
+  "Sechzehn Glühwürmchen, sechzehn Perlen.": {
+   "datei": "livia/a7969cda784f.mp3",
+   "h": "c913387924",
    "gehoert": false
   },
   "Sechzehn minus sechs ist zehn.": {
@@ -12199,6 +12614,16 @@
   "Sechzehn minus zehn.": {
    "datei": "florian/dd242f823496.mp3",
    "h": "371f899af5",
+   "gehoert": false
+  },
+  "Sechzehn Perlen bleiben dunkel.": {
+   "datei": "livia/005199f3e56f.mp3",
+   "h": "eaaa405973",
+   "gehoert": false
+  },
+  "Sechzehn?": {
+   "datei": "livia/793de9144f38.mp3",
+   "h": "833c703479",
    "gehoert": false
   },
   "Sechzehn.": {
@@ -12616,6 +13041,11 @@
    "h": "2f87c7dadf",
    "gehoert": false
   },
+  "Sie wirft den Fünferstab hoch.": {
+   "datei": "livia/68c182ce3fc7.mp3",
+   "h": "a6be324a0f",
+   "gehoert": false
+  },
   "Sie wollten gestreichelt werden": {
    "datei": "livia/3685a13df26a.mp3",
    "h": "e2210f3536",
@@ -12626,6 +13056,56 @@
    "h": "3732f14f42",
    "gehoert": false
   },
+  "Sieben": {
+   "datei": "livia/230de14ce0f9.mp3",
+   "h": "59e3cd9c9e",
+   "gehoert": false
+  },
+  "Sieben gleich drei plus vier.": {
+   "datei": "livia/2cf0d9584512.mp3",
+   "h": "722616a912",
+   "gehoert": false
+  },
+  "Sieben gleich eins plus sechs.": {
+   "datei": "livia/d034c6a0822f.mp3",
+   "h": "1421b9e181",
+   "gehoert": false
+  },
+  "Sieben gleich fünf plus zwei.": {
+   "datei": "livia/865be6600794.mp3",
+   "h": "b92d7b72b7",
+   "gehoert": false
+  },
+  "Sieben gleich sechs plus eins.": {
+   "datei": "livia/231fc29339c6.mp3",
+   "h": "6a5faccc38",
+   "gehoert": false
+  },
+  "Sieben gleich vier plus drei.": {
+   "datei": "livia/10f0aa8f5a1e.mp3",
+   "h": "89159f8cac",
+   "gehoert": false
+  },
+  "Sieben gleich zwei plus fünf.": {
+   "datei": "livia/3bdb5ca6566d.mp3",
+   "h": "7bd470b241",
+   "gehoert": false
+  },
+  "Sieben Glühwürmchen haben keine Perle.": {
+   "datei": "livia/24f718ad52a4.mp3",
+   "h": "04ca940810",
+   "gehoert": false
+  },
+  "Sieben Glühwürmchen, sieben Perlen.": {
+   "datei": "livia/a5d09423c6d9.mp3",
+   "h": "a669d6c65b",
+   "gehoert": false
+  },
+  "Sieben Perlen bleiben dunkel.": {
+   "datei": "livia/f52a791ee965.mp3",
+   "h": "5dd7e2a839",
+   "gehoert": false
+  },
   "Sieben Perlen.": {
    "datei": "florian/d5ad9780edc2.mp3",
    "h": "64021066d1",
@@ -12634,6 +13114,11 @@
   "Sieben und zehn.": {
    "datei": "florian/34ed14de2ba4.mp3",
    "h": "75b920670b",
+   "gehoert": false
+  },
+  "Sieben?": {
+   "datei": "livia/54fe054d8776.mp3",
+   "h": "8cfe26c699",
    "gehoert": false
   },
   "sieben.": {
@@ -12656,6 +13141,21 @@
    "h": "44da7ede56",
    "gehoert": false
   },
+  "Siebzehn": {
+   "datei": "livia/8092cc35c481.mp3",
+   "h": "c8c974a152",
+   "gehoert": false
+  },
+  "Siebzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/2bf5b6be050c.mp3",
+   "h": "43d6f97dd3",
+   "gehoert": false
+  },
+  "Siebzehn Glühwürmchen, siebzehn Perlen.": {
+   "datei": "livia/19963f9fdb8d.mp3",
+   "h": "7bedb92ce9",
+   "gehoert": false
+  },
   "Siebzehn minus sieben ist zehn.": {
    "datei": "florian/dcef8a0a40c1.mp3",
    "h": "f766795b6c",
@@ -12674,6 +13174,16 @@
   "Siebzehn minus zehn.": {
    "datei": "florian/72e11c8ad86f.mp3",
    "h": "bb72c38733",
+   "gehoert": false
+  },
+  "Siebzehn Perlen bleiben dunkel.": {
+   "datei": "livia/f3b9a6eaaeb9.mp3",
+   "h": "c23be17ef6",
+   "gehoert": false
+  },
+  "Siebzehn?": {
+   "datei": "livia/73c5a05365ec.mp3",
+   "h": "a16fc9ae85",
    "gehoert": false
   },
   "Siebzehn.": {
@@ -12756,11 +13266,6 @@
    "h": "7bf3e8a467",
    "gehoert": false
   },
-  "So lernst du gerade und ungerade Zahlen.": {
-   "datei": "livia/6ef064b2cfa0.mp3",
-   "h": "c3dc844f11",
-   "gehoert": false
-  },
   "So lernst du Zehner und Einer.": {
    "datei": "florian/be87191f98d0.mp3",
    "h": "2ec84f0404",
@@ -12769,6 +13274,11 @@
   "So lernst du, wer was tut.": {
    "datei": "livia/2c209e9acfd4.mp3",
    "h": "2b1f2344dd",
+   "gehoert": false
+  },
+  "So lernst du, wie Zahlen sich teilen.": {
+   "datei": "livia/83c6f47d6768.mp3",
+   "h": "bb75ba67c8",
    "gehoert": false
   },
   "So lernst du, wo ein i anfängt.": {
@@ -12781,9 +13291,19 @@
    "h": "3a6794f32f",
    "gehoert": false
   },
+  "So rechnest du bald ohne Zählen.": {
+   "datei": "livia/9028fb4c2792.mp3",
+   "h": "8859f65c07",
+   "gehoert": false
+  },
   "So sagt man es wo": {
    "datei": "florian/99fff3144ba1.mp3",
    "h": "876214fb76",
+   "gehoert": false
+  },
+  "So siehst du Mengen auf einen Blick.": {
+   "datei": "livia/0a26c3064b9f.mp3",
+   "h": "7681cedfcf",
    "gehoert": false
   },
   "so, in einem Zug.": {
@@ -12981,6 +13501,11 @@
    "h": "01b7ef0889",
    "gehoert": false
   },
+  "Stellt euch beim Gehen Aufgaben, wie Kofi.": {
+   "datei": "livia/bd917dd121e1.mp3",
+   "h": "4b6fbc5cf5",
+   "gehoert": false
+  },
   "Stern und Tipp": {
    "datei": "florian/060418c80aa2.mp3",
    "h": "0539ca88ea",
@@ -13009,6 +13534,11 @@
   "Strategien kombinieren": {
    "datei": "florian/0d59e0c8e022.mp3",
    "h": "319f8efca6",
+   "gehoert": false
+  },
+  "Streifenbrett": {
+   "datei": "livia/55a589b54105.mp3",
+   "h": "1cedb92c13",
    "gehoert": false
   },
   "Strichliste": {
@@ -13129,6 +13659,11 @@
   "Tauschaufgaben beim Malnehmen": {
    "datei": "florian/dd193b75be7e.mp3",
    "h": "5acbdfbe86",
+   "gehoert": false
+  },
+  "Tauschaufgaben kannst du.": {
+   "datei": "livia/cf41618979ed.mp3",
+   "h": "4917094f74",
    "gehoert": false
   },
   "Tausender bündeln": {
@@ -13826,6 +14361,16 @@
    "h": "15eb41b5b6",
    "gehoert": false
   },
+  "Tippe die Vier.": {
+   "datei": "livia/831f5a4b6a0f.mp3",
+   "h": "760d43e252",
+   "gehoert": false
+  },
+  "Tippe einfach auf eine andere Perle.": {
+   "datei": "livia/ec36f5a2a151.mp3",
+   "h": "e48b5fc306",
+   "gehoert": false
+  },
   "Tippst du eine andere Zahl?": {
    "datei": "florian/2f01c8dbe2c0.mp3",
    "h": "e62375ec6a",
@@ -14046,10 +14591,25 @@
    "hand": true,
    "gehoert": true
   },
+  "und eine Perle weniger.": {
+   "datei": "livia/7db45df7f55c.mp3",
+   "h": "341c30f425",
+   "gehoert": false
+  },
   "Und Mira? Was frisst sie hier im warmen Meer? Gar nichts. Mira lebt von ihrem Speck. Den hat sie sich vorher im kalten Meer angefressen. Aus diesem Vorrat macht ihr Körper jetzt auch die fette Milch für ihr Kalb. Viele Wochen geht das so. Das Kalb wird jeden Tag runder. Mira wird dabei langsam schlanker. Das ist bei Buckelwalen ganz normal. Ihr Körper ist dafür gemacht. Monatelang kann ein Buckelwal ohne Futter auskommen. Der dicke Speck ist für Mira wie ein gut gefüllter Vorratskeller.": {
    "datei": "livia/1a8c0f9c6458.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Und noch": {
+   "datei": "livia/0372dd50d416.mp3",
+   "h": "8871dd4ebf",
+   "gehoert": false
+  },
+  "und noch eine Perle.": {
+   "datei": "livia/ef20aface364.mp3",
+   "h": "8817c87cea",
+   "gehoert": false
   },
   "Und wenn doch einmal eine Biene sticht? Es piekst und tut weh. Dann geht man ruhig ein Stück weg und sagt es einem Erwachsenen. Der Stachel muss schnell heraus. Ein Erwachsener schiebt ihn seitlich weg, mit dem Fingernagel oder einer Pinzette. Er darf dabei nicht gequetscht werden. Danach kühlt man die Stelle. Sie wird rot, schwillt an und tut eine Weile weh. Das geht wieder weg. Bei einem Stich in den Mund oder Hals ruft ein Erwachsener sofort die 112. Ebenso, wenn jemand schlecht Luft bekommt, wenn ihm schwindelig wird oder der ganze Körper juckt. Wer eine Allergie hat, hat ein Notfallset dabei.": {
    "datei": "livia/4a37e78eca3f.mp3",
@@ -14341,19 +14901,59 @@
    "hand": true,
    "gehoert": true
   },
+  "Vier": {
+   "datei": "livia/938821d96826.mp3",
+   "h": "0760c4dbbb",
+   "gehoert": false
+  },
+  "Vier gleich drei plus eins.": {
+   "datei": "livia/e819ff3f5ebe.mp3",
+   "h": "d0add46b03",
+   "gehoert": false
+  },
+  "Vier gleich eins plus drei.": {
+   "datei": "livia/9939a131b2d5.mp3",
+   "h": "25356239b1",
+   "gehoert": false
+  },
+  "Vier gleich zwei plus zwei.": {
+   "datei": "livia/b0a0305f53ff.mp3",
+   "h": "fea6ba7129",
+   "gehoert": false
+  },
+  "Vier Glühwürmchen haben keine Perle.": {
+   "datei": "livia/ccb2ba7445ca.mp3",
+   "h": "f8d9ca699b",
+   "gehoert": false
+  },
+  "Vier Glühwürmchen, vier Perlen.": {
+   "datei": "livia/d22ecbc03863.mp3",
+   "h": "cddc3fdd46",
+   "gehoert": false
+  },
+  "Vier Lichter in einer Reihe.": {
+   "datei": "livia/7e70f9ea934f.mp3",
+   "h": "afca65993a",
+   "gehoert": false
+  },
+  "Vier Perlen bleiben dunkel.": {
+   "datei": "livia/ea8e3b27d512.mp3",
+   "h": "9188019f50",
+   "gehoert": false
+  },
   "Vier Perlen.": {
    "datei": "florian/ab80ea9eb318.mp3",
    "h": "395281eaa5",
    "gehoert": false
   },
-  "Vier Plättchen, zwei Paare.": {
-   "datei": "livia/811285792a1f.mp3",
-   "h": "b6917d48c0",
-   "gehoert": false
-  },
   "Vier und zehn.": {
    "datei": "florian/18309d1aed60.mp3",
    "h": "f28fa985b7",
+   "gehoert": false
+  },
+  "Vier?": {
+   "datei": "livia/bc195528fe29.mp3",
+   "h": "80853b3f41",
    "gehoert": false
   },
   "vier.": {
@@ -14381,6 +14981,21 @@
    "h": "15540b0ed6",
    "gehoert": false
   },
+  "Vierzehn": {
+   "datei": "livia/627ec9d49d1c.mp3",
+   "h": "9054e22ba6",
+   "gehoert": false
+  },
+  "Vierzehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/54752bd9d9c3.mp3",
+   "h": "5f4732f541",
+   "gehoert": false
+  },
+  "Vierzehn Glühwürmchen, vierzehn Perlen.": {
+   "datei": "livia/39e50a647c81.mp3",
+   "h": "d0cde6e82a",
+   "gehoert": false
+  },
   "Vierzehn minus vier ist zehn.": {
    "datei": "florian/0f2cc2bcaa23.mp3",
    "h": "fd5728706d",
@@ -14401,6 +15016,16 @@
    "h": "ea36451b2f",
    "gehoert": false
   },
+  "Vierzehn Perlen bleiben dunkel.": {
+   "datei": "livia/6e16f10d15e9.mp3",
+   "h": "83ea56dd07",
+   "gehoert": false
+  },
+  "Vierzehn?": {
+   "datei": "livia/713538e4191e.mp3",
+   "h": "bc26010439",
+   "gehoert": false
+  },
   "Vierzehn.": {
    "datei": "florian/87597332634f.mp3",
    "h": "1d49cfd8d5",
@@ -14414,6 +15039,11 @@
   "Volle Hand plus": {
    "datei": "florian/dd4773d3ec99.mp3",
    "h": "fa27328206",
+   "gehoert": false
+  },
+  "Volle Hand plus kannst du.": {
+   "datei": "livia/c599adb8ec93.mp3",
+   "h": "eff1dea924",
    "gehoert": false
   },
   "Volle Stunde": {
@@ -14771,6 +15401,11 @@
    "h": "804820fb08",
    "gehoert": false
   },
+  "Was steckt in Lenas Faust?": {
+   "datei": "livia/5409b8d30fce.mp3",
+   "h": "c1ce9c6c9f",
+   "gehoert": false
+  },
   "Was tust du, wenn ein fremder Hund auf dich zuläuft?": {
    "datei": "livia/12310a8634a5.mp3",
    "h": "4069892944",
@@ -14799,6 +15434,11 @@
   "Weg beschreiben": {
    "datei": "florian/5b9dfcda6cb7.mp3",
    "h": "12e4a204c1",
+   "gehoert": false
+  },
+  "weg?": {
+   "datei": "livia/f3467005e283.mp3",
+   "h": "72fbe507a3",
    "gehoert": false
   },
   "Wege folgen": {
@@ -15441,16 +16081,6 @@
    "h": "4a2f52253d",
    "gehoert": false
   },
-  "Wisch den Brief zur passenden Seite.": {
-   "datei": "livia/4f6d89586015.mp3",
-   "h": "13e9ecad6b",
-   "gehoert": false
-  },
-  "Wischst du zur anderen Seite?": {
-   "datei": "livia/781aac00c70c.mp3",
-   "h": "1f7f5ca49b",
-   "gehoert": false
-  },
   "Wo ist der Laut?": {
    "datei": "florian/bf74475c6a08.mp3",
    "h": "4abf57d509",
@@ -15931,6 +16561,11 @@
    "h": "45739db421",
    "gehoert": false
   },
+  "Zauberhände": {
+   "datei": "livia/e190284eb286.mp3",
+   "h": "43b7792368",
+   "gehoert": false
+  },
   "Zaun.": {
    "datei": "livia/900719d69802.mp3",
    "h": "267d1260a6",
@@ -15939,6 +16574,71 @@
   "Zaunpfahlfalle": {
    "datei": "florian/e8d9d8369da3.mp3",
    "h": "1711340b68",
+   "gehoert": false
+  },
+  "Zehn": {
+   "datei": "livia/43023c1dc746.mp3",
+   "h": "8dcee8167e",
+   "gehoert": false
+  },
+  "Zehn gleich acht plus zwei.": {
+   "datei": "livia/3e6055c37ab2.mp3",
+   "h": "eedd9f6e5d",
+   "gehoert": false
+  },
+  "Zehn gleich drei plus sieben.": {
+   "datei": "livia/5e3c61a72e55.mp3",
+   "h": "388ad94bcc",
+   "gehoert": false
+  },
+  "Zehn gleich eins plus neun.": {
+   "datei": "livia/e6a356ab770c.mp3",
+   "h": "3352738b2d",
+   "gehoert": false
+  },
+  "Zehn gleich fünf plus fünf.": {
+   "datei": "livia/f646b1e16b96.mp3",
+   "h": "e30cbd6a5e",
+   "gehoert": false
+  },
+  "Zehn gleich neun plus eins.": {
+   "datei": "livia/495d1c4b86ae.mp3",
+   "h": "50c92d5dec",
+   "gehoert": false
+  },
+  "Zehn gleich sechs plus vier.": {
+   "datei": "livia/8c5ac0847dce.mp3",
+   "h": "22f6b963b8",
+   "gehoert": false
+  },
+  "Zehn gleich sieben plus drei.": {
+   "datei": "livia/3df90df896a5.mp3",
+   "h": "d25fffbb66",
+   "gehoert": false
+  },
+  "Zehn gleich vier plus sechs.": {
+   "datei": "livia/59915d383e8a.mp3",
+   "h": "950e2b0da9",
+   "gehoert": false
+  },
+  "Zehn gleich zwei plus acht.": {
+   "datei": "livia/56deac515f88.mp3",
+   "h": "d2662d4746",
+   "gehoert": false
+  },
+  "Zehn Glühwürmchen haben keine Perle.": {
+   "datei": "livia/9b2eb7775a16.mp3",
+   "h": "cbc20ef5d8",
+   "gehoert": false
+  },
+  "Zehn Glühwürmchen, zehn Perlen.": {
+   "datei": "livia/364b9bd7c253.mp3",
+   "h": "1af6612661",
+   "gehoert": false
+  },
+  "Zehn Perlen bleiben dunkel.": {
+   "datei": "livia/d880c0ac31b1.mp3",
+   "h": "2222549f9d",
    "gehoert": false
   },
   "Zehn plus acht ist achtzehn.": {
@@ -16074,6 +16774,11 @@
   "Zehn und zwei. Zwölf.": {
    "datei": "florian/4d731cedb357.mp3",
    "h": "67bb5504f1",
+   "gehoert": false
+  },
+  "Zehn?": {
+   "datei": "livia/855a660ed26a.mp3",
+   "h": "080c72a4d4",
    "gehoert": false
   },
   "Zehn.": {
@@ -16251,11 +16956,6 @@
    "h": "4362010747",
    "gehoert": false
   },
-  "Zu zweit": {
-   "datei": "livia/232b703d6326.mp3",
-   "h": "0ca5c16463",
-   "gehoert": false
-  },
   "zu, in einem Zug.": {
    "datei": "livia/5a8d3c05246b.mp3",
    "h": "c8772dd8ba",
@@ -16371,6 +17071,21 @@
    "h": "f210e3e409",
    "gehoert": false
   },
+  "Zwanzig": {
+   "datei": "livia/6705d12287d5.mp3",
+   "h": "01f8a0437f",
+   "gehoert": false
+  },
+  "Zwanzig Glühwürmchen, zwanzig Perlen.": {
+   "datei": "livia/3b83a7a655cc.mp3",
+   "h": "8f07e3173b",
+   "gehoert": false
+  },
+  "Zwanzig?": {
+   "datei": "livia/dcf9bab20967.mp3",
+   "h": "38d0bb9855",
+   "gehoert": false
+  },
   "Zwanzig.": {
    "datei": "florian/e51f4a6a2b6a.mp3",
    "h": "d16583baf0",
@@ -16379,6 +17094,36 @@
   "Zwanzigerfeld": {
    "datei": "florian/577afda6fbb9.mp3",
    "h": "550ccb4db7",
+   "gehoert": false
+  },
+  "Zwei": {
+   "datei": "livia/8fde177a52da.mp3",
+   "h": "edc4966e59",
+   "gehoert": false
+  },
+  "Zwei gleich eins plus eins.": {
+   "datei": "livia/a739a9be5270.mp3",
+   "h": "3b2004bf00",
+   "gehoert": false
+  },
+  "Zwei Glühwürmchen haben keine Perle.": {
+   "datei": "livia/20f37bbb4e18.mp3",
+   "h": "58dc5ac623",
+   "gehoert": false
+  },
+  "Zwei Glühwürmchen, zwei Perlen.": {
+   "datei": "livia/bab8cb76f6a1.mp3",
+   "h": "de1d76c970",
+   "gehoert": false
+  },
+  "Zwei Lichter in einer Reihe.": {
+   "datei": "livia/e5e521f49f81.mp3",
+   "h": "19d5d3357b",
+   "gehoert": false
+  },
+  "Zwei Perlen bleiben dunkel.": {
+   "datei": "livia/3a97f9f76295.mp3",
+   "h": "60e301b182",
    "gehoert": false
   },
   "Zwei Perlen.": {
@@ -16399,6 +17144,11 @@
   "Zwei Zehner.": {
    "datei": "florian/8c94398b0984.mp3",
    "h": "d10819d27f",
+   "gehoert": false
+  },
+  "Zwei?": {
+   "datei": "livia/897f512f0f53.mp3",
+   "h": "e1295c53ca",
    "gehoert": false
   },
   "Zwei.": {
@@ -16441,6 +17191,21 @@
    "h": "5d507dfbb3",
    "gehoert": false
   },
+  "Zwölf": {
+   "datei": "livia/9a882b24863d.mp3",
+   "h": "135c64e61e",
+   "gehoert": false
+  },
+  "Zwölf Glühwürmchen haben keine Perle.": {
+   "datei": "livia/e0379ccf82a9.mp3",
+   "h": "cfb72fb542",
+   "gehoert": false
+  },
+  "Zwölf Glühwürmchen, zwölf Perlen.": {
+   "datei": "livia/2c864eeb574a.mp3",
+   "h": "8cd6e51582",
+   "gehoert": false
+  },
   "Zwölf minus zehn ist zwei.": {
    "datei": "florian/4cb91c2524ca.mp3",
    "h": "38e3e5867f",
@@ -16461,9 +17226,519 @@
    "h": "2f95c176e2",
    "gehoert": false
   },
+  "Zwölf Perlen bleiben dunkel.": {
+   "datei": "livia/1168b005856c.mp3",
+   "h": "bbb41f2b2e",
+   "gehoert": false
+  },
+  "Zwölf?": {
+   "datei": "livia/4f0afa76c506.mp3",
+   "h": "dfc29f686b",
+   "gehoert": false
+  },
   "Zwölf.": {
    "datei": "florian/f0eaac03b7ad.mp3",
    "h": "ce58c29e4f",
+   "gehoert": false
+  },
+  "Alle sind zu zweit.": {
+   "datei": "livia/5f7ea41a1454.mp3",
+   "h": "1603c4eb00",
+   "gehoert": false
+  },
+  "Bei Acht bleibt keins allein.": {
+   "datei": "livia/b1e6308276e8.mp3",
+   "h": "f84a458b03",
+   "gehoert": false
+  },
+  "Bei Achtzehn bleibt keins allein.": {
+   "datei": "livia/81c9d7ee71b8.mp3",
+   "h": "c5a09272c9",
+   "gehoert": false
+  },
+  "Bei Drei bleibt eins allein.": {
+   "datei": "livia/e48ff8f8120f.mp3",
+   "h": "91b9f69b27",
+   "gehoert": false
+  },
+  "Bei Dreizehn bleibt eins allein.": {
+   "datei": "livia/477f090a928b.mp3",
+   "h": "619399539a",
+   "gehoert": false
+  },
+  "Bei Eins bleibt eins allein.": {
+   "datei": "livia/74dabc344698.mp3",
+   "h": "72d8f8394e",
+   "gehoert": false
+  },
+  "Bei Elf bleibt eins allein.": {
+   "datei": "livia/52d553f030e0.mp3",
+   "h": "445384a7e9",
+   "gehoert": false
+  },
+  "Bei Fünf bleibt eins allein.": {
+   "datei": "livia/c4dfac557f3d.mp3",
+   "h": "3111c7d7e5",
+   "gehoert": false
+  },
+  "Bei Fünfzehn bleibt eins allein.": {
+   "datei": "livia/f7e981fbeda8.mp3",
+   "h": "1eb4abeef5",
+   "gehoert": false
+  },
+  "Bei Neun bleibt eins allein.": {
+   "datei": "livia/ad13d184824b.mp3",
+   "h": "3b5ab6ffa1",
+   "gehoert": false
+  },
+  "Bei Neunzehn bleibt eins allein.": {
+   "datei": "livia/73b24a6821c1.mp3",
+   "h": "0e26e62c09",
+   "gehoert": false
+  },
+  "Bei Sechs bleibt keins allein.": {
+   "datei": "livia/f792c169cc00.mp3",
+   "h": "6aab1e6f50",
+   "gehoert": false
+  },
+  "Bei Sechzehn bleibt keins allein.": {
+   "datei": "livia/7ec2b3554ea9.mp3",
+   "h": "de7ee655cb",
+   "gehoert": false
+  },
+  "Bei Sieben bleibt eins allein.": {
+   "datei": "livia/55ccd7b181b4.mp3",
+   "h": "320e2e6314",
+   "gehoert": false
+  },
+  "Bei Siebzehn bleibt eins allein.": {
+   "datei": "livia/f8ce557a5922.mp3",
+   "h": "70b537aeba",
+   "gehoert": false
+  },
+  "Bei Vier bleibt keins allein.": {
+   "datei": "livia/2aaab1b4fcac.mp3",
+   "h": "f0e7c84e18",
+   "gehoert": false
+  },
+  "Bei Vierzehn bleibt keins allein.": {
+   "datei": "livia/28612d0a696f.mp3",
+   "h": "fe27531768",
+   "gehoert": false
+  },
+  "Bei Zehn bleibt keins allein.": {
+   "datei": "livia/a2cb266727c8.mp3",
+   "h": "f5b0737e69",
+   "gehoert": false
+  },
+  "Bei Zwanzig bleibt keins allein.": {
+   "datei": "livia/0099c33f68b5.mp3",
+   "h": "d57f95666f",
+   "gehoert": false
+  },
+  "Bei Zwei bleibt keins allein.": {
+   "datei": "livia/c35082967e28.mp3",
+   "h": "7c127d0508",
+   "gehoert": false
+  },
+  "Bei Zwölf bleibt keins allein.": {
+   "datei": "livia/577f0ebd08dd.mp3",
+   "h": "2e489af3e0",
+   "gehoert": false
+  },
+  "Da bleibt immer eins allein.": {
+   "datei": "livia/51042f567179.mp3",
+   "h": "aa1239926c",
+   "gehoert": false
+  },
+  "Da steht alles in Paaren.": {
+   "datei": "livia/af4cd7a37d1b.mp3",
+   "h": "bf1b1a08cf",
+   "gehoert": false
+  },
+  "Dann hält Kofi bei einer anderen Nummer.": {
+   "datei": "livia/6c6a89da85e6.mp3",
+   "h": "bc7e70a4fc",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Acht.": {
+   "datei": "livia/ca0ae8bc49cc.mp3",
+   "h": "b447df6da4",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Drei.": {
+   "datei": "livia/4eccb871d625.mp3",
+   "h": "9df18a25dc",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Eins.": {
+   "datei": "livia/016a0d6eb9b8.mp3",
+   "h": "1c4e2c4120",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Fünf.": {
+   "datei": "livia/8da9896cd793.mp3",
+   "h": "15de7e01cb",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Neun.": {
+   "datei": "livia/ba394c1bc383.mp3",
+   "h": "f84d3ed8a3",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Null.": {
+   "datei": "livia/5484d95635af.mp3",
+   "h": "45f2ef1203",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Sechs.": {
+   "datei": "livia/2e0e507d0f64.mp3",
+   "h": "7ed14630da",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Sieben.": {
+   "datei": "livia/365209736e95.mp3",
+   "h": "f22c86baa1",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Vier.": {
+   "datei": "livia/1e4f6bd6addb.mp3",
+   "h": "7c8a59d9fb",
+   "gehoert": false
+  },
+  "Die Zehner gehen auf. Schau auf die Zwei.": {
+   "datei": "livia/b67316f534c5.mp3",
+   "h": "1fd52f8e36",
+   "gehoert": false
+  },
+  "Die Zehnerstange hat fünf Paare.": {
+   "datei": "livia/9e7616d49b0f.mp3",
+   "h": "15c27759b7",
+   "gehoert": false
+  },
+  "Eins bleibt übrig.": {
+   "datei": "livia/30faceb7d421.mp3",
+   "h": "9845f2488b",
+   "gehoert": false
+  },
+  "Gerade oder ungerade, warum kannst du.": {
+   "datei": "livia/7b626e0ab51f.mp3",
+   "h": "11632f0e15",
+   "gehoert": false
+  },
+  "Gerade und ungerade kannst du.": {
+   "datei": "livia/9f7f008ead0e.mp3",
+   "h": "25f03074e6",
+   "gehoert": false
+  },
+  "Hier ist Nummer Drei.": {
+   "datei": "livia/b6e225466831.mp3",
+   "h": "10471b97ee",
+   "gehoert": false
+  },
+  "Kofi fährt heute die Post aus.": {
+   "datei": "livia/5f02457f4ed2.mp3",
+   "h": "7b69618b0c",
+   "gehoert": false
+  },
+  "Kofi fährt nach links.": {
+   "datei": "livia/86369908d223.mp3",
+   "h": "bff1e40fa7",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Acht.": {
+   "datei": "livia/534090580052.mp3",
+   "h": "2780152a5a",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Achtzehn.": {
+   "datei": "livia/10d497abf222.mp3",
+   "h": "6d77c02bf2",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Drei.": {
+   "datei": "livia/5d742970bc0f.mp3",
+   "h": "2688057c55",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Dreizehn.": {
+   "datei": "livia/de2db61ed22d.mp3",
+   "h": "b7ab50cabf",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Eins.": {
+   "datei": "livia/9a28c93d5f04.mp3",
+   "h": "f5fed166b2",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Einundzwanzig.": {
+   "datei": "livia/7fd9bf952667.mp3",
+   "h": "618a4b282e",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Elf.": {
+   "datei": "livia/b1982a34200c.mp3",
+   "h": "d2ae810566",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Fünf.": {
+   "datei": "livia/9281a0b181fe.mp3",
+   "h": "9d954f5ff5",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Fünfzehn.": {
+   "datei": "livia/04b24066f5e0.mp3",
+   "h": "f62fd6df85",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Neun.": {
+   "datei": "livia/8582601dfd9a.mp3",
+   "h": "574684720a",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Neunzehn.": {
+   "datei": "livia/667da64f738b.mp3",
+   "h": "2b60c13e90",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Sechs.": {
+   "datei": "livia/7f8cbf9b3fc6.mp3",
+   "h": "2aa2184053",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Sechzehn.": {
+   "datei": "livia/c99e530c79c4.mp3",
+   "h": "c86e359c29",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Sieben.": {
+   "datei": "livia/59b2feaf21f4.mp3",
+   "h": "589a92c0d6",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Siebzehn.": {
+   "datei": "livia/24571138b554.mp3",
+   "h": "4fe7393988",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Vier.": {
+   "datei": "livia/2dd4af85c8c6.mp3",
+   "h": "7af845103a",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Vierzehn.": {
+   "datei": "livia/1556eb0c75d9.mp3",
+   "h": "a0be41bc14",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Zehn.": {
+   "datei": "livia/66c8da1426b8.mp3",
+   "h": "2492b6acff",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Zwanzig.": {
+   "datei": "livia/3ef0292ce8a1.mp3",
+   "h": "d7094039f3",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Zwei.": {
+   "datei": "livia/04163b17748c.mp3",
+   "h": "5d34702df5",
+   "gehoert": false
+  },
+  "Kofi hält bei Nummer Zwölf.": {
+   "datei": "livia/db0691c5d256.mp3",
+   "h": "551557ea13",
+   "gehoert": false
+  },
+  "Kofi hat einen Brief für Nummer Vier.": {
+   "datei": "livia/c136cd277158.mp3",
+   "h": "0ba97f800c",
+   "gehoert": false
+  },
+  "Links wohnen die geraden Zahlen.": {
+   "datei": "livia/fda005206d3f.mp3",
+   "h": "67708f5acf",
+   "gehoert": false
+  },
+  "Nummer Acht wohnt auf der geraden Seite.": {
+   "datei": "livia/814c4c626c4d.mp3",
+   "h": "ee20dfd182",
+   "gehoert": false
+  },
+  "Nummer Achtzehn wohnt auf der geraden Seite.": {
+   "datei": "livia/b438a60faa1e.mp3",
+   "h": "39e4bceb92",
+   "gehoert": false
+  },
+  "Nummer Drei wohnt auf der ungeraden Seite.": {
+   "datei": "livia/1d51db4e8087.mp3",
+   "h": "27624ef791",
+   "gehoert": false
+  },
+  "Nummer Dreizehn wohnt auf der ungeraden Seite.": {
+   "datei": "livia/bcb5d68f7a11.mp3",
+   "h": "897af55b81",
+   "gehoert": false
+  },
+  "Nummer Eins wohnt auf der ungeraden Seite.": {
+   "datei": "livia/e0ff609acf2e.mp3",
+   "h": "47b8692832",
+   "gehoert": false
+  },
+  "Nummer Elf wohnt auf der ungeraden Seite.": {
+   "datei": "livia/208f78a0090c.mp3",
+   "h": "e568209d34",
+   "gehoert": false
+  },
+  "Nummer Fünf wohnt auf der ungeraden Seite.": {
+   "datei": "livia/54542d7400a2.mp3",
+   "h": "d66595fe11",
+   "gehoert": false
+  },
+  "Nummer Fünfzehn wohnt auf der ungeraden Seite.": {
+   "datei": "livia/08ecfb50c4fa.mp3",
+   "h": "9763a25c3a",
+   "gehoert": false
+  },
+  "Nummer Neun wohnt auf der ungeraden Seite.": {
+   "datei": "livia/7f6960916bd0.mp3",
+   "h": "af17cc58c2",
+   "gehoert": false
+  },
+  "Nummer Neunzehn wohnt auf der ungeraden Seite.": {
+   "datei": "livia/067f442618ac.mp3",
+   "h": "8f003e32a7",
+   "gehoert": false
+  },
+  "Nummer Sechs wohnt auf der geraden Seite.": {
+   "datei": "livia/aea555cf226d.mp3",
+   "h": "661d07ab60",
+   "gehoert": false
+  },
+  "Nummer Sechzehn wohnt auf der geraden Seite.": {
+   "datei": "livia/1fda4285fbd0.mp3",
+   "h": "73df944003",
+   "gehoert": false
+  },
+  "Nummer Sieben wohnt auf der ungeraden Seite.": {
+   "datei": "livia/7c244136f243.mp3",
+   "h": "823456f878",
+   "gehoert": false
+  },
+  "Nummer Siebzehn wohnt auf der ungeraden Seite.": {
+   "datei": "livia/ad17e7bf7bd0.mp3",
+   "h": "5d40dad6e0",
+   "gehoert": false
+  },
+  "Nummer Vier wohnt auf der geraden Seite.": {
+   "datei": "livia/1ca738aab7a4.mp3",
+   "h": "2c8f9ee7ed",
+   "gehoert": false
+  },
+  "Nummer Vierzehn wohnt auf der geraden Seite.": {
+   "datei": "livia/13b48a235254.mp3",
+   "h": "bd9f619345",
+   "gehoert": false
+  },
+  "Nummer Zehn wohnt auf der geraden Seite.": {
+   "datei": "livia/f853418828db.mp3",
+   "h": "6bd2d53621",
+   "gehoert": false
+  },
+  "Nummer Zwanzig wohnt auf der geraden Seite.": {
+   "datei": "livia/87e939b21228.mp3",
+   "h": "e283a3f8a7",
+   "gehoert": false
+  },
+  "Nummer Zwei wohnt auf der geraden Seite.": {
+   "datei": "livia/8ae763388f70.mp3",
+   "h": "7987d3158d",
+   "gehoert": false
+  },
+  "Nummer Zwölf wohnt auf der geraden Seite.": {
+   "datei": "livia/66bc4fa9d420.mp3",
+   "h": "39131119e6",
+   "gehoert": false
+  },
+  "Oder tipp den Brief an, dann die Seite.": {
+   "datei": "livia/cb347bccfe3e.mp3",
+   "h": "a70387403c",
+   "gehoert": false
+  },
+  "Rechts wohnen die ungeraden Zahlen.": {
+   "datei": "livia/6c6df4273f49.mp3",
+   "h": "068c60751a",
+   "gehoert": false
+  },
+  "Schau auf das Plättchen.": {
+   "datei": "livia/d0d92d216d76.mp3",
+   "h": "c9f9e4131a",
+   "gehoert": false
+  },
+  "Schau auf die acht Plättchen.": {
+   "datei": "livia/f3e416f50950.mp3",
+   "h": "70c6f8540e",
+   "gehoert": false
+  },
+  "Schau auf die drei Plättchen.": {
+   "datei": "livia/68205189d8f0.mp3",
+   "h": "a52c942c41",
+   "gehoert": false
+  },
+  "Schau auf die fünf Plättchen.": {
+   "datei": "livia/3b318bedd083.mp3",
+   "h": "465ce4bb00",
+   "gehoert": false
+  },
+  "Schau auf die neun Plättchen.": {
+   "datei": "livia/51c45a109c33.mp3",
+   "h": "7a62028403",
+   "gehoert": false
+  },
+  "Schau auf die sechs Plättchen.": {
+   "datei": "livia/aaf21ab445e7.mp3",
+   "h": "e95c119df6",
+   "gehoert": false
+  },
+  "Schau auf die sieben Plättchen.": {
+   "datei": "livia/67abcfc774f1.mp3",
+   "h": "de9beee7b9",
+   "gehoert": false
+  },
+  "Schau auf die vier Plättchen.": {
+   "datei": "livia/6b6ec5a68471.mp3",
+   "h": "49ee74c60c",
+   "gehoert": false
+  },
+  "Schau auf die zwei Plättchen.": {
+   "datei": "livia/8d5bf78b2304.mp3",
+   "h": "2a21b796d8",
+   "gehoert": false
+  },
+  "So lernst du gerade und ungerade Zahlen.": {
+   "datei": "livia/6ef064b2cfa0.mp3",
+   "h": "c3dc844f11",
+   "gehoert": false
+  },
+  "Vier Plättchen, zwei Paare.": {
+   "datei": "livia/811285792a1f.mp3",
+   "h": "b6917d48c0",
+   "gehoert": false
+  },
+  "Wisch den Brief zur passenden Seite.": {
+   "datei": "livia/4f6d89586015.mp3",
+   "h": "13e9ecad6b",
+   "gehoert": false
+  },
+  "Wischst du zur anderen Seite?": {
+   "datei": "livia/781aac00c70c.mp3",
+   "h": "1f7f5ca49b",
+   "gehoert": false
+  },
+  "Zu zweit": {
+   "datei": "livia/232b703d6326.mp3",
+   "h": "0ca5c16463",
    "gehoert": false
   }
  }
