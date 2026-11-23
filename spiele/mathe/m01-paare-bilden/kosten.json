@@ -122,5 +122,18 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 840732,
   "cache_schreiben": 71372
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 3589,
+  "einheit": "tokens",
+  "menge": 1104132,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 928828,
+  "cache_schreiben": 171689
  }
 ]
