@@ -77,9 +77,10 @@ const ERWARTET_IM_PROTOKOLL = [/Keine Audiodatei/, /nicht in spiele\.json – Vo
  */
 // Dasselbe für Aufnahmen: WebKit lehnt play() ohne Geste mit NotAllowedError ab, dann spricht die Systemstimme.
 const OHNE_GESTE = /Vorlesen fehlgeschlagen: not-allowed|Audiodatei nicht abspielbar \(NotAllowedError/;
-// Ein vorhandener Lernstand, der in der Vorschau unberührt bleiben muss.
+// Ein vorhandener Lernstand, der in der Vorschau unberührt bleiben muss. Das gekonnte Thema hat kein Spiel (sonst würde ein Spiel,
+// das es bedient, wie M14 Zauberhände für zerlegen-6, statt eines neuen Themas nur dieses wiederholen und G14 fände keine Probe).
 const STAND = {
-  "lernstand-kind-1-lernplan": JSON.stringify({ version: 1, themen: { "zerlegen-6": { z: "kann-ich", stufe: "kopf", k: "2026-11-01" } }, aufgaben: {}, verlauf: [], migriert: 1 }),
+  "lernstand-kind-1-lernplan": JSON.stringify({ version: 1, themen: { "zerlegen-grosse-zahlen": { z: "kann-ich", stufe: "kopf", k: "2026-11-01" } }, aufgaben: {}, verlauf: [], migriert: 1 }),
   "lernstand-kind-1-einstellungen": JSON.stringify({}),
 };
 const UEBERSPRUNGEN = "übersprungen in WebKit (Playwright-Build leitet echte Mausklicks um): Ziehen und Tippen als ausgelöste Ereignisse";

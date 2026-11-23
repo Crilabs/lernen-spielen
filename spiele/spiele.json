@@ -67,6 +67,12 @@
       "text": "Lichter blitzen kurz, Perlen schieben, Kofis Kette leuchtet.",
       "beschreibung": "Glühwürmchen leuchten kurz im Zehnerfeld und schwirren dann durcheinander. Das Kind schiebt so viele Perlen auf Kofis Schnur, wie geleuchtet haben; die Schnur hat denselben Fünferbruch. Jedes Glühwürmchen setzt sich auf eine Perle: Fehlt eine, sucht eines; ist eine zu viel, bleibt sie dunkel.",
       "arten": [{ "art": "menge", "zahlen": [1, 20], "stufen": ["material", "vorstellung", "kopf"] }],
+      "regal": null },
+    { "id": "zauberhaende", "probe": true, "titel": "Zauberhände", "thema": "Zahlen zerlegen bis 10", "kategorie": "mathe",
+      "symbol": "mathe/m14-zwei-tonnen/symbol.svg", "datei": "mathe/m14-zwei-tonnen/index.html",
+      "text": "Lena fängt zwei Teile, du findest den versteckten.",
+      "beschreibung": "Lena wirft einen Perlenstab hoch, er teilt sich, sie fängt die Teile in zwei Händen. Ein Teil liegt unter dem ganzen Stab, der andere steckt in ihrer Faust. Das Kind tippt den versteckten Teil; passt er, steht die Zerlegung in der geordneten Liste, sonst steht er über oder lässt eine Lücke.",
+      "arten": [{ "art": "zerlegung", "zahlen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }],
       "regal": null }
   ]
 }

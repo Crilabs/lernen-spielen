@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Zauberhände</title>
+<!-- M14 Zauberhände (Idee docs/spiele/mathe/m14-zwei-tonnen.md). Lenas Zimmer am Nachmittag (zimmer.js): auf der hellen Matte oben
+     der ganze Perlenstab, darunter der offene Teil und die Lücke, unten Lenas Faust und die Perlentreppe 1–9 (Stufe kopf: die
+     Tastatur), rechts die Liste der Zerlegungen. Lena steht links, wirft den Stab hoch und fängt die Teile. Leiste, Blase, Hilfe
+     und Pause an ihren Plätzen. -->
+<link rel="stylesheet" href="../../rahmen/seite.css">
+<style>
+  /* ===== SPIELWELT: Lenas Zimmer, die Matte mit Stab, Treppe und Liste. Alles in rem (1rem = Bildhöhe/108). =====
+     --u skaliert die Matte mit der Breite des Bildschirms (16:9 = 1, schmaler kleiner). */
+  :root {
+    --u: 0.9;
+    --stab: calc(7.6rem * var(--u));       /* Dicke des ganzen Stabs und der Teile (waagrecht) */
+    --d: calc(var(--stab) / 1.4);          /* Perlendurchmesser dort */
+    --tdick: calc(4.6rem * var(--u));      /* Dicke der Treppenstäbe (senkrecht) */
+    --td: calc(var(--tdick) / 1.4);
+    --mini: calc(3.4rem * var(--u));       /* Stäbe in der Liste */
+    --md: calc(var(--mini) / 1.4);
+    --lena-hoehe: 58rem;
+    --links: 49rem;
+  }
+  .welt { background: linear-gradient(#F8EDDD 0 29rem, #EEDDBD 29rem); }
+  .welt svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .spielflaeche { overflow: visible; }
+  ls-blase { position: absolute; left: 2.4rem; top: 1.6rem; z-index: 7; }
+
+  /* Lena steht links neben der Matte; sie verdeckt nichts. */
+  .figuren-vorn { position: fixed; top: 0; left: max(0rem, calc((100vw - 192rem) / 2)); width: min(100vw, 192rem); height: 108rem; z-index: 5; pointer-events: none; overflow: hidden; }
+  #figuren { position: fixed; inset: 0; z-index: 8; pointer-events: none; }
+  .lena { position: absolute; left: 0; bottom: -4rem; height: var(--lena-hoehe); width: calc(var(--lena-hoehe) * 320 / 280); will-change: transform; }
+  .lena > .koerper { width: 100%; height: 100%; transform-origin: 50% 90.7%; }
+  .lena svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  /* Die Matte: der helle Spieltisch, flach. Links das Spiel (ganzer Stab, Teile, Faust, Treppe), rechts die Liste. */
+  .matte {
+    position: absolute; left: var(--links); right: 3rem; top: 19.5rem; bottom: 12rem; z-index: 4;
+    display: flex; align-items: stretch; justify-content: space-between; gap: calc(4rem * var(--u));
+    padding: 3.6rem calc(4.4rem * var(--u)) 3.4rem;
+  }
+  .matte > * { position: relative; z-index: 1; }
+  .spiel { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; }
+
+  /* Oben der ganze Stab (waagrecht), darunter der offene Teil bündig an der ersten Perle und die Lücke. */
+  .zeile { display: flex; align-items: center; height: var(--stab); }
+  .zeile ls-perlenstab { height: var(--stab); flex: none; }
+  .zeile1 { margin-bottom: calc(3rem * var(--u)); }
+  /* Die Perlen des ganzen Stabs beginnen mit Ziffernfeld (1,75 d) oder unter dem Tuch an derselben Stelle; der Teil liegt bündig darunter. */
+  .zeile1 ls-perlenstab[verdeckt] { margin-left: calc(1.75 * var(--d)); }
+  .zeile2 { position: relative; margin-left: calc(1.75 * var(--d)); }
+  .luecke {
+    flex: none; box-sizing: border-box; height: var(--stab); width: calc(var(--lb, 1) * var(--d));
+    margin-left: calc(var(--fuge, 0) * var(--d));
+    border: 0.45rem dashed var(--ls-tinte-weich); border-radius: calc(var(--stab) / 2); background: rgba(244, 240, 250, 0.7);
+  }
+  .luecke[hidden] { display: none; }
+  /* Das Ende des ganzen Stabs, wenn ein Stab darüber hinaussteht (Kante, nur beim Danebentippen). */
+  .kante { position: absolute; top: calc(-3rem * var(--u) - var(--stab)); height: calc(var(--stab) * 2 + 3rem * var(--u)); width: 0.5rem; margin-left: -0.25rem; background: var(--ls-tinte-weich); opacity: 0.8; border-radius: 0.25rem; pointer-events: none; }
+  .kante[hidden] { display: none; }
+  .unsichtbar { visibility: hidden; }
+
+  /* Unten Lenas Faust und die Perlentreppe (Stufe kopf: die Tastatur). */
+  .unten { display: flex; align-items: flex-end; gap: calc(4rem * var(--u)); }
+  .faust { flex: none; position: relative; width: calc(19rem * var(--u)); height: calc(18rem * var(--u)); margin-bottom: calc(1rem * var(--u)); }
+  .faust svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .faust .offen { display: none; }
+  .faust[data-zustand="offen"] .zu { display: none; }
+  .faust[data-zustand="offen"] .offen { display: block; }
+  .faust.markiert { border-radius: 2rem; }
+  .treppe { display: flex; align-items: flex-end; gap: calc(0.8rem * var(--u)); touch-action: manipulation; }
+  .treppe button {
+    flex: none; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center;
+    width: calc(var(--tdick) + 1.2rem * var(--u)); padding: 0 0 calc(0.6rem * var(--u)); margin: 0;
+    border: 0; border-radius: calc(1.2rem * var(--u)); background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s ease-out;
+  }
+  .treppe button ls-perlenstab { width: var(--tdick); height: auto; pointer-events: none; }
+  .treppe button:active { transform: translateY(0.3rem); }
+  .treppe button.markiert { background: rgba(255, 217, 90, 0.35); }
+  .treppe button.weg ls-perlenstab { opacity: 0.3; }
+  .treppe button:focus-visible { outline: 0.8rem solid var(--ls-sonne); box-shadow: 0 0 0 1.1rem var(--ls-tinte); }
+
+  /* Stufe kopf: statt der Treppe Ziffernschild und Tastatur. */
+  .eingabe { display: none; flex-direction: column; align-items: center; gap: calc(1.6rem * var(--u)); }
+  .eingabe ls-tastatur { flex: none; }
+  .matte[data-stufe="kopf"] .treppe { display: none; }
+  .matte[data-stufe="kopf"] .eingabe { display: flex; }
+  .matte[data-stufe="kopf"] .unten { align-items: flex-end; }
+  .schild { flex: none; min-width: calc(14rem * var(--u)); height: calc(9rem * var(--u)); padding: 0 2rem; display: grid; place-items: center; box-sizing: border-box; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.6rem; background: #FFFDF6; font: 700 calc(7rem * var(--u))/1 "Andika", sans-serif; color: var(--ls-tinte); }
+  .schild.sinkt { animation: sinkt 0.22s ease-out; }
+  @keyframes sinkt { from { transform: translateY(-1.6rem); opacity: 0.2; } to { transform: none; opacity: 1; } }
+
+  /* Die Liste: schlichte Tabelle, n − 1 blasse Zeilen; jede Zeile mit den zwei Teilstäben und der Gleichung. */
+  .liste { flex: none; display: flex; flex-direction: column; justify-content: flex-start; gap: calc(0.8rem * var(--u)); width: calc(54rem * var(--u)); }
+  .zl {
+    box-sizing: border-box; display: flex; align-items: center; gap: calc(2rem * var(--u)); height: calc(5.9rem * var(--u)); padding: 0 calc(2rem * var(--u));
+    border: 0.25rem dashed var(--ls-naht); border-radius: calc(2rem * var(--u)); color: var(--ls-tinte);
+  }
+  .zl.voll { border: 0; background: var(--ls-nebel); }
+  .zl .gl { flex: none; width: calc(19rem * var(--u)); font: 700 calc(3.4rem * var(--u))/1 "Andika", sans-serif; white-space: nowrap; }
+  .zl .sp { display: flex; align-items: center; gap: calc(1.2rem * var(--u)); }
+  .zl ls-perlenstab { height: var(--mini); flex: none; }
+  .zl .sp .fuge { width: 0; }
+  .zl:not(.voll) .gl, .zl:not(.voll) .sp { visibility: hidden; }
+  .zl.leuchtet { animation: leuchtet 0.9s ease-out; }
+  @keyframes leuchtet { 0%, 100% { background: var(--ls-nebel); } 30% { background: var(--ls-sonne); } }
+
+  /* Die Faust öffnet sich: leere Hand; Funken fliegen im Figuren-Layer. */
+  .funke { position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; will-change: transform, opacity; pointer-events: none; }
+  .funke::before, .funke::after { content: ""; position: absolute; left: 50%; top: 0; width: 0.5rem; height: 100%; margin-left: -0.25rem; background: #FFE680; border-radius: 0.3rem; box-shadow: 0 0 0.8rem 0.2rem rgba(255, 230, 120, 0.9); }
+  .funke::after { transform: rotate(90deg); }
+  .flug { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; transform-origin: 50% 50%; }
+  .flug ls-perlenstab { display: block; }
+  .kugel { width: 5rem; height: 5rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #FFFBD2 0 22%, #FFE680 55%, rgba(255, 214, 77, 0.2) 100%); box-shadow: 0 0 1.6rem 0.4rem rgba(255, 230, 120, 0.9); }
+
+  @media (max-aspect-ratio: 17/10) {
+    :root { --u: 0.8; --links: 44rem; --lena-hoehe: 52rem; }
+  }
+  @media (max-aspect-ratio: 3/2) {
+    :root { --u: 0.68; --links: 33rem; --lena-hoehe: 42rem; }
+    .matte { right: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .treppe button, .zl.leuchtet, .schild.sinkt { transition: none; animation: none; } }
+
+  /* Pause: Sachmoment gibt es nicht (Christian, 2026-11-16: Weiter und Alle Spiele). */
+  .eltern { position: fixed; inset: 0; z-index: 200; overflow: auto; padding: 6rem 8rem; background: var(--ls-papier); }
+  .eltern h1 { margin: 0 0 3rem; font-size: 6rem; }
+  .eltern p { max-width: 70ch; }
+  .eltern .beschreibung { margin: 0 0 3rem; color: var(--ls-tinte-weich); }
+  .eltern a { color: var(--ls-tinte); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="welt" id="welt" aria-hidden="true"></div>
+
+<ls-leiste id="leiste" spiel="zauberhaende" fach="mathe" titel="Zauberhände" thema="">
+  <!-- Einführung im Spielbild wieder ansehen (docs/spielbau.md §8) -->
+  <ls-knopf slot="rechts" id="anleitung" symbol="buch.svg" name="Anleitung" hidden></ls-knopf>
+</ls-leiste>
+
+<div class="buehne">
+  <main class="spielflaeche" aria-label="Lenas Zimmer mit Zauberstab, Perlentreppe und Liste">
+    <ls-blase id="blase" ohne-text></ls-blase>
+    <section class="lernfeld matte" id="matte" data-stufe="material" aria-label="Matte">
+      <div class="spiel" id="spiel">
+        <div class="zeile zeile1" id="zeile1"></div>
+        <div class="zeile zeile2" id="zeile2"></div>
+        <div class="unten">
+          <div class="faust" id="faust" data-zustand="zu" role="img" aria-label="Lenas Faust">
+            <svg class="zu" viewBox="0 0 190 180" aria-hidden="true">
+              <rect x="-30" y="84" width="84" height="56" rx="10" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
+              <rect x="30" y="76" width="30" height="72" rx="8" fill="#F6E1B5" stroke="#3B2A6B" stroke-width="4"/>
+              <rect x="50" y="52" width="102" height="92" rx="34" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
+              <g fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"><rect x="62" y="38" width="22" height="42" rx="11"/><rect x="82" y="34" width="22" height="46" rx="11"/><rect x="102" y="36" width="22" height="44" rx="11"/><rect x="122" y="42" width="20" height="38" rx="10"/></g>
+              <path d="M66 84 q0 -10 10 -10 M88 84 q0 -10 10 -10 M108 84 q0 -10 10 -10" fill="none" stroke="#C98060" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="64" cy="116" rx="18" ry="13" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4" transform="rotate(-20 64 116)"/>
+            </svg>
+            <svg class="offen" viewBox="0 0 190 180" aria-hidden="true">
+              <rect x="-30" y="84" width="84" height="56" rx="10" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
+              <rect x="30" y="76" width="30" height="72" rx="8" fill="#F6E1B5" stroke="#3B2A6B" stroke-width="4"/>
+              <g fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4">
+                <rect x="108" y="38" width="22" height="58" rx="11" transform="rotate(-18 119 96)"/>
+                <rect x="94" y="22" width="22" height="66" rx="11" transform="rotate(-6 105 88)"/>
+                <rect x="76" y="22" width="22" height="66" rx="11" transform="rotate(8 87 88)"/>
+                <rect x="60" y="34" width="22" height="58" rx="11" transform="rotate(20 71 92)"/>
+                <ellipse cx="92" cy="108" rx="44" ry="34"/>
+                <ellipse cx="62" cy="130" rx="18" ry="11" transform="rotate(40 62 130)"/>
+              </g>
+              <path d="M70 108 q22 12 44 0" fill="none" stroke="#C98060" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="treppe" id="treppe" role="group" aria-label="Perlentreppe"></div>
+          <div class="eingabe" id="eingabe">
+            <div class="schild" id="schild" aria-live="polite"></div>
+            <ls-tastatur id="tastatur" tasten="123456789" je-reihe="3"></ls-tastatur>
+          </div>
+        </div>
+      </div>
+      <div class="liste" id="liste" role="list" aria-label="Liste der Zerlegungen"></div>
+    </section>
+  </main>
+</div>
+<div class="figuren-vorn" aria-hidden="true">
+  <div class="lena" id="lena"><div class="koerper" id="lena-koerper"></div></div>
+</div>
+<div id="figuren" aria-hidden="true"></div>
+
+<ls-hilfe id="hilfe"></ls-hilfe>
+<ls-pause id="pause"></ls-pause>
+<ls-gekonnt id="gekonnt"></ls-gekonnt>
+
+<script type="module" src="spiel.js"></script>
+</body>
+</html>
