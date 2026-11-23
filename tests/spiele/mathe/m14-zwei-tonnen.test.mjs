@@ -72,15 +72,13 @@ test("Liste: doppelt, voll, geordnet", () => {
   assert.deepEqual(L.geordnet([3, 1, 2, 2]), [1, 2, 3]);
 });
 
-test("texte.json: zu jeder Zerlegung ein Satz „n gleich a plus b“, zu jedem Stab neben dem offenen Teil „a plus t gleich Summe“", () => {
+test("texte.json: zu jeder Zerlegung ein Satz „n gleich a plus b“, keine Sätze mit Summen nach einem Fehlversuch", () => {
   assert.equal(TEXTE.richtig["7:3"], "Sieben gleich drei plus vier.");
   assert.equal(TEXTE.richtig["2:1"], "Zwei gleich eins plus eins.");
   assert.equal(TEXTE.richtig["10:9"], "Zehn gleich neun plus eins.");
-  assert.equal(TEXTE.daneben["3:5"], "Drei plus fünf gleich acht.");
-  assert.equal(TEXTE.daneben["9:9"], "Neun plus neun gleich achtzehn.");
+  assert.equal(TEXTE.daneben, undefined);
   for (let n = 2; n <= 10; n++) for (let a = 1; a < n; a++) assert.ok(TEXTE.richtig[`${n}:${a}`], `${n}:${a}`);
-  for (let a = 1; a <= 9; a++) for (let t = 1; t <= 9; t++) assert.ok(TEXTE.daneben[`${a}:${t}`], `${a}:${t}`);
-  for (const satz of [...Object.values(TEXTE.richtig), ...Object.values(TEXTE.daneben)]) assert.ok(satz.split(" ").length <= 8, satz);
+  for (const satz of Object.values(TEXTE.richtig)) assert.ok(satz.split(" ").length <= 8, satz);
 });
 
 test("spiele.json: Zauberhände ist eingetragen, die Arten sind darstellbar", () => {

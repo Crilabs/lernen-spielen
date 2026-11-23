@@ -12,6 +12,7 @@
 //   Papier, nicht weiß wie ein Eingabefeld, nicht gestrichelt wie ein freies Ziel) mit Tinte-Kontur, so lang
 //   wie das Stäbchen. Ab 6 liegt die Fünfermarke quer über dem Tuch (die Gliederung bleibt, die Perlen sind
 //   nicht zu zählen). Mit `ziffer` steht die Ziffer auf dem Tuch, ab 6 mittig über den ersten fünf.
+//   Mit `ohne-marke` ist das Tuch eine schlichte Fläche mit der Ziffer in der Mitte (M14: der Strich wirkte wie eine Teilungsstelle).
 //   Mit `ziffer` mindestens 6 rem dick, sonst wird die Ziffer kleiner als 3,2 rem.
 // - Ungültiger Wert (nicht 1 bis 10) oder fehlender Wert: es wird nichts gezeichnet und einmal je Element
 //   ins Protokoll geschrieben (kern/protokoll.js).
@@ -57,7 +58,7 @@ text { font-family: "Andika", sans-serif; font-weight: 700; fill: var(--ls-tinte
 const z = (x) => String(Math.round(x * 1000) / 1000);
 
 export class LsPerlenstab extends HTMLElement {
-  static observedAttributes = ["wert", "ausrichtung", "verdeckt", "ziffer"];
+  static observedAttributes = ["wert", "ausrichtung", "verdeckt", "ziffer", "ohne-marke"];
 
   constructor() {
     super();
@@ -137,9 +138,10 @@ export class LsPerlenstab extends HTMLElement {
     if (verdeckt) {
       const d = 1 + 2 * DECKEL_RAND;
       inhalt += `<rect class="kontur deckel" ${r(0, laenge, mitte - d / 2, d)} rx="${z(d / 2)}" fill="${TOKENS["--ls-nebel"]}"/>`;
-      if (stab.marke !== null) inhalt += marke(stab.marke);
+      const ohneMarke = this.hasAttribute("ohne-marke");
+      if (stab.marke !== null && !ohneMarke) inhalt += marke(stab.marke);
       // Ab 6 steht die Ziffer über den ersten fünf, damit die Marke sie nicht kreuzt.
-      if (ziffer) inhalt += schrift(stab.marke !== null ? (stab.marke - LUECKE / 2) / 2 : laenge / 2, ZIFFER.deckel, String(stab.wert));
+      if (ziffer) inhalt += schrift(stab.marke !== null && !ohneMarke ? (stab.marke - LUECKE / 2) / 2 : laenge / 2, ZIFFER.deckel, String(stab.wert));
     } else {
       inhalt += `<rect class="draht" ${r(0, laenge, mitte - DRAHT / 2, DRAHT)} rx="${z(DRAHT / 2)}" fill="${LERNFARBE.draht}"/>`;
       const farbe = LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (stab.wert)];

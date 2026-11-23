@@ -71,7 +71,7 @@
     { "id": "zauberhaende", "probe": true, "titel": "Zauberhände", "thema": "Zahlen zerlegen bis 10", "kategorie": "mathe",
       "symbol": "mathe/m14-zwei-tonnen/symbol.svg", "datei": "mathe/m14-zwei-tonnen/index.html",
       "text": "Lena fängt zwei Teile, du findest den versteckten.",
-      "beschreibung": "Lena wirft einen Perlenstab hoch, er teilt sich, sie fängt die Teile in zwei Händen. Ein Teil liegt unter dem ganzen Stab, der andere steckt in ihrer Faust. Das Kind tippt den versteckten Teil; passt er, steht die Zerlegung in der geordneten Liste, sonst steht er über oder lässt eine Lücke.",
+      "beschreibung": "Lena wirft einen Perlenstab hoch, er teilt sich, sie fängt die Teile. Ein Teil liegt unter dem ganzen Stab, der andere steckt in ihrer Faust. Das Kind tippt den versteckten Teil; der Stab fliegt in Lenas Faust und gleitet aus ihr daneben. Passt er, steht die Zerlegung in der geordneten Liste, sonst steht er über oder lässt eine Lücke.",
       "arten": [{ "art": "zerlegung", "zahlen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }],
       "regal": null }
   ]

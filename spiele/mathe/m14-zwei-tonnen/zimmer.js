@@ -1,5 +1,6 @@
 // Lenas Zimmer am Nachmittag (Idee §3, Vorbild m08-stellentafel/raum.js und m04-blitzblick/zimmer.js): hoher Blick, oben ein
-// Streifen Wand mit Fenster und Sonne und einem kleinen Regal mit Jonglierbällen, darunter heller Holzboden mit einem
+// Streifen Wand mit Fenster und Sonne (rechts, halb hinter der Matte) und einem kleinen Regal mit Jonglierbällen (ganz links),
+// dazwischen frei: über Lenas Kopf steigt der Wurf in die leere Wand, darunter heller Holzboden mit einem
 // Lichtfleck vom Fenster und einem Sitzsack. Die Matte mit Stab, Treppe und Liste liegt als HTML darüber (index.html) und ist
 // das Hellste; Lena steht links davor.
 //
@@ -51,7 +52,7 @@ function licht() {
 
 /** Ein großes Fenster mit Sonne und einer Baumkrone; unten das Fensterbrett. */
 function fenster(zz) {
-  const x = 380;
+  const x = 1060;
   const w = 330;
   const oben = 168;
   const unten = 270;
@@ -70,7 +71,7 @@ function fenster(zz) {
 
 /** Ein kleines Wandbrett mit drei Jonglierbällen (Ahorn- und Wandtöne, keine Bedeutungsfarben). */
 function brett(zz) {
-  const x = 800;
+  const x = 480;
   const y = HORIZONT - 60;
   const ball = (/** @type {number} */ bx, /** @type {string} */ farbe) =>
     form(`circle cx="${bx}" cy="${y - 24}" r="24"`, farbe, [bx - 8, y - 34], { tiefe: 0.6 });

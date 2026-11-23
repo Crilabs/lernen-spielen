@@ -65,12 +65,9 @@
 
   /* Unten Lenas Faust und die Perlentreppe (Stufe kopf: die Tastatur). */
   .unten { display: flex; align-items: flex-end; gap: calc(4rem * var(--u)); }
-  .faust { flex: none; position: relative; width: calc(19rem * var(--u)); height: calc(18rem * var(--u)); margin-bottom: calc(1rem * var(--u)); }
-  .faust svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-  .faust .offen { display: none; }
-  .faust[data-zustand="offen"] .zu { display: none; }
-  .faust[data-zustand="offen"] .offen { display: block; }
-  .faust.markiert { border-radius: 2rem; }
+  /* Lenas Faust: ein unsichtbarer Ring an ihrer Hand (die Hand selbst zeichnet Lena); markiert zeigt der Sonnenring auf sie. */
+  .faust { position: absolute; left: 0; top: 0; width: calc(9rem * var(--u)); height: calc(9rem * var(--u)); margin: calc(-4.5rem * var(--u)) 0 0 calc(-4.5rem * var(--u)); border-radius: 50%; will-change: transform; }
+  .faust.markiert { background: rgba(255, 217, 90, 0.4); box-shadow: 0 0 0 0.8rem var(--ls-sonne); }
   .treppe { display: flex; align-items: flex-end; gap: calc(0.8rem * var(--u)); touch-action: manipulation; }
   .treppe button {
     flex: none; box-sizing: border-box; display: flex; align-items: flex-end; justify-content: center;
@@ -89,11 +86,10 @@
   .eingabe ls-tastatur { flex: none; }
   .matte[data-stufe="kopf"] .treppe { display: none; }
   /* Stufe kopf: links Ziffernschild über der Faust, rechts davon die Tastatur (3 × 3). */
-  .matte[data-stufe="kopf"] .unten { display: grid; grid-template-columns: auto auto; grid-template-areas: "schild keys" "faust keys"; justify-content: start; align-items: end; column-gap: calc(4rem * var(--u)); row-gap: calc(1.6rem * var(--u)); }
+  .matte[data-stufe="kopf"] .unten { display: grid; grid-template-columns: auto auto; grid-template-areas: "schild keys"; justify-content: start; align-items: end; column-gap: calc(4rem * var(--u)); }
   .matte[data-stufe="kopf"] .eingabe { display: contents; }
   .matte[data-stufe="kopf"] .schild { grid-area: schild; justify-self: center; }
   .matte[data-stufe="kopf"] .eingabe ls-tastatur { grid-area: keys; align-self: end; }
-  .matte[data-stufe="kopf"] .faust { grid-area: faust; margin-bottom: 0; }
   .schild { flex: none; min-width: calc(14rem * var(--u)); height: calc(9rem * var(--u)); padding: 0 2rem; display: grid; place-items: center; box-sizing: border-box; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.6rem; background: #FFFDF6; font: 700 calc(7rem * var(--u))/1 "Andika", sans-serif; color: var(--ls-tinte); }
   .schild.sinkt { animation: sinkt 0.22s ease-out; }
   @keyframes sinkt { from { transform: translateY(-1.6rem); opacity: 0.2; } to { transform: none; opacity: 1; } }
@@ -113,10 +109,6 @@
   .zl.leuchtet { animation: leuchtet 0.9s ease-out; }
   @keyframes leuchtet { 0%, 100% { background: var(--ls-nebel); } 30% { background: var(--ls-sonne); } }
 
-  /* Die Faust öffnet sich: leere Hand; Funken fliegen im Figuren-Layer. */
-  .funke { position: absolute; left: 0; top: 0; width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; will-change: transform, opacity; pointer-events: none; }
-  .funke::before, .funke::after { content: ""; position: absolute; left: 50%; top: 0; width: 0.5rem; height: 100%; margin-left: -0.25rem; background: #FFE680; border-radius: 0.3rem; box-shadow: 0 0 0.8rem 0.2rem rgba(255, 230, 120, 0.9); }
-  .funke::after { transform: rotate(90deg); }
   .flug { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; transform-origin: 50% 50%; }
   .flug ls-perlenstab { display: block; }
   .kugel { width: 5rem; height: 5rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #FFFBD2 0 22%, #FFE680 55%, rgba(255, 214, 77, 0.2) 100%); box-shadow: 0 0 1.6rem 0.4rem rgba(255, 230, 120, 0.9); }
@@ -154,29 +146,6 @@
         <div class="zeile zeile1" id="zeile1"></div>
         <div class="zeile zeile2" id="zeile2"></div>
         <div class="unten">
-          <div class="faust" id="faust" data-zustand="zu" role="img" aria-label="Lenas Faust">
-            <svg class="zu" viewBox="0 0 190 180" aria-hidden="true">
-              <rect x="-30" y="84" width="84" height="56" rx="10" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
-              <rect x="30" y="76" width="30" height="72" rx="8" fill="#F6E1B5" stroke="#3B2A6B" stroke-width="4"/>
-              <rect x="50" y="52" width="102" height="92" rx="34" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
-              <g fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"><rect x="62" y="38" width="22" height="42" rx="11"/><rect x="82" y="34" width="22" height="46" rx="11"/><rect x="102" y="36" width="22" height="44" rx="11"/><rect x="122" y="42" width="20" height="38" rx="10"/></g>
-              <path d="M66 84 q0 -10 10 -10 M88 84 q0 -10 10 -10 M108 84 q0 -10 10 -10" fill="none" stroke="#C98060" stroke-width="3" stroke-linecap="round"/>
-              <ellipse cx="64" cy="116" rx="18" ry="13" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4" transform="rotate(-20 64 116)"/>
-            </svg>
-            <svg class="offen" viewBox="0 0 190 180" aria-hidden="true">
-              <rect x="-30" y="84" width="84" height="56" rx="10" fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4"/>
-              <rect x="30" y="76" width="30" height="72" rx="8" fill="#F6E1B5" stroke="#3B2A6B" stroke-width="4"/>
-              <g fill="#F6D5BF" stroke="#3B2A6B" stroke-width="4">
-                <rect x="108" y="38" width="22" height="58" rx="11" transform="rotate(-18 119 96)"/>
-                <rect x="94" y="22" width="22" height="66" rx="11" transform="rotate(-6 105 88)"/>
-                <rect x="76" y="22" width="22" height="66" rx="11" transform="rotate(8 87 88)"/>
-                <rect x="60" y="34" width="22" height="58" rx="11" transform="rotate(20 71 92)"/>
-                <ellipse cx="92" cy="108" rx="44" ry="34"/>
-                <ellipse cx="62" cy="130" rx="18" ry="11" transform="rotate(40 62 130)"/>
-              </g>
-              <path d="M70 108 q22 12 44 0" fill="none" stroke="#C98060" stroke-width="3" stroke-linecap="round"/>
-            </svg>
-          </div>
           <div class="treppe" id="treppe" role="group" aria-label="Perlentreppe"></div>
           <div class="eingabe" id="eingabe">
             <div class="schild" id="schild" aria-live="polite"></div>
@@ -190,6 +159,8 @@
 </div>
 <div class="figuren-vorn" aria-hidden="true">
   <div class="lena" id="lena"><div class="koerper" id="lena-koerper"></div></div>
+  <!-- Lenas Faust ist ihre eigene Hand: nur ein Ring, den das Spiel an die Hand legt (Sonnenring, Anker für die Flüge) -->
+  <div class="faust" id="faust" data-zustand="zu"></div>
 </div>
 <div id="figuren" aria-hidden="true"></div>
 

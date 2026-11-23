@@ -1,8 +1,9 @@
 // M14 Zauberhände (Idee: docs/spiele/mathe/m14-zwei-tonnen.md). Lena übt einen Zaubertrick: Sie wirft den Perlenstab n hoch, er
 // teilt sich in der Luft, sie fängt die zwei Teile. Den einen Teil legt sie offen unter den ganzen Stab, der andere steckt in
-// ihrer Faust. Das Kind tippt in der Perlentreppe (Stäbe 1 bis 9) den Stab, der in der Faust steckt (Stufe kopf: die Ziffer).
-// Der getippte Stab rastet neben dem offenen Teil ein; passt er, öffnet Lena die Faust (leer, Glitzer), wirft beide Teile hoch,
-// und sie landen als Zeile „7 = 3 + 4“ in der geordneten Liste. Passt er nicht, steht er über oder lässt eine Lücke.
+// ihrer Faust (die Faust ist Lenas eigene Hand, am ausgestreckten Arm). Das Kind tippt in der Perlentreppe (Stäbe 1 bis 9) den Stab, der in der Faust steckt (Stufe kopf: die Ziffer).
+// Der getippte Stab fliegt in Lenas Faust; Lena öffnet die Hand, und genau dieser Stab gleitet aus ihr neben den offenen Teil und
+// rastet ein. Passt er, wirft Lena beide Teile hoch, und sie landen als Zeile „7 = 3 + 4“ in der geordneten Liste. Passt er nicht,
+// steht er über oder lässt eine Lücke und geht zurück in ihre Faust.
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
@@ -22,6 +23,7 @@ import "../../rahmen/knopf.js";
 import "../../rahmen/tastatur.js";
 import "../../rahmen/perlenstab.js";
 import * as Runde from "../../runde/runde.js";
+import "./runde.js";
 import { meldePruefSchnittstelle, selektor, testbetrieb } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { laenge } from "../../rahmen/perlen-geometrie.js";
@@ -64,7 +66,7 @@ const SPIEL_ID = leiste.getAttribute("spiel");
 const ARTEN = [{ art: "zerlegung", zahlen: [2, 10], stufen: ["material", "vorstellung", "kopf"] }];
 
 /** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: etwa 2,5 s, höchstens 3 s). */
-const FOLGE_MAX_MS = 2900;
+const FOLGE_MAX_MS = 2600;
 const NACH_WIRKUNG_MS = 150;
 /** Der Wechsel (Tuch über den Stab, Tastatur statt Treppe) dauert so lange; ein Tipp kürzt ab. */
 const WECHSEL_MS = 1000;
@@ -111,8 +113,6 @@ const sagt = (text, { zeigen = false, verwerfbar = false } = {}) => (text ? spri
 const erzaehler = {
   /** Nach Fehlversuch oder Hilfe, wenn es passt: „7 = 3 + 4“. @param {number} n @param {number} a */
   richtig: (n, a) => sagt(TEXTE?.richtig?.[`${n}:${a}`], { verwerfbar: true }),
-  /** Der getippte Stab t liegt neben dem offenen Teil a: „3 + 5 = 8“. @param {number} a @param {number} t */
-  daneben: (a, t) => sagt(TEXTE?.daneben?.[`${a}:${t}`], { verwerfbar: true }),
   /** Nach einem Fehlversuch ein klarer Auftrag (Christian, 2026-11-16); fällt nach einem Tipp weg. */
   nochmal: () => spricht(() => blase.sage("Versuch es noch einmal."), true),
   /** Hilfe 1 auf vorstellung und kopf: Lena hebt das Tuch, die Perlen und die Lücke liegen frei. */
@@ -133,8 +133,7 @@ const einleitung = {
   wirft: (/** @type {any} */ o) => spricht(() => blase.sage("Sie wirft den Fünferstab hoch.", o)),
   teilt: (/** @type {any} */ o) => spricht(() => blase.sage("In der Luft teilt er sich.", o)),
   faengt: (/** @type {any} */ o) => spricht(() => blase.sage("Lena fängt beide Teile.", o)),
-  handOffen: (/** @type {any} */ o) => spricht(() => blase.sage("Eine Hand macht sie auf.", o)),
-  steckt: (/** @type {any} */ o) => spricht(() => blase.sage("Was steckt in der anderen Hand?", o)),
+  steckt: (/** @type {any} */ o) => spricht(() => blase.sage("Was steckt in Lenas Faust?", o)),
   lenaTippt: (/** @type {any} */ o) => spricht(() => blase.sage("Lena tippt auf diesen Stab.", o)),
   passt: (/** @type {any} */ o) => spricht(() => blase.sage("Er passt genau in die Lücke.", o)),
   gleich: (/** @type {any} */ o) => spricht(() => blase.sage("Fünf gleich zwei plus drei.", o)),
@@ -206,10 +205,6 @@ const klang = {
     const f = 523 * 2 ** (n / 12);
     ton(f, { dauer: 0.22, typ: "sine", laut: 0.06 });
     ton(f * 1.5, { dauer: 0.26, typ: "sine", laut: 0.04, spaeter: 0.07 });
-  },
-  /** Die Faust geht auf: Glitzer. */
-  glitzer: () => {
-    [1318, 1760, 2093].forEach((f, i) => ton(f, { dauer: 0.16, typ: "sine", laut: 0.035, spaeter: i * 0.06 }));
   },
   /** Die Zeile kommt in die Liste. */
   plopp: () => ton(620, { dauer: 0.1, typ: "sine", laut: 0.09, gleiten: 0.55 }),
@@ -287,6 +282,28 @@ function beimTippen(fn) {
 welt.insertAdjacentHTML("afterbegin", zimmerSvg());
 lenaKoerper.innerHTML = Runde.zeichne("lena", { haltung: "stehen", blick: "rechts" });
 const lena = Runde.steuere(lenaKoerper.querySelector("svg"), { tempo: 0.85 });
+// Lena hält die Faust selbst am ausgestreckten Arm; eine Markierung an ihrer Hand sagt dem Spiel, wo die Hand im Bild liegt.
+lena.zubehoer.an("hand-marke");
+lena.haltung("halten", { ms: 0 });
+/** Lenas Hand im Fenster (Mitte); fehlt die Markierung, steht sie rechts vor Lena. */
+function handMitte() {
+  const m = lenaKoerper.querySelector("[data-marke]");
+  const r = (m ?? lenaEl).getBoundingClientRect();
+  return m ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: r.right, y: r.top + r.height * 0.6 };
+}
+/** Der Ring (Sonnenring, Ziel der Flüge) bleibt an Lenas Hand, auch wenn sie sich bewegt. */
+const faustVorn = faustEl.parentElement;
+(function folgeHand() {
+  const h = handMitte();
+  const o = faustVorn?.getBoundingClientRect();
+  if (o) faustEl.style.transform = `translate(${h.x - o.left}px, ${h.y - o.top}px)`;
+  requestAnimationFrame(folgeHand);
+})();
+/** Die Hand ist eine Faust (Standard) oder offen; „stil“ wählt die Miene dazu. @param {"halten" | "halten-offen" | "halten-fragen" | "halten-staunen"} [id] @param {number} [ms] */
+const haltung = (id = "halten", ms = 200) => {
+  faustEl.dataset.zustand = id === "halten" ? "zu" : "offen";
+  return lena.haltung(id, { ms });
+};
 
 // --- Treppe, Szene, Liste -------------------------------------------------------------------------------
 
@@ -373,10 +390,7 @@ function mitteVon(el) {
 const stabPx = () => ganzEl()?.getBoundingClientRect().height || px(7);
 const dPx = () => stabPx() / 1.4;
 /** Mitte der Faust (dort steckt der Teil b und kommen die Würfe her). */
-const faustMitte = () => {
-  const r = faustEl.getBoundingClientRect();
-  return { x: r.left + r.width * 0.55, y: r.top + r.height * 0.45 };
-};
+const faustMitte = () => handMitte();
 /** Die Perlen des ganzen Stabs: linker Rand und Länge im Fenster (das Tuch beginnt an derselben Stelle wie die erste Perle). */
 function perlenLage() {
   const g = /** @type {HTMLElement} */ (ganzEl());
@@ -395,7 +409,10 @@ function flugStab(wert, { verdeckt = false, hoehe } = {}) {
   el.className = "flug";
   const s = document.createElement("ls-perlenstab");
   s.setAttribute("wert", String(wert));
-  if (verdeckt) s.setAttribute("verdeckt", "");
+  if (verdeckt) {
+    s.setAttribute("verdeckt", "");
+    s.setAttribute("ohne-marke", "");
+  }
   const h = hoehe ?? stabPx();
   s.style.height = `${h}px`;
   el.append(s);
@@ -456,7 +473,7 @@ function baueSzene(n, a, b, stufe, wurf = true) {
   Object.assign(szene, { n, a, b, stufe, wurfFertig: !wurf });
   const verdeckt = stufe !== "material";
   matteEl.dataset.stufe = stufe === "kopf" ? "kopf" : "material";
-  zeile1El.innerHTML = `<ls-perlenstab wert="${n}" ziffer${verdeckt ? " verdeckt" : ""}${wurf ? ' class="unsichtbar"' : ""}></ls-perlenstab>`;
+  zeile1El.innerHTML = `<ls-perlenstab wert="${n}" ziffer${verdeckt ? " verdeckt ohne-marke" : ""}${wurf ? ' class="unsichtbar"' : ""}></ls-perlenstab>`;
   zeile2El.innerHTML = `<ls-perlenstab wert="${a}"${wurf ? ' class="unsichtbar"' : ""}></ls-perlenstab><span class="luecke" hidden></span><span class="kante" hidden></span>`;
   const l = lueckeEl();
   l.style.setProperty("--lb", String(laenge(b)));
@@ -464,8 +481,8 @@ function baueSzene(n, a, b, stufe, wurf = true) {
   l.hidden = verdeckt || wurf;
   baueListe(n);
   for (const t of treppe) t.classList.remove("weg", "markiert");
-  faustEl.dataset.zustand = "zu";
   faustEl.classList.remove("markiert");
+  haltung("halten", 200);
   setzeSchild("");
   tastatur.markiere(null);
 }
@@ -478,7 +495,6 @@ function zeigeEndzustand() {
   teilEl()?.classList.remove("unsichtbar");
   const l = zeile2El.querySelector(".luecke");
   if (l) /** @type {HTMLElement} */ (l).hidden = szene.stufe !== "material";
-  faustEl.dataset.zustand = "zu";
 }
 /** Beendet einen laufenden Wurf sofort (ein Tipp, die Hilfe): alles steht, nichts läuft mehr nach. */
 function beendeWurf() {
@@ -500,10 +516,16 @@ function setzeSchild(text) {
 
 // --- Der Wurf: Lena wirft den Stab hoch, er teilt sich, sie fängt die Teile (etwa 1,3 s) -------------------------
 const wurfOk = (/** @type {number} */ nr) => nr === szene.nr && !szene.wurfFertig;
-/** Der höchste Punkt: über der Mitte der Perlen des ganzen Stabs, unter der Kopfleiste. */
+/** Der Stab ist in der Luft kleiner (er steigt weit hoch und bleibt in der freien Wand über Lenas Kopf). */
+const SK = 0.55;
+/**
+ * Der höchste Punkt: in der leeren Wand über Lenas Kopf, unter der Kopfleiste, rechts vom Regal (das Regal reicht bis 34 rem).
+ * Die Mitte liegt über Lena, bei langen Stäben so weit rechts, dass sie nicht auf dem Regal liegen.
+ */
 const apexPunkt = () => {
-  const p = perlenLage();
-  return { x: p.links + p.laenge / 2, y: px(23) };
+  const r = lenaEl.getBoundingClientRect();
+  const halb = (laenge(szene.n) * dPx() * SK) / 2;
+  return { x: Math.max(r.left + r.width * 0.5, px(34.5) + halb), y: px(21.5) };
 };
 
 /** Stufe 1: der Stab fliegt aus Lenas Hand hoch. @param {number} nr */
@@ -512,8 +534,9 @@ async function wurfHoch(nr) {
   const klon = flugStab(szene.n, { verdeckt: szene.stufe !== "material" });
   szene.wurfKlon = klon;
   klang.wusch();
-  lena.haltung("zeigen", { ms: 200 });
-  await bogen(klon, faustMitte(), apexPunkt(), { ms: 520, hoch: px(4), s0: 0.45, r0: -50, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" });
+  const hand = faustMitte();
+  lena.bewegung("werfen");
+  await bogen(klon, hand, apexPunkt(), { ms: 520, hoch: px(3), s0: 0.3, s1: SK, r0: -50, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" });
 }
 
 /** Stufe 2: in der Luft teilt er sich in a und b (b als Stab, auf vorstellung und kopf als Kugel: nichts zu zählen). @param {number} nr */
@@ -522,20 +545,20 @@ async function wurfTeilen(nr) {
   const { n, a, b } = szene;
   const d = dPx();
   const apex = apexPunkt();
-  const links = apex.x - (laenge(n) * d) / 2;
+  const links = apex.x - (laenge(n) * d * SK) / 2;
   szene.wurfKlon?.remove();
   szene.wurfKlon = null;
   const A = flugStab(a);
   const B = szene.stufe === "material" ? flugStab(b) : flugKugel();
-  const ax = links + (laenge(a) * d) / 2;
-  const bx = links + (laenge(a) + fuge(a, b) + laenge(b) / 2) * d;
+  const ax = links + (laenge(a) * d * SK) / 2;
+  const bx = links + (laenge(a) + fuge(a, b) + laenge(b) / 2) * d * SK;
   szene.teile = [A, B];
-  const rand = px(1.2);
+  const rand = px(1.0);
   szene.teilPos = [{ x: ax - rand, y: apex.y - px(1) }, { x: bx + rand, y: apex.y - px(1) }];
   klang.teilt();
   await Promise.all([
-    anim(A, [{ transform: lage(A, { x: ax, y: apex.y }) }, { transform: lage(A, { x: ax - rand, y: apex.y - px(1) }, -4) }], { duration: 220, easing: "ease-out", fill: "both" }),
-    anim(B, [{ transform: lage(B, { x: bx, y: apex.y }) }, { transform: lage(B, { x: bx + rand, y: apex.y - px(1) }, 4) }], { duration: 220, easing: "ease-out", fill: "both" }),
+    anim(A, [{ transform: lage(A, { x: ax, y: apex.y }, 0, SK) }, { transform: lage(A, { x: ax - rand, y: apex.y - px(1) }, -4, SK) }], { duration: 220, easing: "ease-out", fill: "both" }),
+    anim(B, [{ transform: lage(B, { x: bx, y: apex.y }, 0, SK) }, { transform: lage(B, { x: bx + rand, y: apex.y - px(1) }, 4, SK) }], { duration: 220, easing: "ease-out", fill: "both" }),
   ]);
 }
 
@@ -550,15 +573,14 @@ async function wurfFangen(nr) {
   const ziel = mitteVon(/** @type {HTMLElement} */ (teilEl()));
   const faust = faustMitte();
   const [vonA, vonB] = szene.teilPos;
-  const pa = bogen(A, vonA, { x: ziel.x, y: ziel.y }, { ms: 560, hoch: px(3), r0: -4, easing: "cubic-bezier(0.3, 0.8, 0.4, 1)" });
-  const pb = bogen(B, vonB, faust, { r0: 4, ms: 560, hoch: px(5), s1: 0.4, r1: -50, easing: "cubic-bezier(0.3, 0.8, 0.4, 1)" });
+  const pa = bogen(A, vonA, { x: ziel.x, y: ziel.y }, { ms: 560, hoch: px(3), s0: SK, r0: -4, easing: "cubic-bezier(0.3, 0.8, 0.4, 1)" });
+  const pb = bogen(B, vonB, faust, { r0: 4, ms: 560, hoch: px(5), s0: SK, s1: 0.3, r1: -50, easing: "cubic-bezier(0.3, 0.8, 0.4, 1)" });
   await Promise.all([pa, pb]);
   if (!wurfOk(nr)) return;
   klang.klick();
   klang.klimper(szene.n);
-  anim(faustEl, [{ transform: "scale(1)" }, { transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 260, easing: "ease-out", fill: "none" });
   zeigeEndzustand();
-  lena.haltung("stehen", { ms: 250 });
+  lena.bewegung("fangen");
 }
 
 /** Der ganze Wurf: hoch, teilen, fangen. @param {number} nr */
@@ -592,38 +614,47 @@ function quelle(t, kopf) {
 }
 
 /**
- * Der Stab t gleitet unter den ganzen Stab neben den Teil a (0,3 s, rastet mit kurzem Überschwingen ein).
+ * Ein Flug über mehrere Stationen (Mitte im Fenster); `at` ist der Zeitanteil der Station (erste 0, letzte 1).
+ * @param {HTMLElement} el @param {{ p: { x: number, y: number }, rot?: number, s?: number, at: number, opacity?: number, easing?: string }[]} st @param {number} ms
+ */
+function flug(el, st, ms) {
+  el.style.transform = lage(el, st[0].p, st[0].rot ?? 0, st[0].s ?? 1);
+  return anim(el, st.map((x) => ({ transform: lage(el, x.p, x.rot ?? 0, x.s ?? 1), opacity: x.opacity ?? 1, offset: x.at, easing: x.easing ?? "ease-in-out" })), { duration: ms, fill: "both" });
+}
+/** Die Größe, in der ein Stab in Lenas Hand steckt. */
+const IN_HAND = 0.3;
+
+/**
+ * Der getippte Stab t und Lenas Faust sind ein Ding (§8): er fliegt aus der Treppe in Lenas Faust (auf der Stufe kopf kommt er
+ * schon aus ihr), die Hand geht auf, und genau dieser Stab gleitet aus ihr neben den Teil a und rastet ein (kurzes Überschwingen).
  * @param {number} t @param {boolean} kopf
  * @returns {{ klon: HTMLElement, ziel: { x: number, y: number }, fertig: Promise<any> }}
  */
 function legeStab(t, kopf) {
   const { a } = szene;
+  const nr = wirkungNr;
   const teil = mitteVon(/** @type {HTMLElement} */ (teilEl()));
   const d = dPx();
   const klon = flugStab(t);
   const links = teil.rechts + fuge(a, t) * d;
   const ziel = { x: links + (laenge(t) * d) / 2, y: teil.y };
   const q = quelle(t, kopf);
+  const hand = faustMitte();
   if (!kopf) treppe[t - 1].classList.add("weg");
   klang.klick();
-  const fertig = bogen(klon, q.p, ziel, { ms: 320, hoch: px(2), s0: q.s, r0: q.rot, easing: "cubic-bezier(0.3, 1.35, 0.5, 1)" });
-  return { klon, ziel, fertig };
-}
-
-/** Glitzer: Funken fliegen aus der geöffneten Hand. */
-function glitzern() {
-  const m = faustMitte();
-  klang.glitzer();
-  for (let i = 0; i < 9; i++) {
-    const f = document.createElement("span");
-    f.className = "funke";
-    figurenEl.append(f);
-    const w = (i / 9) * Math.PI * 1.1 - Math.PI * 1.05;
-    const e = px(zufall(6, 12));
-    const ziel = { x: m.x + Math.cos(w) * e, y: m.y + Math.sin(w) * e - px(2) };
-    f.style.transform = `translate(${m.x}px, ${m.y}px)`;
-    anim(f, [{ transform: `translate(${m.x}px, ${m.y}px) scale(0.3)`, opacity: 1 }, { transform: `translate(${ziel.x}px, ${ziel.y}px) scale(1.1)`, opacity: 0.9, offset: 0.6 }, { transform: `translate(${ziel.x}px, ${ziel.y + px(2)}px) scale(0.2)`, opacity: 0 }], { duration: 650, delay: i * 25, easing: "ease-out", fill: "both" }).then(() => f.remove());
+  const raus = { p: ziel, at: 1, easing: "cubic-bezier(0.3, 1.35, 0.5, 1)" };
+  const handAuf = () => { if (nr === wirkungNr) haltung("halten-offen", 140); };
+  let fertig;
+  if (kopf) {
+    handAuf();
+    fertig = flug(klon, [{ p: hand, s: IN_HAND, rot: -50, at: 0 }, { ...raus, rot: 0 }], 340);
+  } else {
+    const MS = 540;
+    const AN = 0.42;
+    warte(MS * AN).then(handAuf);
+    fertig = flug(klon, [{ p: q.p, s: q.s, rot: q.rot, at: 0, easing: "ease-in" }, { p: hand, s: IN_HAND, rot: -50, at: AN, easing: "ease-out" }, { ...raus, rot: 0 }], MS);
   }
+  return { klon, ziel, fertig };
 }
 
 let vorigeFreude = "";
@@ -667,12 +698,10 @@ async function wirkungRichtigAblauf(n, a, b, { satz = false, freude = true, kopf
   if (nr !== wirkungNr) return;
   const teil = mitteVon(/** @type {HTMLElement} */ (teilEl()));
   const bm = mitteVon(kb);
-  // Die Faust öffnet sich: leer, mit Glitzer, als wäre ihr Teil hinübergezaubert.
-  faustEl.dataset.zustand = "offen";
-  lena.haltung("staunen", { ms: 200 });
-  glitzern();
+  // Der Stab ist aus Lenas Hand gekommen und eingerastet: sie staunt, dann fliegen beide Teile.
+  haltung("halten-staunen", 160);
   if (satz) erzaehler.richtig(n, a);
-  await warte(300);
+  await warte(160);
   if (nr !== wirkungNr) return;
   // Beide Teile als zwei Flugteile hoch und in ihre Zeile. Die Teile unter dem Stab bleiben stehen.
   const zeileEl = zeileVon(a);
@@ -690,13 +719,13 @@ async function wirkungRichtigAblauf(n, a, b, { satz = false, freude = true, kopf
   klang.wusch();
   if (art === "dreh") lena.bewegung("huepfen");
   else lena.haltung("freuen-klein", { ms: 220 });
-  const flug = [
-    bogen(fa, { x: teil.x, y: teil.y }, ta, { ms: 900, hoch: Math.max(px(3), Math.min(teil.y, ta.y) - apexY), s1: faktor, r0: 0, r1: art === "dreh" ? 360 : art === "kreuz" ? -20 : 0, easing: "cubic-bezier(0.3, 0.5, 0.4, 1)" }),
-    bogen(fb, { x: bm.x, y: bm.y }, tb, { ms: 900, hoch: Math.max(px(3), Math.min(bm.y, tb.y) - apexY) + (art === "kreuz" ? px(4) : 0), s1: faktor, r0: 0, r1: art === "dreh" ? -360 : art === "kreuz" ? 20 : 0, verzoeger: 40, easing: "cubic-bezier(0.3, 0.5, 0.4, 1)" }),
+  const fluege = [
+    bogen(fa, { x: teil.x, y: teil.y }, ta, { ms: 820, hoch: Math.max(px(3), Math.min(teil.y, ta.y) - apexY), s1: faktor, r0: 0, r1: art === "dreh" ? 360 : art === "kreuz" ? -20 : 0, easing: "cubic-bezier(0.3, 0.5, 0.4, 1)" }),
+    bogen(fb, { x: bm.x, y: bm.y }, tb, { ms: 820, hoch: Math.max(px(3), Math.min(bm.y, tb.y) - apexY) + (art === "kreuz" ? px(4) : 0), s1: faktor, r0: 0, r1: art === "dreh" ? -360 : art === "kreuz" ? 20 : 0, verzoeger: 40, easing: "cubic-bezier(0.3, 0.5, 0.4, 1)" }),
   ];
   kb.remove();
   if (witz) witzKopf(nr).catch(() => undefined);
-  await Promise.all(flug);
+  await Promise.all(fluege);
   fa.remove();
   fb.remove();
   if (nr !== wirkungNr) return;
@@ -708,7 +737,7 @@ async function wirkungRichtigAblauf(n, a, b, { satz = false, freude = true, kopf
   else zeileEl && anim(zeileEl, [{ transform: "scale(0.94)" }, { transform: "scale(1.04)" }, { transform: "none" }], { duration: 300, easing: "ease-out", fill: "none" });
   if (art === "dreh") await klimpernAlleZeilen(nr);
   if (nr !== wirkungNr) return;
-  await warte(150);
+  await warte(100);
 }
 
 /** Der Witz (etwa jede fünfte Aufgabe): ein Teilstab landet auf Lenas Kopf und balanciert. @param {number} nr */
@@ -749,7 +778,7 @@ async function wirkungDaneben(t, abbruch, { stumm = false, kopf = false } = {}) 
   const luckeVorher = !l.hidden;
   await fertig;
   if (!gueltig()) return;
-  lena.haltung("fragen", { ms: 260 });
+  haltung("halten-fragen", 220);
   klang.boing();
   const spiel = mitteVon(zeile2El);
   if (w.art === "ueber") {
@@ -766,15 +795,20 @@ async function wirkungDaneben(t, abbruch, { stumm = false, kopf = false } = {}) 
     l.hidden = false;
     anim(l, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "none" });
   }
-  if (!stumm) {
-    erzaehler.daneben(a, t);
-    erzaehler.nochmal();
-  }
+  // Nach einem Fehlversuch reicht der Auftrag; den Rest zeigt der Überstand bzw. die Lücke.
+  if (!stumm) erzaehler.nochmal();
   await warte(1500);
   if (!gueltig()) return;
-  // Zurück in die Treppe (oder in die Faust).
+  // Zurück: der Stab geht wieder in Lenas Faust (und von dort in die Treppe), die Hand schließt sich.
   const q = quelle(t, kopf);
-  await bogen(klon, ziel, q.p, { ms: 380, hoch: px(1.5), s1: q.s, r1: q.rot, opacity1: 0.0, easing: "ease-in" });
+  const hand = faustMitte();
+  if (kopf) {
+    haltung("halten", 200);
+    await flug(klon, [{ p: ziel, at: 0, easing: "ease-in" }, { p: hand, s: IN_HAND, rot: -50, at: 1, opacity: 0 }], 360);
+  } else {
+    warte(190).then(() => { if (gueltig()) haltung("halten", 200); });
+    await flug(klon, [{ p: ziel, at: 0, easing: "ease-in" }, { p: hand, s: IN_HAND, rot: -50, at: 0.45, easing: "ease-out" }, { p: q.p, s: q.s, rot: q.rot, at: 1, opacity: 0 }], 420);
+  }
   klon.remove();
   kanteEl().hidden = true;
   if (!gueltig()) return;
@@ -783,7 +817,7 @@ async function wirkungDaneben(t, abbruch, { stumm = false, kopf = false } = {}) 
   lk.style.setProperty("--lb", String(laenge(szene.b)));
   lk.hidden = !luckeVorher;
   treppe[t - 1].classList.remove("weg");
-  lena.haltung("stehen", { ms: 300 });
+  haltung("halten", 200);
 }
 
 // =====================================================================================================
@@ -866,7 +900,7 @@ function stelleAufgabe(aufgabe, melde) {
       lk.style.setProperty("--lb", String(laenge(b)));
       lk.hidden = !(stufe === "material" || hilfeGezeigt);
       for (const s of treppe) s.classList.remove("weg");
-      lena.haltung("stehen", { ms: 200 });
+      haltung("halten", 200);
     };
     // Die Faust bleibt zu, nichts wird zurückgesetzt; hat das Kind die Lösung gesehen, steht der Ring wieder da.
     if (loesungGezeigt) lauf.then(() => markiereLoesung());
@@ -959,7 +993,7 @@ function luefteTuch(a, b) {
   l.style.setProperty("--lb", String(laenge(b)));
   l.hidden = false;
   anim(l, [{ opacity: 0 }, { opacity: 1 }], { duration: 380, fill: "none" });
-  lena.haltung("zeigen", { ms: 250 });
+  haltung("halten", 200);
 }
 
 /** Räumt die Bedienung der letzten Aufgabe ab (Zimmer und Liste bleiben). @type {() => void} */
@@ -983,7 +1017,6 @@ let tastaturErklaert = false;
 async function wechsleTuch(an) {
   const g = ganzEl();
   if (!g) return;
-  lena.haltung("zeigen", { ms: 220 });
   const r = g.getBoundingClientRect();
   const feld = g.hasAttribute("verdeckt") ? 0 : 1.75 * dPx();
   const decke = document.createElement("div");
@@ -993,6 +1026,7 @@ async function wechsleTuch(an) {
   const p = { x: r.left + feld + (laenge(szene.n) * dPx()) / 2, y: r.top + r.height / 2 };
   if (an) {
     await anim(decke, [{ transform: lage(decke, { x: p.x, y: p.y - px(7) }, 0, 1), opacity: 0 }, { transform: lage(decke, p, 0, 1), opacity: 1 }], { duration: 500, easing: "cubic-bezier(0.3, 1.2, 0.5, 1)", fill: "both" });
+    g.setAttribute("ohne-marke", "");
     g.setAttribute("verdeckt", "");
   } else {
     g.removeAttribute("verdeckt");
@@ -1066,13 +1100,13 @@ async function listeVollWurf() {
       const m = mitteVon(s);
       const klon = flugStab(Number(s.getAttribute("wert")), { hoehe: m.h });
       /** @type {HTMLElement} */ (s).style.visibility = "hidden";
-      return bogen(klon, { x: m.x, y: m.y }, { x: m.x, y: m.y }, { ms: 900, hoch: px(24), r1: i % 2 ? 360 : -360, verzoeger: i * 30, easing: "ease-in-out" }).then(() => {
+      return bogen(klon, { x: m.x, y: m.y }, { x: m.x, y: m.y }, { ms: 700, hoch: px(24), r1: i % 2 ? 360 : -360, verzoeger: i * 25, easing: "ease-in-out" }).then(() => {
         klon.remove();
         /** @type {HTMLElement} */ (s).style.visibility = "";
       });
     });
     klang.klimper(listeN);
-    await Promise.all([...flug, warte(1000 + staebe.length * 30)]);
+    await Promise.all([...flug, warte(780 + staebe.length * 25)]);
   } finally {
     abmelden();
     for (const s of staebe) /** @type {HTMLElement} */ (s).style.visibility = "";
@@ -1155,7 +1189,6 @@ function einfuehrung(r) {
       const w3 = wurfFangen(nr);
       await satz(e.faengt);
       await w3;
-      await mitRing(teilEl(), () => satz(e.handOffen));
       await mitRing(faustEl, () => satz(e.steckt));
       await mitRing(treppe[2], () => satz(e.lenaTippt));
       const wirk = wirkungRichtig(5, 2, 3, { freude: false });
@@ -1542,7 +1575,7 @@ async function start() {
   await new Promise((ok) => requestAnimationFrame(() => ok(undefined)));
   baueSzene(5, 2, 3, "material", false);
   // ?gekonnt: der Bildschirm „Gekonnt“ mit einem Beispielthema (Vorschau)
-  if (params.has("gekonnt")) await zeigeGekonnt({ name: "Mengen bis 5 auf einen Blick", sprich: "Mengen auf einen Blick" });
+  if (params.has("gekonnt")) await zeigeGekonnt({ name: "Die 7 zerlegen", sprich: "Die Sieben zerlegen" });
   if (params.has("pause") || params.has("hinweis")) await zeigePause();
   await spieleRunde(vorschau);
 }
