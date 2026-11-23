@@ -65,8 +65,8 @@ test("plan: material zeigt nur Inhaltswörter einzeln mit Bild, ein Symbol je Wo
   const p = /** @type {any} */ (L.plan(von(nomen, "katze-gaehnt"), "material"));
   assert.deepEqual(p.karten.map((k) => [k.i, k.wort.wort, k.bild]).sort((a, b) => a[0] - b[0]), [[1, "Katze", "katze"], [2, "gähnt", "gaehnen"]], "dieselben Wörter, nur in gemischter Reihe");
   assert.deepEqual(L.plan(von(nomen, "katze-gaehnt"), "material").karten.map((k) => k.i), p.karten.map((k) => k.i), "dieselbe Aufgabe mischt sich immer gleich");
-  const satz = /** @type {any} */ (L.plan({ ...von(nomen, "sonne-scheint"), daten: { ...von(nomen, "sonne-scheint").daten, reihenfolge: "satz" } }, "material"));
-  assert.deepEqual(satz.karten.map((k) => k.wort.wort), ["scheint", "Sonne"], "Satzreihenfolge für die Einführung");
+  const satz = /** @type {any} */ (L.plan({ ...von(nomen, "ball-liegt"), daten: { ...von(nomen, "ball-liegt").daten, reihenfolge: "satz" } }, "material"));
+  assert.deepEqual(satz.karten.map((k) => k.wort.wort), ["liegt", "Ball"], "Satzreihenfolge für die Einführung");
   assert.deepEqual(p.symbole, ["nomen"]);
   const zwei = /** @type {any} */ (L.plan(von(nomen, "katze-jagt-ball"), "material"));
   assert.deepEqual(zwei.karten.map((k) => k.wort.wort).sort(), ["Ball", "Katze", "jagt"]);
@@ -260,11 +260,51 @@ test("Schwierigkeit: die Stellung verrät die Wortart nicht – keine feste Stel
   const muster = new Set(SAETZE.map((s) => s.woerter.map((w) => (w.art ?? "f")[0]).join("")));
   assert.ok(muster.size >= 8, `nur ${muster.size} verschiedene Satzmuster`);
   assert.ok(SAETZE.filter((s) => s.woerter[0].art === "artikel").length <= SAETZE.length * 0.5, "höchstens die Hälfte beginnt mit dem Artikel");
-  assert.ok(SAETZE.some((s) => s.text.endsWith("?")) && SAETZE.some((s) => s.woerter[0].art === "verb"), "auch Fragen mit dem Verb vorn");
+  assert.ok(SAETZE.some((s) => s.woerter[0].art === null && s.woerter[1].art === "verb"), "auch das Verb an zweiter Stelle");
+});
+
+// --- Runde 3: auch von hinten und am Artikel (Rückmeldung 2026-11-23, Punkt 5) ---------------------------------------------
+
+/** Anteil der Aufgaben, die eine Faustregel löst: eine feste Stelle von vorn oder von hinten, das Wort vor dem Artikel (oder vor dem letzten Nomen). */
+function faustregeln(ziel, stufe) {
+  const liste = aufgabenVon({ art: "wortart", ziel: [ziel], ...(ziel === "verb" ? { kopf: ["verb", "nomen"] } : {}) });
+  /** @type {Record<string, number>} */
+  const z = {};
+  const zaehle = (/** @type {string} */ name, /** @type {boolean} */ ok) => { z[name] = (z[name] ?? 0) + (ok ? 1 : 0); };
+  for (const x of liste) {
+    const c = /** @type {any} */ (L.plan(x, stufe)).karten.map((/** @type {any} */ k) => k.wort.art);
+    const n = c.length;
+    const T = c.map((/** @type {string} */ a, /** @type {number} */ i) => (a === ziel ? i : -1)).filter((/** @type {number} */ i) => i >= 0);
+    for (let q = 0; q < 6; q++) { zaehle(`von vorn ${q}`, T.includes(q)); zaehle(`von hinten ${q}`, T.includes(n - 1 - q)); }
+    const erster = c.indexOf("artikel"), letzter = c.lastIndexOf("artikel"), nomen = c.lastIndexOf("nomen");
+    zaehle("vor dem ersten Artikel", erster > 0 && T.includes(erster - 1));
+    zaehle("vor dem letzten Artikel", letzter > 0 && T.includes(letzter - 1));
+    zaehle("vor dem Artikel, sonst vor dem letzten Nomen", T.includes(letzter > 0 ? letzter - 1 : nomen - 1));
+  }
+  return Object.fromEntries(Object.entries(z).map(([k, v]) => [k, v / liste.length]));
+}
+
+test("Schwierigkeit (Runde 3): keine Faustregel von vorn, von hinten oder am Artikel löst mehr als 70 % der Aufgaben", () => {
+  for (const ziel of ["nomen", "verb"]) {
+    for (const stufe of ["vorstellung", "kopf"]) {
+      const f = faustregeln(ziel, stufe);
+      for (const [name, anteil] of Object.entries(f)) assert.ok(anteil <= 0.7, `${ziel} ${stufe}: „${name}“ löst ${Math.round(anteil * 100)} % der Aufgaben`);
+    }
+  }
+});
+
+test("Sätze (Runde 3): das Nomen steht bei etwa einem Drittel vorn mit einem Wort danach, keiner ist länger als 28 Zeichen", () => {
+  const eins = SAETZE.filter((s) => !s.woerter.some((w) => w.art === "adjektiv"));
+  const vornMitRest = eins.filter((s) => s.woerter[0].art === "artikel" && s.woerter[1].art === "nomen" && s.woerter.length === 4 && s.woerter[2].art === "verb" && s.woerter[3].art === null);
+  assert.ok(vornMitRest.length >= eins.length * 0.3 && vornMitRest.length <= eins.length * 0.45, `${vornMitRest.length} von ${eins.length}`);
+  for (const id of ["hund-bellt", "sonne-scheint"]) assert.ok(vornMitRest.some((s) => s.id === id), id);
+  for (const s of SAETZE) assert.ok(s.text.length <= 28, `${s.id}: ${s.text}`);
+  // die schiefen Sätze aus der Nachprüfung sind weg
+  for (const t of ["Am Tisch steht die Tasse.", "Am Zaun springt der Hund.", "Tropft der Regen?"]) assert.ok(!SAETZE.some((s) => s.text === t), t);
 });
 
 test("Einführung: Kofi und das Kind legen aufs zweite Wort, nicht aufs erste", () => {
-  for (const [art, vor, du] of [["nomen", "sonne-scheint", "ball-rollt"], ["verb", "katze-gaehnt", "ball-huepft"]]) {
+  for (const [art, vor, du] of [["nomen", "ball-liegt", "hund-gaehnt"], ["verb", "katze-gaehnt", "ball-huepft"]]) {
     for (const id of [vor, du]) {
       const x = /** @type {any} */ ({ key: `wortart:${art}:${id}`, daten: { ziel: [art], kopfZiel: [art], reihenfolge: "satz" } });
       const p = /** @type {any} */ (L.plan(x, "material"));

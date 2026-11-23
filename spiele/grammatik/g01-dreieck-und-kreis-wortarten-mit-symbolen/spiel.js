@@ -109,10 +109,10 @@ const einleitung = {
   nomen: {
     gemalt: (/** @type {any} */ o) => blase.sage("Kofi hat Wörter auf den Hof gemalt.", o),
     symbol: (/** @type {any} */ o) => blase.sage("Hier liegt das Nomen-Dreieck.", o),
-    legt: (/** @type {any} */ o) => blase.sage("Kofi legt es über Sonne.", o),
+    legt: (/** @type {any} */ o) => blase.sage("Kofi legt es über Ball.", o),
     probiert: (/** @type {any} */ o) => blase.sage("Er probiert: Passt der, die oder das davor?", o),
     bleibt: (/** @type {any} */ o) => blase.sage("Das Dreieck bleibt liegen.", o),
-    jetztDu: (/** @type {any} */ o) => blase.sage("Jetzt du: Leg das Dreieck über Ball.", o),
+    jetztDu: (/** @type {any} */ o) => blase.sage("Jetzt du: Leg das Dreieck über Hund.", o),
     lernen: (/** @type {any} */ o) => blase.sage("So findest du die Nomen.", o),
   },
   verb: {
@@ -1017,8 +1017,8 @@ async function bereiteAufgabe(aufgabe) {
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// Eine kleine Geschichte: die Reihe, das Tablett, das Wort, das Symbol – je mit dem Sonnenring; Kofi legt es über „Sonne“
-// bzw. „gähnt“ und macht die Probe; dann legt das Kind selbst das Symbol über „Ball“ bzw. „rollt“. Nicht gebucht.
+// Eine kleine Geschichte: die Reihe, das Tablett, das Wort, das Symbol – je mit dem Sonnenring; Kofi legt es über „Ball“
+// bzw. „gähnt“ und macht die Probe; dann legt das Kind selbst das Symbol über „Hund“ bzw. „hüpft“. Nicht gebucht.
 
 /** Die Einführung: Sätze, Hilfe und Zug für den Prüfstand (rahmen/einfuehrung-lauf.js). */
 const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null) };
@@ -1041,10 +1041,10 @@ function einfuehrung(r) {
   const art = variante;
   const e = einleitung[art];
   const satz = E.satz;
-  // Kofi macht es an „Sonne“ bzw. „gähnt“ vor, das Kind übernimmt „Ball“ bzw. „hüpft“; beide Wörter stehen an zweiter Stelle,
+  // Kofi macht es an „Ball“ (mitten im Satz: „Heute liegt der Ball dort.“) bzw. „gähnt“ vor, das Kind übernimmt „Hund“ (am Satzende) bzw. „hüpft“; beide Wörter stehen an zweiter Stelle,
   // die Einführung legt also nicht aufs erste Wort (Rückmeldung 2026-11-17, Schwierigkeit).
-  const vorKey = `wortart:${art}:${art === "nomen" ? "sonne-scheint" : "katze-gaehnt"}`;
-  const duKey = `wortart:${art}:${art === "nomen" ? "ball-rollt" : "ball-huepft"}`;
+  const vorKey = `wortart:${art}:${art === "nomen" ? "ball-liegt" : "katze-gaehnt"}`;
+  const duKey = `wortart:${art}:${art === "nomen" ? "hund-gaehnt" : "ball-huepft"}`;
   /** Nummer des Wortes der Wortart im Satz. @param {string} key */
   const wortNr = (key) => plan(material(key, [art]).ziel, "material")?.karten.find((k) => k.wort.art === art)?.i ?? 0;
   const vorWort = wortNr(vorKey);

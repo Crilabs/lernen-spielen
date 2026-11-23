@@ -65,7 +65,7 @@ export function plan(aufgabe, stufe = "material", { reihenfolge = "gemischt" } =
   const arten = SYMBOLE.filter((x) => ziele.includes(x));
   const woerter = s.woerter.map((wort, i) => ({ i, wort, bild: stufe === "material" ? wort.bild ?? null : null }));
   const inhalt = stufe === "material" ? woerter.filter((k) => k.wort.art && INHALT.has(k.wort.art)) : woerter;
-  const karten = stufe === "material" && reihenfolge === "gemischt" ? mische(inhalt, festerZufall(a.key + "c")) : inhalt;
+  const karten = stufe === "material" && reihenfolge === "gemischt" ? mische(inhalt, festerZufall(a.key + "k")) : inhalt;
   const symbole = /** @type {("nomen" | "verb" | "adjektiv")[]} */ (
     arten.flatMap((art) => karten.filter((k) => k.wort.art === art).map(() => art))
   );
