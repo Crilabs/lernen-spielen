@@ -419,5 +419,68 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 4778829,
   "cache_schreiben": 129220
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 60,
+  "ausgabe": 25811,
+  "einheit": "tokens",
+  "menge": 2723822,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 2245445,
+  "cache_schreiben": 452506
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 98,
+  "ausgabe": 39834,
+  "einheit": "tokens",
+  "menge": 6430847,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 5546384,
+  "cache_schreiben": 844531
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 82,
+  "ausgabe": 36522,
+  "einheit": "tokens",
+  "menge": 4209272,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 4033169,
+  "cache_schreiben": 139499
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 14883,
+  "einheit": "tokens",
+  "menge": 2137444,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 1603790,
+  "cache_schreiben": 518723
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 1022,
+  "notiz": "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
  }
 ]
