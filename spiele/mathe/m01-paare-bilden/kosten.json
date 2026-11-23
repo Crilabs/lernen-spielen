@@ -109,5 +109,18 @@
   "einheit": "keine",
   "menge": 0,
   "notiz": "Freigabe nötig: Einer als einzelne Plättchen in Paaren statt Perlenstäbchen (Regel 2026-11-16) – einverstanden, und welche Farbe (Vorschlag Montessori-Rot)?"
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 3033,
+  "einheit": "tokens",
+  "menge": 915161,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 840732,
+  "cache_schreiben": 71372
  }
 ]
