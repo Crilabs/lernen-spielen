@@ -68,6 +68,8 @@ const ARTEN = [{ art: "zerlegung", zahlen: [2, 10], stufen: ["material", "vorste
 /** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: etwa 2,5 s, höchstens 3 s). */
 const FOLGE_MAX_MS = 2600;
 const NACH_WIRKUNG_MS = 150;
+/** So kurz nach dem Bild einer Aufgabe zählt ein Tipp noch nicht als Antwort (ein Nachzügler des vorigen Tipps). */
+const NACH_BILD_MS = 250;
 /** Der Wechsel (Tuch über den Stab, Tastatur statt Treppe) dauert so lange; ein Tipp kürzt ab. */
 const WECHSEL_MS = 1000;
 /** So lange wartet die Pause längstens auf die letzten Sätze. */
@@ -846,6 +848,7 @@ function stelleAufgabe(aufgabe, melde) {
   const nr = szene.nr;
   wurf(nr).catch(() => undefined);
 
+  const aufgabeBeginn = performance.now();
   let fertig = false;
   let loesungGezeigt = false;
   let hilfeGezeigt = false;
@@ -870,7 +873,8 @@ function stelleAufgabe(aufgabe, melde) {
 
   /** Die Antwort steht fest (G5: erst festlegen, dann sehen). @param {number} t */
   const legeFest = (t) => {
-    if (fertig || E.laeuft) return;
+    // Ein Tipp, der schon vor dem Bild der Aufgabe begann (etwa der Tipp, der „Jetzt geht es los“ abkürzt), beantwortet sie nicht.
+    if (fertig || E.laeuft || performance.now() - aufgabeBeginn < NACH_BILD_MS) return;
     raeumeFehlerBild();
     beendeWurf();
     if (t === b) {
