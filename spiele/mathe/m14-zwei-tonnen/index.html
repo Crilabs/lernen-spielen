@@ -88,8 +88,12 @@
   .eingabe { display: none; flex-direction: column; align-items: center; gap: calc(1.6rem * var(--u)); }
   .eingabe ls-tastatur { flex: none; }
   .matte[data-stufe="kopf"] .treppe { display: none; }
-  .matte[data-stufe="kopf"] .eingabe { display: flex; }
-  .matte[data-stufe="kopf"] .unten { align-items: flex-end; }
+  /* Stufe kopf: links Ziffernschild über der Faust, rechts davon die Tastatur (3 × 3). */
+  .matte[data-stufe="kopf"] .unten { display: grid; grid-template-columns: auto auto; grid-template-areas: "schild keys" "faust keys"; justify-content: start; align-items: end; column-gap: calc(4rem * var(--u)); row-gap: calc(1.6rem * var(--u)); }
+  .matte[data-stufe="kopf"] .eingabe { display: contents; }
+  .matte[data-stufe="kopf"] .schild { grid-area: schild; justify-self: center; }
+  .matte[data-stufe="kopf"] .eingabe ls-tastatur { grid-area: keys; align-self: end; }
+  .matte[data-stufe="kopf"] .faust { grid-area: faust; margin-bottom: 0; }
   .schild { flex: none; min-width: calc(14rem * var(--u)); height: calc(9rem * var(--u)); padding: 0 2rem; display: grid; place-items: center; box-sizing: border-box; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.6rem; background: #FFFDF6; font: 700 calc(7rem * var(--u))/1 "Andika", sans-serif; color: var(--ls-tinte); }
   .schild.sinkt { animation: sinkt 0.22s ease-out; }
   @keyframes sinkt { from { transform: translateY(-1.6rem); opacity: 0.2; } to { transform: none; opacity: 1; } }

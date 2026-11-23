@@ -1066,13 +1066,13 @@ async function listeVollWurf() {
       const m = mitteVon(s);
       const klon = flugStab(Number(s.getAttribute("wert")), { hoehe: m.h });
       /** @type {HTMLElement} */ (s).style.visibility = "hidden";
-      return bogen(klon, { x: m.x, y: m.y }, { x: m.x, y: m.y }, { ms: 1100, hoch: px(24), r1: i % 2 ? 360 : -360, verzoeger: i * 45, easing: "ease-in-out" }).then(() => {
+      return bogen(klon, { x: m.x, y: m.y }, { x: m.x, y: m.y }, { ms: 900, hoch: px(24), r1: i % 2 ? 360 : -360, verzoeger: i * 30, easing: "ease-in-out" }).then(() => {
         klon.remove();
         /** @type {HTMLElement} */ (s).style.visibility = "";
       });
     });
     klang.klimper(listeN);
-    await Promise.all([...flug, warte(1300 + staebe.length * 45)]);
+    await Promise.all([...flug, warte(1000 + staebe.length * 30)]);
   } finally {
     abmelden();
     for (const s of staebe) /** @type {HTMLElement} */ (s).style.visibility = "";
@@ -1255,6 +1255,8 @@ const params = new URLSearchParams(location.search);
 const wunsch = einmal(params.get("thema")); // ?thema= gilt nur für die erste Runde der Seite
 // ?stufe=<id> nur im Testbetrieb: jede Aufgabe auf dieser Lernstufe; die Runde ist dann eine Vorschau (schreibt nicht).
 const PRUEF_STUFE = testbetrieb() ? params.get("stufe") || null : null;
+/** ?n=<zahl> nur im Testbetrieb: die Runde zerlegt nur diese Zahl, jede Zerlegung zweimal, ohne Lernsteuerung (Vorschau, schreibt nicht). */
+const PRUEF_N = testbetrieb() && params.has("n") && zerlegungAus(`zerl:${params.get("n")}:1+${Number(params.get("n")) - 1}`) ? Number(params.get("n")) : null;
 /** @param {any} a */
 const aufStufe = (a) => (a && PRUEF_STUFE ? { ...a, stufe: PRUEF_STUFE } : a);
 
@@ -1419,7 +1421,7 @@ async function starteRunde(vorschau) {
 
 /** Feste Aufgaben ohne Lernsteuerung, nur in der Vorschau. */
 function vorschauRunde() {
-  const keys = [...VORSCHAU.aufgaben];
+  const keys = PRUEF_N ? [...zeilen(PRUEF_N), ...zeilen(PRUEF_N)].map((a) => `zerl:${PRUEF_N}:${a}+${PRUEF_N - a}`) : [...VORSCHAU.aufgaben];
   return {
     thema: VORSCHAU.thema,
     themaId: null,
@@ -1462,7 +1464,7 @@ async function spieleRunde(vorschau) {
   /** @type {any} */
   let r;
   try {
-    r = await starteRunde(vorschau);
+    r = PRUEF_N ? vorschauRunde() : await starteRunde(vorschau);
   } catch (e) {
     protokoll(`${SPIEL_ID}: Runde starten: ${/** @type {any} */ (e)?.message ?? e}`);
     if (!vorschau) {
@@ -1534,7 +1536,7 @@ async function start() {
   const c = await ladeCtx().catch(() => null);
   const nichtEingetragen = c !== null && !eingetragen(c);
   if (nichtEingetragen) protokoll(`${SPIEL_ID}: nicht in spiele.json – Vorschau, schreibt nicht`);
-  const vorschau = ["pause", "hinweis", "eltern", "einfuehrung", "gekonnt"].some((p) => params.has(p)) || PRUEF_STUFE !== null || !c || nichtEingetragen;
+  const vorschau = ["pause", "hinweis", "eltern", "einfuehrung", "gekonnt"].some((p) => params.has(p)) || PRUEF_STUFE !== null || PRUEF_N !== null || !c || nichtEingetragen;
   stand.vorschau = vorschau;
   if (!(await starteSpielzeit({ zaehlen: !vorschau }))) return;
   await new Promise((ok) => requestAnimationFrame(() => ok(undefined)));
