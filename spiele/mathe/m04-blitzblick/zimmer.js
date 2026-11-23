@@ -1,111 +1,103 @@
-// Kofis Zimmer am Abend (Idee §3, Vorbild m08-stellentafel/raum.js): hoher Blick, oben ein Streifen Wand mit einem Fenster
-// in der Dämmerung, einem Regal mit der Tischlampe und einer Lichterschnur davor, darunter warmer Holzboden im Lampenlicht.
-// Die Matte mit Glas und Schnur liegt als HTML darüber (index.html) und ist das Hellste.
+// Die nächtliche Waldlichtung (Idee §3, Rückmeldung 2026-11-23: draußen im Dunkeln statt im Zimmer): oben ein Streifen
+// Nachthimmel mit Mond und Sternen über einem Waldrand, darunter das Gras der Lichtung im Mondlicht. Glas und Perlen-
+// schnur stehen frei darauf (das Glas auf einem Baumstumpf, index.html), die Lichterschnur hängt an zwei Bäumen (index.html).
 //
-// Maße wie raum.js: viewBox 2600 × 1080 und `slice`; 1 rem (Bildhöhe / 108) sind 10 Einheiten, die Wandkante liegt bei
-// 29 rem, unter der Kopfleiste (15,8 rem). Die Bildmitte ist x = 1300.
-// Keine Bedeutungsfarben (C3), nur die ruhigen Töne der Farbwelt; Verläufe nur hier in der Welt.
-import { dunkler, flach, form, heller, naht, zeichner, zusammen } from "../../start/zeichnen.js";
+// Maße wie zuvor: viewBox 2600 × 1080 und `slice`; 1 rem (Bildhöhe / 108) sind 10 Einheiten, der Waldrand liegt bei
+// 33 rem, unter der Kopfleiste (15,8 rem). Die Bildmitte ist x = 1300.
+// Ruhig: nur ein langsames Funkeln einzelner Sterne und wenige, sehr kleine, blasse Glühwürmchen am Rand; sie sehen
+// anders aus als die gelben Lichter im Glas und liegen nie auf der Matte.
 
-/** Wandkante in Einheiten (= 33 rem). */
+/** Waldrand in Einheiten (= 33 rem). */
 export const HORIZONT = 330;
 const B = 2600;
 const H = 1080;
-const KONTUR = 4.5;
 
-const WAND = "#F4EAEF";
-const AHORN = "#EAD5B5";
-const KANTE = "#B98E5E";
-const BODEN = "#EBD3A8";
-const HIMMEL_OBEN = "#6F7DB8";
-const HIMMEL_UNTEN = "#F3B58C";
-const KORB = "#C9A06E";
-const LAUB = "#7FA36C";
-
+/** Zahl zwischen 0 und 1, immer gleich für dieselbe Nummer (kein Zufall: das Bild steht fest). @param {number} i */
+const zufall = (i) => {
+  const s = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return s - Math.floor(s);
+};
 /** @param {number} n */
-const r = (n) => Math.round(n);
+const r = (n) => Math.round(n * 10) / 10;
 
-/** Holzboden: Dielen laufen auf einen Fluchtpunkt über der Mitte zu, dazu der Lichtkreis der Lampe. */
-function boden() {
-  const fx = B / 2;
-  const fy = -2400;
-  const fugen = [];
-  for (let x = -1400; x <= B + 1400; x += 170) {
-    const t0 = (HORIZONT - fy) / (H - fy);
-    const xo = fx + (x - fx) * t0;
-    fugen.push(naht(`M${r(xo)} ${HORIZONT} L${x} ${H}`, BODEN, 2.4, 0.16));
+/** Sterne im Himmelsstreifen; einige funkeln langsam. */
+function sterne() {
+  const aus = [];
+  for (let i = 0; i < 90; i++) {
+    const x = r(zufall(i) * B);
+    const y = r(165 + zufall(i + 200) * 120);
+    const gr = 1.3 + zufall(i + 400) * 2;
+    const funkelt = i % 6 === 0;
+    aus.push(`<circle cx="${x}" cy="${y}" r="${r(gr)}" fill="#FFF6D8" opacity="${r(0.55 + zufall(i + 600) * 0.4)}"${funkelt ? ` class="funkelt" style="animation-delay:${r(zufall(i + 800) * 6)}s"` : ""}/>`);
   }
-  for (let i = 0; i < 18; i++) {
-    const x = 200 + ((i * 397) % (B - 400));
-    const y = HORIZONT + 90 + ((i * 233) % (H - HORIZONT - 140));
-    fugen.push(naht(`M${x} ${y} l70 0`, BODEN, 2.4, 0.16));
+  return aus.join("");
+}
+
+/** Der Mond mit Hof; die Glühwürmchen fliegen am Rundenende zu ihm (id „mond“). */
+function mond() {
+  const x = 1560;
+  const y = 238;
+  return `<circle cx="${x}" cy="${y}" r="190" fill="url(#mondhof)"/>`
+    + `<g id="mond"><circle cx="${x}" cy="${y}" r="44" fill="#FFF3CE"/>`
+    + `<circle cx="${x - 14}" cy="${y - 10}" r="9" fill="#EADCAE" opacity="0.7"/><circle cx="${x + 15}" cy="${y + 14}" r="6" fill="#EADCAE" opacity="0.7"/>`
+    + `<circle cx="${x + 12}" cy="${y - 18}" r="4.5" fill="#EADCAE" opacity="0.6"/></g>`;
+}
+
+/** Eine Reihe Tannen als Silhouette. @param {number} grund @param {string} farbe @param {number} seed @param {number} hMin @param {number} hMax @param {number} schritt */
+function tannen(grund, farbe, seed, hMin, hMax, schritt) {
+  const stuecke = [];
+  for (let x = -40, i = 0; x < B + 60; x += schritt * (0.75 + zufall(seed + i) * 0.5), i++) {
+    const h = hMin + zufall(seed + 50 + i) * (hMax - hMin);
+    const w = h * 0.26;
+    const t = (/** @type {number} */ k) => grund - h * k;
+    stuecke.push(`M${r(x - w)} ${r(t(0.34))}L${r(x)} ${r(t(1))}L${r(x + w)} ${r(t(0.34))}Z`
+      + `M${r(x - w * 1.35)} ${r(t(0.08))}L${r(x)} ${r(t(0.78))}L${r(x + w * 1.35)} ${r(t(0.08))}Z`
+      + `M${r(x - w * 0.2)} ${grund}v${r(-h * 0.1)}h${r(w * 0.4)}v${r(h * 0.1)}Z`);
   }
-  return zusammen(flach(`rect x="0" y="${HORIZONT}" width="${B}" height="${H - HORIZONT}"`, BODEN, false), ...fugen);
+  return `<path d="${stuecke.join("")}" fill="${farbe}"/>`;
 }
 
-/** Das Fenster mit zwei Flügeln; draußen Dämmerhimmel, ein Baum und ein erster Stern. */
-function fenster(zz) {
-  const x = 960;
-  const w = 440;
-  const oben = 200;
-  const unten = 318;
-  const rahmen = 14;
-  const mitte = x + w / 2;
-  const scheibe = (/** @type {number} */ von, /** @type {number} */ bis, /** @type {string} */ id) =>
-    `<g id="${id}" class="fluegel">`
-    + `<rect x="${von}" y="${oben + rahmen}" width="${bis - von}" height="${unten - oben - 2 * rahmen}" fill="url(#himmel)"/>`
-    + `<rect x="${von}" y="${oben + rahmen}" width="${bis - von}" height="${unten - oben - 2 * rahmen}" fill="none" stroke="${KANTE}" stroke-width="10"/>`
-    + `</g>`;
-  return zz.guss(
-    form(`rect x="${x}" y="${oben}" width="${w}" height="${unten - oben}" rx="6"`, KANTE, [x + 10, oben + 10], { tiefe: 0.6 }),
-    { svg: `<rect x="${x + rahmen}" y="${oben + rahmen}" width="${w - 2 * rahmen}" height="${unten - oben - 2 * rahmen}" fill="url(#himmel)"/>`
-      + `<ellipse cx="${x + 90}" cy="${unten - 6}" rx="110" ry="46" fill="${heller(LAUB, 0.4)}" opacity="0.8"/>`
-      + `<ellipse cx="${x + 290}" cy="${unten - 2}" rx="100" ry="40" fill="${heller(LAUB, 0.5)}" opacity="0.8"/>`
-      + `<circle cx="${x + 250}" cy="${oben + 36}" r="4" fill="#FFF6D8"/><circle cx="${x + 120}" cy="${oben + 48}" r="3" fill="#FFF6D8"/>`,
-    kontur: "" },
-    { svg: scheibe(x + rahmen, mitte, "fluegel-links") + scheibe(mitte, x + w - rahmen, "fluegel-rechts"), kontur: "" },
-    form(`rect x="${x - 24}" y="${unten - 4}" width="${w + 48}" height="16" rx="5"`, AHORN, [x, unten], { tiefe: 0.7 }),
-  );
+/** Gras, ein paar blasse Blumen und der Mondlichtfleck auf dem Boden. */
+function wiese() {
+  const aus = [];
+  for (let i = 0; i < 70; i++) {
+    const x = r(zufall(i + 900) * B);
+    const y = r(HORIZONT + 30 + zufall(i + 1000) * (H - HORIZONT - 50));
+    const hoch = 14 + zufall(i + 1100) * 18;
+    aus.push(`M${x} ${y}q${r(-5)} ${r(-hoch * 0.6)} ${r(-9)} ${r(-hoch)}M${x} ${y}q${r(2)} ${r(-hoch * 0.7)} ${r(3)} ${r(-hoch * 1.1)}M${x} ${y}q${r(6)} ${r(-hoch * 0.5)} ${r(10)} ${r(-hoch * 0.9)}`);
+  }
+  const blumen = [];
+  for (let i = 0; i < 16; i++) {
+    const x = r(zufall(i + 1300) * B);
+    const y = r(HORIZONT + 60 + zufall(i + 1400) * (H - HORIZONT - 90));
+    blumen.push(`<circle cx="${x}" cy="${y}" r="${r(4 + zufall(i + 1500) * 3)}" fill="${["#E9C8DA", "#C9D8F2", "#F4E2A8"][i % 3]}" opacity="0.7"/>`);
+  }
+  return `<path d="${aus.join("")}" fill="none" stroke="#6FA08C" stroke-width="3" stroke-linecap="round" opacity="0.55"/>` + blumen.join("");
 }
 
-/** Das Regal rechts mit Büchern, einem Korb und der Tischlampe; deren Licht liegt als warmer Fleck auf der Wand. */
-function regal(zz) {
-  const x = 1740;
-  const w = 420;
-  const oben = 270;
-  const unten = HORIZONT + 6;
-  const buch = (/** @type {number} */ bx, /** @type {number} */ h, /** @type {string} */ farbe) =>
-    form(`rect x="${bx}" y="${unten - 18 - h}" width="22" height="${h}" rx="3"`, farbe, [bx + 4, unten - 14 - h], { tiefe: 0.6 });
-  return zz.guss(
-    form(`rect x="${x}" y="${oben}" width="${w}" height="${unten - oben}" rx="8"`, AHORN, [x + 12, oben + 8], { tiefe: 0.7 }),
-    flach(`rect x="${x + 16}" y="${oben + 14}" width="${w / 2 - 20}" height="${unten - oben - 28}" rx="4"`, dunkler(KANTE, 0.12), false),
-    flach(`rect x="${x + w / 2 + 6}" y="${oben + 14}" width="${w / 2 - 22}" height="${unten - oben - 28}" rx="4"`, dunkler(KANTE, 0.12), false),
-    buch(x + 30, 36, "#C97B63"), buch(x + 56, 42, "#5E8FA8"), buch(x + 82, 32, "#6FA37F"), buch(x + 108, 40, "#8F6FA8"),
-    form(`rect x="${x + 250}" y="${oben + 34}" width="120" height="${unten - oben - 40}" rx="12"`, KORB, [x + 258, oben + 40], { tiefe: 0.6 }),
-    // Lampe auf dem Regal: Fuß und Schirm
-    form(`rect x="${x + w - 96}" y="${oben - 34}" width="14" height="34"`, KANTE, [x + w - 94, oben - 30], { tiefe: 0.5 }),
-    form(`path d="M${x + w - 124} ${oben - 34} l70 0 l-12 -44 l-46 0 z"`, "#F7D98A", [x + w - 112, oben - 70], { tiefe: 0.5 }),
-  );
+/** Wenige blasse Glühwürmchen weit am Rand, klein und langsam. */
+function gluehwuermchen() {
+  const orte = [[150, 520], [330, 420], [2420, 480], [2230, 380], [640, 372], [2460, 760], [90, 900]];
+  return orte.map(([x, y], i) =>
+    `<g class="schweb" style="animation-delay:${i * 1.3}s;animation-duration:${9 + (i % 3) * 3}s"><circle cx="${x}" cy="${y}" r="13" fill="#D8F0A8" opacity="0.14"/><circle cx="${x}" cy="${y}" r="3.6" fill="#EAF6B8"/></g>`).join("");
 }
 
-/** Der warme Fleck der Lampe auf Wand und Boden. */
-function lampenlicht() {
-  const lx = 1740 + 420 - 89;
-  return `<ellipse cx="${lx}" cy="${HORIZONT - 120}" rx="520" ry="260" fill="url(#lampe)"/>`
-    + `<ellipse cx="${lx - 280}" cy="${HORIZONT + 330}" rx="900" ry="340" fill="url(#lampe-boden)"/>`;
-}
-
-/** Der ganze Raum als SVG (aria-hidden; reine Welt, keine Bedeutung). */
+/** Die ganze Lichtung als SVG (aria-hidden; reine Welt, keine Bedeutung). */
 export function zimmerSvg() {
-  const zz = zeichner("zimmer", KONTUR);
   const defs = `<defs>
-    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${HIMMEL_OBEN}"/><stop offset="1" stop-color="${HIMMEL_UNTEN}"/></linearGradient>
-    <radialGradient id="lampe"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.75"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
-    <radialGradient id="lampe-boden"><stop offset="0" stop-color="#FFF1C4" stop-opacity="0.5"/><stop offset="1" stop-color="#FFF1C4" stop-opacity="0"/></radialGradient>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141A4A"/><stop offset="1" stop-color="#3C4586"/></linearGradient>
+    <linearGradient id="gras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5560"/><stop offset="1" stop-color="#1F3D4A"/></linearGradient>
+    <radialGradient id="mondhof"><stop offset="0" stop-color="#FFF3CE" stop-opacity="0.38"/><stop offset="1" stop-color="#FFF3CE" stop-opacity="0"/></radialGradient>
+    <radialGradient id="mondfleck"><stop offset="0" stop-color="#B7D3E4" stop-opacity="0.42"/><stop offset="1" stop-color="#B7D3E4" stop-opacity="0"/></radialGradient>
   </defs>`;
-  const wand = `<rect x="0" y="0" width="${B}" height="${HORIZONT}" fill="${WAND}"/>`;
-  const sockel = zz.guss(flach(`rect x="-10" y="${HORIZONT - 12}" width="${B + 20}" height="14"`, AHORN));
+  const himmel = `<rect x="0" y="0" width="${B}" height="${HORIZONT + 10}" fill="url(#himmel)"/>`;
+  const boden = `<rect x="0" y="${HORIZONT}" width="${B}" height="${H - HORIZONT}" fill="url(#gras)"/>`;
+  const fleck = `<ellipse cx="1300" cy="760" rx="1150" ry="360" fill="url(#mondfleck)"/>`
+    + `<ellipse cx="520" cy="840" rx="420" ry="230" fill="url(#mondfleck)"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">`
-    + defs + wand + fenster(zz) + zz.guss(boden()) + lampenlicht() + sockel + regal(zz)
+    + defs + himmel + sterne() + mond()
+    + tannen(HORIZONT + 6, "#1D2A5E", 10, 50, 105, 62)
+    + tannen(HORIZONT + 14, "#16224C", 70, 60, 130, 96)
+    + boden + fleck + wiese() + gluehwuermchen()
     + `</svg>`;
 }

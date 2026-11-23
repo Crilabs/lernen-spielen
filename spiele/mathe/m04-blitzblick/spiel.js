@@ -6,7 +6,7 @@
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
-//   BÜHNE      Zimmer, Kofi, Glas, Schnur, Lichter, Ketten
+//   BÜHNE      Lichtung, Kofi, Glas, Schnur, Lichter, Ketten
 //   AUFGABE    eine Aufgabe darstellen, prüfen (die Schnur urteilt), Hilfe-Stufen
 //   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): Kofi macht es vor, das Kind tippt die vierte Perle
 //   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde
@@ -77,7 +77,7 @@ const RUTSCH_MS = 320;
 const SATZ_WARTE_MS = 9000;
 /** Plätze für Ketten an der Lichterschnur; danach ersetzt eine neue die älteste. */
 const KETTEN_PLAETZE = 7;
-/** So viele Ketten machen das Zimmer ganz hell. */
+/** So viele Ketten machen die Lichtung ganz warm. */
 const KETTEN_HELL = 8;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
@@ -291,17 +291,16 @@ welt.insertAdjacentHTML("afterbegin", zimmerSvg());
 kofiKoerper.innerHTML = Runde.zeichne("kofi", { haltung: "stehen", blick: "rechts" });
 const kofi = Runde.steuere(kofiKoerper.querySelector("svg"), { tempo: 0.85 });
 
-/** Wie viele Ketten hängen; das Zimmer wird mit jeder heller. */
+/** Wie viele Ketten hängen; die Lichtung wird mit jeder wärmer. */
 let kettenZaehler = 0;
 function setzeHell() {
   document.documentElement.style.setProperty("--hell", String(Math.min(1, kettenZaehler / KETTEN_HELL)));
 }
-/** Neue Runde: das Zimmer ist wieder Abend, die Lichterschnur leer, das Fenster zu. */
+/** Neue Runde: die Lichtung ist wieder dunkel, die Lichterschnur leer. */
 function leereZimmer() {
   kettenEl.querySelectorAll(".kette").forEach((k) => k.remove());
   kettenZaehler = 0;
   setzeHell();
-  for (const id of ["fluegel-links", "fluegel-rechts"]) welt.querySelector(`#${id}`)?.classList.remove("fluegel-offen");
 }
 
 // --- Glas, Lichter, Schnur ---------------------------------------------------------------------------
@@ -670,7 +669,7 @@ function freue(art) {
   }
 }
 
-/** Ein Glühwürmchen landet auf Kofis Nase, er schielt; dann fliegt es zum Fenster (Witz, nie bei daneben). @param {number} nr */
+/** Ein Glühwürmchen landet auf Kofis Nase, er schielt; dann fliegt es zum Mond (Witz, nie bei daneben). @param {number} nr */
 async function witzNase(nr) {
   const von = mitte(glas);
   const d = remPx() * 3.4;
@@ -682,8 +681,8 @@ async function witzNase(nr) {
     kofi.bewegung("doppelblick");
     await warte(900);
   }
-  const fenster = mitte(welt.querySelector("#fluegel-links") ?? glas);
-  await anim(klon, [{ transform: lage(nase, d, 0.8), opacity: 1 }, { transform: lage(fenster, d, 0.4), opacity: 0 }], { duration: 700, easing: "ease-in", fill: "both" });
+  const mond = mitte(welt.querySelector("#mond") ?? glas);
+  await anim(klon, [{ transform: lage(nase, d, 0.8), opacity: 1 }, { transform: lage(mond, d, 0.4), opacity: 0 }], { duration: 700, easing: "ease-in", fill: "both" });
   klon.remove();
 }
 
@@ -778,8 +777,8 @@ async function wirkungDaneben(k, n, abbruch, stumm = false) {
 }
 
 /**
- * Rundenende (Idee §7): Kofi öffnet das Fenster, die Glühwürmchen fliegen hinaus, die Ketten glühen weiter, das Zimmer ist
- * hell. Ein Tipp kürzt ab.
+ * Rundenende (Idee §7): Kofi winkt, die Glühwürmchen fliegen zum Mond hinauf, die Ketten glühen weiter, die Lichtung ist
+ * warm erleuchtet. Ein Tipp kürzt ab.
  */
 async function rundenEnde() {
   const abmelden = beimTippen(ueberspringeAlles);
@@ -788,22 +787,14 @@ async function rundenEnde() {
     kettenZaehler = Math.max(kettenZaehler, KETTEN_HELL);
     setzeHell();
     kofi.bewegung("winken");
-    for (const id of ["fluegel-links", "fluegel-rechts"]) {
-      const f = welt.querySelector(`#${id}`);
-      if (f) {
-        f.classList.add("fluegel-offen");
-        // Die Wand liegt hinter der Szene: ein Flügel schwingt nach hinten auf.
-        anim(f, [{ transform: "scaleX(1)" }, { transform: "scaleX(0.18)" }], { duration: 700, easing: "ease-in-out" });
-      }
-    }
     klang.plopp();
-    const fenster = mitte(welt.querySelector("#fluegel-rechts") ?? glas);
+    const mond = mitte(welt.querySelector("#mond") ?? glas);
     const lichter = szene.lichter.filter((l) => l.isConnected);
     const flug = lichter.slice(0, 10).map((l, i) => {
       const von = mitte(l);
       const klon = flugteil("licht", von.b || 40, von);
       l.style.visibility = "hidden";
-      return anim(klon, [{ transform: lage(von, von.b || 40), opacity: 1 }, { transform: lage({ x: (von.x + fenster.x) / 2, y: fenster.y - 9 * remPx() }, von.b || 40, 1.1), opacity: 1, offset: 0.5 }, { transform: lage(fenster, von.b || 40, 0.4), opacity: 0 }], { duration: 1200, delay: 250 + i * 70, easing: "ease-in-out", fill: "both" }).then(() => klon.remove());
+      return anim(klon, [{ transform: lage(von, von.b || 40), opacity: 1 }, { transform: lage({ x: (von.x + mond.x) / 2, y: mond.y - 9 * remPx() }, von.b || 40, 1.1), opacity: 1, offset: 0.5 }, { transform: lage(mond, von.b || 40, 0.4), opacity: 0 }], { duration: 1200, delay: 250 + i * 70, easing: "ease-in-out", fill: "both" }).then(() => klon.remove());
     });
     kettenEl.querySelectorAll(".kette").forEach((k, i) => anim(k, [{ filter: "brightness(1)" }, { filter: "brightness(1.45)" }, { filter: "brightness(1.1)" }], { duration: 900, delay: 300 + i * 80, fill: "forwards" }));
     await Promise.all([...flug, warte(1500)]);
