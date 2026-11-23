@@ -22,10 +22,28 @@
 //              Satz dient mehreren Themen (nomen, verb, adjektiv). Spezifikation { art: "wortart", ziel: ["nomen"] }; `kopf` nennt die
 //              Wortarten, die auf der Stufe kopf zusätzlich Symbole tragen ({ ziel: ["verb"], kopf: ["verb", "nomen"] }).
 //              Sätze in spiele/woerter/wortarten.js.
+//   schreiben  "schreiben:o" / "schreiben:ziffer-4" / "schreiben:schwung-girlande"   daten { zeichen, laut, name, art, striche,
+//              punkte, baender, reihe }   (Zeichen mit dem Finger schreiben, Strichfolge; Selbst schreiben S18). striche: Linienzüge
+//              in Haus-Einheiten (ein Band 100 hoch), punkte: Tupfer (i). Spezifikation { art: "schreiben", zeichen: ["l", "i"] };
+//              Vorlagen in spiele/woerter/schriftzeichen.js. Schwünge zeigt das Spiel auf vorstellung und kopf als Reihe.
+//   gerade     "gerade:gerade-ungerade:47"   daten { n, thema }   (Brief zur geraden oder ungeraden Seite wischen; Paare bilden M01)
+//              Spezifikation { art: "gerade", thema, von, bis } (alle Zahlen von bis bis, 1 bis 99). Der Schlüssel trägt das Thema, denn
+//              dieselbe Zahl dient mehreren Themen (gerade-ungerade, gerade-ungerade-begruenden), und jede Aufgabe gehört zu genau einem.
+//   paket      "paket:plus-2-und-3:5+2" / "paket:minus-bis-10-gemischt:9-4"   daten { op, a, b, c, raum, kniff }   (Plus oder Minus bis 20
+//              aus dem Gedächtnis abrufen; Streifenbrett M20). Wie `rechnen` (a + b = c, bei Minus c − b = a), aber mit Aufgaben, die
+//              `rechnen` nicht hat (+ 0, a = b, kleine Zahl zuerst), und mit dem Thema im Schlüssel, denn 5 + 2 steht in mehreren
+//              Paketen. `kniff` (null, nachbar, zwei-drei, fuenf, tausch, alles, gemischt) wählt das Bild der Hilfe Stufe 1.
+//              Spezifikation { art: "paket", thema } (Pakete: PAKETE unten).
+//   schreibschrift  "schreib:schreibschrift-n-m:nun"   daten { wort, thema }   (ein Wort in Schreibschrift in einem Zug schreiben;
+//              Leuchtschrift S20). Spezifikation { art: "schreibschrift", thema: "schreibschrift-n-m", woerter: ["n", "m", "nun"] }
+//              (kleine Buchstaben a–z, ä, ö, ü, ß; die Wörter stammen aus den Beispielen des Themas). Der Schlüssel trägt das
+//              Thema, denn dasselbe Wort (on, be, ja) steht in mehreren Themen, und jede Aufgabe gehört zu genau einem. Welche Schrift (SAS oder VA) gilt, entscheidet erst das Spiel
+//              (schriftPfad), nicht die Aufgabe. Ohne Zielzeit: Schreiben ist nie ein Tempo-Thema (tempo: false).
 
 import { WORTSCHAETZE, wortMit } from "./woerter/artikel.js";
 import { PERSONEN, PERSONEN_GRUNDFORM, VERBEN, VERBEN_PERSON, ENDUNG_VON, PRONOMEN_VON, formVon, verbMit, werVon } from "./woerter/verben.js";
 import { saetzeFuer, satzMit } from "./woerter/wortarten.js";
+import { aufgabenDaten, zeichenMit, zeichenSchwierigkeit } from "./woerter/schriftzeichen.js";
 
 const VERBFORM_ZIELE = ["endung", "pronomen", "grundform"];
 
@@ -38,6 +56,9 @@ export const ZIEL_MS = {
   artikel: 6000, // Annahme (Entwurf G09): Wort ansehen, Plättchen ziehen; darüber gilt der Artikel als nicht sicher
   verbform: 6000, // Annahme (Entwurf G02): Streifen ansehen, Plättchen ziehen oder die Form schreiben
   wortart: 12000, // Annahme (Entwurf G01): je Symbol etwa 4 s (ziehen und Probe), bis zu drei Symbole je Satz
+  gerade: 4000, // Annahme (Entwurf M01): Zahl ansehen, auf die Einerziffer schauen, wischen; darüber gilt es als mühsam gelöst
+  schreiben: 8000, // Annahme (Entwurf S18): Zeichen ansehen, schreiben, Ela fährt; darüber gilt es als mühsam geschrieben
+  paket: 6000, // Annahme (Entwurf M20): Aufgabe ansehen, Ergebnis aus dem Gedächtnis tippen; darüber gilt es als gezählt
 };
 
 // Einmaleins: die Kernaufgaben (mal 1, 2, 5, 10) und die Reihen, deren Aufgaben alle zur eigenen Reihe gehören.
@@ -101,6 +122,84 @@ export function verbformAus(key) {
 export function wortartAus(key) {
   const m = /^wortart:(nomen|verb|adjektiv):([a-z-]+)$/.exec(String(key ?? ""));
   return m && satzMit(m[2]) ? { key: m[0], ziel: m[1], id: m[2] } : null;
+}
+
+/** "gerade:gerade-ungerade:47" → { thema: "gerade-ungerade", n: 47 }, sonst null. */
+export function geradeAus(key) {
+  const m = /^gerade:([a-z]+(?:-[a-z]+)*):(\d{1,2})$/.exec(String(key ?? ""));
+  return m && Number(m[2]) >= 1 ? { thema: m[1], n: Number(m[2]) } : null;
+}
+
+/** "schreib:schreibschrift-n-m:nun" → { thema: "schreibschrift-n-m", wort: "nun" }, sonst null. */
+export function schreibAus(key) {
+  const m = /^schreib:([a-z0-9]+(?:-[a-z0-9]+)*):([a-zäöüß]+)$/.exec(String(key ?? ""));
+  return m ? { thema: m[1], wort: m[2] } : null;
+}
+
+// --- paket (Streifenbrett M20): Plus und Minus bis 20 in Paketen ---------------------------------------------------------
+
+/** [a, b] mit a + b = c, c von bis (a und b dürfen 0 sein, außer es steht anders). */
+function plusPaare(filter, maxC = 20) {
+  const l = [];
+  for (let a = 0; a <= maxC; a++) for (let b = 0; a + b <= maxC; b++) if (a + b > 0 && filter(a, b, a + b)) l.push([a, b]);
+  return l;
+}
+/** [c, b] mit c − b = a (0 ≤ b ≤ c ≤ maxC, c ≥ 1). */
+function minusPaare(filter, maxC = 20) {
+  const l = [];
+  for (let c = 1; c <= maxC; c++) for (let b = 0; b <= c; b++) if (filter(c - b, b, c)) l.push([c, b]);
+  return l;
+}
+
+/**
+ * Die Pakete (Themen des Streifenbretts): welche Aufgaben, und welcher Kniff das Bild der Hilfe bestimmt.
+ * plus/minus: Listen [a, b] bzw. [c, b]; `kniff` je Aufgabe (op, a, b, c) → Name.
+ * @type {Record<string, { plus: number[][], minus: number[][], kniff: (op: string, a: number, b: number, c: number) => string }>}
+ */
+const PAKETE = {
+  "plus-0-und-1": {
+    plus: [...plusPaare((a, b, c) => c <= 10 && (b === 0 || b === 1) && a >= 1), ...plusPaare((a, b, c) => c <= 10 && a <= 1 && b >= 2)],
+    minus: [],
+    kniff: (_op, a, b) => (a === 0 || b === 0 ? "null" : "nachbar"),
+  },
+  "plus-2-und-3": { plus: plusPaare((a, b, c) => c <= 10 && (b === 2 || b === 3) && a >= 1), minus: [], kniff: () => "zwei-drei" },
+  "plus-mit-5": { plus: plusPaare((a, b, c) => c <= 10 && (b === 5 ? a >= 1 : a === 5 && b >= 1 && b <= 5)), minus: [], kniff: () => "fuenf" },
+  "tauschaufgaben-bis-10": { plus: plusPaare((a, b, c) => c <= 10 && a >= 1 && a <= 3 && b > 3), minus: [], kniff: () => "tausch" },
+  "plus-bis-10-gemischt": { plus: plusPaare((_a, _b, c) => c <= 10), minus: [], kniff: () => "gemischt" },
+  "minus-0-1-alles-weg": {
+    plus: [],
+    minus: minusPaare((a, b, c) => c <= 10 && (b === 0 || b === 1 || a === 0)),
+    kniff: (_op, a, b) => (b === 0 ? "null" : a === 0 ? "alles" : "nachbar"),
+  },
+  "minus-bis-10-gemischt": { plus: [], minus: minusPaare((_a, _b, c) => c <= 10), kniff: () => "gemischt" },
+  "blitzrechnen-bis-20": {
+    plus: plusPaare((a, b) => a >= 1 && b >= 1),
+    minus: minusPaare((_a, b) => b >= 1),
+    kniff: () => "gemischt",
+  },
+};
+
+const paketAufgabe = (thema, op, x, b) => {
+  const [a, c] = op === "plus" ? [x, x + b] : [x - b, x];
+  return {
+    key: `paket:${thema}:${op === "plus" ? `${a}+${b}` : `${c}-${b}`}`,
+    art: "paket",
+    daten: { op, a, b, c, raum: raumVon(c), kniff: PAKETE[thema].kniff(op, a, b, c) },
+  };
+};
+
+/** Der Kniff einer Aufgabe eines Pakets (daten.kniff). @param {string} thema @param {string} op @param {number} a @param {number} b @param {number} c */
+export const paketKniff = (thema, op, a, b, c) => (Object.hasOwn(PAKETE, thema) ? PAKETE[thema].kniff(op, a, b, c) : "gemischt");
+
+/** "paket:plus-2-und-3:5+2" → { thema, op, a, b, c }, sonst null. */
+export function paketAus(key) {
+  const m = /^paket:([a-z0-9]+(?:-[a-z0-9]+)*):(\d+)([+-])(\d+)$/.exec(String(key ?? ""));
+  if (!m || !Object.hasOwn(PAKETE, m[1])) return null;
+  const [x, b] = [Number(m[2]), Number(m[4])];
+  const plus = m[3] === "+";
+  if (x > 20 || b > 20 || (plus && x + b > 20) || (!plus && b > x)) return null;
+  const a = plus ? x : x - b;
+  return { thema: m[1], op: plus ? "plus" : "minus", a, b, c: plus ? x + b : x };
 }
 
 const UEBERGANG_AB = 20; // darüber kein Übertrag der Einer
@@ -198,12 +297,34 @@ export function aufgabenVon(spec) {
       const personen = spec.ziel === "grundform" ? PERSONEN_GRUNDFORM : PERSONEN;
       return verben.flatMap((v) => personen.map((p) => verbformAufgabe(spec.ziel, v.id, p))).filter((x) => x !== null);
     }
+    case "gerade": {
+      const { von, bis } = spec;
+      const thema = String(spec.thema ?? "");
+      if (!Number.isInteger(von) || !Number.isInteger(bis) || von < 1 || bis > 99 || von > bis || !geradeAus(`gerade:${thema}:${von}`)) return [];
+      return Array.from({ length: bis - von + 1 }, (_, i) => ({ key: `gerade:${thema}:${von + i}`, art: "gerade", daten: { n: von + i, thema } }));
+    }
     case "wortart": {
       const ziel = Array.isArray(spec.ziel) ? spec.ziel : [];
       const kopfZiel = Array.isArray(spec.kopf) ? spec.kopf : ziel;
       return ziel.length
         ? saetzeFuer(ziel[0]).map((s) => ({ key: `wortart:${ziel[0]}:${s.id}`, art: "wortart", daten: { satz: s.id, woerter: s.woerter, ziel, kopfZiel } }))
         : [];
+    }
+    case "schreiben": {
+      const ids = Array.isArray(spec.zeichen) ? spec.zeichen : [];
+      return ids.map((id) => zeichenMit(id)).filter((z) => z !== null).map((z) => ({ key: `schreiben:${z.id}`, art: "schreiben", daten: aufgabenDaten(z) }));
+    }
+    case "paket": {
+      const p = Object.hasOwn(PAKETE, spec.thema) ? PAKETE[spec.thema] : null;
+      if (!p) return [];
+      const l = [...p.plus.map(([a, b]) => paketAufgabe(spec.thema, "plus", a, b)), ...p.minus.map(([c, b]) => paketAufgabe(spec.thema, "minus", c, b))];
+      return [...new Map(l.map((x) => [x.key, x])).values()];
+    }
+    case "schreibschrift": {
+      const woerter = Array.isArray(spec.woerter) ? spec.woerter : [];
+      const thema = String(spec.thema ?? "");
+      return [...new Set(woerter)].filter((w) => schreibAus(`schreib:${thema}:${w}`))
+        .map((w) => ({ key: `schreib:${thema}:${w}`, art: "schreibschrift", daten: { wort: w, thema } }));
     }
     default:
       return [];
@@ -228,10 +349,15 @@ export function schwierigkeit(aufgabe) {
   if (aufgabe.art === "zerlegung") return Math.min(d.a, d.b);
   if (aufgabe.art === "menge") return d.n;
   if (aufgabe.art === "zahlwort") return zahlwortSchwer(d.n);
+  // gerade: 1 bis 9 Plättchen allein (0), Zehnerstange mit Einern bis 20 (1), darüber entscheidet nur die Einerziffer (2); die leere Einerstelle (10, 20 …) ist eine Stufe schwerer
+  if (aufgabe.art === "gerade") return (d.n < 10 ? 0 : d.n <= 20 ? 1 : 2) + (d.n >= 10 && d.n % 10 === 0 ? 1 : 0);
   if (aufgabe.art === "artikel") return wortMit(d.bild)?.schwierigkeit ?? 1;
   // verbform: ich und du verraten ihre Endung am Fürwort (0); er, sie, wir (1); ihr und sie (Mehrzahl) teilen die Endung (2)
   if (aufgabe.art === "verbform") return d.ziel === "grundform" ? (d.grundform.endsWith("eln") ? 2 : 1) : { ich: 0, du: 0, er: 1, sie: 1, wir: 1, ihr: 2, "sie-pl": 2 }[/** @type {"ich"} */ (d.person)] ?? 1;
   if (aufgabe.art === "wortart") return satzMit(d.satz)?.schwierigkeit ?? 1;
+  if (aufgabe.art === "schreiben") return zeichenSchwierigkeit(zeichenMit(d.zeichen) ?? { id: "", striche: [] });
+  // schreibschrift: je Buchstabe eins mehr (mehr Verbindungen, mehr Weg); mit Umlaut, ß oder Unterlänge-Buchstaben (g, j, y, q, p, z) etwas schwerer
+  if (aufgabe.art === "schreibschrift") return [...d.wort].length + ([...d.wort].some((c) => "äöüßgjyqpz".includes(c)) ? 1 : 0) - 1;
   // mal: Kernaufgabe 0, eine Gruppe neben einer Kernaufgabe (3, 4, 6, 9) 1, zwei Gruppen daneben (7, 8) 2
   if (aufgabe.art === "mal") return KERN_FAKTOREN.includes(d.a) ? 0 : [7, 8].includes(d.a) ? 2 : 1;
   if (d.op === "plus") return Math.min(d.a, d.b) + ((d.a % 10) + (d.b % 10) >= 10 ? 5 : 0);
@@ -245,6 +371,7 @@ export function darstellbar(aufgabe, artSpec) {
   const d = aufgabe.daten;
   if (artSpec.zahlen && !(d.n >= artSpec.zahlen[0] && d.n <= artSpec.zahlen[1])) return false;
   if (artSpec.ziele && !artSpec.ziele.includes(d.ziel)) return false;
+  if (artSpec.zeichen && !artSpec.zeichen.includes(d.zeichen)) return false;
   if (artSpec.max !== undefined && d.raum > artSpec.max) return false;
   if (artSpec.reihen && !(d.b >= artSpec.reihen[0] && d.b <= artSpec.reihen[1])) return false;
   // zehner: nur Aufgaben mit einem ganzen Zehner (10 + x, c − 10, c − x mit c − x = 10); Stellentafel (M08)

@@ -109,7 +109,9 @@ oder in einer Entscheidung des Kindes, nie in der Bedienung.
   und Tiefe (Wand, Boden, Fenster, wenige große Dinge im Stil der Runde; Beispiel `m08-stellentafel/raum.js`), nie
   leere Farbflächen; das Lernfeld liegt darin als Matte und ist das Hellste; keine Bedeutungsfarben in der Welt (C3).
 - **Perlen nach Montessori** (Christian, 2026-11-16): Zehner sind goldene Zehnerstangen, die Einer ein Stäbchen in
-  der Farbe ihrer Zahl, nie einzelne Perlen – in jedem Zustand (Hilfe, Schoß, Pause).
+  der Farbe ihrer Zahl, nie einzelne Perlen – in jedem Zustand (Hilfe, Schoß, Pause). **Ausnahme gerade/ungerade**
+  (Christian, 2026-11-23, M01): Wo Paare das Lernziel sind, stehen die Einer als einzelne Plättchen in Montessori-Rot
+  (`<ls-plaettchen>`, wie „Ziffern und Plättchen“) in Paaren, ein übriges abgesetzt.
 - **Nur Knöpfe tragen Schatten**; Brief, Karte und Matte sind flach. **Der Held verdeckt nie das Material** (M06, M08,
   M37): Er steht daneben oder dahinter.
 

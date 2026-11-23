@@ -159,7 +159,7 @@ function ladeAudioIndex() {
             );
           })
           .catch((e) => {
-            // Wird die Seite verlassen (Haus, zurück), bricht der Browser den Abruf ab: kein Fehler des Verzeichnisses.
+            // Verlässt das Kind die Seite, bricht der Browser die offene Anfrage ab: kein Fehler der Datei.
             if (!verlassen) protokoll("Audio-Verzeichnis nicht geladen: " + e);
             return new Map();
           });

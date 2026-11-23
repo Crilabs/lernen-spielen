@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Zu zweit</title>
+<!-- M01 Paare bilden „Zu zweit“ (Idee docs/spiele/mathe/m01-paare-bilden.md). Das Spielbild ist eine Wohnstraße am Abend über den
+     ganzen Bildschirm: links vier Häuser (gerade Nummern), rechts vier (ungerade). Auf der Straße davor liegt der Brief groß
+     und flach (die Lernfläche, das Hellste): die Zahl, die goldenen Zehnerstangen, die Einer als Plättchen. Kofi steht mit dem
+     Roller dahinter auf dem Gehweg und fährt den Brief zu dem Haus, zu dessen Seite das Kind ihn wischt. Leiste, Blase, Hilfe, Pause an ihren Plätzen. -->
+<link rel="stylesheet" href="../../rahmen/seite.css">
+<style>
+  /* ===== SPIELWELT: Wohnstraße am frühen Abend. Maße in u: 1 u = 1 rem, auf schmalen Bildschirmen (16:10 und enger) kleiner,
+     damit die ganze Breite des Spielfelds (192 u) hineinpasst; das Feld sitzt unten, darüber steht nur Himmel. ===== */
+  :root {
+    --feld-b: min(100vw, 192rem);
+    --u: min(1rem, calc(var(--feld-b) / 192));
+    --wand-hell: #F7E7CF;
+    --boden: 62;           /* Fuß der Häuser (u von oben im Feld) */
+  }
+  .welt { background: linear-gradient(#F4C9A8 0, #F8DEC4 22%, #F3E7DF 44%, #E9E2F1 60%); }
+  .feld { position: absolute; bottom: 0; left: max(0rem, calc((100vw - 192rem) / 2)); width: var(--feld-b); height: calc(108 * var(--u)); }
+  .feld.im-buehne { left: 0; }
+  .feld > * { position: absolute; }
+
+  /* Hinten: Hügel und Bäume zwischen den Häusern (flach, ohne Verlauf). */
+  .huegel { left: 0; right: 0; top: calc(44 * var(--u)); height: calc(20 * var(--u)); }
+  .huegel svg, .strasse-bild svg { display: block; width: 100%; height: 100%; }
+  .sonne { left: calc(14 * var(--u)); top: calc(18 * var(--u)); width: calc(22 * var(--u)); height: calc(22 * var(--u)); border-radius: 50%; background: #FFE9A8; opacity: 0.8; }
+
+  /* Boden: Vorgarten, Gehweg mit Fugen, Bordstein, Straße. */
+  .vorgarten { left: 0; right: 0; top: calc(59 * var(--u)); height: calc(5 * var(--u)); background: #BFDDB0; border-top: calc(0.3 * var(--u)) solid var(--ls-tinte); }
+  .gehweg { left: 0; right: 0; top: calc(64 * var(--u)); height: calc(11 * var(--u));
+    background: repeating-linear-gradient(90deg, transparent 0 calc(11.6 * var(--u)), rgba(59, 42, 107, 0.12) calc(11.6 * var(--u)) calc(12 * var(--u))), #EFE4D0; }
+  .bordstein { left: 0; right: 0; top: calc(75 * var(--u)); height: calc(2.2 * var(--u)); background: #D6CCBD; border-top: calc(0.3 * var(--u)) solid var(--ls-tinte); border-bottom: calc(0.3 * var(--u)) solid var(--ls-tinte); }
+  .strasse { left: 0; right: 0; top: calc(77.2 * var(--u)); bottom: 0; background: #CFC8DE; }
+
+  /* Ein Haus (spiel.js baut es aus einem SVG; Schild, Briefkasten und Fenster gehören dazu). */
+  .haus { position: absolute; top: calc((var(--boden) - 33) * var(--u)); width: calc(21 * var(--u)); height: calc(33 * var(--u)); }
+  .haus > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .haus .fenster-glas { fill: #8EAFC4; transition: fill 0.3s ease-out; }
+  .haus.hell .fenster-glas { fill: #FFD95A; }
+  .haus .schein { opacity: 0; transition: opacity 0.4s ease-out; fill: #FFD95A; }
+  .haus.hell .schein { opacity: 0.35; }
+  /* Das Nummernschild ist leer, bis Kofi hält: dann leuchtet es und zeigt die Nummer (nicht vorher, sonst suchte man die Zahl). */
+  .haus .schild { position: absolute; left: calc(11 * var(--u)); top: calc(14.8 * var(--u)); width: calc(7.4 * var(--u)); height: calc(4.6 * var(--u)); display: flex; align-items: center; justify-content: center;
+    background: var(--ls-papier); border: calc(0.3 * var(--u)) solid var(--ls-tinte); border-radius: calc(0.9 * var(--u)); font: 700 calc(3.4 * var(--u))/1 "Andika", sans-serif; color: var(--ls-tinte); }
+  .haus .schild span { opacity: 0; transform: scale(0.4); }
+  .haus.schild-an .schild { background: #FFE07A; }
+  .haus.schild-an .schild span { opacity: 1; transform: none; transition: opacity 0.2s, transform 0.3s cubic-bezier(0.3, 1.7, 0.5, 1); }
+  /* Briefkasten am Zaun, auf der Seite zur Straßenmitte; die Klappe steht offen, bis der Brief drin ist. */
+  .haus .kasten { position: absolute; top: calc(25.5 * var(--u)); width: calc(4.6 * var(--u)); height: calc(7.5 * var(--u)); }
+  .haus.links .kasten { left: calc(17.6 * var(--u)); }
+  .haus.rechts .kasten { left: calc(-1.2 * var(--u)); }
+  .haus .kasten .pfosten { position: absolute; left: calc(1.8 * var(--u)); top: calc(3.6 * var(--u)); width: calc(1 * var(--u)); bottom: 0; background: #8A5A3B; border: calc(0.2 * var(--u)) solid var(--ls-tinte); }
+  .haus .kasten .box { position: absolute; left: 0; top: 0; width: 100%; height: calc(3.8 * var(--u)); background: #E5484D; border: calc(0.3 * var(--u)) solid var(--ls-tinte); border-radius: calc(1.4 * var(--u)) calc(1.4 * var(--u)) calc(0.3 * var(--u)) calc(0.3 * var(--u)); }
+  .haus .kasten .klappe { position: absolute; left: calc(-0.1 * var(--u)); top: calc(1.2 * var(--u)); width: calc(4.4 * var(--u)); height: calc(2.4 * var(--u)); background: #C93B40; border: calc(0.25 * var(--u)) solid var(--ls-tinte); border-radius: calc(0.4 * var(--u));
+    transform-origin: 50% 0; transform: rotate(-78deg); transition: transform 0.12s ease-in; }
+  .haus.zu .kasten .klappe { transform: none; }
+  .haus .kasten .fahne { position: absolute; left: calc(3.8 * var(--u)); top: calc(-0.4 * var(--u)); width: calc(0.4 * var(--u)); height: calc(2.6 * var(--u)); background: var(--ls-tinte); }
+
+  /* Der Hund hinter dem Zaun und die Katze auf der Mauer (Freude und Witz). */
+  .hund, .katze { position: absolute; z-index: 2; pointer-events: none; opacity: 0; will-change: transform, opacity; }
+  .hund { left: calc(-3.4 * var(--u)); top: calc(26.4 * var(--u)); width: calc(8 * var(--u)); height: calc(6.6 * var(--u)); }
+  .haus.rechts .hund { left: auto; right: calc(-3.4 * var(--u)); }
+  .katze { left: calc(2 * var(--u)); top: calc(-3.4 * var(--u)); width: calc(6.5 * var(--u)); height: calc(6 * var(--u)); }
+  .hund svg, .katze svg { width: 100%; height: 100%; overflow: visible; }
+
+  /* Zonen: wohin der Brief gewischt wird (zählt das Loslassen darin; unsichtbar, nur das Kreidezeichen zeigt sie). */
+  .seite { position: absolute; top: calc(70 * var(--u)); height: calc(38 * var(--u)); }
+  .seite.links { left: 0; width: calc(84 * var(--u)); }
+  .seite.rechts { right: 0; width: calc(84 * var(--u)); }
+  .seite.ziel-frei { outline: none; }
+  .seite:focus-visible { outline: 0.5rem solid var(--ls-tinte); outline-offset: -0.5rem; }
+  /* Das Kreidezeichen: ein Rahmen aus Kreide auf der Straße, darin die Plättchen (dasselbe Ding wie auf dem Brief). */
+  .kreide { position: absolute; top: calc(10 * var(--u)); width: calc(38 * var(--u)); height: calc(22 * var(--u)); display: flex; align-items: center; justify-content: center;
+    border: calc(0.6 * var(--u)) dashed rgba(255, 255, 255, 0.9); border-radius: calc(3 * var(--u)); background: rgba(255, 255, 255, 0.18); transition: background 0.2s, transform 0.2s; }
+  .seite.links .kreide { left: calc(8 * var(--u)); }
+  .seite.rechts .kreide { right: calc(14 * var(--u)); }
+  .kreide ls-plaettchen { height: calc(11 * var(--u)); }
+  .seite.ziel-frei .kreide { background: rgba(255, 255, 255, 0.4); }
+  .seite.ziel-ueber .kreide { background: rgba(255, 255, 255, 0.62); transform: scale(1.04); }
+  .kreide.markiert { border-style: solid; }
+
+  /* Der Brief: Papier mit Tinte-Kontur, flach (kein Knopf, kein Schatten); der Sonnenring kommt vom Anheben und von der Hilfe. */
+  .brief { position: absolute; left: calc(58 * var(--u)); top: calc(78 * var(--u)); width: calc(76 * var(--u)); height: calc(29 * var(--u)); padding: 0; border-radius: calc(2.6 * var(--u)); display: flex; align-items: center; justify-content: center; gap: calc(9 * var(--u)); will-change: transform, opacity; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+  .brief::before { inset: calc(1.2 * var(--u)); border-radius: calc(1.6 * var(--u)); }
+  .brief.gezogen { cursor: grabbing; z-index: 40; }
+  .brief.angehoben { z-index: 20; }
+  /* Tastaturfokus wie bei jedem ziehbaren Teil (seite.css .teil): eine Tinte-Linie mit Abstand, anders als der Sonnenring. */
+  .brief:focus-visible:not(.angehoben):not(.markiert) { outline: 0.5rem solid var(--ls-tinte); outline-offset: 0.8rem; }
+  .brief .nummer { position: relative; display: flex; align-items: center; font: 700 calc(14 * var(--u))/1 "Andika", sans-serif; letter-spacing: 0.02em; will-change: transform; }
+  .brief .nummer span { display: inline-block; padding: 0 calc(0.4 * var(--u)); border-radius: calc(1.6 * var(--u)); transition: background 0.3s, box-shadow 0.3s; }
+  .brief .nummer .e.leuchtet { background: #FFE07A; box-shadow: 0 0 0 calc(0.6 * var(--u)) var(--ls-tinte); }
+  .brief .material { position: relative; align-self: stretch; display: flex; align-items: flex-end; gap: calc(5 * var(--u)); padding-bottom: calc(3.4 * var(--u)); transition: opacity 0.4s; }
+  .brief[data-stufe="kopf"]:not(.zeigt) .material { opacity: 0; }
+  .brief .material ls-goldmaterial { height: calc(22 * var(--u)); }
+  .brief .material ls-plaettchen { height: calc(12 * var(--u)); }
+  .brief .gold { position: relative; display: inline-block; line-height: 0; }
+  /* Hilfe: die fünf Paare einer Zehnerstange (die Stange bleibt ganz). */
+  .paarring { position: absolute; box-sizing: border-box; background: #FFEBA6; border: calc(0.4 * var(--u)) solid #E8A800; border-radius: calc(1.5 * var(--u)); outline: calc(0.22 * var(--u)) solid var(--ls-tinte); pointer-events: none; opacity: 0; }
+  .brief .gold ls-goldmaterial { position: relative; z-index: 1; }
+
+  /* Kofi mit dem Roller: ein Feld 34 × 30 u, die Räder stehen unten (Figur 320 × 280, Räder bei 278). */
+  .kofi { top: calc(40.6 * var(--u)); left: calc(79 * var(--u)); width: calc(34 * var(--u)); height: calc(30 * var(--u)); will-change: transform; }
+  .kofi .koerper { position: absolute; inset: 0; transform-origin: 50% 99%; }
+  .kofi svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .kofi-schatten { left: calc(81 * var(--u)); top: calc(69.2 * var(--u)); width: calc(30 * var(--u)); height: calc(3.2 * var(--u)); border-radius: 50%; background: rgba(43, 38, 34, 0.24); filter: blur(calc(0.3 * var(--u))); will-change: transform; }
+  .flug { position: absolute; z-index: 6; pointer-events: none; will-change: transform, opacity; }
+  .flug .papier { width: 100%; height: 100%; display: block; }
+
+  @media (prefers-reduced-motion: reduce) { .haus .schein, .haus .kasten .klappe, .kreide, .brief .material, .haus.schild-an .schild span { transition: none !important; } }
+
+  /* Blase links oben, im Platz des Rahmens. */
+  .spielflaeche { pointer-events: none; }
+  ls-blase { position: absolute; left: 2.4rem; top: 1.6rem; z-index: 6; pointer-events: auto; }
+
+  .eltern { position: fixed; inset: 0; z-index: 200; overflow: auto; padding: 6rem 8rem; background: var(--ls-papier); }
+  .eltern h1 { margin: 0 0 3rem; font-size: 6rem; }
+  .eltern p { max-width: 70ch; }
+  .eltern .beschreibung { margin: 0 0 3rem; color: var(--ls-tinte-weich); }
+  .eltern a { color: var(--ls-tinte); font-weight: 700; }
+</style>
+</head>
+<body>
+<!-- Stimmungsebene: Himmel, Straße, Häuser (baut spiel.js). -->
+<div class="welt" aria-hidden="true">
+  <div class="feld" id="szene">
+    <div class="sonne"></div>
+    <div class="huegel" id="huegel"></div>
+    <div id="haeuser-links"></div>
+    <div id="haeuser-rechts"></div>
+    <div class="vorgarten"></div>
+    <div class="gehweg"></div>
+    <div class="bordstein"></div>
+    <div class="strasse"></div>
+  </div>
+</div>
+
+<ls-leiste id="leiste" spiel="paare" fach="mathe" titel="Zu zweit" thema="">
+  <!-- Einführung im Spielbild wieder ansehen (docs/spielbau.md §8) -->
+  <ls-knopf slot="rechts" id="anleitung" symbol="buch.svg" name="Anleitung" hidden></ls-knopf>
+</ls-leiste>
+
+<div class="buehne">
+  <div class="feld im-buehne" id="vorne">
+    <div class="seite links" id="seite-links" name="Links, gerade Zahlen"><div class="kreide" id="kreide-links"><ls-plaettchen anzahl="4" gestellt></ls-plaettchen></div></div>
+    <div class="seite rechts" id="seite-rechts" name="Rechts, ungerade Zahlen"><div class="kreide" id="kreide-rechts"><ls-plaettchen anzahl="5" gestellt></ls-plaettchen></div></div>
+  </div>
+  <main class="spielflaeche" aria-label="Straße mit Häusern">
+    <ls-blase id="blase" ohne-text></ls-blase>
+  </main>
+</div>
+
+<!-- Figur und Flug über allem; nehmen keine Tipps. -->
+<div class="welt-vorn" aria-hidden="true" style="position:fixed;inset:0;z-index:5;pointer-events:none">
+  <div class="feld" id="figuren">
+    <div class="kofi-schatten" id="kofi-schatten"></div>
+    <div class="kofi" id="kofi"><div class="koerper" id="kofi-koerper"></div></div>
+  </div>
+</div>
+
+<ls-hilfe id="hilfe"></ls-hilfe>
+<ls-pause id="pause"></ls-pause>
+<ls-gekonnt id="gekonnt"></ls-gekonnt>
+
+<script type="module" src="spiel.js"></script>
+</body>
+</html>

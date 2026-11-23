@@ -4,6 +4,13 @@ import { satzMit, probeText, danebenText } from "../../woerter/wortarten.js";
 
 /** Die Wortarten, die ein Symbol auf dem Tablett tragen, in fester Reihe (Dreieck vor Kreis vor Adjektiv). */
 export const SYMBOLE = Object.freeze(["nomen", "verb", "adjektiv"]);
+/**
+ * Wie G01 ein Wort zeigt: in Versalien („DIE KATZE SCHLÄFT“). Die Großschreibung darf nicht verraten, welches Wort ein
+ * Nomen ist (Rückmeldung Christian, 2026-11-22); die Wortdaten bleiben unverändert. ß bleibt ß (toUpperCase machte „SS“
+ * daraus), Umlaute bleiben Umlaute. @param {string} text
+ */
+export const versalien = (text) => text.split("ß").map((t) => t.toUpperCase()).join("ß");
+
 /** Wortarten, deren Wörter in der Stufe „material“ einzeln mit Bild stehen (der Artikel und Füllwörter bleiben weg). */
 const INHALT = new Set(["nomen", "verb", "adjektiv"]);
 
@@ -87,7 +94,7 @@ export const probeKaesten = (karten, belegt) => karten.filter((k) => !belegt.has
  * Wie ein Wort auf dem Hof steht: alles in Großbuchstaben (Rückmeldung 2026-11-17, Punkt 1), damit die Schreibung die
  * Wortart nicht verrät („Katze“ und „gähnt“ sehen gleich aus; ß wird SS). @param {string} text
  */
-export const anzeige = (text) => text.toLocaleUpperCase("de-DE");
+export const anzeige = versalien;
 
 /** Sprechtext der Probe am richtigen Wort (die Wirkung): „Die Katze.“, „Ich gähne, du gähnst.“ @param {Wort} w */
 export const richtigText = (w) => probeText(w) ?? "";

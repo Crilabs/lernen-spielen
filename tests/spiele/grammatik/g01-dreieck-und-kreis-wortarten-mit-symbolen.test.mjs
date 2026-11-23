@@ -163,11 +163,11 @@ test("Hüpftöne steigen; Freude: nie zweimal dieselbe, Sprung frühestens nach 
 test("Punkt 1: alle Wörter in Großbuchstaben, die Schreibung verrät die Wortart nicht", () => {
   assert.equal(L.anzeige("Katze"), "KATZE");
   assert.equal(L.anzeige("gähnt"), "GÄHNT");
-  assert.equal(L.anzeige("große"), "GROSSE");
-  assert.equal(L.anzeige("der große"), "DER GROSSE");
+  assert.equal(L.anzeige("große"), "GROßE");
+  assert.equal(L.anzeige("der große"), "DER GROßE");
   for (const s of SAETZE) {
     const gesehen = s.woerter.map((w) => L.anzeige(w.wort));
-    for (const g of gesehen) assert.equal(g, g.toUpperCase(), `${s.id} ${g}`);
+    for (const g of gesehen) assert.equal(g, L.versalien(g.toLowerCase()), `${s.id} ${g}`);
     // Nomen und Verb sind in der Anzeige nicht mehr an der Schreibung zu unterscheiden
     for (const w of s.woerter) assert.ok(!/[a-zäöü]/.test(L.anzeige(w.wort)), `${s.id} ${w.wort}`);
   }
@@ -305,4 +305,20 @@ test("Letztes Symbol: der Satz beginnt früh genug, damit er (höchstens 28 Zeic
   assert.ok(beginn <= 500, `Satz beginnt nach ${beginn} ms`);
   assert.ok(280 + beginn + 2000 + 200 <= 3000, "Zug (Ziehen etwa 280 ms), Beginn, Aufnahme und Übergang bleiben unter 3 s");
   assert.ok(z.kreideMs >= 300 && beginn >= 400, "die Ergänzung steht schon seit dem Zug und ist vor dem Sprechen zu sehen");
+});
+
+test("Versalien: G01 zeigt jedes Wort in Großbuchstaben, ß bleibt ß, Umlaute bleiben, die Wortdaten bleiben unverändert", () => {
+  assert.equal(L.versalien("Die Katze schläft"), "DIE KATZE SCHLÄFT");
+  assert.equal(L.versalien("der große"), "DER GROßE");
+  assert.equal(L.versalien("heiße"), "HEIßE");
+  assert.equal(L.versalien("über"), "ÜBER");
+  const alle = SAETZE.flatMap((s) => s.woerter.map((w) => w.wort));
+  assert.ok(alle.some((w) => w.includes("ß")), "die Daten enthalten ein Wort mit ß");
+  for (const w of alle) {
+    const v = L.versalien(w);
+    assert.ok(!/\p{Ll}/u.test(v.replaceAll("ß", "")), `${w} → ${v}`);
+    assert.equal(v.includes("ß"), w.includes("ß"), w);
+    assert.equal(v.length, w.length, w);
+  }
+  assert.ok(SAETZE.some((s) => s.woerter.some((w) => /^\p{Lu}/u.test(w.wort) && w.art !== "nomen") || s.woerter.some((w) => /^\p{Ll}/u.test(w.wort))), "Daten unverändert gemischt");
 });
