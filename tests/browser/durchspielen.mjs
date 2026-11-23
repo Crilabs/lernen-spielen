@@ -269,7 +269,9 @@ class Spieler {
       // Die Einführung wartet auf das Kind (spiele/einfuehrung.js, docs/spielbau.md §8): Weiter tippen, sobald er da ist.
       // Spielt sie im echten Spielbild, tippt das Kind dort selbst (Taste im Sonnenring): richtigerZug() der Phase.
       if (z.phase === "einfuehrung" && !(await this.ev(() => { const k = document.querySelector(".einf-weiter.da"); k?.click(); return !!k; }))) {
-        const zug = await this.richtigerZug();
+        // Phase und Zug in einem Aufruf lesen: zwischen dem Lesen der Phase und dem Zug kann die Einführung enden, dann wäre
+        // richtigerZug() schon der Zug der ersten Aufgabe, und der Prüfstand löste sie an seiner Buchführung vorbei.
+        const zug = await this.ev(() => (window.lsPruefen.zustand().phase === "einfuehrung" ? window.lsPruefen.richtigerZug() : null));
         if (zug) await this.fuehre(zug, this.lauf.kind === "tastatur" ? "tastatur" : "tippen");
       }
       await warte(150);
