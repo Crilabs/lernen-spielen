@@ -766,6 +766,42 @@
    "datei": "mathe/plus-0-und-1.md",
    "foto": "mathe/bilder/plus-0-und-1.webp"
   },
+  "plus-2-und-3": {
+   "fach": "mathe",
+   "name": "Plus 2 und plus 3",
+   "titel": "Zwei oder drei kommen dazu",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Gäste kommen zum Essen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Kuscheltiere kommen zu Besuch"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/plus-2-und-3.md",
+   "foto": "mathe/bilder/plus-2-und-3.webp"
+  },
+  "plus-bis-10-gemischt": {
+   "fach": "mathe",
+   "name": "Plus bis 10 gemischt",
+   "titel": "Wie weit zieht die Figur?",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Würfel und Finger im Brettspiel"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Zahlenweg im Flur"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/plus-bis-10-gemischt.md",
+   "foto": "mathe/bilder/plus-bis-10-gemischt.webp"
+  },
   "plus-bis-100": {
    "fach": "mathe",
    "name": "Plus bis 100",
@@ -1177,6 +1213,24 @@
    "entwurf": false,
    "datei": "schreiben/stifthaltung.md",
    "foto": "schreiben/bilder/stifthaltung.webp"
+  },
+  "tauschaufgaben-bis-10": {
+   "fach": "mathe",
+   "name": "Tauschaufgaben",
+   "titel": "Tauschaufgaben bei Plus",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Brotzeit von zwei Seiten"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Schuhreihe im Flur"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/tauschaufgaben-bis-10.md",
+   "foto": "mathe/bilder/tauschaufgaben-bis-10.webp"
   },
   "teiler-begruenden": {
    "fach": "mathe",

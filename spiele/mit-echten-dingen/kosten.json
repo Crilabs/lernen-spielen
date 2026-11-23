@@ -9026,5 +9026,146 @@
   "thema": [
    "alle-loesungen-finden"
   ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 542,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-2-und-3.png",
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ],
+  "usage": {
+   "input_tokens": 542,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 542
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2298
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 556,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "plus-2-und-3.png",
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ],
+  "usage": {
+   "input_tokens": 556,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 556
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2312
+  }
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 8094,
+  "einheit": "tokens",
+  "menge": 397691,
+  "notiz": "plus-2-und-3, Prüfung Runde 1 (nach Christians Antwort)",
+  "cache_lesen": 308221,
+  "cache_schreiben": 81364,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 8385,
+  "einheit": "tokens",
+  "menge": 493287,
+  "notiz": "plus-2-und-3, Prüfung Runde 2 (nach Christians Antwort)",
+  "cache_lesen": 435584,
+  "cache_schreiben": 49302,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 10691,
+  "einheit": "tokens",
+  "menge": 764326,
+  "notiz": "plus-2-und-3, Prüfung Runde 3 (nach Christians Antwort)",
+  "cache_lesen": 701201,
+  "cache_schreiben": 52414,
+  "themen": 1,
+  "thema": [
+   "plus-2-und-3"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 12761,
+  "einheit": "tokens",
+  "menge": 576215,
+  "notiz": "plus-bis-10-gemischt, Prüfung Runde 1 (nach Christians Antwort)",
+  "cache_lesen": 485441,
+  "cache_schreiben": 77997,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-11-23",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 7421,
+  "einheit": "tokens",
+  "menge": 393870,
+  "notiz": "plus-bis-10-gemischt, Prüfung Runde 2 (nach Christians Antwort)",
+  "cache_lesen": 313654,
+  "cache_schreiben": 72783,
+  "themen": 1,
+  "thema": [
+   "plus-bis-10-gemischt"
+  ]
  }
 ]

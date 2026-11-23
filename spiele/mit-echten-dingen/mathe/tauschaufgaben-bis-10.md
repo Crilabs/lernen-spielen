@@ -2,8 +2,6 @@
 thema: tauschaufgaben-bis-10
 fach: mathe
 foto: bilder/tauschaufgaben-bis-10.webp
-entwurf: true
-geparkt: true
 quellen:
   - Erforschen und Automatisieren von Kernaufgaben (Sicher im 1+1, Übung 2), Mahiko, DZLM, https://mahiko.dzlm.de/sites/mahiko/files/uploads/1_schuljahr/sicherimeinspluseins/pdf/1sj_sicherim11_uebungen_2_220504.pdf, abgerufen 2026-11-23
   - Lösen und Automatisieren von Nicht-Kernaufgaben (Sicher im 1+1, Übung 3), Mahiko, DZLM, https://mahiko.dzlm.de/sites/mahiko/files/uploads/1_schuljahr/sicherimeinspluseins/pdf/1sj_sicherim11_uebungen_3_220504.pdf, abgerufen 2026-11-23
@@ -22,7 +20,7 @@ Ihr braucht: ein Brettchen, geschnittene Apfelstücke und Gurkenscheiben
 4. Legt eine Hand auf die Gurken: „sechs“. Tippt die Äpfel an: „sieben, acht.“
 5. Teilt und esst.
 
-**Darauf kommt es an:** 6 plus 2 ist die Tauschaufgabe von 2 plus 6. Bei Plus ist die Reihenfolge der Zahlen egal. Darum könnt ihr bei Plus mit der größeren Zahl anfangen. Bei Minus darf man nicht tauschen.
+**Darauf kommt es an:** 6 plus 2 ist die Tauschaufgabe von 2 plus 6. Bei Plus ist die Reihenfolge der Zahlen egal. Darum könnt ihr bei Plus mit der größeren Zahl anfangen.
 
 **Leichter:** Zählt jedes Stück einzeln. **Schwerer:** Einer sagt „1 plus 8“, der andere die Tauschaufgabe und zählt ab der 8 weiter.
 

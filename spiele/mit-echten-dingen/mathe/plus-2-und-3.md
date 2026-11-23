@@ -2,8 +2,6 @@
 thema: plus-2-und-3
 fach: mathe
 foto: bilder/plus-2-und-3.webp
-entwurf: true
-geparkt: true
 quellen:
   - Mengen erfassen (Lernen auf Distanz, Mathematische Themen Klasse 1), PIKAS, DZLM, https://pikas.dzlm.de/pikasfiles/uploads/upload/Material/unterricht_neu/zahlen_und_operationen/zr_20/mengen_erfassen/lad-mathematische-themen-klasse1-komplett_2022_mengenerfassen.pdf, abgerufen 2026-11-23
   - Rechnenlernen im Zahlenraum 20+, Teilkompetenz Anzahlen simultan und quasi-simultan erfassen (Handout), ISB Bayern, https://isb.bayern.de/fileadmin/user_upload/Foerderschulen/Geistige_Entwicklung/Rechnenlernen/Handouts/3_Simultanerfassung_Handout.pdf, abgerufen 2026-11-23
@@ -13,27 +11,27 @@ quellen:
 
 ## Am Tisch: Gäste kommen zum Essen
 
-Ihr braucht: Teller, Löffel, den Esstisch
+Ihr braucht: Teller, den Esstisch
 
-1. Stellt Teller hin, zum Beispiel vier. Eine Person zeigt vier Finger.
-2. Zwei Gäste kommen. Die andere Person bringt zwei Teller auf einmal als Stapel.
-3. Die erste streckt zwei Finger dazu. Sagt: „4 plus 2 ist gleich 6.“
-4. Deckt die Gästeplätze mit Löffeln. Seht nach: Sind es sechs?
-5. Räumt ab. Fangt mit einer anderen Zahl an, zum Beispiel sechs, und spielt mit drei Gästen.
+1. Stellt vier Teller hin. Wie viele es sind, wisst ihr.
+2. Zwei Gäste kommen. Eine Person bringt zwei Teller auf einmal als Stapel, stellt ihn ab und zeigt zwei Finger.
+3. Ihr seht die Zwei, ohne zu zählen. Sagt: „4 und 2 sind 6.“
+4. Stellt die Teller hin und seht nach.
+5. Spielt mit anderen Zahlen, zum Beispiel 4 und 3 oder 7 und 2.
 
-**Darauf kommt es an:** Zwei oder drei kommen auf einmal dazu, nicht einzeln. Plus 2 ist die übernächste Zahl: Nach 4 kommt 5, dann 6. Ihr sagt nur die 6. Plus 3 geht eine weiter.
+**Darauf kommt es an:** Die 2 oder 3 seht ihr auf einen Blick: als Stapel oder als Finger auf einmal. Das Ergebnis wisst ihr: 6 besteht aus 4 und 2, 7 aus 4 und 3. 4 plus 2 ist gleich 6.
 
-**Leichter:** Nur plus 2. **Schwerer:** Sagt das Ergebnis, bevor die Gäste kommen; dann seht nach.
+**Leichter:** Nur plus 2, bis 6. **Schwerer:** Sagt das Ergebnis, bevor die Gäste kommen.
 
 ## In Bewegung: Kuscheltiere kommen zu Besuch
 
-Ihr braucht: zehn Kuscheltiere oder Kissen, gemischt; ein Sofa
+Ihr braucht: zehn Kuscheltiere oder Kissen, ein Sofa
 
-1. Setzt drei aufs Sofa. Sagt: „Drei.“
+1. Setzt vier aufs Sofa.
 2. Eine Person holt zwei aus dem Nebenzimmer, auf einmal im Arm, und zeigt sie in der Tür.
-3. Die andere sagt: „3 plus 2 ist gleich 5.“ Setzt sie dazu, seht nach.
-4. Die Gäste bleiben sitzen. Tauscht und holt erst drei, dann zwei. Bei zehn ist das Sofa voll.
+3. Die andere sagt: „4 und 2 sind 6.“ Setzt sie dazu und seht nach.
+4. Räumt ab. Startet mit einer anderen Zahl, holt zwei oder drei. Tauscht dann die Rollen.
 
-**Darauf kommt es an:** Wie viele sitzen, wisst ihr. Zwei oder drei kommen auf einmal. Plus 2 ist die übernächste Zahl, plus 3 eine weiter. Ihr sagt nur das Ergebnis.
+**Darauf kommt es an:** Zwei oder drei im Arm seht ihr auf einen Blick. Das Ergebnis wisst ihr: 6 besteht aus 4 und 2.
 
-**Leichter:** Startet mit vier, immer zwei (4, 6, 8, 10). **Schwerer:** Startet mit vier, immer drei (4, 7, 10). Sagt das Ergebnis, bevor sie da sind.
+**Leichter:** Holt immer zwei. **Schwerer:** Die Person ruft nur „zwei“ oder „drei“ aus dem Nebenzimmer. Die andere sagt das Ergebnis, bevor die Gäste da sind.
