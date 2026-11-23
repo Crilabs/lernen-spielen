@@ -38,7 +38,7 @@
 
   /* Das Buchstabenhaus: mit Kreide auf das Pflaster gemalt. Erdgeschoss am hellsten, nur Hell-Dunkel (keine Bandfarben). */
   .feld { position: absolute; left: 50%; top: 28rem; width: calc(var(--band) * 6.4); height: calc(var(--band) * 3); transform: translateX(-50%); z-index: 3; touch-action: none; }
-  .feld svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
+  .feld svg, .feld ls-buchstabenhaus { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; pointer-events: none; }
   .zeile { position: absolute; inset: 0; border-radius: 2.4rem; touch-action: none; cursor: crosshair; outline-offset: 0.6rem; }
   .zeile:focus-visible { outline: 0.8rem solid var(--ls-sonne); box-shadow: 0 0 0 1.1rem var(--ls-tinte); }
   .zeile.sperre { cursor: default; }
@@ -107,8 +107,8 @@
     <ls-blase id="blase" ohne-text></ls-blase>
     <section class="schild" id="schild" aria-label="Hof-Schild"><div class="plaetze" id="plaetze"></div></section>
     <div class="feld" id="feld">
+      <ls-buchstabenhaus id="haus" breite="640"></ls-buchstabenhaus>
       <svg id="blatt" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true">
-        <g id="haus"></g>
         <g id="spur-lena"></g>
         <g id="spur-fest"></g>
         <g id="spur-kind"></g>

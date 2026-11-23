@@ -17,6 +17,7 @@ import "../../rahmen/blase.js";
 import "../../rahmen/hilfe.js";
 import "../../rahmen/pause.js";
 import "../../rahmen/knopf.js";
+import "../../rahmen/buchstabenhaus.js";
 import * as Runde from "../../runde/runde.js";
 import { meldePruefSchnittstelle, testbetrieb, fuehreAus as standardZug } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
@@ -320,22 +321,9 @@ const pfadD = (p) => (p.length === 1 ? `M${p[0][0].toFixed(1)} ${p[0][1].toFixed
 const TINTE = "#3B2A6B";
 const SPUR = "#6B5C96";
 
-/** Das Buchstabenhaus: Dach, Erdgeschoss (am hellsten), Keller; Schwünge zuerst frei auf heller Fläche. @param {boolean} lineatur */
+/** Das Buchstabenhaus (Lernzeichen <ls-buchstabenhaus>, D10); Schwünge zuerst frei auf heller Fläche. @param {boolean} lineatur */
 function zeichneHaus(lineatur) {
-  haus.replaceChildren();
-  const klammer = svgEl("clipPath", { id: "hausclip" });
-  klammer.append(svgEl("rect", { width: BREITE, height: HOEHE, rx: 22 }));
-  const g = svgEl("g", { "clip-path": "url(#hausclip)" });
-  if (lineatur) {
-    g.append(svgEl("rect", { x: 0, y: 0, width: BREITE, height: 100, fill: "#E6E1EF" }));
-    g.append(svgEl("rect", { x: 0, y: 100, width: BREITE, height: 100, fill: "#FFFCF7" }));
-    g.append(svgEl("rect", { x: 0, y: 200, width: BREITE, height: 100, fill: "#D3CCE0" }));
-    g.append(svgEl("path", { d: `M0 100 L${BREITE} 100`, stroke: "#B9AED3", "stroke-width": 2.4, "stroke-dasharray": "10 8", fill: "none" }));
-    g.append(svgEl("path", { d: `M0 200 L${BREITE} 200`, stroke: SPUR, "stroke-width": 3.4, fill: "none" }));
-  } else {
-    g.append(svgEl("rect", { x: 0, y: 0, width: BREITE, height: HOEHE, fill: "#FFFCF7" }));
-  }
-  haus.append(klammer, g, svgEl("rect", { x: 1.5, y: 1.5, width: BREITE - 3, height: HOEHE - 3, rx: 21, fill: "none", stroke: "#FFFFFF", "stroke-width": 3, opacity: 0.9 }));
+  haus.toggleAttribute("frei", !lineatur);
 }
 
 /** Der Startpunkt als großer Punkt (oder weg). @param {Punkt | null} p @param {boolean} [zeigen] */
