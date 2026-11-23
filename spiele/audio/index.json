@@ -651,6 +651,41 @@
    "h": "e6d6d7f86e",
    "gehoert": false
   },
+  "Acht gleich drei plus fünf.": {
+   "datei": "livia/fdbe535da861.mp3",
+   "h": "e60dad2b3b",
+   "gehoert": false
+  },
+  "Acht gleich eins plus sieben.": {
+   "datei": "livia/848d1e2019f8.mp3",
+   "h": "5555d1f266",
+   "gehoert": false
+  },
+  "Acht gleich fünf plus drei.": {
+   "datei": "livia/010decc1164b.mp3",
+   "h": "3fedf2ed7b",
+   "gehoert": false
+  },
+  "Acht gleich sechs plus zwei.": {
+   "datei": "livia/d65fb47fdc5e.mp3",
+   "h": "07644ff6e8",
+   "gehoert": false
+  },
+  "Acht gleich sieben plus eins.": {
+   "datei": "livia/a699fe34a42e.mp3",
+   "h": "e89b9831d5",
+   "gehoert": false
+  },
+  "Acht gleich vier plus vier.": {
+   "datei": "livia/d2005ba4c9ab.mp3",
+   "h": "d0dfc136e2",
+   "gehoert": false
+  },
+  "Acht gleich zwei plus sechs.": {
+   "datei": "livia/392adb4a389c.mp3",
+   "h": "0205012c6d",
+   "gehoert": false
+  },
   "Acht Glühwürmchen haben keine Perle.": {
    "datei": "livia/91903b86bb0f.mp3",
    "h": "e4ff6a60dd",
@@ -4601,6 +4636,11 @@
    "h": "1322e93bef",
    "gehoert": false
   },
+  "Die Zeile kommt in die Liste.": {
+   "datei": "livia/912fca7237e5.mp3",
+   "h": "f76e75ee5b",
+   "gehoert": false
+  },
   "Die Zunge allein erkennt jede Sorte": {
    "datei": "livia/290f8bae6238.mp3",
    "h": "1121a89fc9",
@@ -4631,9 +4671,19 @@
    "h": "6cb8721bab",
    "gehoert": false
   },
+  "Diese Perlen sind noch frei.": {
+   "datei": "livia/45c729eaf06d.mp3",
+   "h": "118d180fdc",
+   "gehoert": false
+  },
   "Diese zwei Stäbe sind zusammen so lang wie der lange Stab. Leg sie in die Rinne.": {
    "datei": "florian/88c31975448e.mp3",
    "h": "f00837e953",
+   "gehoert": false
+  },
+  "Dieser Stab füllt die Lücke.": {
+   "datei": "livia/f45cf5717974.mp3",
+   "h": "9d03665a0f",
    "gehoert": false
   },
   "Dieser Stab ist so lang wie die freie Stelle. Leg ihn hinein.": {
@@ -4754,6 +4804,16 @@
   "Drei": {
    "datei": "livia/7234a56fa6fd.mp3",
    "h": "5583a82003",
+   "gehoert": false
+  },
+  "Drei gleich eins plus zwei.": {
+   "datei": "livia/e2a301ed1e04.mp3",
+   "h": "9b9a0877e3",
+   "gehoert": false
+  },
+  "Drei gleich zwei plus eins.": {
+   "datei": "livia/1de591c34acc.mp3",
+   "h": "c17f4c3785",
    "gehoert": false
   },
   "Drei Glühwürmchen haben keine Perle.": {
@@ -5866,6 +5926,11 @@
    "h": "eebe9ee26f",
    "gehoert": false
   },
+  "Er passt genau in die Lücke.": {
+   "datei": "livia/4b569bae2e42.mp3",
+   "h": "e3722ddaa6",
+   "gehoert": false
+  },
   "Er probiert: ich gähne, du gähnst?": {
    "datei": "livia/4ad382b0fc3e.mp3",
    "h": "f09b602cd3",
@@ -6440,6 +6505,26 @@
    "datei": "livia/587b9b0f6ac9.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Fünf gleich drei plus zwei.": {
+   "datei": "livia/b4844ede5a2c.mp3",
+   "h": "87bb37585c",
+   "gehoert": false
+  },
+  "Fünf gleich eins plus vier.": {
+   "datei": "livia/748966a91032.mp3",
+   "h": "585d12fb14",
+   "gehoert": false
+  },
+  "Fünf gleich vier plus eins.": {
+   "datei": "livia/ef6b2cedc82e.mp3",
+   "h": "1aae4ad200",
+   "gehoert": false
+  },
+  "Fünf gleich zwei plus drei.": {
+   "datei": "livia/686b721396b3.mp3",
+   "h": "705b2610de",
+   "gehoert": false
   },
   "Fünf Glühwürmchen haben keine Perle.": {
    "datei": "livia/d742aae23a5c.mp3",
@@ -8411,6 +8496,11 @@
    "h": "dafd31bc0c",
    "gehoert": false
   },
+  "In der Luft teilt er sich.": {
+   "datei": "livia/ea76dfd882a2.mp3",
+   "h": "c09955b118",
+   "gehoert": false
+  },
   "In der Mongolei, in der Wüste Gobi, fand man ein ganz besonderes Fossil. Ein Dinosaurier namens Citipati sitzt auf einem Nest voller Eier. Die Eier liegen im Kreis. Seine Arme liegen ausgebreitet über dem Rand des Nestes. Genau so sitzen heute Vögel auf ihren Eiern. Vielleicht wärmte Citipati seine Eier, vielleicht beschützte er sie. Darüber denken die Fachleute noch nach. Sicher ist: Hier sieht man einen Dinosaurier, der sich um sein Gelege kümmert. Das Bild zeigt, wie man sich das heute vorstellt.": {
    "datei": "livia/7802ea1e02cb.mp3",
    "hand": true,
@@ -8721,6 +8811,11 @@
    "h": "f3ee116bcb",
    "gehoert": false
   },
+  "Jetzt du. Tippe auf diesen Stab.": {
+   "datei": "livia/a7c88e77b087.mp3",
+   "h": "d7c8c2d974",
+   "gehoert": false
+  },
   "Jetzt fährt Lena nur auf Tipp vor.": {
    "datei": "livia/49378dc99e9f.mp3",
    "h": "bfa93e5b31",
@@ -8894,6 +8989,11 @@
   "Jetzt tippe auf Fertig.": {
    "datei": "florian/dc6827f2b24c.mp3",
    "h": "7f564147a8",
+   "gehoert": false
+  },
+  "Jetzt tippst du die Zahl.": {
+   "datei": "livia/7dc06d2d4cf6.mp3",
+   "h": "b097903e46",
    "gehoert": false
   },
   "Jetzt tippst du.": {
@@ -9526,6 +9626,11 @@
    "h": "58e506dcde",
    "gehoert": false
   },
+  "Lena fängt beide Teile.": {
+   "datei": "livia/70b81cd023f7.mp3",
+   "h": "cd243dd059",
+   "gehoert": false
+  },
   "Lena fängt oben an.": {
    "datei": "livia/373c4b1c0b37.mp3",
    "h": "a7d52b6658",
@@ -9544,6 +9649,11 @@
   "Lena hat ein Pferd.": {
    "datei": "florian/824a8851f6c9.mp3",
    "h": "50ca750ec9",
+   "gehoert": false
+  },
+  "Lena hebt das Tuch.": {
+   "datei": "livia/54ed39471ad6.mp3",
+   "h": "7f25d170ea",
    "gehoert": false
   },
   "Lena hüpft nur ein Stäbchen.": {
@@ -9574,6 +9684,21 @@
   "Lena nimmt ein paar Perlen weg. Sie nimmt sie vom kleinen Stab.": {
    "datei": "florian/a0fb6f7e571d.mp3",
    "h": "1bbaf4370f",
+   "gehoert": false
+  },
+  "Lena schiebt die Treppe ins Regal.": {
+   "datei": "livia/55a52baaa036.mp3",
+   "h": "79fd420816",
+   "gehoert": false
+  },
+  "Lena tippt auf diesen Stab.": {
+   "datei": "livia/4addb32dbaae.mp3",
+   "h": "a254c9c4dd",
+   "gehoert": false
+  },
+  "Lena übt einen Zaubertrick.": {
+   "datei": "livia/6713e183e541.mp3",
+   "h": "49c6a11dd8",
    "gehoert": false
   },
   "Lena wischt die Kette weg.": {
@@ -10761,6 +10886,46 @@
    "h": "8a1bbfc1c5",
    "gehoert": false
   },
+  "Neun gleich acht plus eins.": {
+   "datei": "livia/bf94319ca292.mp3",
+   "h": "cc7d202c22",
+   "gehoert": false
+  },
+  "Neun gleich drei plus sechs.": {
+   "datei": "livia/9604dd88eff9.mp3",
+   "h": "dfa362ea93",
+   "gehoert": false
+  },
+  "Neun gleich eins plus acht.": {
+   "datei": "livia/d48b25db2c98.mp3",
+   "h": "28b1324e6e",
+   "gehoert": false
+  },
+  "Neun gleich fünf plus vier.": {
+   "datei": "livia/74c8ec857b10.mp3",
+   "h": "0353d71075",
+   "gehoert": false
+  },
+  "Neun gleich sechs plus drei.": {
+   "datei": "livia/2db892fcdfa0.mp3",
+   "h": "6994a9e3ab",
+   "gehoert": false
+  },
+  "Neun gleich sieben plus zwei.": {
+   "datei": "livia/4ae836312384.mp3",
+   "h": "1faee7e7b1",
+   "gehoert": false
+  },
+  "Neun gleich vier plus fünf.": {
+   "datei": "livia/a5d2c31578a0.mp3",
+   "h": "bd62ab5936",
+   "gehoert": false
+  },
+  "Neun gleich zwei plus sieben.": {
+   "datei": "livia/0fee15d01949.mp3",
+   "h": "a12abf12b8",
+   "gehoert": false
+  },
   "Neun Glühwürmchen haben keine Perle.": {
    "datei": "livia/3ec83f505fd0.mp3",
    "h": "62df67f2c0",
@@ -11404,6 +11569,11 @@
   "Passt eine Zahl nicht, siehst du es.": {
    "datei": "florian/dd06dcbd601e.mp3",
    "h": "6b86067a9c",
+   "gehoert": false
+  },
+  "Passt er nicht, siehst du es gleich.": {
+   "datei": "livia/47ea53c33d24.mp3",
+   "h": "65e896c484",
    "gehoert": false
   },
   "Passt es nicht, rutscht es zurück.": {
@@ -12336,6 +12506,31 @@
    "h": "da2a16322a",
    "gehoert": false
   },
+  "Sechs gleich drei plus drei.": {
+   "datei": "livia/a293a4337fa8.mp3",
+   "h": "2abf58b354",
+   "gehoert": false
+  },
+  "Sechs gleich eins plus fünf.": {
+   "datei": "livia/cb60128591e9.mp3",
+   "h": "f32d4efc2a",
+   "gehoert": false
+  },
+  "Sechs gleich fünf plus eins.": {
+   "datei": "livia/09f6803abc63.mp3",
+   "h": "720b30c2e8",
+   "gehoert": false
+  },
+  "Sechs gleich vier plus zwei.": {
+   "datei": "livia/c8d4c84f2b48.mp3",
+   "h": "5869912e09",
+   "gehoert": false
+  },
+  "Sechs gleich zwei plus vier.": {
+   "datei": "livia/a659f83eda36.mp3",
+   "h": "9bcde10ac9",
+   "gehoert": false
+  },
   "Sechs Glühwürmchen haben keine Perle.": {
    "datei": "livia/20a79491ead1.mp3",
    "h": "bbfff448d0",
@@ -12846,6 +13041,11 @@
    "h": "2f87c7dadf",
    "gehoert": false
   },
+  "Sie wirft den Fünferstab hoch.": {
+   "datei": "livia/68c182ce3fc7.mp3",
+   "h": "a6be324a0f",
+   "gehoert": false
+  },
   "Sie wollten gestreichelt werden": {
    "datei": "livia/3685a13df26a.mp3",
    "h": "e2210f3536",
@@ -12859,6 +13059,36 @@
   "Sieben": {
    "datei": "livia/230de14ce0f9.mp3",
    "h": "59e3cd9c9e",
+   "gehoert": false
+  },
+  "Sieben gleich drei plus vier.": {
+   "datei": "livia/2cf0d9584512.mp3",
+   "h": "722616a912",
+   "gehoert": false
+  },
+  "Sieben gleich eins plus sechs.": {
+   "datei": "livia/d034c6a0822f.mp3",
+   "h": "1421b9e181",
+   "gehoert": false
+  },
+  "Sieben gleich fünf plus zwei.": {
+   "datei": "livia/865be6600794.mp3",
+   "h": "b92d7b72b7",
+   "gehoert": false
+  },
+  "Sieben gleich sechs plus eins.": {
+   "datei": "livia/231fc29339c6.mp3",
+   "h": "6a5faccc38",
+   "gehoert": false
+  },
+  "Sieben gleich vier plus drei.": {
+   "datei": "livia/10f0aa8f5a1e.mp3",
+   "h": "89159f8cac",
+   "gehoert": false
+  },
+  "Sieben gleich zwei plus fünf.": {
+   "datei": "livia/3bdb5ca6566d.mp3",
+   "h": "7bd470b241",
    "gehoert": false
   },
   "Sieben Glühwürmchen haben keine Perle.": {
@@ -13044,6 +13274,11 @@
   "So lernst du, wer was tut.": {
    "datei": "livia/2c209e9acfd4.mp3",
    "h": "2b1f2344dd",
+   "gehoert": false
+  },
+  "So lernst du, wie Zahlen sich teilen.": {
+   "datei": "livia/83c6f47d6768.mp3",
+   "h": "bb75ba67c8",
    "gehoert": false
   },
   "So lernst du, wo ein i anfängt.": {
@@ -14126,6 +14361,11 @@
    "h": "15eb41b5b6",
    "gehoert": false
   },
+  "Tippe die Vier.": {
+   "datei": "livia/831f5a4b6a0f.mp3",
+   "h": "760d43e252",
+   "gehoert": false
+  },
   "Tippe einfach auf eine andere Perle.": {
    "datei": "livia/ec36f5a2a151.mp3",
    "h": "e48b5fc306",
@@ -14666,6 +14906,21 @@
    "h": "0760c4dbbb",
    "gehoert": false
   },
+  "Vier gleich drei plus eins.": {
+   "datei": "livia/e819ff3f5ebe.mp3",
+   "h": "d0add46b03",
+   "gehoert": false
+  },
+  "Vier gleich eins plus drei.": {
+   "datei": "livia/9939a131b2d5.mp3",
+   "h": "25356239b1",
+   "gehoert": false
+  },
+  "Vier gleich zwei plus zwei.": {
+   "datei": "livia/b0a0305f53ff.mp3",
+   "h": "fea6ba7129",
+   "gehoert": false
+  },
   "Vier Glühwürmchen haben keine Perle.": {
    "datei": "livia/ccb2ba7445ca.mp3",
    "h": "f8d9ca699b",
@@ -15144,6 +15399,11 @@
   "Was passt nicht?": {
    "datei": "florian/14deec67414d.mp3",
    "h": "804820fb08",
+   "gehoert": false
+  },
+  "Was steckt in Lenas Faust?": {
+   "datei": "livia/5409b8d30fce.mp3",
+   "h": "c1ce9c6c9f",
    "gehoert": false
   },
   "Was tust du, wenn ein fremder Hund auf dich zuläuft?": {
@@ -16301,6 +16561,11 @@
    "h": "45739db421",
    "gehoert": false
   },
+  "Zauberhände": {
+   "datei": "livia/e190284eb286.mp3",
+   "h": "43b7792368",
+   "gehoert": false
+  },
   "Zaun.": {
    "datei": "livia/900719d69802.mp3",
    "h": "267d1260a6",
@@ -16314,6 +16579,51 @@
   "Zehn": {
    "datei": "livia/43023c1dc746.mp3",
    "h": "8dcee8167e",
+   "gehoert": false
+  },
+  "Zehn gleich acht plus zwei.": {
+   "datei": "livia/3e6055c37ab2.mp3",
+   "h": "eedd9f6e5d",
+   "gehoert": false
+  },
+  "Zehn gleich drei plus sieben.": {
+   "datei": "livia/5e3c61a72e55.mp3",
+   "h": "388ad94bcc",
+   "gehoert": false
+  },
+  "Zehn gleich eins plus neun.": {
+   "datei": "livia/e6a356ab770c.mp3",
+   "h": "3352738b2d",
+   "gehoert": false
+  },
+  "Zehn gleich fünf plus fünf.": {
+   "datei": "livia/f646b1e16b96.mp3",
+   "h": "e30cbd6a5e",
+   "gehoert": false
+  },
+  "Zehn gleich neun plus eins.": {
+   "datei": "livia/495d1c4b86ae.mp3",
+   "h": "50c92d5dec",
+   "gehoert": false
+  },
+  "Zehn gleich sechs plus vier.": {
+   "datei": "livia/8c5ac0847dce.mp3",
+   "h": "22f6b963b8",
+   "gehoert": false
+  },
+  "Zehn gleich sieben plus drei.": {
+   "datei": "livia/3df90df896a5.mp3",
+   "h": "d25fffbb66",
+   "gehoert": false
+  },
+  "Zehn gleich vier plus sechs.": {
+   "datei": "livia/59915d383e8a.mp3",
+   "h": "950e2b0da9",
+   "gehoert": false
+  },
+  "Zehn gleich zwei plus acht.": {
+   "datei": "livia/56deac515f88.mp3",
+   "h": "d2662d4746",
    "gehoert": false
   },
   "Zehn Glühwürmchen haben keine Perle.": {
@@ -16789,6 +17099,11 @@
   "Zwei": {
    "datei": "livia/8fde177a52da.mp3",
    "h": "edc4966e59",
+   "gehoert": false
+  },
+  "Zwei gleich eins plus eins.": {
+   "datei": "livia/a739a9be5270.mp3",
+   "h": "3b2004bf00",
    "gehoert": false
   },
   "Zwei Glühwürmchen haben keine Perle.": {
