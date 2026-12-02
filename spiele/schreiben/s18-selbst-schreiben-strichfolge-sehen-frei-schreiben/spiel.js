@@ -929,6 +929,8 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     if (B.lage !== "start" || !miss() || B.offen || B.lenaFaehrt || B.imDaneben) return;
     const f = fehlend(B.striche, B.vor, B.frei);
     if (!f) return;
+    // Auf kopf ist Vorzeigen sonst nur Hilfe: Lenas Vorfahrt zählt dort wie Hilfe Stufe 1 (nie gekonnt ohne Hilfe).
+    if (B.stufe === "kopf") melde.hilfeAuf?.(1);
     const L = neuerLauf();
     raeumeSpur();
     void erzaehler.fehlt(f.anzahl);

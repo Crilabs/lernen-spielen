@@ -155,6 +155,27 @@ const dicht = (striche) => striche.map((s) => (s.length < 2 ? s : s.flatMap((q, 
   await p.context().close();
 }
 
+// ---------- Grenze G6: Lenas Vorfahrt auf kopf ist Hilfe, zählt nicht als gekonnt ----------
+{
+  const p = await oeffne("kopf");
+  const v = vorlage("schwung-senkrecht", "kopf");
+  await schreibe(p, dicht([v[0]])); // nur ein Strich von dreien
+  await p.waitForTimeout(1500 + 1800);
+  pruefe("G6: auf kopf malt Lena die fehlenden Striche", /Lena malt noch/.test(await blase(p)), await blase(p));
+  const hilfeStufe = await p.evaluate(() => /** @type {any} */ (window).lsPruefen.zustand().hilfeStufe);
+  pruefe("G6: nach Lenas Vorfahrt gilt die Aufgabe als mit Hilfe (hilfeStufe > 0)", hilfeStufe > 0, String(hilfeStufe));
+  await schreibe(p, dicht(v)); // das Kind zieht sie nach
+  for (let n = 0; n < 40; n++) { // bis die Aufgabe gemeldet ist (die Runde geht weiter)
+    if ((await p.evaluate(() => /** @type {any} */ (window).lsPruefen.zustand())).aufgabe !== "schreiben:schwung-senkrecht") break;
+    await p.waitForTimeout(150);
+  }
+  const ls = await p.evaluate(() => JSON.parse(localStorage.getItem("lernstand-kind-1-lernplan") ?? "{}"));
+  const t = ls.themen?.["schwung-senkrecht"];
+  pruefe("G6: das Thema ist danach nicht „kann ich“", t?.z !== "kann-ich", JSON.stringify(t));
+  pruefe("G6: kein richtiger Versuch ohne Hilfe im Lernstand", !(t?.v ?? []).includes(1), JSON.stringify(t));
+  await p.context().close();
+}
+
 // ---------- Punkt 4: Finger schreiben, Stift aktiv schaltet sich ein und per Tippen aus ----------
 {
   const p = await oeffne("material");
