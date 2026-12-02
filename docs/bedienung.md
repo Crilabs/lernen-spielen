@@ -63,6 +63,7 @@ von keinem Spiel neu erfunden.
 | Kopfleiste, rechts | **Ton** an/aus | „Ton an“ / „Ton aus“ |
 | in der Sprechblase, rechts | **Noch mal hören** | „Noch mal hören“ |
 | unten rechts | **Hilfe** | „Hilfe“ |
+| unten links | **Stift aktiv**, nur in Schreibspielen mit Freihand-Strich (S18, S20) | „Stift aktiv“ |
 | unten Mitte | **Bildschirm-Tastatur**, nur in Spielen mit Eingabe | – |
 | Pause/Rundenende, unten Mitte | **Alle Spiele** und **Weiter**, nebeneinander, gleich groß | „Alle Spiele“ / „Weiter“ |
 
@@ -129,10 +130,16 @@ Die Werte stehen nur in `grundsaetze-bilder.md` 6.2 (Anschauung: `docs/farbwelt.
 
 - Im Spiel gibt es **Tippen** und **Ziehen**, in Schreibspielen dazu den **Freihand-Strich**.
 - **Freihand-Strich mit Aufzeichnung** (Christian 2026-11-22, mit S18 und S20): Das Kind schreibt im Schreibfeld;
-  aufgezeichnet werden Punkte, Reihenfolge und Absetzen. **Im Schreibfeld zählt nur der Stift**: Finger und eine
-  aufliegende Hand schreiben nicht mit (`spiele/schrift/stift.js`: `stiftFeld()` und `zaehltAlsStift()`; die Maus zählt
-  wie ein Stift, für Computer und Prüfstand). Tippt ein Finger allein ins Feld, erscheint dort kurz ein kleiner Stift,
-  ohne Satz. Alles außerhalb des Schreibfelds (Leiste, Hilfe, Pause, Beenden, Figuren wie Ela und Lena) geht weiter
+  aufgezeichnet werden Punkte, Reihenfolge und Absetzen. **Standard: Im Schreibfeld schreibt auch der Finger**
+  (geändert 2026-12-02: ein Eingabestift meldet sich manchmal wie ein Finger, `pointerType` „touch“). Die Schaltfläche
+  **Stift aktiv** (Nebenknopf mit Stiftsymbol, unten links, spiegelbildlich zur Hilfe, 11 rem, verdeckt das Schreibfeld
+  nicht) schaltet sich beim ersten Stiftsignal (`pointerType` „pen“) von selbst ein; dann zählen Finger und eine
+  aufliegende Hand im Schreibfeld nicht mehr, und ein Finger allein zeigt dort kurz einen kleinen Stift, ohne Satz.
+  Tippen (auch mit dem Finger) auf die Schaltfläche schaltet sie aus, dann schreibt der Finger wieder; ein Sonnenring
+  zeigt, dass sie an ist. Der Zustand gilt je Seite, nicht am Gerät. Während ein Strich läuft, zählt nur der Zeiger, der
+  ihn begonnen hat. Umgesetzt in `spiele/schrift/stift.js` (`stiftFeld()`, `stiftKnopf()`, `zaehltAlsStift()`; die Maus
+  zählt wie ein Stift, für Computer und Prüfstand). Alles außerhalb des Schreibfelds (Leiste, Hilfe, Pause, Beenden,
+  Figuren wie Ela und Lena) geht weiter
   mit dem Finger. Der Freihand-Strich hat keine Tipp-Alternative, denn Schreiben ist die Lernhandlung; mit der Tastatur
   fährt die Vorlage, und das zählt nie als gekonnt.
 - **Jedes Ziehen hat eine Tipp-Alternative:** erst das Teil antippen (es hebt sich sichtbar an), dann

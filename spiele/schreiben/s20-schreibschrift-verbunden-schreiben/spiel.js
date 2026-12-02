@@ -29,7 +29,7 @@ import { schriftPfad } from "../../kern/einstellungen.js";
 import { schreibAus } from "../../aufgabenarten.js";
 import { kameraSvg } from "./raum.js";
 import * as P from "./logik.js";
-import { stiftFeld, zaehltAlsStift } from "../../schrift/stift.js";
+import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
 
 sperreTouch();
 
@@ -894,9 +894,11 @@ function lokal(e) {
   return { x: e.clientX - r.left, y: e.clientY - r.top };
 }
 
-// Nur Stiftsignale schreiben; eine aufliegende Hand oder ein Finger zählen nicht (Christian, 2026-11-22,
-// spiele/schrift/stift.js). Ela und die Knöpfe sind eigene Elemente und gehen weiter mit dem Finger.
+// Standard schreibt auch der Finger; mit „Stift aktiv“ (Schaltfläche, schaltet sich beim ersten Stiftsignal ein) zählen
+// nur Stift und Maus, eine aufliegende Hand nicht (spiele/schrift/stift.js). Ela und die Knöpfe sind eigene Elemente
+// und gehen mit dem Finger.
 stiftFeld(cv);
+const stiftPlatz = stiftKnopf();
 cv.addEventListener("pointerdown", (e) => {
   if (!eingabe.offen || !zaehltAlsStift(e)) return;
   const jetzt = performance.now();
@@ -1305,7 +1307,7 @@ const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr
 const E = einfuehrungsLauf({ ton: () => leiste.ton, text: () => blase.text, stand });
 // Ohne Ton kürzt nur ein Tipp des Kindes die Lesezeit ab, nie die Einstellung (spielbau.md §8). Hilfe, Pause und
 // Leiste nicht – die Hilfe sagt den Schritt noch einmal. Das Schreiben selbst (Canvas) kürzt nichts ab.
-E.verbindeTippen(document, { ausser: [hilfe, pause, leiste, cv] });
+E.verbindeTippen(document, { ausser: [hilfe, pause, leiste, cv, stiftPlatz] });
 
 /** @param {HTMLElement | null | undefined} el */
 const ringUm = (el) => el?.classList.add("markiert");
