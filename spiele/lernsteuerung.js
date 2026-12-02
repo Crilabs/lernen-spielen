@@ -23,7 +23,8 @@
 //
 // Sitzung (eine Runde in einem Spiel):
 //   { spiel, thema, modus, stufe, probe: key[]|null, gezeigt, wieder: [{key, ab}], start, max, ereignis, letzte,
-//     wdhThema }  (wdhThema: Thema des laufenden Wiederholungsblocks am Rundenende, sonst fehlt es)
+//     wdhThema, gekonnt }  (wdhThema: Thema des laufenden Wiederholungsblocks am Rundenende, sonst fehlt es;
+//     gekonnt: Themen, die in dieser Runde gekonnt wurden, sonst fehlt es; `thema` wechselt dann mitten in der Runde)
 
 import { aufgabenVon, darstellbar, schwierigkeit, ZIEL_MS } from "./aufgabenarten.js";
 import { lade, speichere, sofortSpeichern, protokoll } from "./lernspiel.js";
@@ -45,6 +46,12 @@ export const K = {
   GROSS: 40,                 // ab mehr als so vielen darstellbaren Aufgaben ist ein Thema „groß“ …
   STICHPROBE: 20,            // … und gilt nach dem Üben mit so vielen verschiedenen kk als gekonnt (je Klasse zwei, höchstens vier Klassen)
 };
+
+/**
+ * Themen mit genau einer darstellbaren Aufgabe (z. B. schwung-senkrecht): Aufstieg schon nach so vielen richtigen ohne
+ * Hilfe hintereinander (Christian, 2026-12-02; statt AUF_OK von AUF_FENSTER – es gibt nur diese eine Aufgabe).
+ */
+export const AUF_EINZEL = 3;
 
 const STUFEN = ["material", "vorstellung", "kopf"];
 const WIEDERHOLUNG_MAX = 8;  // Aufgaben einer Wiederholungsrunde höchstens
@@ -550,11 +557,20 @@ export function rundenMs() {
 }
 
 // Nächstes Angebot { ziel, auch, stufe } oder null am Rundenende
+//
+// Ist ein Thema mit genau einer darstellbaren Aufgabe gekonnt, geht die Runde mit dem nächsten Thema weiter
+// (wechsleThema; das Angebot trägt dann `neuesThema`, das Spiel zeigt den Wechsel in einer eigenen Szene, spielbau.md §8).
+// Sonst endet sie dort wie bisher (Bildschirm „Gekonnt“).
 export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt, heute } = {}) {
-  if (sitzung.ereignis?.typ === "gekonnt") return null;
   const max = sitzung.modus === "wiederholung" ? Math.min(sitzung.max ?? WIEDERHOLUNG_MAX, WIEDERHOLUNG_MAX) : sitzung.max;
   if (max != null && sitzung.gezeigt >= max) return null;
   if (jetzt != null && Number.isFinite(sitzung.start) && jetzt - sitzung.start >= rundenMs() - Math.min(K.LETZTE_AUFGABE_MS, rundenMs() / 4)) return null;
+  /** @type {{ id: string, name: string } | null} */
+  let neuesThema = null;
+  if (sitzung.ereignis?.typ === "gekonnt") {
+    neuesThema = wechsleThema(ctx, stand, sitzung, rnd, heute);
+    if (!neuesThema) return null;
+  }
 
   let ziel = null;
   const probe = !!sitzung.probe?.length;
@@ -579,7 +595,22 @@ export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt
   if (!ziel) return null;
   sitzung.gezeigt++;
   sitzung.letzte = ziel.key;
-  return { ziel, auch: probe ? [] : auchZu(ctx, stand, sitzung, ziel, rnd), stufe: probe ? "kopf" : sitzung.stufe };
+  return { ziel, auch: probe ? [] : auchZu(ctx, stand, sitzung, ziel, rnd), stufe: probe ? "kopf" : sitzung.stufe, ...(neuesThema ? { neuesThema } : {}) };
+}
+
+// Nach einem gekonnten Thema mit genau einer darstellbaren Aufgabe: das nächste Thema des Spiels (wie beim Start einer
+// Runde, themaFuer) beginnt in derselben Sitzung – Probe oder unterste Stufe, wie bei einem neuen Thema. Gibt es keines
+// (oder nur Wiederholung und Vorgriff), bleibt es beim Rundenende. @returns {{ id: string, name: string } | null}
+function wechsleThema(ctx, stand, sitzung, rnd, heute) {
+  const bisher = sitzung.thema;
+  if (!bisher || sitzung.ereignis?.thema !== bisher || darstellbareAufgaben(ctx, bisher).length !== 1) return null;
+  const { thema, modus } = themaFuer(ctx, stand, sitzung.spiel);
+  if (!thema || modus !== "thema" || thema === bisher) return null;
+  startThema(stand, thema, heute);
+  const neu = neueSitzung(ctx, stand, sitzung.spiel, { thema, modus }, { jetzt: sitzung.start, max: sitzung.max, rnd });
+  Object.assign(sitzung, { thema, modus, stufe: neu.stufe, probe: neu.probe, wieder: [], ereignis: null });
+  delete sitzung.wdhThema;
+  return { id: thema, name: text(themaVon(ctx, thema)?.name) };
 }
 
 // ---------- Ergebnis verbuchen ----------
@@ -646,7 +677,11 @@ export function verbucheErgebnis(ctx, stand, sitzung, key, { ok, hilfe = 0, ms, 
     tStand.v = [...(Array.isArray(tStand.v) ? tStand.v : []), richtig ? 1 : 0].slice(-K.AUF_FENSTER);
     const stufen = stufenFuer(ctx, sitzung.spiel, sitzung.thema), i = stufen.indexOf(sitzung.stufe);
     let neu = null;
-    if (i >= 0 && i < stufen.length - 1 && tStand.v.length >= K.AUF_FENSTER && tStand.v.filter((x) => x === 1).length >= K.AUF_OK) neu = stufen[i + 1];
+    const einzel = darstellbareAufgaben(ctx, sitzung.thema).length === 1;
+    const reicht = einzel
+      ? tStand.v.length >= AUF_EINZEL && tStand.v.slice(-AUF_EINZEL).every((x) => x === 1)
+      : tStand.v.length >= K.AUF_FENSTER && tStand.v.filter((x) => x === 1).length >= K.AUF_OK;
+    if (i >= 0 && i < stufen.length - 1 && reicht) neu = stufen[i + 1];
     else if (i > 0 && tStand.v.length >= K.AB_FEHLER && tStand.v.slice(-K.AB_FEHLER).every((x) => x === 0)) neu = stufen[i - 1];
     if (neu) {
       sitzung.stufe = tStand.stufe = neu;
@@ -658,6 +693,7 @@ export function verbucheErgebnis(ctx, stand, sitzung, key, { ok, hilfe = 0, ms, 
   // Kann ich nach dem Üben (siehe gekonntNachUeben: kleine Themen jede Aufgabe, große eine Stichprobe)
   if (!probe && thema && tStand?.z === "dran" && gekonntNachUeben(ctx, stand, thema.id)) ereignis = wirdGekonnt(stand, thema.id, heute);
   sitzung.ereignis = ereignis;
+  if (ereignis?.typ === "gekonnt") (sitzung.gekonnt ??= []).push(ereignis.thema); // auch, wenn die Runde weitergeht
   return ereignis;
 }
 
@@ -1016,7 +1052,8 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
   const stand = await ladeStand();
   const sichere = () => { if (!nurAnsehen) speichere(STAND_KEY, stand); };
 
-  const { thema: themaId, modus } = themaFuer(ctx, stand, spielId, { wunsch });
+  const { thema: themaId0, modus } = themaFuer(ctx, stand, spielId, { wunsch });
+  let themaId = themaId0; // wechselt, wenn ein Thema mit einer einzigen Aufgabe gekonnt ist und die Runde weitergeht
   const plan = themaId ? themaVon(ctx, themaId) : null;
   const eintragVorher = themaId ? stand.themen[themaId] : null;
   // Probe begonnen (pb: mindestens eine Antwort verbucht), aber vor dem Ende abgebrochen: auf der untersten
@@ -1060,6 +1097,13 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
       const { heute, jetzt } = uhr();
       if (startet && themaId && stand.themen[themaId]?.z !== "dran") { startThema(stand, themaId, heute); sichere(); if (stand.themen[themaId]?.z === "dran") notiz("thema-start", { thema: themaId }); }
       const angebot = naechstesAngebot(ctx, stand, sitzung, rnd, { jetzt, heute });
+      if (angebot?.neuesThema) {
+        // Mitten in der Runde das nächste Thema: r.thema und die Themenzeile folgen; das Spiel zeigt den Wechsel als Szene.
+        themaId = angebot.neuesThema.id;
+        r.thema = { id: themaId, name: angebot.neuesThema.name, stufe: angebot.stufe, neu: true };
+        sichere();
+        notiz("thema-start", { thema: themaId, mitten: true });
+      }
       notiz("angebot", angebot
         ? { key: angebot.ziel?.key ?? null, thema: angebot.ziel?.thema ?? null, stufe: angebot.stufe, nr: sitzung.gezeigt, auch: (angebot.auch ?? []).map((/** @type {any} */ a) => a?.key ?? a) }
         : { key: null, nr: sitzung.gezeigt, grund: sitzung.ereignis?.typ === "gekonnt" ? "gekonnt" : "ende" });
@@ -1084,7 +1128,9 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
       }
       // Ist in dieser Runde ein Thema gekonnt geworden, zeigt das Spiel statt der Pause den Bildschirm „Gekonnt“
       // (rahmen/gekonnt.js, Christian 2026-11-16).
-      const g = sitzung.ereignis?.typ === "gekonnt" ? themaVon(ctx, sitzung.ereignis.thema) : null;
+      // Ging die Runde nach einem gekonnten Thema weiter, zählt das zuletzt gekonnte (sitzung.gekonnt).
+      const gId = sitzung.ereignis?.typ === "gekonnt" ? sitzung.ereignis.thema : sitzung.gekonnt?.at(-1);
+      const g = gId ? themaVon(ctx, gId) : null;
       const gekonnt = g ? { id: g.id, name: text(g.name), sprich: text(g.sprich) || text(g.name) } : null;
       if (!nurAnsehen) meldeTagesbrief((m) => m.meldeRundenende(ctx, stand, { thema: themaId, gekonnt: gekonnt?.id ?? null, heute: uhr().heute }));
       if (!nurAnsehen) {

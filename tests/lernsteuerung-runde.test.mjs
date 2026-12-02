@@ -275,3 +275,32 @@ test("runde: beginneZeit setzt den Rundenbeginn neu", async () => {
   r.beginneZeit();
   assert.ok(r.naechste(), "ab beginneZeit läuft die volle Runde");
 });
+
+// ---------- Themen mit einer einzigen Aufgabe: die Runde geht nach „gekonnt“ weiter (Christian, 2026-12-02) ----------
+
+const schreibThema = (id, voraus, zeichen) => ({ id, name: `Name ${id}`, sprich: `Sprich ${id}`, strang: "schreiben", voraussetzungen: voraus,
+  aufgaben: { art: "schreiben", zeichen: [zeichen] }, stufen: ["material", "vorstellung", "kopf"], eltern: "" });
+const EINZEL = {
+  plan: { themen: [schreibThema("e1", [], "schwung-senkrecht"), schreibThema("e2", ["e1"], "schwung-waagerecht")] },
+  spiele: { spiele: [{ id: "sw", arten: [{ art: "schreiben", stufen: ["material", "vorstellung", "kopf"] }] }] },
+};
+
+test("runde: Thema mit einer Aufgabe gekonnt → nächstes Thema in derselben Runde, r.thema folgt, Gekonnt zeigt das zuletzt gekonnte", async () => {
+  setzeStand({ e1: { z: "dran", stufe: "kopf", e: "2026-11-01", seit: "2026-11-01", k: "", frei: 0, v: [] } });
+  const r = await runde("sw", { ctx: EINZEL, uhr, rnd: lcg(3) });
+  assert.equal(r.thema.id, "e1");
+  const a = r.naechste();
+  assert.equal(a.neuesThema, undefined);
+  assert.deepEqual(r.melde(a.ziel.key, { ok: true, hilfe: 0, ms: 1000 }), { typ: "gekonnt", thema: "e1" });
+  const b = r.naechste();
+  assert.ok(b, "die Runde geht weiter");
+  assert.deepEqual(b.neuesThema, { id: "e2", name: "Name e2" });
+  assert.equal(b.ziel.thema, "e2");
+  assert.equal(r.thema.id, "e2");
+  await sofortSpeichern();
+  assert.equal(stand().themen.e2.z, "dran");
+  assert.deepEqual(r.melde(b.ziel.key, { ok: true, hilfe: 0, ms: 1000 }), { typ: "gekonnt", thema: "e2" });
+  assert.equal(r.naechste(), null);
+  const ende = await r.ende();
+  assert.equal(ende.gekonnt?.id, "e2");
+});
