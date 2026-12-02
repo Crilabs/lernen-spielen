@@ -2,6 +2,15 @@
 
 ## Unveröffentlicht
 
+## v1.2.8
+
+- **Zu zweit (neu, zur Probe):** Gerade und ungerade. Das Kind wischt einen Brief zur passenden Seite, und Kofi bringt ihn hin. Die Einer liegen als rote Plättchen in Paaren.
+- **Zauberhände (neu, zur Probe):** Zahlen zerlegen bis 10. Lena wirft den Perlenstab und fängt zwei Teile, das Kind findet den versteckten.
+- **Blitzblick:** Das Spiel liegt jetzt nachts auf einer Waldlichtung, mit Mond, Sternen, dem Glas auf einem Baumstumpf und einer Lichterkette zwischen den Bäumen. Es ist weiter zur Probe.
+- **Dreieck und Kreis:** Die Stellung im Satz verrät die Wortart nicht mehr. Alle Wortarten haben Bilder, jedes Symbol passt auf jedes passende Wort, die zweite Hilfe zeigt alle passenden Wörter, und die Probe ist erst zu sehen, dann zu hören. Das Spiel ist weiter zur Probe.
+- **Selbst schreiben:** Das Buchstabenhaus ist ein fester Baustein, damit alle Schreib- und Lesespiele dieselbe Lineatur nutzen.
+- **Mit echten Dingen:** neue Anleitungen zu Tauschaufgaben bis 10, Plus mit 2 und 3, Plus bis 10 gemischt und „Alle Lösungen finden“.
+
 ## v1.2.7
 
 - **Streifenbrett (neu, zur Probe):** Plus und Minus bis 20. Das Kind tippt das Ergebnis, und Kofi rennt über den Perlensteg zur Insel.
