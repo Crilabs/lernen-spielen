@@ -148,3 +148,48 @@ test("jede Aufgabe hat für den Prüfstand mindestens einen falschen Zug", () =>
     }
   }
 });
+
+// ---------- Nie Stille nach einem zu kurzen Versuch (Rückmeldung Christian, 2026-12-02) ----------
+
+const reihe = () => L.vorlageImBlatt(daten("schwung-senkrecht"), "vorstellung");
+
+test("fehlend: ein Strich von drei – Lena malt noch zwei, an den Strich des Kindes gelegt", () => {
+  const v = reihe();
+  assert.equal(v.length, 3);
+  const kind = [v[0].map(([x, y]) => [x + 40, y + 5])]; // das Kind schreibt etwas weiter rechts und tiefer
+  const f = L.fehlend(kind, v, true);
+  assert.equal(f.anzahl, 2);
+  assert.equal(f.striche.length, 2);
+  // Lenas Striche folgen dem Kind: gleicher Abstand zu seinem Strich wie in der Vorlage
+  assert.equal(Math.round(f.striche[0][0][0] - kind[0][0][0]), Math.round(v[1][0][0] - v[0][0][0]));
+  assert.equal(Math.round(f.striche[0][0][1]), Math.round(kind[0][0][1]));
+});
+
+test("fehlend: zwei Striche von drei – Lena malt noch einen", () => {
+  const v = reihe();
+  const f = L.fehlend([v[0], v[1]], v, true);
+  assert.equal(f.anzahl, 1);
+  assert.deepEqual(f.striche, [v[2]]);
+});
+
+test("fehlend: i mit Stab, aber ohne Punkt – noch einen (den Punkt)", () => {
+  const v = L.vorlageImBlatt(daten("i"), "material");
+  const f = L.fehlend([v[0]], v, false);
+  assert.equal(f.anzahl, 1);
+  assert.equal(f.striche[0].length, 1, "der Punkt");
+});
+
+test("fehlend: ein Strich ist da, aber zu kurz – derselbe Strich fehlt noch (einer)", () => {
+  const v = L.vorlageImBlatt(daten("o"), "material");
+  const halb = [v[0].slice(0, Math.ceil(v[0].length / 2))];
+  assert.ok(!L.bereit(halb, v));
+  const f = L.fehlend(halb, v, false);
+  assert.equal(f.anzahl, 1);
+  assert.deepEqual(f.striche, [v[0]]);
+});
+
+test("fehlend: nichts gezogen oder schon genug – nichts, Lena schweigt nicht ohne Grund", () => {
+  const v = reihe();
+  assert.equal(L.fehlend([], v, true), null);
+  assert.equal(L.fehlend(v, v, true), null);
+});

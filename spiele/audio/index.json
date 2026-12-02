@@ -10276,6 +10276,16 @@
    "h": "e4dd61da36",
    "gehoert": false
   },
+  "Lena malt noch einen.": {
+   "datei": "livia/adc3cbac7f92.mp3",
+   "h": "ecfd42d8f1",
+   "gehoert": false
+  },
+  "Lena malt noch zwei.": {
+   "datei": "livia/42fac99d9e42.mp3",
+   "h": "7ab1645a8b",
+   "gehoert": false
+  },
   "Lena nimmt ein paar Perlen vom kleinen Stab weg. Die Zehnerstäbe bleiben liegen.": {
    "datei": "florian/1a7d64f2a9e1.mp3",
    "h": "381d7a733c",
@@ -14274,6 +14284,11 @@
   "Stern und Tipp": {
    "datei": "florian/060418c80aa2.mp3",
    "h": "0539ca88ea",
+   "gehoert": false
+  },
+  "Stift aktiv": {
+   "datei": "livia/f16ac6a961e2.mp3",
+   "h": "b1e51dbd3b",
    "gehoert": false
   },
   "Still stehen wie ein Baum": {

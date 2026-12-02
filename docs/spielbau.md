@@ -132,7 +132,7 @@ oder in einer Entscheidung des Kindes, nie in der Bedienung.
 | G11 | **Was als echt gilt, stimmt:** Sachfakten gehören in Geschichten (§6); im Spiel ist es erkennbar Spiel („Hier …“) oder kommt nicht vor. Mengen in Mathe bleiben neutrales Material (Perlen). | K3, K4, L7 |
 | G12 | **Bedienung:** feste Plätze und Bausteine (Leiste, Blase, Hilfe, Pause, Tastatur), große Tippziele, jedes Ziehen auch per Tippen, alles vorlesbar, Information nie nur über Farbe, still beim Denken; jeder Tipp bekommt eine sichtbare Antwort (fehlt etwas, wackelt die Stelle und bekommt den Ring). | `bedienung.md` §3, §4, §10; §11 |
 | G13 | **Technik:** Vorlage mit RAHMEN, Lernsteuerung meldet jede Aufgabe, Test-Schnittstelle (`spiele/rahmen/pruefen.js`), Plattform nur über `spiele/kern/`, `npm test` grün. | `spielentwicklung.md` Ablage |
-| G14 | **Wer es kann, ist schnell fertig:** Probe zu Beginn; das Spiel lässt die Runde von der Lernsteuerung steuern, endet beim Ereignis „gekonnt“ und hält kein Kind in einem gekonnten Thema fest. Der Prüfstand prüft es (Kind „sicher“: höchstens 5 Aufgaben, Thema gekonnt, Pause). | L3, N1, `lernsteuerung.js` |
+| G14 | **Wer es kann, ist schnell fertig:** Probe zu Beginn; das Spiel lässt die Runde von der Lernsteuerung steuern, endet beim Ereignis „gekonnt“ (Thema mit nur einer Aufgabe: die Runde geht mit dem nächsten Thema weiter, `neuesThema` im Angebot, das Spiel zeigt den Wechsel als Szene) und hält kein Kind in einem gekonnten Thema fest. Der Prüfstand prüft es (Kind „sicher“: höchstens 5 Aufgaben je gekonntem Thema, Pause). | L3, N1, `lernsteuerung.js` |
 
 ### §6 Werkzeuge – Angebot, kein Muss
 

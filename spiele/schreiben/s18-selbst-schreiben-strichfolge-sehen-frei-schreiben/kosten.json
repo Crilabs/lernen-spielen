@@ -185,5 +185,16 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 1942726,
   "cache_schreiben": 195678
+ },
+ {
+  "datum": "2026-12-02",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 52,
+  "notiz": "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
  }
 ]

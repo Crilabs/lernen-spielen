@@ -4,7 +4,7 @@
 // Enden); wo zwei Fahrpläne einander entgegenkommen, bremsen beide.
 
 import { strichePunkte, zeichenMit } from "../../woerter/schriftzeichen.js";
-import { gespiegelt, laenge, erkenne, bereit } from "../../schrift/erkennen.js";
+import { gespiegelt, laenge, erkenne, bereit, saeubere } from "../../schrift/erkennen.js";
 
 export { erkenne, bereit, gespiegelt, laenge };
 
@@ -184,6 +184,24 @@ export function aufKind(vorlage, kind, frei) {
   const dx = Math.min(...k.map((p) => p[0])) - Math.min(...v.map((p) => p[0]));
   const dy = frei ? Math.min(...k.map((p) => p[1])) - Math.min(...v.map((p) => p[1])) : 0;
   return vorlage.map((s) => s.map(([x, y]) => /** @type {Punkt} */ ([x + dx, y + dy])));
+}
+
+/**
+ * Hat das Kind abgehoben und es fehlt noch etwas (Ela fährt erst ab 80 % der Vorlage), malt Lena die fehlenden Striche vor
+ * (Christian, 2026-12-02: nie Stille nach einem zu kurzen Versuch). Fehlen Striche, sind es die letzten der Vorlage; ist die
+ * Zahl der Striche da, aber der letzte zu kurz, ist es dieser eine. Lenas Striche liegen so zum Strich des Kindes wie in der
+ * Vorlage: der Anfang des ersten Strichs gleich (bei freien Schwüngen auch in der Höhe).
+ * @param {Punkt[][]} kind die Striche des Kindes (Haus-Einheiten) @param {Punkt[][]} vorlage @param {boolean} frei
+ * @returns {{ anzahl: number, striche: Punkt[][] } | null} null: nichts gezogen oder schon genug
+ */
+export function fehlend(kind, vorlage, frei) {
+  const k = saeubere(kind, vorlage.filter((s) => s.length === 1).length).striche;
+  if (!k.length || bereit(kind, vorlage)) return null;
+  const anzahl = Math.max(1, vorlage.length - k.length);
+  const dx = k[0][0][0] - vorlage[0][0][0];
+  const dy = frei ? k[0][0][1] - vorlage[0][0][1] : 0;
+  const gelegt = vorlage.map((s) => s.map(([x, y]) => /** @type {Punkt} */ ([x + dx, y + dy])));
+  return { anzahl, striche: gelegt.slice(vorlage.length - anzahl) };
 }
 
 /** Kind-Striche für den Prüfstand: richtig, rückwärts, gespiegelt, kopfüber, Gekritzel. @param {Punkt[][]} vorlage @param {"richtig" | "rueckwaerts" | "gespiegelt" | "kopfueber" | "gekritzel"} wie */

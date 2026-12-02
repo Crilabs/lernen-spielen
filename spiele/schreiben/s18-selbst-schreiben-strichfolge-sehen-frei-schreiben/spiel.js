@@ -28,9 +28,9 @@ import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { aufgabenVon } from "../../aufgabenarten.js";
 import { zeichenMit } from "../../woerter/schriftzeichen.js";
 import { TIPP, saeubere } from "../../schrift/erkennen.js";
-import { stiftFeld, zaehltAlsStift } from "../../schrift/stift.js";
+import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
 import {
-  BREITE, HOEHE, mitLineatur, vorlageImBlatt, startVon, satzZu, fahrplan, ortZu, begegnung, fahrtZeit, aufKind,
+  BREITE, HOEHE, mitLineatur, alsReihe, fehlend, vorlageImBlatt, startVon, satzZu, fahrplan, ortZu, begegnung, fahrtZeit, aufKind,
   pruefZug, pruefZuege, erkenne, bereit, laenge,
 } from "./logik.js";
 
@@ -91,6 +91,8 @@ const erzaehler = {
         : art === "stab" ? blase.sage("Lena fährt zuerst den Stab.")
           : blase.sage("Lenas Spur sieht anders aus.")),
   nochmal: () => blase.sage("Versuch es noch einmal."),
+  /** Das Kind hat zu früh abgehoben: Lena malt die fehlenden Striche (Christian, 2026-12-02; feste Sätze, nichts zusammengesetzt). @param {number} n */
+  fehlt: (n) => (n === 1 ? blase.sage("Lena malt noch einen.", { zeigen: true }) : blase.sage("Lena malt noch zwei.", { zeigen: true })),
   /** Hilfe 1: eine Probe, nicht die Lösung. */
   zeigtStart: () => blase.sage("Lena zeigt, wo es losgeht.", { zeigen: true }),
   /** Hilfe 2: die Lösung, das Kind führt aus. */
@@ -482,7 +484,9 @@ const B = {
   lenaFaehrt: false,
   /** Die Stufe der letzten Aufgabe (für den Wechsel). @type {string | null} */ letzteStufe: null,
   /** Ein Wechsel, den die nächste Aufgabe ansagt. @type {"tipp" | "laut" | null} */ wechsel: null,
+  /** Die erste Aufgabe auf vorstellung (Wechsel oder Rundenanfang): Lena fährt bei Schwüngen einmal die ganze Reihe vor. */ reiheZeigen: false,
   /** Tippt das Kind eine Folge weg, schreibt der Tipp nicht gleich mit (ms-Zeitstempel). */ ignoriereBis: 0,
+  /** Wartet nach dem Abheben, bevor Lena die fehlenden Striche malt (Timer). @type {number} */ fehltUhr: 0,
   /** Aufgabe, die gerade offen ist. @type {null | { pruefe: (erzwinge: boolean) => void, tastatur: () => void, lenaVor: () => void }} */ offeneHand: null,
 };
 
@@ -878,15 +882,17 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   if (!demo) {
     void erzaehler.aufgabe(daten, true);
     // material und der erste Blick nach einem Wechsel: Lena legt vor (Idee §5)
-    if (stufe === "material" || B.wechsel) {
+    const reihe = B.reiheZeigen && alsReihe(daten, stufe);
+    B.reiheZeigen = false;
+    if (stufe === "material" || B.wechsel || reihe) {
       B.wechsel = null;
-      void lenaFaehrtVor(lauf, {}).then(() => { if (miss() && stufe !== "material") void verwehSpurSpaeter(); });
+      void lenaFaehrtVor(lauf, {}).then(() => { if (miss() && stufe !== "material") void verwehSpurSpaeter(reihe ? 2200 : 1200); });
     }
   }
   /** vorstellung und kopf: die Spur verweht nach dem Hinsehen. */
-  async function verwehSpurSpaeter() {
+  async function verwehSpurSpaeter(wartMs = 1200) {
     const L = lauf;
-    await mit(L).warte(1200);
+    await mit(L).warte(wartMs);
     if (miss() && B.lage === "start" && !hilfe2) await verwehSpur(L);
   }
 
@@ -903,6 +909,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       // Hat das Kind neu angesetzt (zu viele Striche), zählt der letzte Anlauf.
       const letzte = B.striche.slice(-B.vor.length);
       if (B.striche.length > B.vor.length && bereit(letzte, B.vor) && erkenne(letzte, B.vor, { frei: B.frei }).ok) richtig(saeubere(letzte, B.vor.filter((s) => s.length === 1).length).striche);
+      else planeFehlend();
       return;
     }
     const urteil = erkenne(B.striche, B.vor, { frei: B.frei });
@@ -911,6 +918,21 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     const letzte = B.striche.slice(-B.vor.length);
     if (B.striche.length > B.vor.length && erkenne(letzte, B.vor, { frei: B.frei }).ok) return richtig(saeubere(letzte, B.vor.filter((s) => s.length === 1).length).striche);
     daneben(k.striche, urteil.grund ?? "form");
+  }
+
+  /** Nie Stille nach einem zu kurzen Versuch: bleibt das Kind nach dem Abheben etwa 1,5 s ruhig, malt Lena die fehlenden Striche. */
+  function planeFehlend() {
+    clearTimeout(B.fehltUhr);
+    B.fehltUhr = window.setTimeout(lenaMaltRest, 1500);
+  }
+  function lenaMaltRest() {
+    if (B.lage !== "start" || !miss() || B.offen || B.lenaFaehrt || B.imDaneben) return;
+    const f = fehlend(B.striche, B.vor, B.frei);
+    if (!f) return;
+    const L = neuerLauf();
+    raeumeSpur();
+    void erzaehler.fehlt(f.anzahl);
+    void lenaFaehrtVor(L, { striche: f.striche }).then(() => { if (miss() && B.stufe !== "material" && !hilfe2) void verwehSpurSpaeter(); });
   }
 
   /** @param {Punkt[][]} striche */
@@ -1004,6 +1026,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       void lenaFaehrtVor(L, { langsam: true, dicht: true });
     },
     abbau() {
+      clearTimeout(B.fehltUhr);
       B.nr++;
       B.lage = "leer";
       B.offeneHand = null;
@@ -1022,8 +1045,9 @@ function antwortWackel(el) {
 }
 
 // --- Die Linie des Kindes: der Stift auf dem Blatt (spiele/schrift/stift.js) ----------------------------------------
-// Nur Stiftsignale schreiben; eine aufliegende Hand oder ein Finger zählen nicht (Christian, 2026-11-22). Ela und Lena
-// sind eigene Elemente und gehen weiter mit dem Finger.
+// Standard schreibt auch der Finger; mit „Stift aktiv“ (Schaltfläche, schaltet sich beim ersten Stiftsignal ein) zählen
+// nur Stift und Maus, eine aufliegende Hand nicht (spiele/schrift/stift.js). Ela und Lena sind eigene Elemente und
+// gehen mit dem Finger. Während ein Strich läuft, zählt nur sein Zeiger (B.offen, pointerId).
 /** @param {PointerEvent} e */
 function strichBeginnt(e) {
   if (!zaehltAlsStift(e) || e.button > 0 || B.offen) return;
@@ -1036,6 +1060,7 @@ function strichBeginnt(e) {
     spurKind.replaceChildren();
     B.striche = [];
   }
+  clearTimeout(B.fehltUhr);
   const p = vonClient(e.clientX, e.clientY);
   const pfad = svgEl("path", { d: pfadD([p]), fill: "none", stroke: TINTE, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" });
   spurKind.append(pfad);
@@ -1073,6 +1098,7 @@ function strichEndet(e) {
   B.offeneHand?.pruefe(false);
 }
 stiftFeld(zeile);
+const stiftPlatz = stiftKnopf();
 zeile.addEventListener("pointerdown", strichBeginnt);
 zeile.addEventListener("pointermove", strichLaeuft);
 zeile.addEventListener("pointerup", strichEndet);
@@ -1131,7 +1157,7 @@ function dichter(striche) {
 const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null) };
 const E = einfuehrungsLauf({ ton: () => leiste.ton, text: () => blase.text, stand });
 // Ohne Ton kürzt nur ein Tipp des Kindes die Lesezeit ab, nie die Einstellung (spielbau.md §8). Hilfe, Pause und Leiste nicht.
-E.verbindeTippen(document, { ausser: [hilfe, pause, leiste] });
+E.verbindeTippen(document, { ausser: [hilfe, pause, leiste, stiftPlatz] });
 
 /** Sonnenring auf Dingen der Einführung (Spur, Startpunkt). @type {Element[]} */
 let ringAuf = [];
@@ -1302,18 +1328,24 @@ function spieleAufgabe(aufgabe) {
   });
 }
 
-// --- Wechsel der Stufe: Lena fegt ihre Spur weg (Regeln §8: kein Wechsel ohne Bild) --------------------------------
+// --- Wechsel der Stufe oder des Themas: Lena fegt ihre Spur weg (Regeln §8: kein Wechsel ohne Bild) -----------------
 /**
  * Vor jeder Aufgabe: wechselt die Stufe, fegt Lena ihre Spur mit dem Fuß weg (≤ 0,6 s) und der Erzähler sagt den Wechsel; die
  * erste Aufgabe danach beginnt mit einer kleinen Vorführung (Lena fährt einmal, das Kind schreibt).
- * @param {{ stufe?: string }} aufgabe
+ * Kommt mitten in der Runde ein neues Thema (die Lernsteuerung bietet `neuesThema` an, wenn ein Thema mit einer einzigen
+ * Aufgabe gekonnt ist), ist das ebenfalls eine eigene Szene: Lena fegt das Blatt leer, die Themenzeile wechselt.
+ * @param {{ stufe?: string, neuesThema?: { id: string, name: string } }} aufgabe
  */
 async function bereiteAufgabe(aufgabe) {
   const stufe = aufgabe.stufe ?? "material";
   const vorher = B.letzteStufe;
   B.letzteStufe = stufe;
-  if (!vorher || vorher === stufe) return;
-  const wechsel = stufe === "vorstellung" ? "tipp" : stufe === "kopf" ? "laut" : null;
+  // Auf vorstellung zeigt Lena die ganze Reihe einmal, auch wenn die Runde dort beginnt (Christian, 2026-12-02: Es war
+  // nicht erkennbar, dass drei Striche nebeneinander verlangt sind).
+  if (stufe === "vorstellung" && vorher !== stufe) B.reiheZeigen = true;
+  const neuesThema = aufgabe.neuesThema ?? null;
+  if (!neuesThema && (!vorher || vorher === stufe)) return;
+  const wechsel = neuesThema ? null : stufe === "vorstellung" ? "tipp" : stufe === "kopf" ? "laut" : null;
   stand.phase = "folge";
   const L = neuerLauf();
   const { bewege } = mit(L);
@@ -1325,13 +1357,18 @@ async function bereiteAufgabe(aufgabe) {
     getippt();
   });
   try {
-    if (wechsel) {
-      // Lena rollt über die Spur und fegt sie weg.
+    if (wechsel || neuesThema) {
+      // Lena rollt über die Spur und fegt sie weg (bei einem neuen Thema auch das Blatt des Kindes).
       void bewege(spurLena, [{ opacity: 1 }, { opacity: 0 }], 600, { opacity: "" });
+      if (neuesThema) void bewege(spurKind, [{ opacity: 1 }, { opacity: 0 }], 600, { opacity: "" });
       await fahreZu(L, lena, { x: ela.heim.x + (lena.heim.x - ela.heim.x) * 0.5, y: lena.heim.y }, 340);
       await fahreZu(L, lena, lena.heim, 280);
       raeumeSpur();
-      await Promise.race([erzaehler.wechsel(wechsel).catch(() => undefined), tipp, new Promise((ok) => setTimeout(ok, 4000))]); // nie länger als 4 s in der Folge hängen
+      if (neuesThema) {
+        raeumeKind();
+        leiste.setAttribute("thema", neuesThema.name);
+      }
+      if (wechsel) await Promise.race([erzaehler.wechsel(wechsel).catch(() => undefined), tipp, new Promise((ok) => setTimeout(ok, 4000))]); // nie länger als 4 s in der Folge hängen
       B.wechsel = wechsel;
     }
   } finally {
