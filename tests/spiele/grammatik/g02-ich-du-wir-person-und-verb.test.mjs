@@ -187,12 +187,28 @@ test("Sätze aus Daten: Hörprobe der Endungen und der Fürwörter; keine Ziffer
   }
 });
 
-test("bildWechsel: nur bei einer anderen Stufe, nie bei der ersten Aufgabe", () => {
+test("bildWechsel: nur wenn die Handlung des Kindes wechselt (Plättchen <-> Tastatur), nie bei der ersten Aufgabe", () => {
   assert.equal(L.bildWechsel(null, "material"), null);
+  assert.equal(L.bildWechsel(null, "kopf"), null);
   assert.equal(L.bildWechsel("material", "material"), null);
-  assert.equal(L.bildWechsel("material", "vorstellung"), "vorstellung");
+  assert.equal(L.bildWechsel("kopf", "kopf"), null);
+  // Plättchen ziehen bleibt Plättchen ziehen: nur die Szene ändert sich, nicht das, was das Kind tut
+  assert.equal(L.bildWechsel("material", "vorstellung"), null);
+  assert.equal(L.bildWechsel("vorstellung", "material"), null);
+  // Plättchen <-> Tastatur
   assert.equal(L.bildWechsel("vorstellung", "kopf"), "kopf");
+  assert.equal(L.bildWechsel("material", "kopf"), "kopf");
   assert.equal(L.bildWechsel("kopf", "material"), "material");
+  assert.equal(L.bildWechsel("kopf", "vorstellung"), "vorstellung");
+});
+
+test("Wechselsätze auf einem Weg durch die Stufen: nur dort, wo Tastatur und Plättchen sich ablösen", () => {
+  // Probe auf kopf am Rundenbeginn, Fehler -> material, Aufstieg -> vorstellung -> kopf, Rückfall -> vorstellung
+  const stufen = ["kopf", "kopf", "material", "material", "vorstellung", "vorstellung", "kopf", "kopf", "vorstellung", "material"];
+  const saetze = [];
+  let vorher = null;
+  for (const s of stufen) { saetze.push(L.bildWechsel(vorher, s)); vorher = s; }
+  assert.deepEqual(saetze, [null, null, "material", null, null, null, "kopf", null, "vorstellung", null]);
 });
 
 test("Freude: nie zweimal dieselbe hintereinander, Hüpfen frühestens nach drei Aufgaben; Witz selten und nie nach Fehler", () => {

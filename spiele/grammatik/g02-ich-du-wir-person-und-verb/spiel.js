@@ -417,6 +417,8 @@ const B = {
   offen: null,
   /** Letzte Stufe, auf der eine Aufgabe gestellt wurde (für den Wechsel). @type {string | null} */
   letzteStufe: null,
+  /** Was in der Ablage liegt: "plaettchen", "tastatur" oder null (leerer Tisch). @type {string | null} */
+  ablageArt: null,
   letztesZiel: /** @type {string | null} */ (null),
 };
 /** Schließt die laufende Wirkung ab (Endzustand von Bogen und Runde), damit nichts halb liegen bleibt. @type {(() => void) | null} */
@@ -471,6 +473,12 @@ function legeStreifen(a, stufe) {
     p.style.translate = "";
     p.style.transform = "";
   }
+  // Wechselt die Ablage (Plättchen <-> Tastatur), steigt die neue sichtbar auf; die alte ist vorher weggesunken.
+  const art = kopf ? "tastatur" : "plaettchen";
+  const kommt = B.ablageArt !== null && B.ablageArt !== art;
+  B.ablageArt = art;
+  ablage.style.opacity = "";
+  if (kommt) bewege(ablage, [{ opacity: 0, transform: "translateY(3rem)" }, { opacity: 1, transform: "translateY(0)" }], 450, { opacity: "", transform: "" }, { easing: "ease-out" });
   tastatur.hidden = !kopf;
   if (kopf) {
     tastatur.setAttribute("tasten", tastenFuer(a));
@@ -903,7 +911,12 @@ async function bereiteAufgabe(aufgabe) {
       gesagt = erzaehler.wechsel(wechsel, a?.ziel ?? "endung").catch(() => undefined);
       for (const id of Object.keys(fig)) haltung(id, "stehen", 200);
       hebe("ich", false);
-      if (B.lage !== "leer") await bewege(streifen, [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(2rem)" }], 400, { opacity: "", transform: "" }, { easing: "ease-in" });
+      // Plättchen und Tastatur (die Ablage) sinken sichtbar weg, mit dem Streifen; die neue Ablage steigt in legeStreifen auf.
+      const weg = [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(2rem)" }];
+      if (B.lage !== "leer") await Promise.all([
+        bewege(streifen, weg, 400, { opacity: "", transform: "" }, { easing: "ease-in" }),
+        bewege(ablage, weg, 400, { opacity: "0", transform: "" }, { easing: "ease-in" }),
+      ]);
     }
     if (!bogenReicht(marken.filter(Boolean).length, MAX_AUF_EINMAL)) await neuerBogen();
     if (wechsel) {
@@ -968,6 +981,7 @@ function einfuehrung(r, ziel = "endung") {
       raeumeAb();
       leereBogen();
       B.letzteStufe = null;
+      B.ablageArt = null;
       {
         // Die ganze Geschichte erzählt jeder Start, mit welchem Thema auch immer er beginnt (Tisch, Hände, Streifen, Lücke,
         // Ablage, ein Zug vorgemacht, ein Zug vom Kind); nur das Neue eines anderen Themas kommt danach dazu.
@@ -1014,6 +1028,7 @@ function einfuehrung(r, ziel = "endung") {
       tastatur.hidden = true;
       B.lage = "leer";
       B.letzteStufe = null;
+      B.ablageArt = null;
       for (const id of Object.keys(fig)) ruhe(id, 0);
       hebe("ich", false);
     }
@@ -1027,9 +1042,15 @@ function einfuehrung(r, ziel = "endung") {
 const params = new URLSearchParams(location.search);
 const wunsch = einmal(params.get("thema")); // ?thema= gilt nur für die erste Runde der Seite
 // ?stufe=<id> nur im Testbetrieb: jede Aufgabe auf dieser Lernstufe; die Runde ist dann eine Vorschau (schreibt nicht).
+// Mit Komma (?stufe=material,kopf) wechseln die Stufen von Aufgabe zu Aufgabe in dieser Reihe (zum Ansehen des Wechsels).
 const PRUEF_STUFE = testbetrieb() ? params.get("stufe") || null : null;
+let pruefAufgabeNr = 0;
 /** @param {any} a */
-const aufStufe = (a) => (a && PRUEF_STUFE ? { ...a, stufe: PRUEF_STUFE } : a);
+const aufStufe = (a) => {
+  if (!a || !PRUEF_STUFE) return a;
+  const reihe = PRUEF_STUFE.split(",");
+  return { ...a, stufe: reihe[pruefAufgabeNr++ % reihe.length] };
+};
 
 /** @type {{ plan: any, spiele: any } | null} */
 let ctx = null;
@@ -1261,6 +1282,7 @@ async function spieleRunde(vorschau) {
   await zeigePause({ hinweis: hinweisSpiel, zeit: vorschau ? undefined : await amRundenende(), echteDinge: r.echteDinge });
   B.lage = "leer";
   B.letzteStufe = null;
+  B.ablageArt = null;
   leereBogen();
   streifen.replaceChildren();
   return spieleRunde(vorschau);
