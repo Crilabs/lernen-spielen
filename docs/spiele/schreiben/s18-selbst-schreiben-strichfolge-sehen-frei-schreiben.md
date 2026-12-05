@@ -60,3 +60,10 @@ Katalog S18 · Schreiben · `spiele/schreiben/s18-selbst-schreiben-strichfolge-s
 - Hilfe 2 mit Satz „So geht es. Jetzt du.“: die Vorgabe nennt keinen; G6 und §3 erlauben einen kurzen Satz.
 - Einführungssatz „Am Punkt Nummer eins fängt es an.“ statt „Am Punkt mit der Eins …“: die Textprüfung (`werkzeuge/spielbau/texte.mjs`) lehnt eine Zahl nach „der“ ab (die Stimme läse sie als Ordnungszahl).
 - Gebaut ohne Wörter, Sätze, Großbuchstaben und die neuen Druck-Kleinbuchstaben: nur die elf Themen aus dem Bauheft (Idee §8, „Zuerst gebaut“). Beim ersten Mal auf einer neuen Lernstufe zählt das Zeichen nicht für die Größenleiter, aber ein Fehlversuch wird wie sonst gezählt (der Prüfstand verlangt die Hilfe nach dem zweiten).
+
+## Freigabe (2026-12-05, Claude im Auftrag von Christian: „bitte entscheide selbst“)
+- Frage des Laufs: §1 verlangt ein Kind der Runde als Held, die Vorgabe streicht jede Figur. Entscheidung: **Ausnahme
+  für S18**, der Held ist die eigene Tinte des Kindes; keine Figur. Grund: Christians Vorgabe („kein Spiel, das Schreiben
+  selbst soll Spaß machen“).
+- Befund 1 der Spielprüfung r2 umgesetzt: Die Tinte endet am Blattrand (`overflow: clip` am Blatt).
+- Befund 2 (Blatt bei „Regen fällt“ auf material wirkt leer) bleibt für die nächste Runde.
