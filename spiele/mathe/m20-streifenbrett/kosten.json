@@ -135,5 +135,170 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 1095848,
   "cache_schreiben": 14777
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 870,
+  "einheit": "tokens",
+  "menge": 194638,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 66126,
+  "cache_schreiben": 127634
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 40,
+  "ausgabe": 14918,
+  "einheit": "tokens",
+  "menge": 1675980,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 1386501,
+  "cache_schreiben": 274521
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 72,
+  "ausgabe": 16047,
+  "einheit": "tokens",
+  "menge": 3560447,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 2978538,
+  "cache_schreiben": 565790
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 809,
+  "einheit": "tokens",
+  "menge": 193983,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 99254,
+  "cache_schreiben": 93912
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "idee",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 11106,
+  "einheit": "tokens",
+  "menge": 564985,
+  "notiz": "Spielbau idee",
+  "cache_lesen": 471481,
+  "cache_schreiben": 82382
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 32,
+  "ausgabe": 16075,
+  "einheit": "tokens",
+  "menge": 1498647,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 1359462,
+  "cache_schreiben": 123078
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 150,
+  "ausgabe": 149500,
+  "einheit": "tokens",
+  "menge": 18024585,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 17038062,
+  "cache_schreiben": 836873
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 2370,
+  "einheit": "tokens",
+  "menge": 197792,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 99714,
+  "cache_schreiben": 95700
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 50,
+  "ausgabe": 14085,
+  "einheit": "tokens",
+  "menge": 2296306,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 2166762,
+  "cache_schreiben": 115409
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 2831,
+  "einheit": "tokens",
+  "menge": 437201,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 300822,
+  "cache_schreiben": 133536
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 435,
+  "notiz": "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 4798,
+  "ausgabe": 1372,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spielbild.webp",
+  "usage": {
+   "input_tokens": 4798,
+   "input_tokens_details": {
+    "image_tokens": 4320,
+    "text_tokens": 478
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6170
+  }
  }
 ]

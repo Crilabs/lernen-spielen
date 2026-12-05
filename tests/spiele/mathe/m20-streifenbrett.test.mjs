@@ -1,5 +1,5 @@
-// M20 Streifenbrett: reine Spiellogik (spiele/mathe/m20-streifenbrett/logik.js), die Sätze aus Daten (texte.json) und die
-// Aufgabenart `paket` (spiele/aufgabenarten.js).
+// M20 Streifenbrett („Timo versteckt sich“): reine Spiellogik (spiele/mathe/m20-streifenbrett/logik.js), die Sätze aus Daten
+// (texte.json) und die Aufgabenart `paket` (spiele/aufgabenarten.js).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -20,138 +20,108 @@ test("zahlwort: null bis zwanzig, groß geschrieben; sonst ein Fehler", () => {
   assert.throws(() => L.zahlwort(-1));
 });
 
-test("paket: jede Aufgabe aller Themen hat Sätze, Hilfe und Steg (alle Stücke stehen in texte.json)", () => {
+test("ortVon: bei Plus das Ergebnis, bei Minus der Rest; jeder Ort liegt im Garten (0 bis 20)", () => {
+  assert.equal(L.ortVon({ op: "plus", a: 8, c: 13 }), 13);
+  assert.equal(L.ortVon({ op: "minus", a: 13, c: 15 }), 13);
+  for (const a of alle) {
+    const o = L.ortVon(a.daten);
+    assert.ok(Number.isInteger(o) && o >= 0 && o <= L.PLAETZE, a.key);
+  }
+  assert.deepEqual([...L.LATERNEN], [5, 10, 15]);
+});
+
+test("paket: jede Aufgabe aller Themen hat Sätze, Hilfe und Spur (alle Stücke stehen in texte.json)", () => {
   const stuecke = new Set([
     ...Object.values(TEXTE.zahl), ...Object.values(TEXTE.zahlEnde), ...Object.values(TEXTE.zahlFrage), ...Object.values(TEXTE.wort),
   ]);
   for (const a of alle) {
     const d = a.daten;
-    for (const teile of [L.aufgabeTeile(TEXTE, d), L.gleichungTeile(TEXTE, d), L.hilfeTeile(TEXTE, d)]) {
+    for (const teile of [L.aufgabeTeile(TEXTE, d), L.gleichungTeile(TEXTE, d), L.hilfeTeile(TEXTE, d), L.hierTeile(TEXTE, L.ortVon(d))]) {
       assert.ok(teile.length > 0, a.key);
       for (const t of teile) assert.ok(stuecke.has(t), `${a.key}: Stück „${t}“ fehlt in texte.json`);
     }
-    const steg = L.stegVon(d);
-    assert.equal(steg.ergebnis, d.op === "plus" ? d.c : d.a, a.key);
-    assert.ok(steg.perlen.length === (d.op === "plus" ? d.c : d.c), `${a.key}: Perlen`);
-    assert.ok(TEXTE.insel[steg.ergebnis], `${a.key}: Insel`);
+    const spur = L.spurVon(d);
+    const bis = d.op === "plus" ? d.c : d.c + d.b;
+    assert.equal(spur.length, bis, `${a.key}: Abschnitte`);
+    assert.ok(spur.every((s) => s.busch >= 1 && s.busch <= 20), a.key);
   }
 });
 
-test("Sätze: Aufgabe, Gleichung, Hilfe als Stücke", () => {
-  const plus = { op: "plus", a: 6, b: 3, c: 9 };
-  const minus = { op: "minus", a: 5, b: 4, c: 9 };
-  assert.deepEqual(L.aufgabeTeile(TEXTE, plus), ["Sechs", "Plus", "Drei."]);
-  assert.deepEqual(L.aufgabeTeile(TEXTE, minus), ["Neun", "Minus", "Vier."]);
-  assert.deepEqual(L.gleichungTeile(TEXTE, plus), ["Sechs", "Plus", "Drei", "Gleich", "Neun."]);
-  assert.deepEqual(L.gleichungTeile(TEXTE, minus), ["Neun", "Minus", "Vier", "Gleich", "Fünf."]);
-  assert.deepEqual(L.hilfeTeile(TEXTE, { ...plus, kniff: "gemischt" }), ["Sechs", "Plus", "Zwei", "Gleich", "Acht.", "Und noch", "Eins?"]);
-  assert.deepEqual(L.hilfeTeile(TEXTE, { op: "plus", a: 6, b: 0, c: 6, kniff: "null" }), ["Es kommt nichts dazu."]);
+test("Sätze: Aufgabe, Gleichung, Hilfe, Daneben als Stücke", () => {
+  const plus = { op: "plus", a: 8, b: 5, c: 13 };
+  const minus = { op: "minus", a: 13, b: 2, c: 15 };
+  assert.deepEqual(L.aufgabeTeile(TEXTE, plus), ["Acht", "Plus", "Fünf."]);
+  assert.deepEqual(L.aufgabeTeile(TEXTE, minus), ["Fünfzehn", "Minus", "Zwei."]);
+  assert.deepEqual(L.gleichungTeile(TEXTE, plus), ["Acht", "Plus", "Fünf", "Gleich", "Dreizehn."]);
+  assert.deepEqual(L.gleichungTeile(TEXTE, minus), ["Fünfzehn", "Minus", "Zwei", "Gleich", "Dreizehn."]);
+  assert.deepEqual(L.hilfeTeile(TEXTE, plus), ["Bis hier sind es", "Acht.", "Und noch", "Fünf?"]);
+  assert.deepEqual(L.hilfeTeile(TEXTE, minus), ["Bis hier sind es", "Fünfzehn.", "Und", "Zwei", "zurück?"]);
+  assert.deepEqual(L.hilfeTeile(TEXTE, { op: "plus", a: 6, b: 0, c: 6 }), ["Es kommt nichts dazu."]);
+  assert.deepEqual(L.hilfeTeile(TEXTE, { op: "minus", a: 6, b: 0, c: 6 }), ["Es geht nichts weg."]);
+  assert.deepEqual(L.hierTeile(TEXTE, 12), ["Hier ist", "Zwölf."]);
 });
 
-test("hilfeVon: null, nachbar, Schritt mit Rest, fünf, tausch, alles – nie die Lösung selbst", () => {
-  assert.deepEqual(L.hilfeVon({ op: "plus", a: 6, b: 0, c: 6, kniff: "null" }), { art: "null", marke: null });
-  assert.deepEqual(L.hilfeVon({ op: "minus", a: 8, b: 0, c: 8, kniff: "null" }), { art: "null", marke: null });
-  assert.deepEqual(L.hilfeVon({ op: "plus", a: 6, b: 1, c: 7, kniff: "nachbar" }), { art: "nachbar", marke: 6 });
-  assert.deepEqual(L.hilfeVon({ op: "minus", a: 7, b: 1, c: 8, kniff: "nachbar" }), { art: "nachbar", marke: 8 });
-  assert.deepEqual(L.hilfeVon({ op: "minus", a: 0, b: 8, c: 8, kniff: "alles" }), { art: "alles", marke: null });
-  assert.deepEqual(L.hilfeVon({ op: "plus", a: 5, b: 3, c: 8, kniff: "fuenf" }), { art: "fuenf", marke: null, r: 3 });
-  assert.deepEqual(L.hilfeVon({ op: "plus", a: 2, b: 7, c: 9, kniff: "tausch" }), { art: "tausch", marke: null, g: 7, k: 2 });
-  assert.deepEqual(L.hilfeVon({ op: "plus", a: 6, b: 3, c: 9, kniff: "gemischt" }), { art: "schritt", marke: 8, k: 2, p: 8, r: 1 });
-  assert.deepEqual(L.hilfeVon({ op: "minus", a: 4, b: 6, c: 10, kniff: "gemischt" }), { art: "schritt", marke: 7, k: 3, p: 7, r: 3 });
+test("hilfeVon: die Probe hält vor dem Ergebnis und ist nie die Lösung; bei ± 0 glimmen nur die Laternen", () => {
+  assert.deepEqual(L.hilfeVon({ op: "plus", a: 8, b: 5, c: 13 }), { art: "bis", bis: 8 });
+  assert.deepEqual(L.hilfeVon({ op: "minus", a: 13, b: 2, c: 15 }), { art: "bis", bis: 15 });
+  assert.deepEqual(L.hilfeVon({ op: "plus", a: 6, b: 0, c: 6 }), { art: "null", bis: 0 });
+  assert.deepEqual(L.hilfeVon({ op: "minus", a: 8, b: 0, c: 8 }), { art: "null", bis: 0 });
   for (const a of alle) {
     const h = L.hilfeVon(a.daten);
-    const ergebnis = a.daten.op === "plus" ? a.daten.c : a.daten.a;
-    assert.notEqual(h.marke, ergebnis, `${a.key}: die Marke wäre die Lösung`);
-    if (h.art === "schritt") assert.ok(h.k >= 1 && h.r >= 1 && h.k + h.r === a.daten.b, a.key);
+    assert.notEqual(h.bis, L.ortVon(a.daten), `${a.key}: die Probe hielte schon beim Ergebnis`);
+    assert.equal(L.probeAbschnitte(a.daten), h.bis);
   }
 });
 
-test("stegVon: Plus legt zwei Stäbe hintereinander, Minus einen Stab und das Tuch über die letzten Perlen", () => {
-  const p = L.stegVon({ op: "plus", a: 6, b: 3, c: 9 });
-  assert.deepEqual(p.staebe.map((s) => s.wert), [6, 3]);
-  assert.equal(p.perlen.length, 9);
-  assert.equal(p.tuch, null);
-  assert.equal(p.ergebnis, 9);
-  assert.ok(p.staebe[1].x > p.staebe[0].x + p.staebe[0].laenge);
-  assert.ok(p.perlen.every((x, i) => i === 0 || x > p.perlen[i - 1]));
-  const m = L.stegVon({ op: "minus", a: 5, b: 4, c: 9 });
-  assert.deepEqual(m.staebe.map((s) => s.wert), [9]);
-  assert.equal(m.perlen.length, 9);
-  assert.equal(m.ergebnis, 5);
-  assert.ok(m.tuch && m.tuch.von > m.perlen[4] && m.tuch.von < m.perlen[5] && m.tuch.bis === m.ende);
-  // über 10: der goldene Zehnerstab und der Rest
-  assert.deepEqual(L.staebe(13), [10, 3]);
-  assert.deepEqual(L.staebe(10), [10]);
-  assert.deepEqual(L.staebe(0), []);
-  assert.deepEqual(L.stegVon({ op: "plus", a: 7, b: 8, c: 15 }).staebe.map((s) => s.wert), [7, 8]);
-  assert.deepEqual(L.stegVon({ op: "minus", a: 7, b: 6, c: 13 }).staebe.map((s) => s.wert), [10, 3]);
-  // + 0: nur ein Stab; c − c: kein Stab bleibt, alles unter dem Tuch
-  assert.deepEqual(L.stegVon({ op: "plus", a: 6, b: 0, c: 6 }).staebe.map((s) => s.wert), [6]);
-  const alles = L.stegVon({ op: "minus", a: 0, b: 8, c: 8 });
-  assert.equal(alles.ergebnis, 0);
-  assert.ok(alles.tuch && alles.tuch.von < alles.perlen[0]);
+test("spurVon: Plus a helle und b dunkle Abschnitte vorwärts; Minus c helle vor und b dunkle zurück", () => {
+  const p = L.spurVon({ op: "plus", a: 8, b: 5, c: 13 });
+  assert.equal(p.length, 13);
+  assert.deepEqual(p.map((s) => s.art), [...Array(8).fill("hell"), ...Array(5).fill("dunkel")]);
+  assert.deepEqual(p.map((s) => s.busch), Array.from({ length: 13 }, (_, i) => i + 1));
+  assert.ok(p.every((s) => s.bahn === 0));
+  const m = L.spurVon({ op: "minus", a: 13, b: 2, c: 15 });
+  assert.equal(m.length, 17);
+  assert.ok(m.slice(0, 15).every((s) => s.art === "hell" && s.bahn === 0));
+  assert.deepEqual(m.slice(15), [{ busch: 15, art: "dunkel", bahn: 1 }, { busch: 14, art: "dunkel", bahn: 1 }]);
+  // c − c: die Spur kommt zum Tor zurück
+  const alles = L.spurVon({ op: "minus", a: 0, b: 3, c: 3 });
+  assert.deepEqual(alles.slice(3).map((s) => s.busch), [3, 2, 1]);
+  // + 0 und − 0: keine dunklen Abschnitte
+  assert.ok(L.spurVon({ op: "plus", a: 6, b: 0, c: 6 }).every((s) => s.art === "hell"));
+  assert.equal(L.spurVon({ op: "minus", a: 6, b: 0, c: 6 }).filter((s) => s.art === "dunkel").length, 0);
 });
 
-test("platzX: auf dem Steg die Perle, dahinter in gleichen Schritten; laufPerlen: so weit wie getippt, höchstens bis zum Ende", () => {
-  const steg = L.stegVon({ op: "plus", a: 6, b: 3, c: 9 });
-  assert.equal(L.platzX(steg, 0), 0);
-  assert.equal(L.platzX(steg, 1), steg.perlen[0]);
-  assert.equal(L.platzX(steg, 9), steg.perlen[8]);
-  const d1 = L.platzX(steg, 10) - L.platzX(steg, 9);
-  assert.ok(Math.abs(L.platzX(steg, 11) - L.platzX(steg, 10) - d1) < 1e-9);
-  assert.ok(L.platzX(steg, 10) > steg.perlen[8]);
-  assert.equal(L.laufPerlen(steg, 8), 8);
-  assert.equal(L.laufPerlen(steg, 12), 9);
-  assert.equal(L.laufPerlen(steg, -1), 0);
+test("abschnittMs und tonHoehe: die ganze Spur entsteht in etwa 1,4 s; jeder Abschnitt einen Ton höher", () => {
+  assert.equal(L.abschnittMs(0), 0);
+  assert.equal(L.abschnittMs(5), 110);
+  assert.equal(L.abschnittMs(20), 70);
+  for (const n of [1, 5, 13, 17, 20]) assert.ok(L.abschnittMs(n) * n <= 1500, String(n));
+  for (let i = 1; i < 20; i++) assert.ok(L.tonHoehe(i + 1) > L.tonHoehe(i), String(i));
 });
 
-test("laufMs: 0,09 s je Perle, bei sehr langen Wegen höchstens 1,6 s; pfahlX liegt fest und wächst", () => {
-  assert.equal(L.laufMs(9), 810);
-  assert.equal(L.laufMs(20), 1600);
-  assert.equal(L.laufMs(0), 0);
-  assert.ok([1, 2, 3, 4].every((k) => L.pfahlX(k + 1 > 4 ? 4 : k + 1) >= L.pfahlX(k)));
-  assert.ok(L.tonHoehe(2) > L.tonHoehe(1));
+test("stufeBild: material mit Laternen und Lücken, vorstellung nur Laternen, kopf nichts", () => {
+  assert.deepEqual(L.stufeBild("material"), { laternen: true, luecken: true });
+  assert.deepEqual(L.stufeBild("vorstellung"), { laternen: true, luecken: false });
+  assert.deepEqual(L.stufeBild("kopf"), { laternen: false, luecken: false });
 });
 
-test("tippe: höchstens zwei Ziffern, eine einzelne Null wird ersetzt, Löschen nimmt die letzte", () => {
-  assert.equal(L.tippe("", "9"), "9");
-  assert.equal(L.tippe("1", "7"), "17");
-  assert.equal(L.tippe("17", "3"), "17");
-  assert.equal(L.tippe("0", "7"), "7");
-  assert.equal(L.tippe("17", "loeschen"), "1");
-  assert.equal(L.tippe("", "loeschen"), "");
-  assert.equal(L.tippe("", "x"), "");
-  assert.equal(L.bereit(""), false);
-  assert.equal(L.bereit("0"), true);
-});
-
-test("naechsteTaste und tastenZu: der Weg zur Zahl, Löschen bei falschem Anfang, Haken am Ende", () => {
-  assert.equal(L.naechsteTaste("", 9), "9");
-  assert.equal(L.naechsteTaste("9", 9), "fertig");
-  assert.equal(L.naechsteTaste("", 12), "1");
-  assert.equal(L.naechsteTaste("1", 12), "2");
-  assert.equal(L.naechsteTaste("12", 12), "fertig");
-  assert.equal(L.naechsteTaste("3", 12), "loeschen");
-  assert.deepEqual(L.tastenZu("", [9, 10, 8]), ["1", "8", "9"]);
-  assert.deepEqual(L.tastenZu("1", [9, 10, 8]), ["0"]);
-  assert.deepEqual(L.tastenZu("9", [9, 10]), ["fertig"]);
-  assert.deepEqual(L.tastenZu("5", [9, 10]), ["loeschen"]);
-});
-
-test("kandidaten: Ergebnis, Nachbarn und das verwechselte Rechenzeichen, im Brett bis 20", () => {
+test("kandidaten: Ort, Nachbarn und das verwechselte Rechenzeichen, im Garten bis 20", () => {
   assert.deepEqual(L.kandidaten({ op: "plus", a: 6, b: 3, c: 9 }), [9, 10, 8, 3]);
   assert.deepEqual(L.kandidaten({ op: "minus", a: 5, b: 4, c: 9 }), [5, 6, 4, 13]);
   assert.ok(L.kandidaten({ op: "plus", a: 20, b: 0, c: 20 }).every((x) => x >= 0 && x <= 20));
 });
 
-test("naechsteFreude: nie zweimal gleich; witz: höchstens jede fünfte Lösung, nie ohne Anlass", () => {
-  for (const v of [null, "hocke", "reiher", "gross"]) for (let i = 0; i < 40; i++) assert.notEqual(L.naechsteFreude(v), v);
-  assert.equal(L.naechsteFreude("hocke", () => 0), "gross");
-  assert.equal(L.witz(3, { op: "plus", a: 6, b: 0 }), null);
-  assert.equal(L.witz(4, { op: "plus", a: 6, b: 0 }), "null");
-  assert.equal(L.witz(4, { op: "minus", a: 0, b: 8 }), "alles");
-  assert.equal(L.witz(4, { op: "plus", a: 6, b: 3 }, () => 0.9), null);
-  assert.equal(L.witz(4, { op: "plus", a: 6, b: 3 }, () => 0.1), "tropfen");
+test("naechsteFreude: nie zweimal gleich, Blätter nur selten; naechstesTier: nie zweimal dasselbe; witz: höchstens jede fünfte Lösung", () => {
+  for (const v of [null, "hoch", "augen", "blaetter"]) for (let i = 0; i < 40; i++) assert.notEqual(L.naechsteFreude(v), v);
+  assert.equal(L.naechsteFreude("hoch", () => 0.1), "blaetter");
+  assert.equal(L.naechsteFreude("blaetter", () => 0.1), "hoch");
+  let blaetter = 0;
+  for (let i = 0; i < 1000; i++) if (L.naechsteFreude(null) === "blaetter") blaetter++;
+  assert.ok(blaetter > 100 && blaetter < 300, String(blaetter));
+  for (const v of [null, "frosch", "amsel", "katze"]) for (let i = 0; i < 40; i++) assert.notEqual(L.naechstesTier(v), v);
+  assert.equal(L.witz(3), null);
+  assert.equal(L.witz(4, () => 0.9), null);
+  assert.equal(L.witz(4, () => 0.1), "parkt");
 });
 
 // --- Aufgabenart paket ------------------------------------------------------------------------------------------------
