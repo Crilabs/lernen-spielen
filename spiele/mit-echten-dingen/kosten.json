@@ -9167,5 +9167,388 @@
   "thema": [
    "plus-bis-10-gemischt"
   ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 514,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "minus-0-1-alles-weg.png",
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ],
+  "usage": {
+   "input_tokens": 514,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 514
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2270
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 508,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "minus-bis-10-gemischt.png",
+  "themen": 1,
+  "thema": [
+   "minus-bis-10-gemischt"
+  ],
+  "usage": {
+   "input_tokens": 508,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 508
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2264
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 568,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "minus-0-1-alles-weg.png",
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ],
+  "usage": {
+   "input_tokens": 568,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 568
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2324
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 561,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "minus-bis-10-gemischt.png",
+  "themen": 1,
+  "thema": [
+   "minus-bis-10-gemischt"
+  ],
+  "usage": {
+   "input_tokens": 561,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 561
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2317
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 540,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "blitzrechnen-bis-20.png",
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ],
+  "usage": {
+   "input_tokens": 540,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 540
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2296
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 593,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "blitzrechnen-bis-20.png",
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ],
+  "usage": {
+   "input_tokens": 593,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 593
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2349
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 573,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "minus-0-1-alles-weg.png",
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ],
+  "usage": {
+   "input_tokens": 573,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 573
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2329
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 38,
+  "ausgabe": 14793,
+  "einheit": "tokens",
+  "menge": 1729813,
+  "notiz": "minus-0-1-alles-weg, Recherche und Schreiben",
+  "cache_lesen": 1596364,
+  "cache_schreiben": 118618,
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 38,
+  "ausgabe": 15286,
+  "einheit": "tokens",
+  "menge": 1780478,
+  "notiz": "minus-bis-10-gemischt, Recherche und Schreiben",
+  "cache_lesen": 1642623,
+  "cache_schreiben": 122531,
+  "themen": 1,
+  "thema": [
+   "minus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 46,
+  "ausgabe": 19655,
+  "einheit": "tokens",
+  "menge": 2250707,
+  "notiz": "blitzrechnen-bis-20, Recherche und Schreiben",
+  "cache_lesen": 2107337,
+  "cache_schreiben": 123669,
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 6600,
+  "einheit": "tokens",
+  "menge": 710002,
+  "notiz": "minus-0-1-alles-weg, Prüfung Runde 1",
+  "cache_lesen": 630079,
+  "cache_schreiben": 73301,
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 10,
+  "ausgabe": 5765,
+  "einheit": "tokens",
+  "menge": 391678,
+  "notiz": "minus-0-1-alles-weg, Prüfung Runde 2",
+  "cache_lesen": 298754,
+  "cache_schreiben": 87149,
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 7241,
+  "einheit": "tokens",
+  "menge": 592837,
+  "notiz": "minus-0-1-alles-weg, Prüfung Runde 3",
+  "cache_lesen": 493119,
+  "cache_schreiben": 92463,
+  "themen": 1,
+  "thema": [
+   "minus-0-1-alles-weg"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 7778,
+  "einheit": "tokens",
+  "menge": 489231,
+  "notiz": "minus-bis-10-gemischt, Prüfung Runde 1",
+  "cache_lesen": 390311,
+  "cache_schreiben": 91130,
+  "themen": 1,
+  "thema": [
+   "minus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 5647,
+  "einheit": "tokens",
+  "menge": 486128,
+  "notiz": "minus-bis-10-gemischt, Prüfung Runde 2",
+  "cache_lesen": 392238,
+  "cache_schreiben": 88229,
+  "themen": 1,
+  "thema": [
+   "minus-bis-10-gemischt"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 10605,
+  "einheit": "tokens",
+  "menge": 756296,
+  "notiz": "blitzrechnen-bis-20, Prüfung Runde 1",
+  "cache_lesen": 667921,
+  "cache_schreiben": 77748,
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 9694,
+  "einheit": "tokens",
+  "menge": 755052,
+  "notiz": "blitzrechnen-bis-20, Prüfung Runde 2",
+  "cache_lesen": 662562,
+  "cache_schreiben": 82776,
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 9519,
+  "einheit": "tokens",
+  "menge": 658023,
+  "notiz": "blitzrechnen-bis-20, Prüfung Runde 3",
+  "cache_lesen": 557107,
+  "cache_schreiben": 91379,
+  "themen": 1,
+  "thema": [
+   "blitzrechnen-bis-20"
+  ]
  }
 ]
