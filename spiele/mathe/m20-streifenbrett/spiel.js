@@ -25,7 +25,6 @@ import { paketAus } from "../../aufgabenarten.js";
 import { meldePruefSchnittstelle, testbetrieb } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
-import { sprich } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import {
@@ -200,20 +199,6 @@ function fuelleEltern(feld) {
     dunkle Abschnitte bis vor den Busch. Sonst schaut ein Tier aus dem Busch, und ein Pflock zeigt, welche Zahl dort liegt.</p>
     <p>Wer den Ort kennt, findet ihn mit einem Blick (zweite Laterne und noch drei); Busch für Busch zu zählen dauert, Raten weckt nur Tiere.
     Welche Aufgaben dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
-}
-
-/**
- * Sachmoment der Pause (K1, K8, L13): ein Mach-mit-Satz, ruhig, nie Bedingung.
- * @param {HTMLElement} karte @param {boolean} ton
- */
-function fuelleSachmoment(karte, ton) {
-  karte.replaceChildren();
-  const satz = document.createElement("p");
-  satz.textContent = "Stellt euch beim Gehen Aufgaben, wie Kofi.";
-  karte.append(satz);
-  // Derselbe Satz steht als feste Zeichenkette im Aufruf sprich, damit `npm run audio` ihn findet.
-  // Nach den Sätzen der Folge, damit keiner abgeschnitten wird.
-  if (ton) spricht(() => sprich("Stellt euch beim Gehen Aufgaben, wie Kofi."));
 }
 
 // --- Klänge (Web Audio, leise; Ton aus gilt) ---------------------------------------------------------
@@ -458,6 +443,7 @@ addEventListener("resize", () => { kofi.stelle(kofi.x); rolle.stelle(rolle.x); }
 // --- Die Hecke ----------------------------------------------------------------------------------------------------
 /** Die Büsche als Knöpfe: Ort 0 ist das Tor, 1 bis 20 die Büsche. */
 const buschEl = baueHecke(hecke);
+$("pfosten").style.left = `${randX(20) + 0.4}rem`;
 $("pfosten").append(pfostenSvg());
 /** Die drei Laternen nach 5, 10 und 15. @type {HTMLElement[]} */
 const laternen = LATERNEN.map((n) => {
@@ -1205,10 +1191,9 @@ function warteFolge() {
 }
 
 // --- Pause am Rundenende (bedienung.md 7.1) --------------------------------------------------------
-// Der Mach-mit-Satz (L13) steht als Sachmoment in der Pause; sonst nur „Weiter“ und „Alle Spiele“. Der Satz der Spielzeit bleibt.
+// Die Pause zeigt nur „Weiter“ und „Alle Spiele“ (kein Mach-mit-Satz, Idee §10). Der Satz der Spielzeit bleibt.
 /** @param {{ zeit?: { schluss: boolean, satz: string | null } }} [optionen] */
 async function zeigePause({ zeit = { schluss: false, satz: null } } = {}) {
-  fuelleSachmoment($("sachmoment"), leiste.ton && !zeit.satz);
   if (zeit.satz && leiste.ton) sage(zeit.satz);
   stand.phase = "pause";
   weiterOrt = ORTE.weiter;

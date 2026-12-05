@@ -38,7 +38,7 @@
   .gold { left: -40rem; right: -40rem; top: 0; bottom: 0; pointer-events: none; opacity: 0; will-change: opacity;
     background: radial-gradient(ellipse at 70% 30%, rgba(255, 196, 80, 0.5), rgba(255, 170, 60, 0.16) 60%, rgba(255, 160, 60, 0.1)); }
 
-  .pfosten { left: 178.4rem; top: 34rem; width: 8rem; height: 36rem; }
+  .pfosten { top: 34rem; width: 8rem; height: 36rem; }
   .pfosten svg, .laterne svg, .tier svg, .hand svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .laterne { width: 8rem; height: 46rem; top: 24rem; transition: opacity 0.5s ease, transform 0.5s ease; will-change: transform, opacity; }
   .laterne.weg-damit { opacity: 0; transform: translateY(-5rem); }
@@ -93,9 +93,9 @@
   /* Vorn: Täfelchen, Kofi (Einführung), Timo auf dem Weg (Wechsel, Rundenende), goldenes Licht. Nehmen keine Tipps. */
   .welt-vorn { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
   .welt-vorn .feld > * { position: absolute; }
-  .tafel { left: 17rem; top: 19rem; width: 35rem; height: 16.5rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 2rem; will-change: transform;
-    background: #4B5C60; border: 1.3rem solid #B88650; border-radius: 1.8rem; outline: var(--ls-kontur) solid var(--ls-tinte);
-    font: 700 8rem/1 "Andika", sans-serif; color: #FFFCF7; }
+  .tafel { left: 15.2rem; top: 17rem; width: 27rem; height: 14rem; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 1.2rem; will-change: transform;
+    background: #4B5C60; border: 1.1rem solid #B88650; border-radius: 1.8rem; outline: var(--ls-kontur) solid var(--ls-tinte);
+    font: 700 6.6rem/1 "Andika", sans-serif; color: #FFFCF7; }
   .tafel::before { content: ""; position: absolute; left: 3.4rem; bottom: -3rem; width: 2.2rem; height: 3rem; z-index: -1; background: #8A6A4B; border: 0.25rem solid var(--ls-tinte); border-top: 0; box-sizing: border-box; }
   .tafel.markiert { outline: 0.8rem solid var(--ls-sonne); box-shadow: 0 0 0 1.1rem var(--ls-tinte); }
   .tafel[hidden] { display: none; }
@@ -107,8 +107,6 @@
 
   .spielflaeche { padding: 1.6rem 2.4rem 2.4rem; }
   ls-blase { position: absolute; left: 2.4rem; top: 1.6rem; z-index: 6; }
-  .sachmoment { display: grid; justify-items: center; gap: 3rem; max-width: 110rem; font-size: 4rem; text-align: center; }
-  .sachmoment p { margin: 0; }
   @media (prefers-reduced-motion: reduce) { .hecke .busch .laub, .laterne { transition: none; } .laterne.glimmt .schein, .hand { animation: none; } }
 
   .eltern { position: fixed; inset: 0; z-index: 200; overflow: auto; padding: 6rem 8rem; background: var(--ls-papier); }
@@ -172,7 +170,7 @@
 </div>
 
 <ls-hilfe id="hilfe"></ls-hilfe>
-<ls-pause id="pause"><div class="sachmoment" id="sachmoment"></div></ls-pause>
+<ls-pause id="pause"></ls-pause>
 <ls-gekonnt id="gekonnt"></ls-gekonnt>
 
 <script type="module" src="spiel.js"></script>

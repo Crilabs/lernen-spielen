@@ -6,12 +6,21 @@ const INK = "#3B2A6B";
 const NS = "http://www.w3.org/2000/svg";
 
 /** Breite eines Busches, linker Rand des ersten Busches, Höhe der Hecke (oben, unten), Kiesweg (oben, unten). */
-export const W = 8.2;
+export let W = 8.2;
 export const X0 = 14;
 export const HECKE_OBEN = 40;
 export const HECKE_UNTEN = 70;
 export const WEG_OBEN = 70;
 export const WEG_UNTEN = 92;
+/**
+ * Passt die Buschbreite an die Breite des Bildschirms an (Bildhöhe = 108 rem): Hecke, Tor und Pfosten müssen ganz ins Bild, auch bei 4:3 (144 rem)
+ * und 16:10 (172,8 rem). Vor baueHecke aufrufen; W ist ein „lebendiger“ Export, alle Maße folgen.
+ */
+export function passeAn() {
+  const rem = Math.min(192, (innerWidth / Math.max(1, innerHeight)) * 108);
+  W = Math.max(3.2, Math.min(8.2, (rem - X0 - 7.8 - 1) / 20));
+}
+passeAn();
 /** Mitte der beiden Bahnen der Radspur (vorwärts, zurück). */
 export const BAHN_Y = [77.5, 85];
 /** Die Mitte von Ort i in rem: 0 ist das Tor, 1 bis 20 die Büsche. @param {number} i */
@@ -43,20 +52,22 @@ function glatt(p) {
   return d;
 }
 
-const GRUEN = ["#5E9B5A", "#68A75E", "#58934F", "#6BAA62"];
+const GRUEN = "#5E9B5A";
 
 /** Das Bild eines Busches: runde Krone mit Licht von rechts oben, unten bündig an den Weg. @param {number} i */
 function buschSvg(i) {
   const r = zufall(i + 3);
-  const breite = W + 0.8;
   const hoehe = HECKE_UNTEN - HECKE_OBEN + 2;
-  const s = el("svg", { viewBox: `0 0 ${breite} ${hoehe}`, "aria-hidden": "true" });
+  // Das Bild ist immer 9 breit gezeichnet und wird auf die Buschbreite gestaucht (schmale Bildschirme).
+  const s = el("svg", { viewBox: `0 0 9 ${hoehe}`, preserveAspectRatio: "none", "aria-hidden": "true" });
   s.setAttribute("overflow", "visible");
   // Eine runde Krone (Halbellipse) mit zwei Blattbüscheln an den Schultern; jeder Busch ist etwas anders hoch.
-  const t = 2.4 + r() * 2.6;
+  // Jeder fünfte Busch ist höher und blüht: die Hecke trägt die Fünfergruppen selbst, auch ohne Laternen (Stufe kopf).
+  const fuenfter = i % 5 === 0;
+  const t = fuenfter ? -1.6 + r() * 0.8 : 2.4 + r() * 2.6;
   const form = `M0.5 ${hoehe} L0.5 ${t + 5} A4 5 0 0 1 8.5 ${t + 5} L8.5 ${hoehe} Z`;
   const g = el("g", { "stroke-linejoin": "round", "stroke-linecap": "round" });
-  g.append(el("path", { d: form, fill: GRUEN[i % GRUEN.length], stroke: INK, "stroke-width": 0.3 }));
+  g.append(el("path", { d: form, fill: GRUEN, stroke: INK, "stroke-width": 0.3 }));
   // Schatten unten, Licht oben rechts: Flecken aus Blattgruppen
   g.append(el("path", { d: `M0.5 ${hoehe} L0.5 ${hoehe - 9} Q4 ${hoehe - 11} 8.5 ${hoehe - 8} L8.5 ${hoehe} Z`, fill: "#3F7A47", opacity: 0.55 }));
   for (let k = 0; k < 5; k++) {
@@ -66,6 +77,11 @@ function buschSvg(i) {
   for (let k = 0; k < 4; k++) {
     const cx = 1.2 + r() * 6.6, cy = 8 + r() * 12;
     g.append(el("ellipse", { cx, cy, rx: 0.7, ry: 0.45, fill: "#3F7A47", opacity: 0.45 }));
+  }
+  if (fuenfter) {
+    for (const [cx, cy, f] of [[2.2, t + 7, "#F2B8C6"], [4.4, t + 5.4, "#FFF3C4"], [6.6, t + 7.4, "#F2B8C6"], [3.4, t + 10.5, "#FFF3C4"], [5.8, t + 11, "#F2B8C6"], [4.6, t + 14, "#F2B8C6"], [2.4, t + 14.4, "#FFF3C4"]]) {
+      g.append(el("circle", { cx, cy, r: 0.8, fill: f, stroke: INK, "stroke-width": 0.2 }));
+    }
   }
   s.append(g);
   return s;
