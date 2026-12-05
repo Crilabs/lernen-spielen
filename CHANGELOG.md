@@ -2,6 +2,17 @@
 
 ## Unveröffentlicht
 
+## v1.2.9
+
+- **Selbst schreiben (neu gebaut, zur Probe):** Kein Spielrahmen mehr, sondern ein ruhiges Schreibpult mit Blatt, Stifteglas und Tintenfass. Das Kind fährt die Zeichen mit Stift oder Finger nach: grüner Startpunkt, Nummer und Pfeil je Strich. Wer falsch ansetzt, bei dem fließt keine Tinte; ein Strich in falscher Richtung bleibt grau. Nach jedem Zeichen färbt sich die eigene Linie nach der Nähe zur Ideallinie (sattes Blau, helles Blau, orange gestrichelt). Größe und Genauigkeit steigen von selbst, gelungene Zeichen wandern in „Mein Heft“.
+- **Schreiben mit Stift oder Finger:** Der Finger schreibt wieder. Die neue Schaltfläche „Stift aktiv“ schaltet sich beim ersten Stiftsignal ein, dann zählt die aufliegende Hand nicht mehr; Tippen schaltet sie aus. Gilt auch in „Leuchtschrift“.
+- **Timo versteckt sich (neu gebaut statt Streifenbrett, zur Probe):** Plus und Minus bis 20. Timo ruft aus einer Hecke mit 20 Büschen ein Rätsel, und das Kind findet ihn, indem es den richtigen Busch antippt.
+- **Kofis Eierstand (neu gebaut statt Zahlen legen, zur Probe):** Zehner und Einer. Das Kind packt im Hofladen Zehnerkartons und einzelne Eier für die Kundschaft, denn lose passen nur neun Eier in die Ablage.
+- **Ketten für den Zoo (neu gebaut statt Kettenhüpfer, zur Probe):** Einmaleins. Das Kind schneidet die goldene Perlenkette an der richtigen Stelle ab, und das Stück rastet zu Reihenstäben zusammen.
+- **Ich, du, wir:** Der Satz „Jetzt schreibst du das Verb.“ kommt nur noch, wenn sich wirklich etwas ändert (Tastatur statt Plättchen), und der Wechsel ist sichtbar.
+- **Lernsteuerung:** Themen mit nur einer Aufgabe brauchen nicht mehr elf gleiche Aufgaben. Drei richtige hintereinander reichen für die nächste Stufe, und nach einem geschafften Thema geht die Runde mit dem nächsten weiter.
+- **Mit echten Dingen:** neue Anleitung zu Minus bis 10 gemischt.
+
 ## v1.2.8
 
 - **Zu zweit (neu, zur Probe):** Gerade und ungerade. Das Kind wischt einen Brief zur passenden Seite, und Kofi bringt ihn hin. Die Einer liegen als rote Plättchen in Paaren.
