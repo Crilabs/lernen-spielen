@@ -53,7 +53,11 @@
   }
   .zettel.minus { font-size: 5.8rem; }
   .zettel::before { content: ""; position: absolute; left: 50%; top: -1.1rem; width: 4rem; height: 2.2rem; margin-left: -2rem; background: var(--ls-sonne); border: 0.25rem solid var(--ls-tinte); border-radius: 0.6rem; }
-  .zettel.getrennt { padding: 1.6rem 2rem; }
+  /* Daneben (Plus): Die Zahl des Zettels steht als Karten da, darunter die Karten des Korbs, Spalten für Zehner und Einer. */
+  .zettel.getrennt { top: 7.6rem; padding: 1.8rem 2rem; gap: 1.2rem; justify-items: stretch; transform-origin: 50% 100%; }
+  .spalten { display: grid; grid-template-columns: 15.4rem 9rem; column-gap: 1.2rem; align-items: center; --karte-hoehe: 9rem; }
+  .spalten .feld { display: flex; justify-content: flex-end; min-height: 9.4rem; align-items: center; }
+  .spalten.ist { padding-top: 1.2rem; border-top: 0.4rem dashed var(--ls-tinte-weich, #8F83B8); }
 
   /* Die Theke: das Lernfeld. Oben die helle Auflage mit den Fächern, darunter das Holz. */
   .theke {
@@ -90,6 +94,7 @@
   .ablage .plaetze { grid-template-columns: repeat(3, var(--ei-b)); grid-auto-rows: var(--ei-h); }
   /* Ein Platz: das Brett im Regal bzw. die Mulde in der Ablage (flach, Tippziel ist das Stück selbst). */
   .platz { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+  .platz[hidden] { display: none; }
   .regal .platz { border-bottom: 0.8rem solid #C9A06E; border-radius: 0.4rem; }
   .ablage .platz::before { content: ""; position: absolute; inset: 1.6rem 0.6rem 0.2rem; border-radius: 50%; background: #A9D9D9; border: 0.3rem solid #6FB9B9; }
 
@@ -107,7 +112,7 @@
   @keyframes wackel { 0%, 100% { rotate: 0deg; } 20% { rotate: -9deg; } 50% { rotate: 8deg; } 80% { rotate: -4deg; } }
 
   /* Der Korb (Aufsicht): Weidenrand, innen Stroh; links die Kartons, rechts die Eier. Ziel für alles Ziehen. */
-  .korb-gruppe { position: relative; align-self: flex-start; margin-top: 4.4rem; }
+  .korb-gruppe { position: relative; align-self: flex-start; margin-top: 4.4rem; margin-right: 29rem; }
   .korb {
     position: relative; display: flex; gap: 2rem; align-items: flex-start; padding: 2.8rem;
     background: var(--stroh); border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 3.2rem;
@@ -133,17 +138,14 @@
   .tuch.da { visibility: visible; }
 
   /* Das Etikett am Henkel: Stellenwertkarten, die Einerkarte über der Null der Zehnerkarte. */
-  .etikett { position: absolute; left: 50%; bottom: calc(100% + 7rem); z-index: 12; display: grid; justify-items: end; visibility: hidden; transform: translateX(-50%); pointer-events: none; }
+  .etikett { position: absolute; left: 36%; bottom: calc(100% + 5rem); z-index: 12; display: grid; justify-items: end; visibility: hidden; transform: translateX(-50%); pointer-events: none; }
   .etikett.da { visibility: visible; }
-  .etikett.zwei { gap: 1.2rem; }
   .karten { display: inline-grid; }
-  .karten > * { grid-area: 1 / 1; --karte-hoehe: 9.6rem; }
+  .karten > * { grid-area: 1 / 1; --karte-hoehe: 12rem; }
   .karten > .e { justify-self: end; }
-  .etikett .karten-stapel, .zettel .karten-stapel { display: grid; justify-items: end; gap: 0.8rem; }
-  .karten-stapel > * { --karte-hoehe: 8.4rem; }
 
-  /* Der Haken: über dem Korb, links vom Etikett, damit nichts davor liegt. */
-  #fertig { position: absolute; left: -3rem; bottom: calc(100% + 3.4rem); z-index: 13; }
+  /* Der Haken: rechts neben dem Korb (Idee §3), weit weg vom Horizont und vom Etikett. */
+  #fertig { position: absolute; left: calc(100% + 2.4rem); top: 50%; translate: 0 -50%; z-index: 13; }
 
   /* Hilfe 1: die Ziffer des Zettels steht über ihrem Fach. */
   .schild {
@@ -160,11 +162,18 @@
 
   /* Schmale Bildschirme (4:3): engere Abstände, die Fächer rücken zusammen. */
   @media (max-aspect-ratio: 3/2) {
-    :root { --luecke: 2.2rem; }
-    .auflage { padding-left: 1.4rem; padding-right: 1.4rem; justify-content: flex-start; }
+    :root { --luecke: 1.6rem; --karton-b: 14rem; }
+    .auflage { padding-left: 1rem; padding-right: 1rem; justify-content: flex-start; }
     .kofi { left: 13rem; }
     .kunde { right: 1rem; width: 32rem; height: 36rem; }
-    .korb { padding: 2.4rem; min-width: 58rem; }
+    .korb { padding: 1.8rem; gap: 1rem; min-width: 0; }
+    .plaetze { gap: 0.8rem; }
+    .ablage .plaetze, .korb-eier { column-gap: 0.8rem; }
+    .korb-eier { gap: 0.8rem; }
+    .korb-kartons { gap: 1rem; }
+    .karton ls-objekt { height: 9rem; }
+    .korb-gruppe { margin-right: 27rem; }
+    #fertig { left: calc(100% + 1.6rem); }
   }
 
   /* Pause: Sachmoment auf der Papierkarte. */

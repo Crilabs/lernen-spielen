@@ -70,7 +70,7 @@ const ARTEN = [{ art: "rechnen", max: 20, zehner: true, stufen: ["kopf"] }];
 /** Die Folge einer Lösung steht nach der Wirkung noch so lange, dann kommt die nächste Aufgabe (Tippen überspringt). */
 const NACH_WIRKUNG_MS = 80;
 /** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: etwa 2,5 s, höchstens 3 s). */
-const FOLGE_MAX_MS = 2900;
+const FOLGE_MAX_MS = 2000;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = { thema: "Zehn und noch was", aufgaben: ["plus:4+10", "plus:7+10", "minus:13-10", "minus:16-6"] };
@@ -132,7 +132,6 @@ const einleitung = {
   zuViel: (/** @type {any} */ o) => blase.sage("Zu viel im Korb? Tipp es an.", o),
   passtNicht: (/** @type {any} */ o) => blase.sage("Passt es nicht, siehst du es am Korb.", o),
   nochmal: (/** @type {any} */ o) => blase.sage("Dann probierst du es einfach noch einmal.", o),
-  lernen: (/** @type {any} */ o) => blase.sage("So lernst du Zehner und Einer.", o),
   los: (/** @type {any} */ o) => blase.sage("Jetzt geht es los.", o),
 };
 /** Mini-Einführung beim ersten Minus der Runde (Idee §6). */
@@ -172,9 +171,9 @@ function fuelleSachmoment(feld, ton) {
     eier.append(ei);
   }
   const satz = document.createElement("p");
-  satz.textContent = "Leg eine Zahl mit Bündeln und einzelnen Stiften.";
+  satz.textContent = "Leg eine Zahl mit Kartons und einzelnen Eiern.";
   feld.append(eier, satz);
-  if (ton) sprich("Leg eine Zahl mit Bündeln und einzelnen Stiften.");
+  if (ton) sprich("Leg eine Zahl mit Kartons und einzelnen Eiern.");
 }
 
 // --- Klänge (Web Audio, leise; Ton aus gilt) ---------------------------------------------------------
@@ -229,7 +228,6 @@ const klang = {
     ton(700, { dauer: 0.08, typ: "square", laut: 0.02, gleiten: 0.8, spaeter: 0.1 });
     ton(640, { dauer: 0.1, typ: "square", laut: 0.02, gleiten: 1.2, spaeter: 0.2 });
   },
-  boing: () => ton(196, { dauer: 0.38, typ: "sine", laut: 0.06, gleiten: 1.5 }),
 };
 
 // =====================================================================================================
@@ -368,6 +366,9 @@ for (let i = 1; i <= KARTONS; i++) {
   plaetzeRegal.append(platz);
   neuesStueck("karton", i, platz);
 }
+/** Das Brett des dritten Kartons: erst da, wenn Kofi in der Einführung einen Karton packt (zehn Eier werden ein Karton). */
+const drittesBrett = /** @type {HTMLElement} */ (plaetzeRegal.children[KARTONS - 1]);
+drittesBrett.hidden = true;
 for (let i = 1; i <= MULDEN; i++) {
   const platz = neu("div", { class: "platz" });
   plaetzeAblage.append(platz);
@@ -390,6 +391,8 @@ function nachKorb(el, { leise = false, sofort = false } = {}) {
   const ziel = istKarton(el) ? korbKartons : korbEier;
   el.loesen?.();
   el.loesen = null;
+  delete el.dataset.neu;
+  el.style.visibility = "";
   if (sofort) ziel.append(el);
   else setze(el, ziel);
   el.dataset.ort = "korb";
@@ -434,18 +437,39 @@ const B = {
  */
 let bildNr = 0;
 
+/** @param {string} zahl @param {"z" | "e"} stelle */
+function neueKarte(zahl, stelle) {
+  const el = neu("ls-stellenwertkarte", { zahl, stelle });
+  el.classList.add(stelle);
+  return el;
+}
+
 /**
- * Stellenwertkarten zu einer Zahl: zusammengeschoben (Einerkarte über der Null) oder als Stapel untereinander.
- * @param {HTMLElement} ziel @param {number} w @param {"karten" | "stapel"} [modus]
+ * Stellenwertkarten zu einer Zahl, zusammengeschoben (Einerkarte über der Null der Zehnerkarte).
+ * @param {HTMLElement} ziel @param {number} w
  */
-function legeKarten(ziel, w, modus = "karten") {
-  const huelle = neu("div", { class: modus === "karten" ? "karten" : "karten-stapel" });
-  for (const k of karten(w)) {
-    const el = neu("ls-stellenwertkarte", { zahl: k.zahl, stelle: k.stelle });
-    el.classList.add(k.stelle);
-    huelle.append(el);
-  }
+function legeKarten(ziel, w) {
+  const huelle = neu("div", { class: "karten" });
+  for (const k of karten(w)) huelle.append(neueKarte(k.zahl, k.stelle));
   ziel.replaceChildren(huelle);
+}
+
+/**
+ * Eine Zeile Stellenwertkarten in zwei Spalten: Zehner links, Einer rechts; was fehlt, bleibt ein leeres Feld. Zettel und Korb
+ * benutzen dieselben Spalten, so stehen Zehner unter Zehner und Einer unter Einer.
+ * @param {HTMLElement} ziel @param {number} w @param {string} klasse
+ */
+function legeSpalten(ziel, w, klasse) {
+  const t = teile(w);
+  const zeile = neu("div", { class: `spalten ${klasse}` });
+  for (const stelle of /** @type {const} */ (["z", "e"])) {
+    const feld = neu("div", { class: `feld ${stelle}` });
+    const zahl = stelle === "z" ? (t.z ? `${t.z}0` : "") : (t.e ? String(t.e) : "");
+    if (zahl) feld.append(neueKarte(zahl, stelle));
+    zeile.append(feld);
+  }
+  ziel.append(zeile);
+  return zeile;
 }
 
 /** Die Kundschaft sitzt (steht) an der Theke. @param {string} id */
@@ -468,6 +492,7 @@ function leereLaden() {
   bildNr++;
   for (const s of [...stuecke.karton, ...stuecke.ei]) {
     if (s.dataset.ort === "korb") nachHause(s, { leise: true, sofort: true });
+    else delete s.dataset.neu;
     s.classList.remove("markiert", "wackelt", "angehoben", "gezogen", "gedrueckt");
     s.style.translate = "";
     s.style.opacity = "";
@@ -476,7 +501,7 @@ function leereLaden() {
   for (const s of B.schilder) s.remove();
   B.schilder = [];
   tuchEl.classList.remove("da");
-  etikettEl.classList.remove("da", "zwei");
+  etikettEl.classList.remove("da");
   etikettEl.replaceChildren();
   korbEl.classList.remove("wackelt", "markiert");
   fertigKnopf.classList.remove("markiert");
@@ -516,7 +541,7 @@ function legeAufgabe(a, kunde) {
 }
 
 // --- Kommen und Gehen der Kundschaft -----------------------------------------------------------------------
-/** Die Kundschaft stapft heran und stellt den Korb hin (0,5 s, Tippen überspringt). */
+/** Die Kundschaft stapft heran und stellt den Korb hin (0,6 s, Tippen überspringt); zugleich füllen sich Regal und Ablage nach. */
 async function kundeKommt() {
   kundeEl.classList.remove("draussen");
   const rem = remPx();
@@ -524,14 +549,32 @@ async function kundeKommt() {
   await Promise.all([
     bewege(kundeEl, [hupf(60, 0), hupf(44, -2.2), hupf(32, 0), hupf(18, -2.2), hupf(8, 0), hupf(0, -1.2), hupf(0, 0)], 600, { transform: "" }, { easing: "linear" }),
     bewege(korbGruppe, [hupf(60, 0), hupf(0, -1)].concat([hupf(0, 0)]), 600, { transform: "" }, { easing: "ease-out" }),
+    fuelleNach(),
   ]);
-  // Frische Eier und Kartons liegen wieder da (kleine Landung, nur was gerade zurückkam).
-  await Promise.all([...stuecke.karton, ...stuecke.ei].filter((s) => s.dataset.ort === "heim" && s.dataset.neu === "1").map((s) => {
+}
+/** Die Stücke, die mit dem Korb weggegangen sind, fehlen noch im Fach (unsichtbar, bis sie nachkommen). */
+function versteckeNeue() {
+  for (const s of [...stuecke.karton, ...stuecke.ei]) if (s.dataset.ort === "heim" && s.dataset.neu === "1") s.style.visibility = "hidden";
+}
+/**
+ * Regal und Ablage füllen sich sichtbar nach: die Eier rollen von rechts ein, einer nach dem anderen, ein fehlender Karton wird
+ * von oben ins Regal gestellt (höchstens 0,7 s).
+ */
+async function fuelleNach() {
+  const rem = remPx();
+  const neue = [...stuecke.karton, ...stuecke.ei].filter((s) => s.dataset.ort === "heim" && s.dataset.neu === "1");
+  let nr = 0;
+  await Promise.all(neue.map((s) => {
     delete s.dataset.neu;
-    return bewege(s, [{ transform: "scale(0.4)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }], 280, { transform: "", opacity: "" });
+    s.style.visibility = "";
+    if (istKarton(s)) {
+      return bewege(s, [{ transform: `translateY(${-9 * rem}px) scale(0.7)`, opacity: 0 }, { transform: "translateY(0) scale(1.06)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }], 320, { transform: "", opacity: "" });
+    }
+    const i = nr++;
+    return bewege(s, [{ transform: `translateX(${34 * rem}px) rotate(260deg)`, opacity: 0 }, { transform: "translateX(0) rotate(0deg)", opacity: 1 }], 340, { transform: "", opacity: "" }, { easing: "ease-out", verzoegerung: i * 36 });
   }));
 }
-/** Die Kundschaft geht mit dem Korb (0,35 s). Der Korb wird neu bestückt: Was im Korb lag, kommt als frisches zurück. */
+/** Die Kundschaft geht mit dem Korb (0,35 s). Was im Korb lag, fehlt danach im Fach und kommt mit der nächsten Kundschaft nach. */
 async function kundeGeht() {
   const rem = remPx();
   const weg = (/** @type {number} */ x) => ({ transform: `translate(${x * rem}px, 0px)` });
@@ -556,9 +599,10 @@ const mitte = (el) => {
  * den Platz. @param {Element} karte @param {{ x: number, y: number }} von @param {{ x: number, y: number }} ziel
  * @param {{ ms?: number, verzoegerung?: number, hoch?: number, behalten?: boolean }} [o] @returns {Promise<HTMLElement>}
  */
-async function fliegeKarte(karte, von, ziel, { ms = 650, verzoegerung = 0, hoch = 8, behalten = false } = {}) {
+async function fliegeKarte(karte, von, ziel, { ms = 400, verzoegerung = 0, hoch = 4, behalten = false } = {}) {
   const k = /** @type {HTMLElement} */ (karte.cloneNode(true));
   k.classList.add("flug");
+  k.style.visibility = "";
   k.style.setProperty("--karte-hoehe", `${karte.getBoundingClientRect().height / remPx()}rem`);
   laden.append(k);
   const r = k.getBoundingClientRect();
@@ -570,9 +614,9 @@ async function fliegeKarte(karte, von, ziel, { ms = 650, verzoegerung = 0, hoch 
   k.style.transform = `translate(${x0}px, ${y0}px)`;
   const ende = { transform: `translate(${x1}px, ${y1}px)` };
   await bewege(k, [
-    { transform: `translate(${x0}px, ${y0}px) scale(0.8)` },
-    { transform: `translate(${x0 + (x1 - x0) * 0.5}px, ${Math.min(y0, y1) - hoehe}px) scale(1.12) rotate(-4deg)`, offset: 0.5 },
-    { transform: `translate(${x1}px, ${y1}px) scale(1)` },
+    { transform: `translate(${x0}px, ${y0}px) scale(0.5)`, opacity: 0 },
+    { transform: `translate(${x0 + (x1 - x0) * 0.5}px, ${Math.min(y0, y1) - hoehe}px) scale(1.12) rotate(-4deg)`, offset: 0.5, opacity: 1 },
+    { transform: `translate(${x1}px, ${y1}px) scale(1)`, opacity: 1 },
   ], ms, ende, { easing: "cubic-bezier(.45,.05,.35,1)", verzoegerung });
   if (!behalten) k.remove();
   return k;
@@ -582,7 +626,7 @@ async function fliegeKarte(karte, von, ziel, { ms = 650, verzoegerung = 0, hoch 
 async function tuchLegen() {
   tuchEl.classList.add("da");
   klang.tuch();
-  await bewege(tuchEl, [{ transform: `translateY(${-30 * remPx()}px)`, opacity: 0.4 }, { transform: "translateY(0)", opacity: 1 }], 300, { transform: "" }, { easing: "cubic-bezier(.4,0,.8,1)" });
+  await bewege(tuchEl, [{ transform: `translateY(${-30 * remPx()}px)`, opacity: 0.4 }, { transform: "translateY(0)", opacity: 1 }], 260, { transform: "" }, { easing: "cubic-bezier(.4,0,.8,1)" });
 }
 /** Das Tuch wird abgezogen (0,25 s). */
 async function tuchWeg() {
@@ -591,71 +635,74 @@ async function tuchWeg() {
 }
 
 /**
- * Das Etikett am Henkel zeigt die Karten der Zahl w; sie fliegen aus ihren Fächern herbei: die Zehnerkarte aus dem Regal,
- * die Einerkarte aus der Ablage, und schieben sich zusammen (die Einerkarte gleitet von oben über die Null). Mit
- * `stapel` stehen sie danach untereinander.
+ * Die Karten der Zahl w steigen aus dem Korb auf: die Zehnerkarte aus der Karton-Seite, die Einerkarte aus der Eier-Seite.
+ * Sie fliegen zu ihrem Platz in `box` (dort liegen sie schon, unsichtbar, bis sie ankommen). Mit `ueberNull` gleitet die
+ * Einerkarte von oben auf die Null der Zehnerkarte (das Etikett am Henkel).
+ * @param {HTMLElement} box @param {number} nr Bild, für das diese Wirkung gilt @param {boolean} ueberNull
+ */
+async function steigeKarten(box, nr, ueberNull) {
+  const ks = /** @type {HTMLElement[]} */ ([...box.querySelectorAll("ls-stellenwertkarte")]);
+  if (!ks.length) return;
+  if (ueberNull) box.style.visibility = "hidden";
+  else for (const k of ks) k.style.visibility = "hidden";
+  const fluege = ks.map((k) => {
+    const istE = k.classList.contains("e");
+    const quelle = mitte(istE ? korbEier : korbKartons);
+    const ziel = mitte(k);
+    const fertig = () => { if (nr === bildNr) k.style.visibility = ""; };
+    if (istE && ueberNull && ks.length > 1) {
+      const darueber = { x: ziel.x, y: ziel.y - 1.1 * ziel.r.height };
+      return fliegeKarte(k, quelle, darueber, { ms: 320, verzoegerung: 60, behalten: true }).then(async (kopie) => {
+        if (nr !== bildNr) return kopie.remove();
+        const r = kopie.getBoundingClientRect();
+        const x = darueber.x - r.width / 2;
+        const y1 = ziel.y - r.height / 2;
+        await bewege(kopie, [{ transform: `translate(${x}px, ${darueber.y - r.height / 2}px)` }, { transform: `translate(${x}px, ${y1}px)` }], 140, { transform: `translate(${x}px, ${y1}px)` }, { easing: "ease-in" });
+        kopie.remove();
+      });
+    }
+    return fliegeKarte(k, quelle, ziel, { verzoegerung: istE ? 60 : 0 }).then(fertig);
+  });
+  await Promise.all(fluege);
+  if (nr !== bildNr) return;
+  box.style.visibility = "";
+  for (const k of ks) k.style.visibility = "";
+  klang.plopp(0.9);
+}
+
+/**
+ * Das Etikett am Henkel zeigt die Karten der Zahl w; sie steigen aus dem Korb auf und schieben sich zusammen.
  * @param {number} w @param {number} nr Bild, für das diese Wirkung gilt
  */
 async function klebeEtikett(w, nr) {
   legeKarten(etikettEl, w);
   etikettEl.classList.remove("da");
   etikettEl.style.visibility = "hidden";
-  const ks = [...etikettEl.querySelectorAll("ls-stellenwertkarte")];
-  if (!ks.length) return;
-  const fluege = ks.map((k, i) => {
-    const istE = k.classList.contains("e");
-    const quelle = mitte(istE ? ablageEl : regalEl);
-    const ziel = mitte(k);
-    // Die Einerkarte kommt erst über die Zehnerkarte und gleitet dann von oben auf die Null.
-    if (istE && ks.length > 1) {
-      const darueber = { x: ziel.x, y: ziel.y - 1.1 * ziel.r.height };
-      return fliegeKarte(k, quelle, darueber, { ms: 520, verzoegerung: 120, behalten: true }).then(async (kopie) => {
-        if (nr !== bildNr) return kopie.remove();
-        const x = darueber.x - kopie.getBoundingClientRect().width / 2;
-        const y1 = ziel.y - kopie.getBoundingClientRect().height / 2;
-        await bewege(kopie, [{ transform: `translate(${x}px, ${darueber.y - kopie.getBoundingClientRect().height / 2}px)` }, { transform: `translate(${x}px, ${y1}px)` }], 220, { transform: `translate(${x}px, ${y1}px)` }, { easing: "ease-in" });
-        kopie.remove();
-      });
-    }
-    return fliegeKarte(k, quelle, ziel, { ms: 560, verzoegerung: i * 60 });
-  });
-  await Promise.all(fluege);
+  await steigeKarten(etikettEl, nr, true);
   if (nr !== bildNr) return;
-  etikettEl.style.visibility = "";
   etikettEl.classList.add("da");
-  klang.plopp(0.9);
-  await bewege(etikettEl, [{ scale: "1" }, { scale: "1.1", offset: 0.4 }, { scale: "1" }].map((f) => ({ ...f })), 220);
+  await bewege(etikettEl, [{ scale: "1" }, { scale: "1.1", offset: 0.4 }, { scale: "1" }], 180);
 }
 
 /**
- * Die Karten eines Etiketts oder Zettels schieben sich auseinander und stehen untereinander (Daneben: so sieht man 10 + 4
- * und 10 + 9 untereinander). @param {HTMLElement} ziel @param {number} w
+ * Daneben bei Plus: Die Zahl des Zettels löst sich in ihre Karten, und darunter steigen die Karten des Korbs auf, Zehner unter
+ * Zehner, Einer unter Einer.
+ * @param {number} soll Zahl des Zettels @param {number} ist Zahl im Korb @param {number} nr Bild, für das diese Wirkung gilt
  */
-async function spreize(ziel, w) {
-  const vor = new Map([...ziel.querySelectorAll("ls-stellenwertkarte")].map((k) => [k.classList.contains("e") ? "e" : "z", k.getBoundingClientRect()]));
-  legeKarten(ziel, w, "stapel");
-  ziel.classList.add("zwei");
-  const tasks = [...ziel.querySelectorAll("ls-stellenwertkarte")].map((k) => {
-    const alt = vor.get(k.classList.contains("e") ? "e" : "z");
-    const neuR = k.getBoundingClientRect();
-    if (!alt) return Promise.resolve();
-    return bewege(/** @type {HTMLElement} */ (k), [{ transform: `translate(${alt.left - neuR.left}px, ${alt.top - neuR.top}px)` }, { transform: "translate(0, 0)" }], 320, { transform: "" }, { easing: "ease-out" });
-  });
-  await Promise.all(tasks);
-}
-
-/** Der Zettel zeigt statt der Zahl die Karten (Plus: 14 → 10 über 4). @param {number} w */
-async function zettelGetrennt(w) {
+async function zettelGetrennt(soll, ist, nr) {
   const z = B.zettel;
   if (!z) return;
   z.classList.add("getrennt");
-  legeKarten(z, w);
-  await spreize(z, w);
+  z.replaceChildren();
+  legeSpalten(z, soll, "soll");
+  const unten = legeSpalten(z, ist, "ist");
+  bewege(z, [{ scale: "1" }, { scale: "1.05", offset: 0.5 }, { scale: "1" }], 220);
+  await steigeKarten(unten, nr, false);
 }
 
 /** Das Etikett und der Zettel zeigen wieder, was sie zeigten (nach einem Fehlversuch räumt der nächste Tipp auf). */
 function raeumeDanebenBild() {
-  etikettEl.classList.remove("da", "zwei");
+  etikettEl.classList.remove("da");
   etikettEl.replaceChildren();
   tuchEl.classList.remove("da");
   korbEl.classList.remove("wackelt");
@@ -663,7 +710,7 @@ function raeumeDanebenBild() {
   kundeEl.style.rotate = "";
   if (B.zettel && B.a) {
     B.zettel.classList.remove("getrennt");
-    B.zettel.textContent = anzeige(B.a);
+    B.zettel.replaceChildren(anzeige(B.a));
   }
 }
 
@@ -716,17 +763,17 @@ async function mackeSpielen() {
     p.style.top = "18rem";
     laden.append(p);
     p.style.visibility = "visible";
-    await bewege(p, [{ transform: "translateY(0) rotate(0deg)" }, { transform: `translateY(${-13 * rem}px) rotate(360deg)`, offset: 0.5 }, { transform: "translateY(0) rotate(720deg)" }], 1100, {}, { easing: "ease-in-out" });
+    await bewege(p, [{ transform: "translateY(0) rotate(0deg)" }, { transform: `translateY(${-13 * rem}px) rotate(360deg)`, offset: 0.5 }, { transform: "translateY(0) rotate(720deg)" }], 800, {}, { easing: "ease-in-out" });
     p.remove();
     return;
   }
   const hoch = B.kunde === "igel" ? -8 : -20;
   const dx = B.kunde === "igel" ? 12 : 4;
-  await bewege(korbGruppe, [{ transform: "translate(0, 0) rotate(0deg)" }, { transform: `translate(${dx * rem}px, ${hoch * rem}px) rotate(${B.kunde === "igel" ? 4 : -8}deg)`, offset: 0.5 }, { transform: "translate(0, 0) rotate(0deg)" }], 1200, { transform: "" }, { easing: "ease-in-out" });
+  await bewege(korbGruppe, [{ transform: "translate(0, 0) rotate(0deg)" }, { transform: `translate(${dx * rem}px, ${hoch * rem}px) rotate(${B.kunde === "igel" ? 4 : -8}deg)`, offset: 0.5 }, { transform: "translate(0, 0) rotate(0deg)" }], 800, { transform: "" }, { easing: "ease-in-out" });
 }
 
 /**
- * Richtig: Kofi legt das Tuch über den Korb, die Karten steigen aus ihren Fächern auf und schieben sich zusammen, das
+ * Richtig: Kofi legt das Tuch über den Korb, die Karten steigen aus dem Korb auf und schieben sich zusammen, das
  * Etikett klebt am Henkel, die Ladenglocke klingelt, die Kundschaft hebt den Korb. Bei Minus zieht die Karte des Weggelegten
  * unter der anderen heraus und fährt ins Fach zurück. Bleibendes Bild: der Korb mit dem Etikett (Idee §1, etwa 2,5 s).
  * @param {any} a @param {{ satz?: boolean, freude?: boolean }} [o]
@@ -755,12 +802,12 @@ async function wirkungRichtig(a, { satz = false, freude = true } = {}) {
       const von = mitte(karte);
       const ziel = mitte(wegZ ? regalEl : ablageEl);
       const vorher = bleibt.getBoundingClientRect();
-      const flug = fliegeKarte(karte, von, ziel, { ms: 600, hoch: 6 });
+      const flug = fliegeKarte(karte, von, ziel, { ms: 420, hoch: 5 });
       karte.style.visibility = "hidden";
-      await warte(120);
+      await warte(100);
       karte.remove();
       const nachher = bleibt.getBoundingClientRect();
-      bewege(bleibt, [{ transform: `translate(${vorher.left - nachher.left}px, ${vorher.top - nachher.top}px)` }, { transform: "translate(0, 0)" }], 260, { transform: "" }, { easing: "ease-out" });
+      bewege(bleibt, [{ transform: `translate(${vorher.left - nachher.left}px, ${vorher.top - nachher.top}px)` }, { transform: "translate(0, 0)" }], 220, { transform: "" }, { easing: "ease-out" });
       await flug;
       if (nr !== bildNr) return;
       klang.plopp(0.9);
@@ -769,7 +816,7 @@ async function wirkungRichtig(a, { satz = false, freude = true } = {}) {
   if (nr !== bildNr) return;
   klang.glocke();
   if (w) witzSpielen(w);
-  const hebt = bewege(korbGruppe, [{ transform: "translateY(0)" }, { transform: `translateY(${-2.4 * remPx()}px)`, offset: 0.4 }, { transform: "translateY(0)" }], 460, { transform: "" });
+  const hebt = bewege(korbGruppe, [{ transform: "translateY(0)" }, { transform: `translateY(${-2.4 * remPx()}px)`, offset: 0.4 }, { transform: "translateY(0)" }], 400, { transform: "" });
   const macht = m ? mackeSpielen() : Promise.resolve();
   if (a.op === "plus") letzterSatz = (satz ? erzaehler.gleichung(a) : Promise.resolve("still")).catch(() => undefined);
   else if (satz) letzterSatz = erzaehler.gleichung(a).catch(() => undefined);
@@ -782,8 +829,8 @@ function naechsteFreudeMerken() {
 }
 
 /**
- * Daneben: Kofi legt das Tuch über den Korb, die Karten des Korbs rasten zu einem Etikett zusammen, bei Plus schieben sich
- * auch die Karten des Zettels auseinander, so stehen die Zerlegungen untereinander. Was zu viel ist, wackelt, der Henkel
+ * Daneben: Kofi legt das Tuch über den Korb, die Karten des Korbs steigen auf. Bei Plus stehen sie unter den Karten des
+ * Zettels (Zehner unter Zehner, Einer unter Einer), bei Minus kleben sie als Etikett am Henkel. Was zu viel ist, wackelt, der Henkel
  * knarzt leise, die Kundschaft schaut in den Korb. Danach der Satz und der Auftrag. Nichts setzt zurück (N7); der nächste
  * Tipp räumt das Bild ab.
  * @param {any} a @param {import("./logik.js").Korb} k
@@ -794,17 +841,14 @@ async function wirkungDaneben(a, k) {
   kofi.haltung("staunen", { ms: 200 });
   await tuchLegen();
   if (nr !== bildNr) return;
-  if (w > 0) {
-    await klebeEtikett(w, nr);
-    if (nr !== bildNr) return;
-  } else {
+  if (a.op === "plus") {
     etikettEl.replaceChildren();
     etikettEl.classList.remove("da");
+    await zettelGetrennt(a.antwort, w, nr);
+  } else {
+    await klebeEtikett(w, nr);
   }
-  if (a.op === "plus" && w > 0) {
-    await Promise.all([zettelGetrennt(a.antwort), spreize(etikettEl, w)]);
-    if (nr !== bildNr) return;
-  }
+  if (nr !== bildNr) return;
   await tuchWeg();
   if (nr !== bildNr) return;
   // Was zu viel ist, wackelt; der Henkel knarzt; die Kundschaft schaut in den Korb.
@@ -954,6 +998,7 @@ function stelleAufgabe(aufgabe, melde) {
     zeigeWieder() {
       neuerLauf();
       legeAufgabe(a, B.kunde);
+      for (const s of [...stuecke.karton, ...stuecke.ei]) delete s.dataset.neu;
       eingabeZiel = ziel;
       if (hilfeGezeigt || loesungGezeigt) this.hilfe(loesungGezeigt ? 2 : 1);
     },
@@ -1034,6 +1079,7 @@ async function bereiteBild(a) {
     void wechsel;
     kundeEl.classList.add("draussen");
     legeAufgabe(a, kunde);
+    versteckeNeue();
     await kundeKommt();
   } finally {
     abmelden();
@@ -1114,19 +1160,43 @@ async function kofiLegt(art) {
   kofiRuhig();
 }
 
-/** Das zehnte Ei rollt heran und passt nicht mehr in die Ablage: es prallt ab. */
-async function zehntesEi() {
+/**
+ * Das zehnte Ei rollt heran, und Kofi klappt die neun Eier der Ablage mit dem zehnten in einen Karton und stellt ihn ins Regal
+ * (das Regal hat danach einen Karton mehr, die Ablage ist leer und füllt sich später nach, `fuelleNach`).
+ */
+async function kofiPacktZehn() {
+  const nr = bildNr;
   const rem = remPx();
+  // Das zehnte Ei rollt von rechts heran und bleibt über der Ablage liegen.
   const ei = neu("ls-objekt", { art: "ei", still: "" });
   ei.classList.add("flug");
   ei.style.height = "11rem";
   laden.append(ei);
-  const ziel = mitte(ablageEl);
-  const x1 = ziel.x + 4 * rem;
-  const y1 = ziel.y - 4 * rem;
-  await bewege(ei, [{ transform: `translate(${x1 + 40 * rem}px, ${y1 - 8 * rem}px) rotate(0deg)` }, { transform: `translate(${x1}px, ${y1}px) rotate(-200deg)`, offset: 0.55 }, { transform: `translate(${x1 + 6 * rem}px, ${y1 - 3 * rem}px) rotate(-240deg)`, offset: 0.7 }, { transform: `translate(${x1 + 44 * rem}px, ${y1 - 12 * rem}px) rotate(-90deg)` }], 1500, {}, { easing: "ease-in-out" });
-  klang.boing();
+  const a = mitte(ablageEl);
+  const ex = a.r.right - 8 * rem;
+  const ey = a.r.top - 2 * rem;
+  await bewege(ei, [{ transform: `translate(${ex + 40 * rem}px, ${ey - 6 * rem}px) rotate(0deg)` }, { transform: `translate(${ex}px, ${ey}px) rotate(-300deg)` }], 700, { transform: `translate(${ex}px, ${ey}px) rotate(-300deg)` }, { easing: "ease-out" });
+  if (nr !== bildNr) return ei.remove();
+  // Kofi packt: das dritte Brett im Regal ist da, die Eier wandern hinein, der Karton klappt zu.
+  kofi.haltung("zeigen", { ms: 160 });
+  drittesBrett.hidden = false;
+  const karton = stuecke.karton[KARTONS - 1];
+  karton.style.visibility = "hidden";
+  const ziel = mitte(karton);
+  const eier = stuecke.ei.filter((s) => s.dataset.ort === "heim");
+  const hin = (/** @type {HTMLElement} */ el, /** @type {number} */ von) => {
+    const m = mitte(el);
+    return bewege(el, [{ transform: "translate(0, 0) scale(1)", opacity: 1 }, { transform: `translate(${ziel.x - m.x}px, ${ziel.y - m.y}px) scale(0.35)`, opacity: 0.2 }], 380, { transform: "", opacity: "", visibility: "hidden" }, { easing: "ease-in", verzoegerung: von });
+  };
+  const em = mitte(ei);
+  const eiWeg = bewege(ei, [{ transform: `translate(${ex}px, ${ey}px) rotate(-300deg) scale(1)`, opacity: 1 }, { transform: `translate(${ex + ziel.x - em.x}px, ${ey + ziel.y - em.y}px) rotate(-300deg) scale(0.35)`, opacity: 0.2 }], 380, {}, { easing: "ease-in" });
+  await Promise.all([...eier.map((s, i) => { s.dataset.neu = "1"; return hin(s, i * 30); }), eiWeg]);
   ei.remove();
+  if (nr !== bildNr) return;
+  karton.style.visibility = "";
+  klang.klack();
+  await bewege(karton, [{ transform: "scale(0.4)" }, { transform: "scale(1.1)", offset: 0.65 }, { transform: "scale(1)" }], 300, { transform: "" });
+  kofiRuhig();
 }
 
 /**
@@ -1144,6 +1214,7 @@ function einfuehrung(r) {
   return E.spiele(async () => {
     try {
       neuerLauf();
+      drittesBrett.hidden = true;
       const baer = /** @type {any} */ (aufgabeAus("plus:2+10"));
       legeAufgabe(baer, "baer");
       kundeEl.classList.add("draussen");
@@ -1153,14 +1224,15 @@ function einfuehrung(r) {
       await satz(e.hennen);
       ring([ablageEl]);
       await satz(e.platz);
-      zehntesEi();
-      await satz(e.zehntes);
       ring([]);
-      stueckIm("karton", "heim")?.classList.add("markiert");
+      const packt = kofiPacktZehn();
+      await satz(e.zehntes);
+      await packt;
       await satz(e.karton);
-      stueckIm("karton", "heim")?.classList.remove("markiert");
+      const nach = fuelleNach();
       ring([regalEl]);
       await satz(e.regal);
+      await nach;
       ring([]);
       // Der Bär kommt mit dem Zettel 12; Kofi packt vor.
       await kundeKommt();
@@ -1196,9 +1268,10 @@ function einfuehrung(r) {
       ring([]);
       await satz(e.passtNicht);
       await satz(e.nochmal);
-      await satz(e.lernen);
-      // Übergang zur ersten Aufgabe.
+      // Übergang zur ersten Aufgabe: Der Igel geht mit dem Korb.
+      const geht = kundeGeht();
       await satz(e.los);
+      await geht;
     } finally {
       ueberspringeAlles();
       eingabeZiel = null;

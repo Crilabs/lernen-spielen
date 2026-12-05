@@ -209,13 +209,18 @@ test("Einführung erzählt eine kleine Geschichte (alle Sätze wörtlich)", () =
     "Zu viel im Korb? Tipp es an.",
     "Passt es nicht, siehst du es am Korb.",
     "Dann probierst du es einfach noch einmal.",
-    "So lernst du Zehner und Einer.",
     "Jetzt geht es los.",
     "Manchmal ist zu viel im Korb.",
     "Der Storch hat zehn Eier zu viel.",
     "Tipp den Karton an.",
     "Tipp, wo es leuchtet.",
   ]) assert.ok(SPIEL.includes(`blase.sage("${satz}"`), satz);
+  // Die neue Sache wird gezeigt, nicht nur gesagt: Kofi packt die Eier der Ablage mit dem zehnten in einen Karton (kein Abprallen).
+  assert.ok(!SPIEL.includes("So lernst du Zehner und Einer."));
+  assert.match(SPIEL, /const packt = kofiPacktZehn\(\);\n\s+await satz\(e\.zehntes\);\n\s+await packt;\n\s+await satz\(e\.karton\);/);
+  assert.ok(!SPIEL.includes("boing"));
+  // Der Mach-mit-Satz der Pause passt zum Bild (Kartons und Eier).
+  assert.ok(SPIEL.includes("Leg eine Zahl mit Kartons und einzelnen Eiern."));
   // Die Hilfe wirkt in der Einführung (sagt den Schritt noch einmal).
   assert.match(SPIEL, /if \(!E\.hilfeGedrueckt\(\)\) hilfeTippen\?\.\(\)/);
   // Das Beispiel spielt das Kind selbst (Zug für Zug im Sonnenring), nicht gebucht.

@@ -10,8 +10,8 @@
  * @typedef {{ z: number, e: number }} Korb Zehnerkartons und lose Eier im Korb.
  */
 
-/** Zehnerkartons im Regal und Mulden in der Ablage: Mehr Eier als Mulden liegen nie lose da. */
-export const KARTONS = 2;
+/** Zehnerkartons im Regal (der dritte kommt erst in der Einführung dazu) und Mulden in der Ablage: Mehr Eier als Mulden liegen nie lose da. */
+export const KARTONS = 3;
 export const MULDEN = 9;
 
 /**
