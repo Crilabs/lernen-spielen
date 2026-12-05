@@ -71,7 +71,7 @@ const ARTEN = [{ art: "paket", max: 20, stufen: ["material", "vorstellung", "kop
 const FOLGE_MAX_MS = 3000;
 const NACH_WIRKUNG_MS = 150;
 /** So lange wartet die Pause längstens auf die letzten Sätze (eine Notbremse, falls die Stimme hängt). */
-const SATZ_WARTE_MS = 5000;
+const SATZ_WARTE_MS = 3000;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = { thema: "Plus und Minus bis 20", aufgaben: ["paket:plus-bis-10-gemischt:6+3", "paket:minus-bis-10-gemischt:9-4", "paket:plus-bis-10-gemischt:5+2", "paket:minus-bis-10-gemischt:8-3"] };
@@ -782,7 +782,9 @@ async function rundenende() {
     abmelden();
     rolle.zeige(false);
   }
-  await satz;
+  // Den Satz wartet nicht die Folge ab: Stauen sich Sätze (Hilfe), bliebe sie lange ohne Zug stehen; die Pause wartet danach
+  // ohnehin auf die Schlange (SATZ_WARTE_MS).
+  void satz;
 }
 
 /** Eine neue Runde beginnt: die Bändel und das goldene Licht sind weg. */
@@ -925,6 +927,7 @@ function stelleAufgabe(aufgabe, melde) {
     },
     /** Nach der Einführung über „Anleitung“: die Aufgabe liegt wieder da, die Hilfe steht wieder. */
     async zeigeWieder() {
+      if (!fertig) tippHandler = waehle; // die Einführung hat den Tipp-Empfänger abgegeben
       raeumeSzene();
       zeigeTafel(d);
       void wackle();

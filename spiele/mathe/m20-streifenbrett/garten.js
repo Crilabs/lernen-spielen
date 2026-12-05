@@ -99,6 +99,7 @@ export function baueHecke(feld) {
     const k = document.createElement("button");
     k.type = "button";
     k.className = "busch";
+    k.tabIndex = 0; // WebKit (Safari) überspringt Knöpfe ohne tabindex
     k.dataset.ort = String(i);
     k.setAttribute("aria-label", i === 0 ? "Gartentor" : "Busch");
     const links = i === 0 ? 0.5 : X0 + (i - 1) * W - 0.4;
