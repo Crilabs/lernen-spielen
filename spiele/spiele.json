@@ -14,7 +14,7 @@
       "beschreibung": "Ein Tier am Zoo bestellt eine Halskette als Malaufgabe, etwa 6 · 7. Das Kind schneidet die goldene Perlenkette, die nur Zehnerknoten hat, hinter der richtigen Perle ab. Das Stück rastet zu Stäbchen der Reihe zusammen; bleiben Perlen übrig oder fehlt ein Stab, sieht man es an der Kette.",
       "arten": [{ "art": "mal", "reihen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }],
       "regal": null },
-    { "id": "stellentafel", "titel": "Eierstand", "thema": "Zehner und Einer", "kategorie": "mathe",
+    { "id": "stellentafel", "probe": true, "titel": "Eierstand", "thema": "Zehner und Einer", "kategorie": "mathe",
       "symbol": "mathe/m08-stellentafel/symbol.svg", "bild": "mathe/m08-stellentafel/spielbild.webp", "datei": "mathe/m08-stellentafel/index.html",
       "text": "Kartons und Eier packen, so viele wie bestellt.",
       "beschreibung": "Kundschaft bestellt Eier, etwa 14 oder 13 − 10. Das Kind packt ganze Zehnerkartons und einzelne Eier in den Korb; lose passen nie mehr als neun. Die Stellenwertkarten schieben sich zum Etikett zusammen; passt es nicht, stehen die Karten des Korbs neben denen des Zettels.",
