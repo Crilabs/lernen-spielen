@@ -67,8 +67,9 @@ test("Probe: setzeProbe ändert nur den Eintrag selbst und lässt sich zurückne
   const tmp = mkdtempSync(join(tmpdir(), "probe-"));
   mkdirSync(join(tmp, "spiele"));
   cpSync(join(WURZEL, "docs"), join(tmp, "docs"), { recursive: true });
-  const roh = lies("spiele/spiele.json");
-  writeFileSync(join(tmp, "spiele/spiele.json"), roh);
+  writeFileSync(join(tmp, "spiele/spiele.json"), lies("spiele/spiele.json"));
+  setzeProbe(tmp, "M37", false); // Ausgangslage ohne Probe, auch wenn M37 gerade als Probe auf main liegt
+  const roh = readFileSync(join(tmp, "spiele/spiele.json"), "utf8");
   setzeProbe(tmp, "M37", true);
   const mit = readFileSync(join(tmp, "spiele/spiele.json"), "utf8");
   assert.equal(JSON.parse(mit).spiele.find((x) => x.id === "kettenhuepfer").probe, true);
