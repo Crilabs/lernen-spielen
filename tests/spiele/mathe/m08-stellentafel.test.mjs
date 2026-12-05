@@ -1,11 +1,13 @@
-// M08 Stellentafel: reine Spiellogik (spiele/mathe/m08-stellentafel/logik.js) und die Sätze aus Daten (texte.json).
+// M08 Stellentafel, „Kofis Eierstand“: reine Spiellogik (spiele/mathe/m08-stellentafel/logik.js) und die Sätze aus Daten (texte.json).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const L = await import("../../../spiele/mathe/m08-stellentafel/logik.js");
 const { aufgabenVon, darstellbar } = await import("../../../spiele/aufgabenarten.js");
-const TEXTE = JSON.parse(readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/texte.json", import.meta.url), "utf8"));
+const lies = (d) => readFileSync(new URL(`../../../spiele/mathe/m08-stellentafel/${d}`, import.meta.url), "utf8");
+const TEXTE = JSON.parse(lies("texte.json"));
+const SPIEL = lies("spiel.js");
 const alle = ["zehn-plus", "minus-zehner"].flatMap((thema) => aufgabenVon({ art: "rechnen", thema }));
 
 test("aufgabeAus: Plus (10 + e), Minus (c − 10, c − e); alles andere ist null", () => {
@@ -25,237 +27,217 @@ test("jede Aufgabe der Themen zehn-plus und minus-zehner ist darstellbar, hat S�
     assert.ok(darstellbar(x, spec), x.key);
     const a = L.aufgabeAus(x.key);
     assert.ok(a, x.key);
-    assert.equal(a.antwort, x.daten.c === undefined ? a.antwort : x.daten.op === "plus" ? x.daten.c : x.daten.c - x.daten.b, x.key);
-    assert.ok(TEXTE.aufgabe[x.key], `Aufgabe ${x.key}`);
+    assert.equal(a.antwort, x.daten.op === "plus" ? x.daten.c : x.daten.c - x.daten.b, x.key);
     assert.ok(TEXTE.gleichung[x.key], `Gleichung ${x.key}`);
-    assert.ok(a.e >= 1 && a.e <= 9);
+    for (const k of L.KUNDEN) assert.ok(a.op === "plus" ? TEXTE.bestellung[k][a.c] : TEXTE.zuviel[k][a.weg], `${k} ${x.key}`);
   }
 });
 
-test("anzeige: immer 10 + x, nie x + 10; Minus mit Startzahl", () => {
-  assert.equal(L.anzeige(L.aufgabeAus("plus:4+10")), "10 + 4 =");
-  assert.equal(L.anzeige(L.aufgabeAus("minus:14-10")), "14 − 10 =");
-  assert.equal(L.anzeige(L.aufgabeAus("minus:14-4")), "14 − 4 =");
+test("anzeige: Plus zeigt die Bestellung, Minus die Aufgabe mit Startzahl", () => {
+  assert.equal(L.anzeige(L.aufgabeAus("plus:4+10")), "14");
+  assert.equal(L.anzeige(L.aufgabeAus("minus:14-10")), "14 − 10");
+  assert.equal(L.anzeige(L.aufgabeAus("minus:14-4")), "14 − 4");
 });
 
-test("zahlendreher und Kandidaten: das Ergebnis und was ein ratendes Kind tippt", () => {
-  assert.equal(L.zahlendreher(14), 41);
-  assert.equal(L.zahlendreher(11), null);
-  assert.equal(L.zahlendreher(10), null);
-  assert.ok(L.kandidaten(14).includes(14));
-  assert.ok(L.kandidaten(14).includes(41));
-  assert.ok(L.kandidaten(4).every((x) => x > 0 && x <= 99));
+test("Korb: Plus beginnt leer, Minus voll (ein Karton und die Einer); das Ziel ist die Antwort in Zehnern und Einern", () => {
+  assert.deepEqual(L.startKorb(L.aufgabeAus("plus:4+10")), { z: 0, e: 0 });
+  assert.deepEqual(L.startKorb(L.aufgabeAus("minus:14-10")), { z: 1, e: 4 });
+  assert.deepEqual(L.zielKorb(L.aufgabeAus("plus:4+10")), { z: 1, e: 4 });
+  assert.deepEqual(L.zielKorb(L.aufgabeAus("minus:14-10")), { z: 0, e: 4 });
+  assert.deepEqual(L.zielKorb(L.aufgabeAus("minus:14-4")), { z: 1, e: 0 });
+  assert.equal(L.wert({ z: 1, e: 9 }), 19);
 });
 
-test("danebenSatz: verschiedene Zehner sagen die Stangen, sonst die Perlen", () => {
-  assert.deepEqual(L.danebenSatz(41, 14), { art: "stangen", n: 4 });
-  assert.deepEqual(L.danebenSatz(15, 14), { art: "perlen", n: 5 });
-  assert.equal(TEXTE.daneben.stangen[0], "Hier liegt keine Stange.");
-  assert.equal(TEXTE.daneben.perlen[1], "Hier liegt eine Perle.");
-  for (let n = 0; n <= 9; n++) assert.ok(TEXTE.daneben.stangen[n] && TEXTE.daneben.perlen[n]);
+test("Lernweg: in der Ablage liegen nie mehr als neun Eier, 14 Eier gehen nur als Karton und vier Eier", () => {
+  assert.equal(L.MULDEN, 9);
+  assert.ok(L.KARTONS >= 2);
+  // Der Umweg „14 lose Eier abzählen“ gibt es nicht: Mit höchstens neun Eiern ist 14 nur mit einem Karton erreichbar.
+  for (const x of alle) {
+    const a = L.aufgabeAus(x.key);
+    let k = L.startKorb(a);
+    for (let i = 0; i < 20 && L.naechsterZug(k, a.antwort) !== "haken"; i++) {
+      const z = L.naechsterZug(k, a.antwort);
+      k = z === "karton-rein" ? { ...k, z: k.z + 1 } : z === "karton-raus" ? { ...k, z: k.z - 1 } : z === "ei-rein" ? { ...k, e: k.e + 1 } : { ...k, e: k.e - 1 };
+      assert.ok(k.e <= L.MULDEN && k.z <= L.KARTONS && k.e >= 0 && k.z >= 0, x.key);
+    }
+    assert.equal(L.naechsterZug(k, a.antwort), "haken", x.key);
+    assert.equal(L.wert(k), a.antwort, x.key);
+  }
 });
 
-test("probeVon: nie die Lösung, nur das Material; bei Minus der Ring auf dem Weggenommenen", () => {
-  assert.deepEqual(L.probeVon(L.aufgabeAus("plus:4+10")), { stange: true, perlen: 4, ring: null, satz: "plus:4" });
-  assert.equal(L.probeVon(L.aufgabeAus("minus:14-10")).ring, "stange");
-  assert.equal(L.probeVon(L.aufgabeAus("minus:14-4")).ring, "perlen");
-  for (let e = 1; e <= 9; e++) assert.ok(TEXTE.hilfe1.plus[e]);
-  assert.ok(TEXTE.hilfe1.stange && TEXTE.hilfe1.perlen);
+test("naechsterZug: erst Kartons, dann Eier, dann der Haken – von jedem Stand aus", () => {
+  assert.equal(L.naechsterZug({ z: 0, e: 0 }, 14), "karton-rein");
+  assert.equal(L.naechsterZug({ z: 1, e: 0 }, 14), "ei-rein");
+  assert.equal(L.naechsterZug({ z: 1, e: 5 }, 14), "ei-raus");
+  assert.equal(L.naechsterZug({ z: 2, e: 4 }, 14), "karton-raus");
+  assert.equal(L.naechsterZug({ z: 1, e: 4 }, 14), "haken");
+  assert.equal(L.naechsterZug({ z: 1, e: 3 }, 3), "karton-raus");
 });
 
-test("Perlen: jede Perle einen Ton höher", () => {
-  for (let i = 1; i < 9; i++) assert.ok(L.perlenTon(i + 1) > L.perlenTon(i));
-  assert.equal(L.perleHell(4), false);
-  assert.equal(L.perleHell(5), true);
+test("moeglicheZuege: nur Züge, die gehen; der Haken ist immer dabei", () => {
+  assert.deepEqual(L.moeglicheZuege({ z: 0, e: 0 }), ["karton-rein", "ei-rein", "haken"]);
+  assert.deepEqual(L.moeglicheZuege({ z: 3, e: 9 }), ["karton-raus", "ei-raus", "haken"]);
+  assert.deepEqual(L.moeglicheZuege({ z: 1, e: 2 }), ["karton-rein", "karton-raus", "ei-rein", "ei-raus", "haken"]);
 });
 
-test("Freude: nie zweimal dieselbe hintereinander; Witz höchstens jede fünfte Aufgabe, nie zu früh", () => {
+test("ratZuege: der richtige Zug und ein naheliegender falscher; leerer Korb nur der richtige", () => {
+  assert.deepEqual(L.ratZuege({ z: 0, e: 0 }, 14), ["karton-rein"]);
+  assert.deepEqual(L.ratZuege({ z: 1, e: 2 }, 14), ["ei-rein", "haken"]);
+  assert.deepEqual(L.ratZuege({ z: 1, e: 4 }, 14), ["haken", "ei-rein"]);
+  assert.deepEqual(L.ratZuege({ z: 1, e: 3 }, 3), ["karton-raus", "haken"]);
+  assert.deepEqual(L.ratZuege({ z: 1, e: 9 }, 19), ["haken", "karton-rein"]);
+});
+
+test("karten: die Stellenwertkarten zu einer Zahl, ohne Nullkarten", () => {
+  assert.deepEqual(L.karten(14), [{ zahl: "10", stelle: "z" }, { zahl: "4", stelle: "e" }]);
+  assert.deepEqual(L.karten(3), [{ zahl: "3", stelle: "e" }]);
+  assert.deepEqual(L.karten(10), [{ zahl: "10", stelle: "z" }]);
+  assert.deepEqual(L.karten(20), [{ zahl: "20", stelle: "z" }]);
+  assert.deepEqual(L.karten(39), [{ zahl: "30", stelle: "z" }, { zahl: "9", stelle: "e" }]);
+  assert.deepEqual(L.karten(0), []);
+});
+
+test("zuViel: was über dem Ziel liegt, wackelt", () => {
+  assert.deepEqual(L.zuViel({ z: 1, e: 9 }, 14), { z: 0, e: 5 });
+  assert.deepEqual(L.zuViel({ z: 2, e: 4 }, 14), { z: 1, e: 0 });
+  assert.deepEqual(L.zuViel({ z: 0, e: 4 }, 14), { z: 0, e: 0 });
+});
+
+test("danebenSatz: bei Plus „sind“, bei Minus „bleiben“, für jeden möglichen Korb ein Satz", () => {
+  assert.deepEqual(L.danebenSatz(L.aufgabeAus("plus:4+10"), { z: 1, e: 9 }), { art: "sind", n: 19 });
+  assert.deepEqual(L.danebenSatz(L.aufgabeAus("minus:14-10"), { z: 0, e: 4 }), { art: "bleiben", n: 4 });
+  for (let n = 1; n <= 29; n++) assert.match(TEXTE.daneben.sind[n], /^Es (ist|sind) /);
+  for (let n = 0; n <= 29; n++) assert.match(TEXTE.daneben.bleiben[n], /^Es (bleibt|bleiben) /);
+  assert.equal(TEXTE.daneben.sind[19], "Es sind neunzehn Eier.");
+  assert.equal(TEXTE.daneben.sind[21], "Es sind einundzwanzig Eier.");
+  assert.equal(TEXTE.daneben.bleiben[3], "Es bleiben drei Eier.");
+});
+
+test("probeVon: nie die Lösung, nur die Ziffer, die bei ihrem Fach steht", () => {
+  assert.deepEqual(L.probeVon(L.aufgabeAus("plus:4+10")), [{ ziffer: 1, stelle: "z" }, { ziffer: 4, stelle: "e" }]);
+  assert.deepEqual(L.probeVon(L.aufgabeAus("minus:14-10")), [{ ziffer: 1, stelle: "z" }]);
+  assert.deepEqual(L.probeVon(L.aufgabeAus("minus:14-4")), [{ ziffer: 4, stelle: "e" }]);
+  assert.equal(TEXTE.hilfe1.zehner, "Die Eins steht bei den Zehnern.");
+  for (let e = 1; e <= 9; e++) assert.equal(TEXTE.hilfe1.einer[e], `Die ${L.ziffernWort(e)} steht bei den Einern.`);
+});
+
+test("Kundschaft: reihum, nie zweimal dieselbe hintereinander", () => {
+  assert.deepEqual([1, 2, 3, 4].map(L.kundeFuer), ["baer", "igel", "storch", "baer"]);
+  assert.equal(L.kundeName("storch"), "Der Storch");
+});
+
+test("Eier klingen: jedes Ei einen Ton höher, ab dem fünften heller", () => {
+  for (let i = 1; i < 9; i++) assert.ok(L.eiTon(i + 1) > L.eiTon(i));
+  assert.equal(L.eiHell(4), false);
+  assert.equal(L.eiHell(5), true);
+});
+
+test("Freude: nie zweimal dieselbe hintereinander; Witz und Macke selten und nie zu früh", () => {
   let v = null;
   for (let i = 0; i < 200; i++) {
     const f = L.naechsteFreude(v);
     assert.notEqual(f, v);
     v = f;
   }
-  assert.equal(L.witz(L.aufgabeAus("plus:4+10"), 1, () => 0), null);
-  assert.equal(L.witz(L.aufgabeAus("minus:14-10"), 4, () => 0), "winken");
-  assert.equal(L.witz(L.aufgabeAus("plus:9+10"), 4, () => 0), "perle");
-  assert.equal(L.witz(L.aufgabeAus("plus:4+10"), 4, () => 0), "linsen");
-  assert.equal(L.witz(L.aufgabeAus("plus:4+10"), 4, () => 0.9), null);
+  assert.equal(L.witz(1, () => 0), null);
+  assert.equal(L.witz(4, () => 0), "fangen");
+  assert.equal(L.witz(4, () => 0.9), null);
+  assert.equal(L.macke(1, () => 0), false);
+  assert.equal(L.macke(4, () => 0), true);
+  assert.equal(L.macke(4, () => 0.9), false);
 });
 
-test("bildWechsel: nur beim Wechsel von Plus zu Minus und zurück ein Satz", () => {
+test("bildWechsel: nur beim Wechsel von Plus zu Minus und zurück eine Szene", () => {
   assert.equal(L.bildWechsel(null, "plus"), null);
   assert.equal(L.bildWechsel("plus", "plus"), null);
-  assert.equal(L.bildWechsel("plus", "minus"), "wegnehmen");
-  assert.equal(L.bildWechsel("minus", "plus"), "dazulegen");
+  assert.equal(L.bildWechsel("plus", "minus"), "voll");
+  assert.equal(L.bildWechsel("minus", "plus"), "leer");
 });
 
 // Review Christian 2026-11-16: Ein Kind der Klasse 1 kennt „Z“ und „E“ nicht – die Köpfe heißen ausgeschrieben.
-test("Spaltenköpfe ausgeschrieben: Zehner und Einer, nicht Z und E", () => {
-  const html = readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/index.html", import.meta.url), "utf8");
-  assert.match(html, /class="kopf z"[^>]*>Zehner</);
-  assert.match(html, /class="kopf e"[^>]*>Einer</);
-  assert.doesNotMatch(html, /class="kopf [ze]"[^>]*>\s*[ZE]\s*</);
+test("Fächer ausgeschrieben: Zehner und Einer, nicht Z und E", () => {
+  const html = lies("index.html");
+  assert.match(html, /class="kopf"[^>]*>Zehner</);
+  assert.match(html, /class="kopf"[^>]*>Einer</);
+  assert.doesNotMatch(html, /class="kopf"[^>]*>\s*[ZE]\s*</);
+});
+
+// Christian 2026-12-05: Ort und Lernfeld sind eins – keine Matte, kein Werkraum, kein Timo, keine Tastatur.
+test("Kein Lernfeld auf einer Matte: der Hofladen ist die Welt, die Theke das Lernfeld", () => {
+  const html = lies("index.html");
+  assert.match(html, /id="theke"/);
+  assert.doesNotMatch(html, /class="matte"|ls-tastatur|raum\.js/);
+  assert.doesNotMatch(SPIEL, /Timo|Runde\.zeichne\("timo"/);
 });
 
 // Farbwelt C3: Die Welt schmückt nie mit Bedeutungsfarben (Perlen, Stellenwerte).
-test("Raum ohne Bedeutungsfarben (C3)", async () => {
-  const { raumSvg } = await import("../../../spiele/mathe/m08-stellentafel/raum.js");
-  const svg = raumSvg().toUpperCase();
+test("Hofladen ohne Bedeutungsfarben (C3)", async () => {
+  const { hofladenSvg } = await import("../../../spiele/mathe/m08-stellentafel/hofladen.js");
+  const svg = hofladenSvg().toUpperCase();
   assert.match(svg, /^<SVG/);
   for (const f of ["#E5484D", "#3FA34D", "#F4A3C0", "#F7D038", "#6CB8F0", "#9B5DE5", "#2F5BC4", "#D9A520", "#0FA3A3", "#F07C1E", "#5B6478"])
     assert.ok(!svg.includes(f), f);
 });
 
-// Review Christian 2026-11-16 (wie M06): Zehner sind goldene Stangen, die Einer ein farbiges Perlenstäbchen
-// (Montessori-Farben: 4 gelb, 7 weiß …), nicht einzelne goldene Perlen.
-test("Einer als farbiges Stäbchen: kein gold an Einer-Stäben", () => {
-  const js = readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/spiel.js", import.meta.url), "utf8");
-  assert.doesNotMatch(js, /wert: String\((a\.e|wert|e)\), gold/);
-  assert.doesNotMatch(js, /gold: ""/);
+test("Kundschaft: jede der drei ist gezeichnet, im Stil der Runde, ohne Schrift", async () => {
+  const { kundeSvg, KUNDEN_IDS } = await import("../../../spiele/mathe/m08-stellentafel/kunden.js");
+  assert.deepEqual([...KUNDEN_IDS].sort(), [...L.KUNDEN].sort());
+  for (const id of KUNDEN_IDS) {
+    const svg = kundeSvg(id);
+    assert.match(svg, /data-schicht="kontur"/);
+    assert.ok(svg.indexOf('data-schicht="kontur"') < svg.indexOf('data-schicht="flaeche"'), id);
+    assert.doesNotMatch(svg, /<text|NaN|undefined|Gradient/, id);
+  }
+  assert.throws(() => kundeSvg("hase"), /unbekannt/);
 });
 
-// Review Christian 2026-11-16 (Regel spielbau.md §8): Die Einführung erzählt in Ruhe eine kleine Geschichte, nennt
-// Zehner und Einer, führt das Beispiel durch das Kind aus, sagt, was bei einer anderen Zahl passiert und wie man
-// korrigiert, was man lernt, und endet mit einem Übergang.
-test("Einführung erzählt eine kleine Geschichte (alle Sätze wörtlich, die alte Kurzform ist weg)", () => {
-  const js = readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/spiel.js", import.meta.url), "utf8");
+// Regeln §8 / Idee §6: Die Einführung erzählt in Ruhe eine kleine Geschichte (alle Sätze wörtlich aus der Idee).
+test("Einführung erzählt eine kleine Geschichte (alle Sätze wörtlich)", () => {
   for (const satz of [
-    "Timo räumt heute das Perlenmaterial ein.",
-    "Die Zehnerstangen kommen in dieses Feld.",
-    "Die kleinen Stäbchen kommen zu den Einern.",
-    "Oben steht eine Aufgabe.",
-    "Unter jeder Zahl liegen ihre Perlen.",
-    "Die Zehner tippst du hier.",
-    "Die Einer tippst du hier.",
-    "Zum Beispiel zehn plus drei.",
-    "Zum Beispiel dreizehn minus zehn.",
-    "Tippe die Eins und die Drei.",
-    "Tippe die Drei.",
-    "Dann tippe auf den Knopf mit dem Haken.",
-    "Timo nimmt die Stange mit.",
-    "Passt eine Zahl nicht, siehst du es.",
+    "Kofi hat einen Eierstand.",
+    "Die Hennen legen jeden Tag Eier.",
+    "Hier ist Platz für neun Eier.",
+    "Das zehnte Ei passt nicht mehr.",
+    "Kofi packt zehn Eier in einen Karton.",
+    "Die Kartons stehen bei den Zehnern.",
+    "Der Bär möchte zwölf Eier.",
+    "Kofi legt einen Karton in den Korb.",
+    "Und zwei Eier.",
+    "Dann tippt er den Knopf mit dem Haken.",
+    "Der Igel möchte fünfzehn Eier.",
+    "Jetzt packst du.",
+    "Zu viel im Korb? Tipp es an.",
+    "Passt es nicht, siehst du es am Korb.",
     "Dann probierst du es einfach noch einmal.",
-    "Vertippt? Tippe auf den Knopf neben der Null.",
     "So lernst du Zehner und Einer.",
     "Jetzt geht es los.",
-  ]) assert.ok(js.includes(`blase.sage("${satz}"`), satz);
-  for (const alt of ["Jetzt tippst du.", "Du tippst das Ergebnis.", "Timo legt eine Stange und drei Perlen."]) assert.ok(!js.includes(`"${alt}"`), alt);
+    "Manchmal ist zu viel im Korb.",
+    "Der Storch hat zehn Eier zu viel.",
+    "Tipp den Karton an.",
+    "Tipp, wo es leuchtet.",
+  ]) assert.ok(SPIEL.includes(`blase.sage("${satz}"`), satz);
   // Die Hilfe wirkt in der Einführung (sagt den Schritt noch einmal).
-  assert.match(js, /if \(!E\.hilfeGedrueckt\(\)\) hilfeTippen\?\.\(\)/);
+  assert.match(SPIEL, /if \(!E\.hilfeGedrueckt\(\)\) hilfeTippen\?\.\(\)/);
+  // Das Beispiel spielt das Kind selbst (Zug für Zug im Sonnenring), nicht gebucht.
+  assert.match(SPIEL, /kindPackt\(igel\.antwort, true\)/);
 });
 
 // Review Christian 2026-11-16 (Regel spielbau.md §8 aus M06): nach einem Fehlversuch ein klarer Auftrag, kein Urteil;
 // er fällt weg, wenn das Kind schon wieder tippt.
 test("Fehlversuch: nach dem Daneben-Satz „Versuch es noch einmal.“, nur ohne neuen Tipp", () => {
-  const js = readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/spiel.js", import.meta.url), "utf8");
-  assert.ok(js.includes('blase.sage("Versuch es noch einmal.")'));
-  const daneben = js.slice(js.indexOf("async function wirkungDaneben"), js.indexOf("function zeigeHohl"));
+  assert.ok(SPIEL.includes('blase.sage("Versuch es noch einmal.")'));
+  const daneben = SPIEL.slice(SPIEL.indexOf("async function wirkungDaneben"), SPIEL.indexOf("function wackeltKorb"));
   assert.match(daneben, /erzaehler\.nochmal\(\)/);
   assert.match(daneben, /tippZaehler/);
 });
 
-// --- Wanderung (Christian 2026-11-16): Ergebnis in Zehner und Einer tippen, die Aufgabe wandert in die Tafel --------
-test("Stellen: Zehner zuerst, dann Einer; Einer zuerst geht auch", () => {
-  let s = L.leereStellen();
-  assert.deepEqual(s, { z: "", e: "", aktiv: "z" });
-  s = L.tippeStelle(s, "1");
-  assert.deepEqual(s, { z: "1", e: "", aktiv: "e" });
-  s = L.tippeStelle(s, "8");
-  assert.deepEqual(s, { z: "1", e: "8", aktiv: "e" });
-  assert.equal(L.zahlAusStellen(s), 18);
-  let t = L.waehleStelle(L.leereStellen(), "e");
-  t = L.tippeStelle(t, "8");
-  t = L.waehleStelle(t, "z");
-  t = L.tippeStelle(t, "1");
-  assert.equal(L.zahlAusStellen(t), 18);
-  assert.equal(L.tippeStelle(L.leereStellen(), "x").z, "");
+test("Ein Wirkung, die ein Tipp abbricht, prüft vor jedem Schritt, ob ihr Bild noch steht (bildNr)", () => {
+  const daneben = SPIEL.slice(SPIEL.indexOf("async function wirkungDaneben"), SPIEL.indexOf("function wackeltKorb"));
+  assert.ok((daneben.match(/nr !== bildNr/g) ?? []).length >= 3);
 });
 
-test("Stellen: Zahl ohne Zehner zählt, führende Null und fehlende Einer nicht", () => {
-  assert.equal(L.zahlAusStellen({ z: "", e: "8", aktiv: "e" }), 8);
-  assert.equal(L.zahlAusStellen({ z: "0", e: "8", aktiv: "e" }), null);
-  assert.equal(L.zahlAusStellen({ z: "1", e: "", aktiv: "e" }), null);
-  assert.equal(L.zahlAusStellen(L.leereStellen()), null);
-  assert.equal(L.zahlAusStellen({ z: "1", e: "0", aktiv: "e" }), 10);
-});
-
-test("Stellen: Löschen leert den aktiven Platz, sonst den anderen und wechselt dorthin", () => {
-  assert.deepEqual(L.loescheStelle({ z: "1", e: "8", aktiv: "e" }), { z: "1", e: "", aktiv: "e" });
-  assert.deepEqual(L.loescheStelle({ z: "1", e: "", aktiv: "e" }), { z: "", e: "", aktiv: "z" });
-  assert.deepEqual(L.loescheStelle(L.leereStellen()), L.leereStellen());
-});
-
-test("Stellen: welche Stelle nicht passt", () => {
-  assert.deepEqual(L.falscheStellen({ z: "1", e: "7", aktiv: "e" }, 18), ["e"]);
-  assert.deepEqual(L.falscheStellen({ z: "8", e: "1", aktiv: "e" }, 18), ["z", "e"]);
-  assert.deepEqual(L.falscheStellen({ z: "1", e: "8", aktiv: "e" }, 8), ["z"]);
-  assert.deepEqual(L.falscheStellen({ z: "", e: "8", aktiv: "e" }, 8), []);
-});
-
-test("Stellen: nächster Zug führt von jedem Stand zur Antwort (Hilfe 2, Prüfstand)", () => {
-  const spiele = (s, antwort) => {
-    for (let i = 0; i < 10; i++) {
-      const z = L.naechsterStellenZug(s, antwort);
-      if (z.art === "fertig") return s;
-      if (z.art === "platz") s = L.waehleStelle(s, z.stelle);
-      else s = z.taste === "loeschen" ? L.loescheStelle(s) : L.tippeStelle(s, z.taste);
-    }
-    throw new Error("kein Ende");
-  };
-  assert.equal(L.zahlAusStellen(spiele(L.leereStellen(), 18)), 18);
-  assert.equal(L.zahlAusStellen(spiele(L.leereStellen(), 8)), 8);
-  assert.equal(L.zahlAusStellen(spiele({ z: "8", e: "1", aktiv: "e" }, 18)), 18);
-  assert.equal(L.zahlAusStellen(spiele({ z: "1", e: "3", aktiv: "e" }, 3)), 3);
-  assert.deepEqual(L.naechsterStellenZug(L.leereStellen(), 8), { art: "platz", stelle: "e" });
-  assert.deepEqual(L.naechsterStellenZug(L.leereStellen(), 18), { art: "taste", taste: "1" });
-  const zuege = L.zuegeZu(L.leereStellen(), [18, 81, 8]);
-  assert.deepEqual(zuege, [{ art: "taste", taste: "1" }, { art: "taste", taste: "8" }, { art: "platz", stelle: "e" }]);
-});
-
-test("Aufgabe aus Täfelchen: Stelle und Rolle jeder Ziffer, Material darunter", () => {
-  const zif = (t) => t.taefelchen.map((x) => (x.art === "zeichen" ? x.zeichen : `${x.ziffer}${x.stelle}:${x.rolle}`));
-  const plus = L.aufgabenTaefelchen(L.aufgabeAus("plus:8+10"));
-  assert.deepEqual(zif(plus), ["1z:wandert", "0e:bleibt", "+", "8e:wandert", "="]);
-  assert.equal(plus.nullDarunter, false);
-  assert.deepEqual(plus.material, [{ wert: 10, unter: 0, stelle: "z", rolle: "wandert" }, { wert: 8, unter: 1, stelle: "e", rolle: "wandert" }]);
-  const m10 = L.aufgabenTaefelchen(L.aufgabeAus("minus:18-10"));
-  assert.deepEqual(zif(m10), ["1z:geht", "8e:wandert", "−", "1z:bleibt", "0e:bleibt", "="]);
-  assert.deepEqual(m10.material, [{ wert: 10, unter: 0, stelle: "z", rolle: "geht" }, { wert: 8, unter: 0, stelle: "e", rolle: "wandert" }]);
-  const m8 = L.aufgabenTaefelchen(L.aufgabeAus("minus:18-8"));
-  assert.deepEqual(zif(m8), ["1z:wandert", "8e:geht", "−", "8e:bleibt", "="]);
-  assert.equal(m8.nullDarunter, true);
-  assert.deepEqual(m8.material, [{ wert: 10, unter: 0, stelle: "z", rolle: "wandert" }, { wert: 8, unter: 0, stelle: "e", rolle: "geht" }]);
-  // Jede Ziffer, die wandert, gehört an die Stelle, an der sie in der Antwort steht.
-  for (const key of ["plus:3+10", "minus:13-10", "minus:13-3"]) {
-    const a = L.aufgabeAus(key);
-    const t = L.aufgabenTaefelchen(a);
-    const ziel = { z: a.antwort >= 10 ? String(Math.floor(a.antwort / 10)) : "", e: String(a.antwort % 10) };
-    for (const x of t.taefelchen.filter((x) => x.rolle === "wandert")) assert.equal(x.ziffer, ziel[x.stelle], key);
-    if (t.nullDarunter) assert.equal(ziel.e, "0", key);
-  }
-});
-
-// Die Oberfläche ist das Spiel: Aufgabe aus Täfelchen auf der Matte, zwei Plätze für Zehner und Einer, kein hohles
-// Material, keine Aufgabenkarte, keine Kartenreihe mehr.
-test("Matte: Aufgabe aus Täfelchen, Plätze für Zehner und Einer, nichts vom alten Bild", () => {
-  const html = readFileSync(new URL("../../../spiele/mathe/m08-stellentafel/index.html", import.meta.url), "utf8");
-  assert.match(html, /class="aufgabe" id="aufgabe"/);
-  assert.match(html, /class="platz" id="platz-z" data-stelle="z"/);
-  assert.match(html, /class="platz" id="platz-e" data-stelle="e"/);
-  for (const alt of ["hohl", "gleichung", "karten-z", "rechnung"]) assert.ok(!html.includes(alt), alt);
-});
-
-test("Richtig bei Plus: „Zehn und acht. Achtzehn.“ für jede Aufgabe 10 + e", () => {
-  assert.equal(TEXTE.richtig["plus:8+10"], "Zehn und acht. Achtzehn.");
-  for (let e = 1; e <= 9; e++) assert.ok(TEXTE.richtig[`plus:${e}+10`], String(e));
-});
-
-// Abschlussprüfung: Der Haken darf nie ohne Reaktion bleiben (ein Kind steckte bei 18 − 10 mit „8“ im Zehner fest).
-test("vorFertig: 0 im Zehner rutscht weg, fehlende Einer werden gezeigt", () => {
-  assert.deepEqual(L.vorFertig({ z: "0", e: "8", aktiv: "e" }), { s: { z: "", e: "8", aktiv: "e" }, art: "zahl", nullWeg: true });
-  assert.deepEqual(L.vorFertig({ z: "1", e: "8", aktiv: "e" }), { s: { z: "1", e: "8", aktiv: "e" }, art: "zahl", nullWeg: false });
-  assert.deepEqual(L.vorFertig({ z: "8", e: "", aktiv: "e" }), { s: { z: "8", e: "", aktiv: "e" }, art: "einer-fehlt", nullWeg: false });
-  assert.deepEqual(L.vorFertig({ z: "", e: "", aktiv: "z" }), { s: { z: "", e: "", aktiv: "e" }, art: "einer-fehlt", nullWeg: false });
-  assert.equal(L.zahlAusStellen(L.vorFertig({ z: "0", e: "8", aktiv: "e" }).s), 8);
+test("Feste Texte zusammen unter 2 500 Zeichen (Regeln §3, ohne die Sätze aus Daten)", () => {
+  const saetze = [...SPIEL.matchAll(/blase\.sage\("([^"]+)"/g)].map((m) => m[1]);
+  const zeichen = saetze.join("").length;
+  assert.ok(zeichen < 2500, `${zeichen} Zeichen`);
 });

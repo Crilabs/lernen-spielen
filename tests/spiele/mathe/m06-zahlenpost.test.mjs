@@ -208,7 +208,7 @@ test("Rundenzeit beginnt nach der Einführung (M06 und M08)", async () => {
   for (const ordner of ["m06-zahlenpost", "m08-stellentafel"]) {
     const js = readFileSync(new URL(`../../../spiele/mathe/${ordner}/spiel.js`, import.meta.url), "utf8");
     const runde = js.slice(js.indexOf("async function spieleRunde"));
-    assert.match(runde, /await einfuehrung\([^)]*, r\);/, `${ordner}: Einführung mit der Runde`);
+    assert.match(runde, /await einfuehrung\((?:[^)]*, )?r\);/, `${ordner}: Einführung mit der Runde`);
     assert.match(js, /E\.spiele\(/, ordner);
     assert.doesNotMatch(js, /LETZTE_AUFGABE_MS|zeitDa|beginn = Date\.now\(\)/, `${ordner}: keine eigene Rundenzeit`);
   }

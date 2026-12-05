@@ -3,140 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Zahlen legen</title>
-<!-- M08 Stellentafel (Idee docs/spiele/mathe/m08-stellentafel.md, Wanderung 2026-11-16). Heller Montessori-Werkraum
-     (raum.js). Die Oberfläche ist das Spiel: Auf der Matte steht die Aufgabe aus Zifferntäfelchen (Rand in der Farbe
-     ihrer Stelle), unter jeder Zahl ihr Material; darunter die Stellentafel mit je einem Platz für Zehner und Einer.
-     Das Kind tippt das Ergebnis aus dem Ziffernkasten auf die Plätze; beim Haken wandern die Ziffern der Aufgabe und
-     ihr Material in die Tafel. Timo steht links daneben. Leiste, Blase, Hilfe und Pause an ihren festen Plätzen. -->
+<title>Eierstand</title>
+<!-- M08 Stellentafel, „Kofis Eierstand“ (Idee docs/spiele/mathe/m08-stellentafel.md, 2026-12-05). Ein Hofladen unter einem
+     Vordach (hofladen.js). Die Theke ist das Lernfeld und die Stellentafel zugleich: links das Regal mit den Zehnerkartons
+     (Kante orange), in der Mitte die Ablage mit genau neun Mulden für lose Eier (Kante türkis), rechts der Korb. Das Kind
+     zieht Kartons und Eier in den Korb (oder tippt sie an und dann den Korb) und tippt den Knopf mit dem Haken. Oben
+     stehen Kofi links und die Kundschaft rechts mit ihrem Zettel. Leiste, Blase, Hilfe und Pause an ihren festen Plätzen. -->
 <link rel="stylesheet" href="../../rahmen/seite.css">
 <style>
-  /* ===== SPIELWELT: Montessori-Werkraum, die Stellentafel auf der Arbeitsmatte. Alles in rem (1rem = Bildhöhe/108). ===== */
+  /* ===== SPIELWELT: der Hofladen. Alles in rem (1rem = Bildhöhe/108); die Theke beginnt 38 rem unter der Kopfleiste. ===== */
   :root {
-    --timo-hoehe: 56rem;      /* Feld der Figur (320 × 280); die Figur selbst ist etwa 47 rem hoch */
-    /* Auf :root, damit auch die fliegenden Täfelchen (eigene Ebene über der Matte) sie kennen. */
-    --tf-b: 8.6rem;           /* Täfelchen: Breite, Höhe, Schrift */
-    --tf-h: 10.6rem;
-    --tf-schrift: 7.6rem;
-    --stab: 3.6rem;           /* Dicke der Perlenstäbe */
     --zehner: #F07C1E;
     --einer: #0FA3A3;
+    --holz: #D9B07A;           /* Theke */
+    --holz-hell: #EDD3A4;      /* Auflage der Theke, das Hellste im Bild */
+    --stroh: #F3E2B6;          /* Boden von Korb und Mulden */
+    --weide: #C9A06E;          /* Korbrand */
+    --karton-b: 16rem;         /* Zehnerkarton: Breite und Höhe der Tippfläche (mindestens 11 rem) */
+    --karton-h: 11.4rem;
+    --ei-b: 11rem;             /* loses Ei */
+    --ei-h: 12rem;
+    --luecke: 4.4rem;          /* Abstand zwischen Regal, Ablage und Korb */
+    --theke-oben: 38rem;
   }
-  /* Der Raum (raum.js) füllt die Welt; die Wandkante liegt bei 29 rem. Bis das SVG da ist: Wand und Boden als Fläche. */
-  .welt { background: linear-gradient(#F6ECDF 0 29rem, #EDDCC0 29rem); }
+  .welt { background: #EAF3F3; }
   .welt svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  /* Drei Spalten: links Timo (und die Blase), in der Mitte die Matte, rechts der Ziffernkasten. */
-  .spielflaeche {
-    display: grid;
-    grid-template-columns: 24rem minmax(0, 1fr) 46rem;
-    column-gap: 2.4rem;
-    padding: 1.6rem 2.4rem 2.4rem;
-  }
-  ls-blase { grid-column: 1; grid-row: 1; align-self: start; justify-self: start; position: relative; z-index: 7; }
+  .laden { position: absolute; inset: 0; }
+  ls-blase { position: absolute; left: 2.4rem; top: 2.4rem; z-index: 7; }
 
-  /* Die Matte (Lernfeld, grundsaetze-bilder.md §6.2): Papier, Tinte-Kontur, gestrichelte Naht. Alles darauf ist
-     Material – die Aufgabe aus Zifferntäfelchen, darunter ihr Material, darunter die Stellentafel mit zwei Plätzen. */
-  .hof { grid-column: 2; grid-row: 1; position: relative; z-index: 6; min-height: 0; }
-  .matte {
-    position: relative;
-    display: flex; flex-direction: column; gap: 2rem;
-    padding: 2.4rem 3rem 3rem;
-    background: var(--ls-papier); border: var(--ls-kontur) solid var(--ls-tinte); border-radius: var(--ls-radius-gross);
+  /* Oben (hinter der Theke): Kofi links, die Kundschaft rechts. Nur Kopf und Brust ragen über die Theke. */
+  .kofi { position: absolute; left: 16rem; top: 2rem; height: 56rem; width: 64rem; z-index: 1; pointer-events: none; transform-origin: 50% 90%; }
+  .kofi svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .kunde {
+    position: absolute; right: 4rem; top: 5rem; width: 36rem; height: 40rem; z-index: 1; pointer-events: none;
+    transform-origin: 50% 100%; will-change: transform;
   }
-  .matte::after { content: ""; position: absolute; inset: 1.2rem; border: 0.25rem dashed var(--ls-naht); border-radius: calc(var(--ls-radius-gross) - 1.2rem); pointer-events: none; }
+  .kunde-bild { width: 100%; height: auto; display: block; overflow: visible; }
+  .kunde.draussen { visibility: hidden; }
+  .henne-guck { position: absolute; left: 74rem; top: 25rem; width: 13rem; z-index: 1; pointer-events: none; transform: translateY(18rem); }
+  .henne-guck svg { width: 100%; height: auto; display: block; overflow: visible; }
 
-  /* Die Aufgabe: Zahlen aus Täfelchen, unter jeder Zahl ihr Material; Zeichen in Tinte. */
-  .aufgabe { position: relative; z-index: 1; display: flex; justify-content: center; align-items: flex-start; gap: 3.2rem; min-height: calc(var(--tf-h) + 1.2rem + var(--stab)); }
-  .aufgabe.still { visibility: hidden; }
-  .zahl { display: grid; justify-items: center; gap: 1.2rem; }
-  .ziffern { display: flex; gap: 0.6rem; }
-  .stoff { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; min-height: var(--stab); }
-  .zeichen { height: var(--tf-h); display: flex; align-items: center; font-size: var(--tf-schrift); font-weight: 700; color: var(--ls-tinte); line-height: 1; }
-  .taefelchen {
-    --farbe: var(--ls-tinte);
-    position: relative;
-    width: var(--tf-b); height: var(--tf-h);
-    display: grid; place-items: center;
-    background: var(--ls-papier); color: var(--ls-tinte);
-    border: 0.7rem solid var(--farbe); border-radius: 1.4rem;
-    box-shadow: 0 0 0 0.3rem var(--ls-tinte);   /* Kontur wie bei den Stellenwertkarten, kein Schatten (kein Knopf) */
-    font-family: "Andika", sans-serif; font-size: var(--tf-schrift); font-weight: 700; line-height: 1;
+  /* Der Zettel: das Papier der Bestellung steht vor der Kundschaft. Flach (kein Knopf). */
+  .zettel {
+    position: absolute; left: -9rem; top: 17rem; min-width: 19rem; padding: 1.2rem 2rem 1.4rem; z-index: 2;
+    display: grid; justify-items: end; gap: 0.4rem;
+    background: var(--ls-papier); border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.6rem;
+    font: 700 8.4rem/1 "Andika", sans-serif; color: var(--ls-tinte); transform: rotate(-3deg); transform-origin: 80% 100%;
   }
-  .taefelchen[data-stelle="z"] { --farbe: var(--zehner); }
-  .taefelchen[data-stelle="e"] { --farbe: var(--einer); }
-  .taefelchen.verblasst { opacity: 0.35; transition: opacity 0.4s; }
-  /* Die 0, die bei c − e unter der Einerziffer liegt (kommt zum Vorschein, wenn die Ziffer mit Timo geht). */
-  .taefelchen .darunter { position: absolute; inset: -0.7rem; border-radius: inherit; }
-  .flug { position: absolute; left: 0; top: 0; z-index: 9; will-change: transform; pointer-events: none; }
+  .zettel.minus { font-size: 5.8rem; }
+  .zettel::before { content: ""; position: absolute; left: 50%; top: -1.1rem; width: 4rem; height: 2.2rem; margin-left: -2rem; background: var(--ls-sonne); border: 0.25rem solid var(--ls-tinte); border-radius: 0.6rem; }
+  .zettel.getrennt { padding: 1.6rem 2rem; }
 
-  /* Die Stellentafel: Köpfe Zehner und Einer, darunter je ein Feld mit dem Material und dem Platz für die Ziffer. */
-  .tafel { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; grid-template-rows: 6.4rem auto; }
-  .kopf {
-    display: flex; align-items: center; justify-content: center;
-    border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 2rem;
-    font-size: 4.6rem; font-weight: 700; color: var(--ls-tinte); line-height: 1;
+  /* Die Theke: das Lernfeld. Oben die helle Auflage mit den Fächern, darunter das Holz. */
+  .theke {
+    position: absolute; left: 0; right: 0; top: var(--theke-oben); bottom: 0; z-index: 3;
+    background: var(--holz); border-top: var(--ls-kontur) solid var(--ls-tinte);
   }
-  .kopf.z { background: var(--zehner); }
-  .kopf.e { background: var(--einer); }
-  .feld {
-    position: relative;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1.6rem;
-    padding: 1.6rem 0 0.4rem;
-    border-left: 0.3rem solid var(--ls-naht); border-right: 0.3rem solid var(--ls-naht);
+  .theke::before { /* Maserung der Front */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent 0 17rem, rgba(59, 42, 107, 0.08) 17rem 17.3rem);
   }
-  .real { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; min-height: var(--stab); }
-  .matte ls-perlenstab, .schoss ls-perlenstab { height: var(--stab); display: block; }
-  /* Der Platz für eine Ziffer: so groß wie ein Täfelchen, gestrichelt in der Farbe der Stelle; ausgewählt mit dem
-     Sonnenring. Flach – er wählt nur aus (Tippziel, kein Knopf-Schatten). */
-  .platz {
-    --farbe: var(--ls-tinte);
-    width: calc(var(--tf-b) + 2rem); height: calc(var(--tf-h) + 2rem);
-    display: grid; place-items: center; padding: 0; margin: 0;
-    background: transparent; border: 0.45rem dashed var(--farbe); border-radius: 1.8rem;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  .auflage {
+    position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: flex-start; justify-content: center;
+    gap: var(--luecke); padding: 3.2rem 2.4rem 0;
+    background: linear-gradient(var(--holz-hell) 0 53rem, transparent 53rem);
+    border-bottom: 0.3rem solid transparent;
   }
-  .platz[data-stelle="z"] { --farbe: var(--zehner); }
-  .platz[data-stelle="e"] { --farbe: var(--einer); }
-  .platz:focus-visible { outline: 0.6rem solid var(--ls-sonne); }
-  /* .passt-nicht: Zustand nach einem Fehlversuch (der Platz hat gewackelt), für die Prüfungen; ohne eigenes Aussehen. */
 
-  /* Timo und die Dinge, die mit ihm gehen: über allem Bild, nehmen keine Tipps. */
-  .figuren { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-  .timo { position: absolute; left: 0; top: 0; height: var(--timo-hoehe); width: calc(var(--timo-hoehe) * 320 / 280); transform-origin: 50% 90.7%; will-change: transform; }
-  .timo > .koerper { width: 100%; height: 100%; transform-origin: 50% 90.7%; }
-  .timo svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .schatten {
-    position: absolute; left: 0; top: 0; width: 20rem; height: 3rem; margin: -1.5rem 0 0 -10rem;
-    border-radius: 50%; background: rgba(43, 38, 34, 0.28); filter: blur(0.25rem); will-change: transform;
+  /* Ein Fach der Stellentafel: Kopf mit dem Namen in der Farbe der Stelle, darunter die Plätze. */
+  .fach {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
+    padding: 0 1.6rem 1.8rem; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 2.2rem; background: var(--ls-papier);
   }
-  /* Auf dem Schoß: was Timo bei Minus mitnimmt. */
-  .schoss { position: absolute; left: 47%; top: 58%; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; }
-
-  /* Der Ziffernkasten (Tablett): Täfelchen 0–9, Löschen, darunter der Knopf mit dem Haken. */
-  .brett {
-    grid-column: 3; grid-row: 1;
-    align-self: start;
-    display: flex; flex-direction: column; align-items: center; gap: 2.4rem;
-    padding: 2.4rem 2rem 2.6rem;
-    max-height: calc(100% - 13.6rem);
-    position: relative; z-index: 6;
+  .fach .kopf {
+    align-self: stretch; margin: 0 -1.6rem; padding: 0.6rem 0 0.8rem; text-align: center;
+    border-bottom: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.8rem 1.8rem 0 0;
+    font-size: 4.2rem; font-weight: 700; line-height: 1.1; color: var(--ls-tinte);
   }
-  #fertig { align-self: center; }
+  .regal .kopf { background: var(--zehner); }
+  .ablage .kopf { background: var(--einer); }
+  .regal { box-shadow: inset 0 0 0 0.9rem var(--papier-orange, #FBE3CE); }
+  .ablage { box-shadow: inset 0 0 0 0.9rem #D6EEEE; }
+  .plaetze { display: grid; gap: 2rem; justify-items: center; align-content: start; }
+  .regal .plaetze { grid-template-columns: var(--karton-b); grid-auto-rows: var(--karton-h); }
+  .ablage .plaetze { grid-template-columns: repeat(3, var(--ei-b)); grid-auto-rows: var(--ei-h); }
+  /* Ein Platz: das Brett im Regal bzw. die Mulde in der Ablage (flach, Tippziel ist das Stück selbst). */
+  .platz { position: relative; display: grid; place-items: center; width: 100%; height: 100%; }
+  .regal .platz { border-bottom: 0.8rem solid #C9A06E; border-radius: 0.4rem; }
+  .ablage .platz::before { content: ""; position: absolute; inset: 1.6rem 0.6rem 0.2rem; border-radius: 50%; background: #A9D9D9; border: 0.3rem solid #6FB9B9; }
 
-  /* Schmale Bildschirme (4:3): kleinere Täfelchen und Stäbe. */
+  /* Die Stücke: ein Zehnerkarton, ein Ei. Antippen und Ziehen über ziehbar(). */
+  .stueck { position: relative; display: grid; place-items: center; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; z-index: 2; border-radius: 1.8rem; }
+  .stueck ls-objekt { display: block; pointer-events: none; }
+  .karton { width: var(--karton-b); height: var(--karton-h); }
+  .karton ls-objekt { height: 10.6rem; }
+  .ei { width: var(--ei-b); height: var(--ei-h); }
+  .ei ls-objekt { height: 11rem; }
+  .stueck.imkorb { cursor: pointer; }
+  .stueck:focus-visible { outline: 0.5rem solid var(--ls-tinte); outline-offset: 0.6rem; }
+  .stueck.angehoben, .stueck.markiert { z-index: 20; }
+  .stueck.wackelt { animation: wackel 0.5s ease-in-out; }
+  @keyframes wackel { 0%, 100% { rotate: 0deg; } 20% { rotate: -9deg; } 50% { rotate: 8deg; } 80% { rotate: -4deg; } }
+
+  /* Der Korb (Aufsicht): Weidenrand, innen Stroh; links die Kartons, rechts die Eier. Ziel für alles Ziehen. */
+  .korb-gruppe { position: relative; align-self: flex-start; margin-top: 4.4rem; }
+  .korb {
+    position: relative; display: flex; gap: 2rem; align-items: flex-start; padding: 2.8rem;
+    background: var(--stroh); border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 3.2rem;
+    box-shadow: inset 0 0 0 1.4rem var(--weide), inset 0 0 0 calc(1.4rem + var(--ls-kontur)) var(--ls-tinte);
+    min-width: 62rem; min-height: 45.4rem;
+  }
+  .korb-kartons { display: flex; flex-direction: column; gap: 2rem; width: var(--karton-b); min-height: 37rem; }
+  .korb-eier { display: grid; grid-template-columns: repeat(3, var(--ei-b)); grid-auto-rows: var(--ei-h); gap: 2rem; align-content: start; }
+  .korb.ziel-frei { outline-offset: 1rem; }
+  .korb.wackelt { animation: wackel 0.5s ease-in-out; }
+  .henkel { position: absolute; left: 3rem; right: 3rem; bottom: calc(100% - 3rem); height: 10rem; pointer-events: none; z-index: 0; overflow: visible; }
+  .henkel svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+  /* Das Tuch über dem Korb: kariert, fällt von oben. */
+  .tuch {
+    position: absolute; left: -2.2rem; right: -2.2rem; top: -2.2rem; bottom: -2.2rem; z-index: 10; pointer-events: none;
+    border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 3.4rem; visibility: hidden;
+    background:
+      linear-gradient(90deg, rgba(226, 98, 76, 0.55) 50%, transparent 0) 0 0 / 7rem 7rem,
+      linear-gradient(rgba(226, 98, 76, 0.55) 50%, transparent 0) 0 0 / 7rem 7rem,
+      #FFF6E6;
+  }
+  .tuch.da { visibility: visible; }
+
+  /* Das Etikett am Henkel: Stellenwertkarten, die Einerkarte über der Null der Zehnerkarte. */
+  .etikett { position: absolute; left: 50%; bottom: calc(100% + 7rem); z-index: 12; display: grid; justify-items: end; visibility: hidden; transform: translateX(-50%); pointer-events: none; }
+  .etikett.da { visibility: visible; }
+  .etikett.zwei { gap: 1.2rem; }
+  .karten { display: inline-grid; }
+  .karten > * { grid-area: 1 / 1; --karte-hoehe: 9.6rem; }
+  .karten > .e { justify-self: end; }
+  .etikett .karten-stapel, .zettel .karten-stapel { display: grid; justify-items: end; gap: 0.8rem; }
+  .karten-stapel > * { --karte-hoehe: 8.4rem; }
+
+  /* Der Haken: über dem Korb, links vom Etikett, damit nichts davor liegt. */
+  #fertig { position: absolute; left: -3rem; bottom: calc(100% + 3.4rem); z-index: 13; }
+
+  /* Hilfe 1: die Ziffer des Zettels steht über ihrem Fach. */
+  .schild {
+    position: absolute; left: 50%; bottom: calc(100% + 1rem); width: 9.6rem; height: 11.4rem; margin-left: -4.8rem; z-index: 9;
+    display: grid; place-items: center; background: var(--ls-papier); border: 0.8rem solid var(--farbe); border-radius: 1.6rem;
+    box-shadow: 0 0 0 0.3rem var(--ls-tinte); font: 700 8rem/1 "Andika", sans-serif; color: var(--ls-tinte); pointer-events: none;
+  }
+  .schild[data-stelle="z"] { --farbe: var(--zehner); }
+  .schild[data-stelle="e"] { --farbe: var(--einer); }
+
+  /* Fliegende Karten (eigene Ebene über allem). */
+  .flug { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; will-change: transform; }
+  .pfannkuchen { position: absolute; width: 11rem; height: 3.6rem; border-radius: 50%; background: #E2B35E; border: 0.3rem solid var(--ls-tinte); z-index: 1; pointer-events: none; visibility: hidden; }
+
+  /* Schmale Bildschirme (4:3): engere Abstände, die Fächer rücken zusammen. */
   @media (max-aspect-ratio: 3/2) {
-    :root { --tf-b: 7rem; --tf-h: 8.8rem; --tf-schrift: 6.2rem; --stab: 2.8rem; }
-    .spielflaeche { grid-template-columns: 20rem minmax(0, 1fr) 42rem; }
-    .kopf { font-size: 4rem; }
-    .aufgabe { gap: 2.4rem; }
+    :root { --luecke: 2.2rem; }
+    .auflage { padding-left: 1.4rem; padding-right: 1.4rem; justify-content: flex-start; }
+    .kofi { left: 13rem; }
+    .kunde { right: 1rem; width: 32rem; height: 36rem; }
+    .korb { padding: 2.4rem; min-width: 58rem; }
   }
 
   /* Pause: Sachmoment auf der Papierkarte. */
   .sachmoment { display: grid; justify-items: center; gap: 3rem; max-width: 110rem; font-size: 4rem; text-align: center; }
   .sachmoment p { margin: 0; }
-  .sachmoment .stifte { display: flex; align-items: center; gap: 4rem; }
-  .sachmoment .stifte ls-perlenstab { height: 6.4rem; }
+  .sachmoment .eier { display: flex; align-items: flex-end; gap: 4rem; }
+  .sachmoment .eier ls-objekt { height: 12rem; }
   .sachmoment .hinweis {
     display: inline-flex; align-items: center; gap: 2.4rem; min-height: 11rem; padding: 1.6rem 4rem 1.6rem 1.6rem;
     border: var(--ls-kontur) solid var(--ls-tinte); border-radius: var(--ls-radius); background: var(--ls-papier);
@@ -155,36 +190,47 @@
 <body>
 <div class="welt" id="welt" aria-hidden="true"></div>
 <script type="module">
-  import { raumSvg } from "./raum.js";
-  document.getElementById("welt").innerHTML = raumSvg();
+  import { hofladenSvg } from "./hofladen.js";
+  document.getElementById("welt").innerHTML = hofladenSvg();
 </script>
 
-<ls-leiste id="leiste" spiel="stellentafel" fach="mathe" titel="Zahlen legen" thema="">
+<ls-leiste id="leiste" spiel="stellentafel" fach="mathe" titel="Eierstand" thema="">
   <!-- Einführung im Spielbild wieder ansehen (docs/spielbau.md §8) -->
   <ls-knopf slot="rechts" id="anleitung" symbol="buch.svg" name="Anleitung" hidden></ls-knopf>
 </ls-leiste>
 
 <div class="buehne">
-  <main class="spielflaeche" aria-label="Stellentafel auf der Arbeitsmatte">
-    <ls-blase id="blase" ohne-text></ls-blase>
-    <div class="hof" id="hof">
-      <div class="matte" id="matte">
-        <div class="aufgabe" id="aufgabe" aria-live="polite"></div>
-        <div class="tafel" id="tafel">
-          <div class="kopf z" aria-hidden="true">Zehner</div>
-          <div class="kopf e" aria-hidden="true">Einer</div>
-          <div class="feld" id="feld-z"><div class="real" id="real-z"></div><button class="platz" id="platz-z" data-stelle="z" type="button" aria-label="Zehner"></button></div>
-          <div class="feld" id="feld-e"><div class="real" id="real-e"></div><button class="platz" id="platz-e" data-stelle="e" type="button" aria-label="Einer"></button></div>
+  <main class="spielflaeche" aria-label="Eierstand im Hofladen">
+    <div class="laden" id="laden">
+      <ls-blase id="blase" ohne-text></ls-blase>
+      <div class="kofi" id="kofi"></div>
+      <div class="henne-guck" id="henne-guck"></div>
+      <div class="kunde" id="kunde"></div>
+      <div class="theke" id="theke">
+        <div class="auflage">
+          <section class="fach regal" id="regal" aria-label="Zehner">
+            <div class="kopf" aria-hidden="true">Zehner</div>
+            <div class="plaetze" id="plaetze-regal"></div>
+          </section>
+          <section class="fach ablage" id="ablage" aria-label="Einer">
+            <div class="kopf" aria-hidden="true">Einer</div>
+            <div class="plaetze" id="plaetze-ablage"></div>
+          </section>
+          <div class="korb-gruppe" id="korb-gruppe">
+            <div class="henkel" aria-hidden="true"></div>
+            <div class="korb" id="korb" name="Korb" aria-label="Korb">
+              <div class="korb-kartons" id="korb-kartons"></div>
+              <div class="korb-eier" id="korb-eier"></div>
+              <div class="tuch" id="tuch" aria-hidden="true"></div>
+            </div>
+            <div class="etikett" id="etikett" aria-hidden="true"></div>
+            <ls-knopf id="fertig" art="haupt" symbol="fertig.svg" wort="Fertig"></ls-knopf>
+          </div>
         </div>
       </div>
     </div>
-    <div class="brett tablett" id="brett">
-      <ls-tastatur id="tastatur" tasten="1234567890" je-reihe="3" loeschen></ls-tastatur>
-      <ls-knopf id="fertig" art="haupt" symbol="fertig.svg" wort="Fertig"></ls-knopf>
-    </div>
   </main>
 </div>
-<div class="figuren" id="figuren" aria-hidden="true"><div class="schatten" id="schatten"></div><div class="timo" id="timo"><div class="koerper" id="timo-koerper"></div><div class="schoss" id="schoss"></div></div></div>
 
 <ls-hilfe id="hilfe"></ls-hilfe>
 <ls-pause id="pause"><div class="sachmoment" id="sachmoment"></div></ls-pause>

@@ -50,6 +50,7 @@ Regal-Bilder (`regal` in `spiele.json`) müssen hier liegen.
 - `waeschestapel.js` – Stapel gefalteter Wäsche: unten ein Handtuch, darauf eine Hose, oben ein Pulli (ohne Schrift und Ziffer).
 - `einkaufstasche.js` – volle Stofftasche nach dem Einkauf mit hohem Henkelbogen, oben Milchtüte und Lauch (ohne Schrift und Ziffer).
 - `eierpappe.js` – flache Eierpappe ohne Deckel mit zehn Eiern (2 × 5), davor drei einzelne Eier (ein Zehner und noch was; ohne Schrift und Ziffer).
+- `zehnerkarton.js` – Zehnerkarton von oben: zehn Eier in zwei Reihen zu fünf unter einem Klarsichtdeckel (der Zehner im Eierstand von M08; ohne Schrift und Ziffer). `ei.js` – ein einzelnes Ei, aufrecht (das lose Ei der Ablage in M08).
 - `stiftebecher.js` – Becher mit zehn Buntstiften, davor vier liegende Stifte (ein Zehner und vier Einer; anders als `stiftebox`; ohne Schrift und Ziffer).
 - `brotdose.js` – offene Brotdose aus Kunststoff mit runden Ecken, Deckel hinten aufgeklappt, darin ein Häufchen aus zehn Weintrauben (ohne Schrift und Ziffer).
 - `kleiderbuegel.js` – Kleiderbügel aus Holz mit Haken, an der Stange zehn bunte Wäscheklammern (ein Zehner; ohne Schrift und Ziffer).

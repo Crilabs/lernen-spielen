@@ -1,14 +1,14 @@
-// M08 Stellentafel (Idee: docs/spiele/mathe/m08-stellentafel.md, Wanderung Christian 2026-11-16). Auf der Matte steht
-// eine Aufgabe wie 10 + 8 oder 18 − 10 aus Zifferntäfelchen (Rand in der Farbe der Stelle), unter jeder Zahl ihr
-// Material. Das Kind tippt das Ergebnis in zwei Plätze, Zehner und Einer, und bestätigt mit dem Haken. Dann wandern
-// die Ziffern der Aufgabe und ihr Material in die Stellentafel: die 1 der 10 zu den Zehnern, die 8 zu den Einern, die
-// 0 bleibt zurück – „vor die 8 kommt die 1“, ohne zu rechnen. Passt eine Stelle nicht, bleibt ihre Ziffer neben dem
-// Platz schweben. Timo steht daneben, nimmt bei Minus das Weggenommene mit und freut sich.
+// M08 Stellentafel, „Kofis Eierstand“ (Idee: docs/spiele/mathe/m08-stellentafel.md, 2026-12-05). Im Hofladen bestellt die
+// Kundschaft (Bär, Igel, Storch) Eier, etwa 14, oder hat zu viel im Korb (13 − 10). Die Theke ist die Stellentafel: links
+// das Regal Zehner mit ganzen Kartons zu zehn Eiern, in der Mitte die Ablage Einer mit genau neun Mulden für lose Eier,
+// rechts der Korb. Das Kind zieht Kartons und Eier in den Korb (oder tippt sie an und dann den Korb) und tippt den Knopf mit
+// dem Haken. Kofi legt das Tuch über den Korb, die Stellenwertkarten 10 und 4 schieben sich zu 14 zusammen und kleben
+// als Etikett am Henkel. Passt es nicht, stehen die Karten des Korbs neben denen des Zettels, und was zu viel ist, wackelt.
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
-//   AUFGABE    Timo, Matte, Plätze; eine Aufgabe darstellen, prüfen (die Wanderung urteilt), Hilfe-Stufen
-//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): eine kleine Geschichte, das Kind tippt das Beispiel selbst
+//   AUFGABE    Kofi, Kundschaft, Theke; eine Aufgabe darstellen, prüfen (die Karten urteilen), Hilfe-Stufen
+//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): eine kleine Geschichte, das Kind packt das Beispiel selbst
 //   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde (kein AUFGABEN_JE_RUNDE)
 //
 // Vorschau-Parameter wie in der Vorlage (?pause, ?hinweis, ?eltern, ?einfuehrung, ?thema=, ?pruefen, ?stufe=).
@@ -18,16 +18,21 @@ import "../../rahmen/blase.js";
 import "../../rahmen/hilfe.js";
 import "../../rahmen/pause.js";
 import "../../rahmen/knopf.js";
-import "../../rahmen/tastatur.js";
-import "../../rahmen/perlenstab.js";
+import "../../rahmen/stellenwertkarte.js";
+import "../../objekte/objekt.js";
+import "../../objekte/zehnerkarton.js";
+import "../../objekte/ei.js";
 import * as Runde from "../../runde/runde.js";
-import { meldePruefSchnittstelle, selektor, testbetrieb } from "../../rahmen/pruefen.js";
+import { ziehbar, setze, zurueck } from "../../rahmen/ziehen.js";
+import { meldePruefSchnittstelle, testbetrieb } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
 import { sprich } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
-import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
-import { aufgabeAus, anzeige, kandidaten, danebenSatz, probeVon, perlenTon, perleHell, naechsteFreude, witz, bildWechsel, leereStellen, tippeStelle, waehleStelle, loescheStelle, zahlAusStellen, falscheStellen, naechsterStellenZug, zuegeZu, aufgabenTaefelchen, vorFertig } from "./logik.js";
+import { starteSpielzeit, amRundenende } from "../../rahmen/spielzeit.js";
+import { aufgabeAus, anzeige, teile, wert, startKorb, naechsterZug, ratZuege, karten, zuViel, danebenSatz, probeVon, ziffernWort, kundeFuer, kundeName, eiTon, eiHell, naechsteFreude, macke, witz, bildWechsel, KARTONS, MULDEN } from "./logik.js";
+import { kundeSvg } from "./kunden.js";
+import { henneSvg } from "./hofladen.js";
 
 sperreTouch();
 
@@ -36,18 +41,21 @@ const leiste = $("leiste");
 const blase = $("blase");
 const hilfe = $("hilfe");
 const pause = $("pause");
-const aufgabeFeld = $("aufgabe");
-const tastatur = $("tastatur");
+const laden = $("laden");
+const kofiEl = $("kofi");
+const kundeEl = $("kunde");
+const henneEl = $("henne-guck");
+const regalEl = $("regal");
+const ablageEl = $("ablage");
+const plaetzeRegal = $("plaetze-regal");
+const plaetzeAblage = $("plaetze-ablage");
+const korbGruppe = $("korb-gruppe");
+const korbEl = $("korb");
+const korbKartons = $("korb-kartons");
+const korbEier = $("korb-eier");
+const tuchEl = $("tuch");
+const etikettEl = $("etikett");
 const fertigKnopf = $("fertig");
-const hof = $("hof");
-const feldE = $("feld-e");
-const realZ = $("real-z");
-const realE = $("real-e");
-const figuren = $("figuren");
-const timoEl = $("timo");
-const timoKoerper = $("timo-koerper");
-const schatten = $("schatten");
-const schoss = $("schoss");
 
 // =====================================================================================================
 // SPIELWELT
@@ -63,13 +71,11 @@ const ARTEN = [{ art: "rechnen", max: 20, zehner: true, stufen: ["kopf"] }];
 const NACH_WIRKUNG_MS = 80;
 /** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: etwa 2,5 s, höchstens 3 s). */
 const FOLGE_MAX_MS = 2900;
-/** Der Satz zu einem Wechsel steht mindestens so lange, auch ohne Ton. */
-const WECHSEL_SATZ_MS = 1300;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = { thema: "Zehn und noch was", aufgaben: ["plus:4+10", "plus:7+10", "minus:13-10", "minus:16-6"] };
 
-/** Sätze aus Daten (je Aufgabe und Zahl ausgeschrieben, texte.json). */
+/** Sätze aus Daten (je Kundschaft, Aufgabe und Zahl ausgeschrieben, texte.json). */
 const TEXTE = await fetch(new URL("texte.json", import.meta.url)).then((r) => r.json()).catch(() => null);
 
 /** Der zuletzt begonnene Satz nach einer Lösung; vor dem nächsten Satz des Spiels wartet es darauf. @type {Promise<any>} */
@@ -77,31 +83,26 @@ let letzterSatz = Promise.resolve();
 
 /** Der Erzähler (docs/stimme.md): beschreibt, was zu sehen ist, nie ein Urteil (grundsaetze.md 3.2). */
 const erzaehler = {
-  /** Die Aufgabe nur zum Noch-mal-hören (wird nicht von selbst gesprochen). @param {any} a */
-  aufgabe: (a) => (TEXTE?.aufgabe?.[a.key] ? blase.sage(TEXTE.aufgabe[a.key], { sprechen: false }) : Promise.resolve("still")),
-  /** „10 plus 4 ist 14.“ (nach Fehlversuch oder Hilfe). @param {any} a */
+  /** Die Bestellung nur zum Noch-mal-hören (wird nicht von selbst gesprochen). @param {any} a @param {string} kunde */
+  aufgabe: (a, kunde) => {
+    const text = a.op === "plus" ? TEXTE?.bestellung?.[kunde]?.[a.c] : TEXTE?.zuviel?.[kunde]?.[a.weg];
+    return text ? blase.sage(text, { sprechen: false }) : Promise.resolve("still");
+  },
+  /** „Zehn plus vier gleich vierzehn.“ (nach Fehlversuch oder Hilfe). @param {any} a */
   gleichung: (a) => (TEXTE?.gleichung?.[a.key] ? blase.sage(TEXTE.gleichung[a.key]) : Promise.resolve("still")),
-  /** Was an der getippten Zahl nicht passt. @param {number} w @param {number} antwort */
-  daneben: (w, antwort) => {
-    const s = danebenSatz(w, antwort);
+  /** Was im Korb ist (Plus) bzw. bleibt (Minus). @param {any} a @param {import("./logik.js").Korb} k */
+  daneben: (a, k) => {
+    const s = danebenSatz(a, k);
     const text = TEXTE?.daneben?.[s.art]?.[s.n];
     return text ? blase.sage(text) : Promise.resolve("still");
   },
-  /** Hilfe 1, die Probe. @param {any} a */
-  probe: (a) => {
-    const p = probeVon(a);
-    const text = a.op === "plus" ? TEXTE?.hilfe1?.plus?.[a.e] : TEXTE?.hilfe1?.[p.satz];
+  /** Hilfe 1, die Probe: die Ziffer steht bei ihrem Fach. @param {number} ziffer @param {"z" | "e"} stelle */
+  probe: (ziffer, stelle) => {
+    const text = stelle === "z" ? TEXTE?.hilfe1?.zehner : TEXTE?.hilfe1?.einer?.[ziffer];
     return text ? blase.sage(text, { zeigen: true }) : Promise.resolve("still");
   },
-  /** Hilfe 2, die Lösung (das Kind tippt selbst). @param {any} a */
-  loesung: (a) => {
-    const text = a.op === "plus" ? TEXTE?.hilfe2?.legt?.[a.c] : TEXTE?.hilfe2?.bleibt?.[a.antwort];
-    return text ? blase.sage(text, { zeigen: true }) : Promise.resolve("still");
-  },
-  /** Die Rechenart wechselt (Regeln §8). @param {"wegnehmen" | "dazulegen"} art */
-  wechsel: (art) => (art === "wegnehmen" ? blase.sage("Jetzt nimmt Timo etwas weg.") : blase.sage("Jetzt legt Timo etwas dazu.")),
-  /** Richtig bei Plus: „Zehn und acht. Achtzehn.“ – man hört die Acht in der Achtzehn (Christian, 2026-11-16). @param {any} a */
-  richtig: (a) => (TEXTE?.richtig?.[a.key] ? blase.sage(TEXTE.richtig[a.key]) : Promise.resolve("still")),
+  /** Hilfe 2, die Lösung (das Kind packt selbst). */
+  loesung: () => blase.sage("Tipp, wo es leuchtet.", { zeigen: true }),
   /** Nach einem Fehlversuch ein klarer Auftrag (Christian, 2026-11-16, wie M06). */
   nochmal: () => blase.sage("Versuch es noch einmal."),
   gehtNicht: () => blase.sage("Das Spiel geht gerade nicht."),
@@ -112,60 +113,67 @@ let tippZaehler = 0;
 document.addEventListener("pointerdown", () => { tippZaehler++; }, true);
 
 /**
- * Die Sätze der Einführung (docs/spielbau.md §8, Review Christian 2026-11-16: in Ruhe, als kleine Geschichte; Zehner
- * und Einer werden genannt, nicht abgekürzt). Jeder steht als feste Zeichenkette in blase.sage (für `npm run audio`).
+ * Die Sätze der Einführung (docs/spielbau.md §8, Idee §6: in Ruhe, als kleine Geschichte; Zehner und Einer werden genannt,
+ * nicht abgekürzt). Jeder steht als feste Zeichenkette in blase.sage (für `npm run audio`).
  */
 const einleitung = {
-  raeumt: (/** @type {any} */ o) => blase.sage("Timo räumt heute das Perlenmaterial ein.", o),
-  perlen: (/** @type {any} */ o) => blase.sage("Unter jeder Zahl liegen ihre Perlen.", o),
-  zehner: (/** @type {any} */ o) => blase.sage("Die Zehnerstangen kommen in dieses Feld.", o),
-  einer: (/** @type {any} */ o) => blase.sage("Die kleinen Stäbchen kommen zu den Einern.", o),
-  aufgabe: (/** @type {any} */ o) => blase.sage("Oben steht eine Aufgabe.", o),
-  platzZ: (/** @type {any} */ o) => blase.sage("Die Zehner tippst du hier.", o),
-  platzE: (/** @type {any} */ o) => blase.sage("Die Einer tippst du hier.", o),
-  beispielPlus: (/** @type {any} */ o) => blase.sage("Zum Beispiel zehn plus drei.", o),
-  beispielMinus: (/** @type {any} */ o) => blase.sage("Zum Beispiel dreizehn minus zehn.", o),
-  tippeDreizehn: (/** @type {any} */ o) => blase.sage("Tippe die Eins und die Drei.", o),
-  tippeDrei: (/** @type {any} */ o) => blase.sage("Tippe die Drei.", o),
-  haken: (/** @type {any} */ o) => blase.sage("Dann tippe auf den Knopf mit dem Haken.", o),
-  nimmt: (/** @type {any} */ o) => blase.sage("Timo nimmt die Stange mit.", o),
-  andere: (/** @type {any} */ o) => blase.sage("Passt eine Zahl nicht, siehst du es.", o),
+  stand: (/** @type {any} */ o) => blase.sage("Kofi hat einen Eierstand.", o),
+  hennen: (/** @type {any} */ o) => blase.sage("Die Hennen legen jeden Tag Eier.", o),
+  platz: (/** @type {any} */ o) => blase.sage("Hier ist Platz für neun Eier.", o),
+  zehntes: (/** @type {any} */ o) => blase.sage("Das zehnte Ei passt nicht mehr.", o),
+  karton: (/** @type {any} */ o) => blase.sage("Kofi packt zehn Eier in einen Karton.", o),
+  regal: (/** @type {any} */ o) => blase.sage("Die Kartons stehen bei den Zehnern.", o),
+  baer: (/** @type {any} */ o) => blase.sage("Der Bär möchte zwölf Eier.", o),
+  legtKarton: (/** @type {any} */ o) => blase.sage("Kofi legt einen Karton in den Korb.", o),
+  zweiEier: (/** @type {any} */ o) => blase.sage("Und zwei Eier.", o),
+  haken: (/** @type {any} */ o) => blase.sage("Dann tippt er den Knopf mit dem Haken.", o),
+  igel: (/** @type {any} */ o) => blase.sage("Der Igel möchte fünfzehn Eier.", o),
+  packst: (/** @type {any} */ o) => blase.sage("Jetzt packst du.", o),
+  zuViel: (/** @type {any} */ o) => blase.sage("Zu viel im Korb? Tipp es an.", o),
+  passtNicht: (/** @type {any} */ o) => blase.sage("Passt es nicht, siehst du es am Korb.", o),
   nochmal: (/** @type {any} */ o) => blase.sage("Dann probierst du es einfach noch einmal.", o),
-  vertippt: (/** @type {any} */ o) => blase.sage("Vertippt? Tippe auf den Knopf neben der Null.", o),
   lernen: (/** @type {any} */ o) => blase.sage("So lernst du Zehner und Einer.", o),
   los: (/** @type {any} */ o) => blase.sage("Jetzt geht es los.", o),
+};
+/** Mini-Einführung beim ersten Minus der Runde (Idee §6). */
+const einleitungMinus = {
+  manchmal: (/** @type {any} */ o) => blase.sage("Manchmal ist zu viel im Korb.", o),
+  storch: (/** @type {any} */ o) => blase.sage("Der Storch hat zehn Eier zu viel.", o),
+  tippKarton: (/** @type {any} */ o) => blase.sage("Tipp den Karton an.", o),
 };
 
 /** Elternansicht (?eltern): beschreibend, von Stärken aus, kein Vergleich (3.3). @param {HTMLElement} feld */
 function fuelleEltern(feld) {
-  feld.innerHTML = `<p>Auf der Matte steht eine Aufgabe wie 10 + 8 aus Zifferntäfelchen, unter jeder Zahl ihr
-    Montessori-Perlenmaterial (goldene Zehnerstange, farbiges Stäbchen für die Einer). Ihr Kind tippt das Ergebnis
-    getrennt nach Zehnern und Einern. Dann wandern die Ziffern und die Perlen in die Stellentafel: die 1 der 10 zu den
-    Zehnern, die 8 zu den Einern. So wird sichtbar, dass man 10 + 8 nicht ausrechnen muss – vor die 8 kommt einfach die
-    1. Passt eine Stelle nicht, sieht man genau, welche.</p>
+  feld.innerHTML = `<p>Im Hofladen bestellt die Kundschaft Eier, etwa 14. Ihr Kind packt ganze Zehnerkartons und einzelne
+    Eier in den Korb: In der Ablage liegen nie mehr als neun lose Eier, 14 Eier kann man also nur als einen Karton und vier
+    Eier packen. Danach schieben sich die Stellenwertkarten 10 und 4 zu 14 zusammen. Passt es nicht, stehen die Karten des
+    Korbs neben denen der Bestellung, und man sieht, was zu viel ist. Bei Minus bringt die Kundschaft einen vollen Korb mit,
+    und Ihr Kind legt zurück, was zu viel ist.</p>
     <p>Welche Aufgaben dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
 }
 
 /**
- * Pause (K1, K8): eine Zahl aus Bündel und einzelnen Stiften, dazu das Angebot zum Mitmachen (Idee §6).
+ * Pause (K1, K8): eine Zahl aus Karton und losen Eiern, dazu das Angebot zum Mitmachen (Idee §6).
  * @param {HTMLElement} feld @param {boolean} ton
  */
 function fuelleSachmoment(feld, ton) {
   feld.replaceChildren();
-  const stifte = document.createElement("div");
-  stifte.className = "stifte";
-  for (const [w, zahl, stelle] of [[10, "10", "z"], [4, "4", "e"]]) {
-    const stab = document.createElement("ls-perlenstab");
-    stab.setAttribute("wert", String(w));
-    const k = document.createElement("ls-stellenwertkarte");
-    k.setAttribute("zahl", zahl);
-    k.setAttribute("stelle", stelle);
-    k.style.setProperty("--karte-hoehe", "8rem");
-    stifte.append(stab, k);
+  const eier = document.createElement("div");
+  eier.className = "eier";
+  const karton = document.createElement("ls-objekt");
+  karton.setAttribute("art", "zehnerkarton");
+  karton.setAttribute("still", "");
+  karton.style.height = "10rem";
+  eier.append(karton);
+  for (let i = 0; i < 4; i++) {
+    const ei = document.createElement("ls-objekt");
+    ei.setAttribute("art", "ei");
+    ei.setAttribute("still", "");
+    eier.append(ei);
   }
   const satz = document.createElement("p");
   satz.textContent = "Leg eine Zahl mit Bündeln und einzelnen Stiften.";
-  feld.append(stifte, satz);
+  feld.append(eier, satz);
   if (ton) sprich("Leg eine Zahl mit Bündeln und einzelnen Stiften.");
 }
 
@@ -195,17 +203,32 @@ function ton(hz, { dauer = 0.13, typ = "triangle", laut = 0.07, gleiten = 0, spa
   }
 }
 const klang = {
-  /** Weiches, dumpfes Klack der Stange. */
+  /** Dumpfes Klack des Kartons. */
   klack: () => ton(170, { dauer: 0.16, typ: "sine", laut: 0.14, gleiten: 0.6 }),
-  /** Perle i: eine Stufe höher als die vorige; ab der fünften klingt ein heller Oberton mit. @param {number} i */
-  perle: (i) => {
-    ton(perlenTon(i));
-    if (perleHell(i)) ton(perlenTon(i) * 2, { spaeter: 0.02, laut: 0.03, dauer: 0.09 });
+  /** Ei i im Korb: eine Stufe höher als das vorige; ab dem fünften klingt ein heller Oberton mit. @param {number} i */
+  ei: (i) => {
+    ton(eiTon(i));
+    if (eiHell(i)) ton(eiTon(i) * 2, { spaeter: 0.02, laut: 0.03, dauer: 0.09 });
   },
-  /** Eine Perle wird genommen: ein tieferer, abwärts gleitender Ton. @param {number} i */
-  perleWeg: (i) => ton(perlenTon(i) * 0.5, { dauer: 0.1, typ: "sine", laut: 0.06, gleiten: 0.8 }),
-  /** @param {number} [f] Tonhöhe relativ (Zehner tiefer) */
+  /** Ein Ei geht zurück: ein tieferer, abwärts gleitender Ton. @param {number} i */
+  eiWeg: (i) => ton(eiTon(i) * 0.5, { dauer: 0.1, typ: "sine", laut: 0.06, gleiten: 0.8 }),
+  /** Karte rastet ein. @param {number} [f] Tonhöhe relativ */
   plopp: (f = 1) => ton(740 * f, { dauer: 0.1, typ: "sine", laut: 0.1, gleiten: 0.55 }),
+  /** Das Tuch fällt: ein weiches Rauschen als tiefer Ton. */
+  tuch: () => ton(260, { dauer: 0.22, typ: "sine", laut: 0.05, gleiten: 0.5 }),
+  /** Ladenglocke. */
+  glocke: () => {
+    ton(1318.5, { dauer: 0.5, typ: "sine", laut: 0.07 });
+    ton(1760, { dauer: 0.45, typ: "sine", laut: 0.04, spaeter: 0.02 });
+  },
+  /** Der Henkel knarzt leise. */
+  knarz: () => ton(120, { dauer: 0.34, typ: "sawtooth", laut: 0.025, gleiten: 1.4 }),
+  /** Eine Henne gackert (selten). */
+  gackern: () => {
+    ton(620, { dauer: 0.08, typ: "square", laut: 0.02, gleiten: 1.3 });
+    ton(700, { dauer: 0.08, typ: "square", laut: 0.02, gleiten: 0.8, spaeter: 0.1 });
+    ton(640, { dauer: 0.1, typ: "square", laut: 0.02, gleiten: 1.2, spaeter: 0.2 });
+  },
   boing: () => ton(196, { dauer: 0.38, typ: "sine", laut: 0.06, gleiten: 1.5 }),
 };
 
@@ -215,7 +238,6 @@ const klang = {
 
 const wenigBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
-const mitte = (/** @type {DOMRect} */ r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
 
 // --- Läufe: jede Wirkung läuft in einem Lauf; Tippen und die nächste Aufgabe springen ans Ende ---------------
 /** @typedef {{ skip: boolean, anims: Set<Animation>, uhren: Set<() => void> }} Lauf */
@@ -285,261 +307,364 @@ function beimTippen(fn) {
   };
 }
 
-// --- Timo ---------------------------------------------------------------------------------------------
-/** Fußpunkt im Feld der Figur (spiele/runde: viewBox 320 × 280, Fuß bei 160, 254). */
-const FUSS = 254 / 280;
-timoKoerper.innerHTML = Runde.zeichne("timo", { haltung: "tragen", blick: "rechts" });
-const timo = Runde.steuere(timoKoerper.querySelector("svg"));
-/** Wo Timo gerade steht (Mitte, px) und auf welcher Höhe der Boden ist. */
-let timoX = 0;
-const bodenY = () => hof.getBoundingClientRect().bottom - 2.6 * remPx();
-const timoTransform = (/** @type {number} */ x) => `translate(${(x - timoEl.offsetWidth / 2).toFixed(1)}px, ${(bodenY() - timoEl.offsetHeight * FUSS).toFixed(1)}px)`;
-const schattenTransform = (/** @type {number} */ x) => `translate(${x.toFixed(1)}px, ${bodenY().toFixed(1)}px)`;
-/** Timos Platz: mitten in der linken Spalte neben der Matte (die Plätze unten in der Tafel bleiben frei). */
-const startX = () => hof.getBoundingClientRect().left - 2.4 * remPx() - (matchMedia("(max-aspect-ratio: 3/2)").matches ? 10 : 12) * remPx();
+// --- Kofi ---------------------------------------------------------------------------------------------
+kofiEl.innerHTML = Runde.zeichne("kofi", { haltung: "stehen", blick: "rechts" });
+const kofi = Runde.steuere(kofiEl.querySelector("svg"));
+/** Nach einer Bewegung steht Kofi wieder ruhig da. */
+const kofiRuhig = () => kofi.haltung("stehen", { ms: 160 });
+henneEl.innerHTML = henneSvg();
 
-/** Timo steht auf x, ohne Bewegung. @param {number} x */
-function stelleTimo(x) {
-  timoX = x;
-  timoEl.getAnimations().forEach((a) => a.cancel());
-  schatten.getAnimations().forEach((a) => a.cancel());
-  timoEl.style.transform = timoTransform(x);
-  schatten.style.transform = schattenTransform(x);
-}
-/** Timo rollt nach x (ein leichtes Wippen im Körper). @param {number} x @param {number} [ms] */
-async function rolle(x, ms = 380) {
-  const von = timoX;
-  timoX = x;
-  if (Math.abs(x - von) < 2) return;
-  const wippen = bewege(timoKoerper, [{ transform: "rotate(0deg)" }, { transform: "rotate(-1.8deg)", offset: 0.25 }, { transform: "rotate(0.6deg)", offset: 0.75 }, { transform: "rotate(0deg)" }], ms, {}, { easing: "ease-in-out" });
-  await Promise.all([
-    bewege(timoEl, [{ transform: timoTransform(von) }, { transform: timoTransform(x) }], ms, { transform: timoTransform(x) }, { easing: "cubic-bezier(.45,.05,.3,1)" }),
-    bewege(schatten, [{ transform: schattenTransform(von) }, { transform: schattenTransform(x) }], ms, { transform: schattenTransform(x) }, { easing: "cubic-bezier(.45,.05,.3,1)" }),
-    wippen,
-  ]);
-}
-
-// --- Die Matte: Aufgabe aus Täfelchen, Material darunter, Plätze in der Stellentafel ---------------------------
-// Die Oberfläche ist das Spiel (Christian, 2026-11-16): Alles auf der Matte ist Material. Die Ziffern der Aufgabe sind
-// Täfelchen mit dem Rand ihrer Stelle, unter jeder Zahl liegt ihr Material; die Plätze unten nehmen die getippten
-// Täfelchen auf. Beim Haken wandern Ziffern (als Kopie, die Aufgabe bleibt lesbar) und Material in die Tafel.
-const platzEl = { z: $("platz-z"), e: $("platz-e") };
-const realEl = { z: realZ, e: realE };
-/** Ebene für fliegende Täfelchen, über der Matte. */
-const fluege = document.createElement("div");
-Object.assign(fluege.style, { position: "fixed", inset: "0", zIndex: "8", pointerEvents: "none", overflow: "hidden" });
-document.body.append(fluege);
-
-/** Was gerade auf der Matte liegt. lage: leer, start (Aufgabe steht), probe (Hilfe 1: Material in der Tafel), fertig. */
-const B = {
-  /** @type {any} */ a: null,
-  lage: "leer",
-  /** @type {{ el: HTMLElement, info: any }[]} */ ziffern: [],
-  /** @type {{ el: HTMLElement, info: any, heim: HTMLElement }[]} */ stoff: [],
-  /** @type {import("./logik.js").Stellen} */ s: leereStellen(),
-  /** Schwebende Ziffern eines Fehlversuchs. @type {HTMLElement[]} */ flieger: [],
-};
-
+// --- Die Theke: Stücke, Fächer, Korb ---------------------------------------------------------------------
 /** @param {string} tag @param {Record<string, string>} [attr] */
 function neu(tag, attr = {}) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attr)) el.setAttribute(k, v);
   return el;
 }
-/** Ein Zifferntäfelchen mit dem Rand seiner Stelle. @param {string} ziffer @param {"z" | "e"} stelle */
-function taefelchen(ziffer, stelle) {
-  const el = neu("div", { class: "taefelchen", "data-stelle": stelle });
-  el.textContent = ziffer;
-  return el;
-}
+
+/** @typedef {HTMLElement & { heim: HTMLElement, loesen?: (() => void) | null }} Stueck */
+/** Alle Stücke: Zehnerkartons im Regal, Eier in der Ablage (jedes liegt in seiner Mulde bzw. auf seinem Brett). */
+const stuecke = { /** @type {Stueck[]} */ karton: [], /** @type {Stueck[]} */ ei: [] };
 
 /**
- * Die Plätze zeigen den Stand s: getippte Täfelchen; der Sonnenring liegt auf dem aktiven Platz (oder auf `ringAuf`,
- * z. B. wenn die Hilfe einen anderen Platz zeigt; null = kein Ring).
- * @param {import("./logik.js").Stellen} s @param {{ ring?: boolean, ringAuf?: "z" | "e" | null }} [o]
+ * Ein Stück: Zehnerkarton oder Ei, mit seinem Platz im Fach. Antippen und Ziehen binden `binde`.
+ * @param {"karton" | "ei"} art @param {number} nr @param {HTMLElement} platz
  */
-function zeigeStellen(s, { ring = true, ringAuf } = {}) {
-  const auf = ringAuf === undefined ? s.aktiv : ringAuf;
-  for (const k of /** @type {("z" | "e")[]} */ (["z", "e"])) {
-    const p = platzEl[k];
-    const hat = p.firstElementChild?.textContent ?? "";
-    if (hat !== s[k]) p.replaceChildren(...(s[k] ? [taefelchen(s[k], k)] : []));
-    p.classList.toggle("markiert", ring && auf === k);
-    p.setAttribute("aria-label", `${k === "z" ? "Zehner" : "Einer"}${s[k] ? `: ${s[k]}` : ""}`);
+function neuesStueck(art, nr, platz) {
+  const el = /** @type {Stueck} */ (neu("div", { class: `stueck ${art}`, id: `${art}-${nr}`, "aria-label": art === "karton" ? "Zehnerkarton" : "Ei" }));
+  const bild = neu("ls-objekt", { art: art === "karton" ? "zehnerkarton" : "ei", still: "" });
+  el.append(bild);
+  el.heim = platz;
+  el.dataset.ort = "heim";
+  platz.append(el);
+  el.addEventListener("click", (e) => {
+    if (el.dataset.ort !== "korb") return;
+    // Ist gerade ein anderes Stück angehoben, gilt der Tipp dem Korb (er nimmt es auf), nicht diesem Stück.
+    if (document.querySelector(".stueck.angehoben")) return;
+    e.stopPropagation();
+    eingabeZielRaus(el);
+  });
+  el.addEventListener("keydown", (e) => {
+    if (el.dataset.ort !== "korb" || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    eingabeZielRaus(el);
+  });
+  binde(el);
+  stuecke[art].push(el);
+}
+/** Wann zuletzt ein Stück im Korb gelandet ist: Ein Tipp in den Korb gleich danach (ein zweites Stück wird noch gezogen) nimmt es nicht wieder heraus. */
+let letzteLage = 0;
+/** Ein Stück im Korb wird angetippt: es geht zurück. @param {Stueck} el */
+const eingabeZielRaus = (el) => { if (Date.now() - letzteLage > 450) eingabeZiel?.raus(el); };
+/** Ziehen oder antippen, dann den Korb antippen. @param {Stueck} el */
+function binde(el) {
+  el.loesen?.();
+  el.loesen = ziehbar(el, { ziele: () => [korbEl], beimAblegen: (teil) => (eingabeZiel ? eingabeZiel.lege(/** @type {Stueck} */ (teil)) : zurueck(teil)) });
+}
+
+for (let i = 1; i <= KARTONS; i++) {
+  const platz = neu("div", { class: "platz" });
+  plaetzeRegal.append(platz);
+  neuesStueck("karton", i, platz);
+}
+for (let i = 1; i <= MULDEN; i++) {
+  const platz = neu("div", { class: "platz" });
+  plaetzeAblage.append(platz);
+  neuesStueck("ei", i, platz);
+}
+
+/** Ist das Stück ein Karton? @param {Element} el */
+const istKarton = (el) => el.classList.contains("karton");
+/** Was im Korb liegt. @returns {import("./logik.js").Korb} */
+const korbStand = () => ({ z: korbKartons.children.length, e: korbEier.children.length });
+/** Ein Stück im Fach bzw. im Korb (das erste, bzw. das zuletzt hineingelegte). @param {"karton" | "ei"} art @param {"heim" | "korb"} ort */
+const stueckIm = (art, ort) => (ort === "heim" ? stuecke[art].find((s) => s.dataset.ort === "heim") : [...(art === "karton" ? korbKartons : korbEier).children].at(-1)) ?? null;
+
+/**
+ * Ein Stück kommt in den Korb (Ziehen, Antippen, Vorführung, Start bei Minus).
+ * @param {Stueck} el @param {{ leise?: boolean, sofort?: boolean }} [o]
+ */
+function nachKorb(el, { leise = false, sofort = false } = {}) {
+  letzteLage = Date.now();
+  const ziel = istKarton(el) ? korbKartons : korbEier;
+  el.loesen?.();
+  el.loesen = null;
+  if (sofort) ziel.append(el);
+  else setze(el, ziel);
+  el.dataset.ort = "korb";
+  el.classList.add("imkorb");
+  el.setAttribute("role", "button");
+  el.setAttribute("tabindex", "0");
+  el.removeAttribute("aria-pressed");
+  if (!leise) {
+    if (istKarton(el)) klang.klack();
+    else klang.ei(korbEier.children.length);
+  }
+}
+/** Ein Stück geht zurück in sein Fach. @param {Stueck} el @param {{ leise?: boolean, sofort?: boolean }} [o] */
+function nachHause(el, { leise = false, sofort = false } = {}) {
+  const warImKorb = el.dataset.ort === "korb";
+  if (sofort) el.heim.append(el);
+  else setze(el, el.heim);
+  el.dataset.ort = "heim";
+  el.classList.remove("imkorb");
+  el.removeAttribute("tabindex");
+  el.removeAttribute("role");
+  binde(el);
+  if (!leise && warImKorb) {
+    if (istKarton(el)) klang.klack();
+    else klang.eiWeg(korbEier.children.length + 1);
   }
 }
 
+// --- Die Welt der Aufgabe: Kundschaft, Zettel, Etikett, Tuch -------------------------------------------------
+/** Was gerade auf der Theke liegt. lage: leer, start (Aufgabe steht), fertig. */
+const B = {
+  /** @type {any} */ a: null,
+  /** @type {string} */ kunde: "baer",
+  lage: "leer",
+  /** @type {HTMLElement | null} */ zettel: null,
+  /** Schilder der Hilfe 1. @type {HTMLElement[]} */ schilder: [],
+};
+
 /**
- * Zählt jedes Wegräumen des Bildes (holeZurueck, leereMatte): Eine Wirkung, die noch fliegt, merkt daran, dass ihr Bild
- * inzwischen weg ist, und legt nichts mehr hin (sonst blieben schwebende Ziffern stehen, Abschlussprüfung).
+ * Zählt jedes Wegräumen des Bildes (leereLaden, raeumeFehlerBild): Eine Wirkung, die noch läuft, merkt daran, dass ihr
+ * Bild inzwischen weg ist, und legt nichts mehr hin (sonst blieben schwebende Karten stehen, Abschlussprüfung).
  */
 let bildNr = 0;
 
-/** Die Matte ist leer, Timo steht an seinem Platz, nichts liegt auf seinem Schoß. */
-function leereMatte() {
-  bildNr++;
-  aufgabeFeld.replaceChildren();
-  realZ.replaceChildren();
-  realE.replaceChildren();
-  schoss.replaceChildren();
-  for (const f of B.flieger) f.remove();
-  for (const k of /** @type {("z" | "e")[]} */ (["z", "e"])) platzEl[k].classList.remove("passt-nicht");
-  Object.assign(B, { a: null, lage: "leer", ziffern: [], stoff: [], s: leereStellen(), flieger: [] });
-  zeigeStellen(B.s, { ring: false });
-  timo.haltung("tragen", { ms: 0 });
+/**
+ * Stellenwertkarten zu einer Zahl: zusammengeschoben (Einerkarte über der Null) oder als Stapel untereinander.
+ * @param {HTMLElement} ziel @param {number} w @param {"karten" | "stapel"} [modus]
+ */
+function legeKarten(ziel, w, modus = "karten") {
+  const huelle = neu("div", { class: modus === "karten" ? "karten" : "karten-stapel" });
+  for (const k of karten(w)) {
+    const el = neu("ls-stellenwertkarte", { zahl: k.zahl, stelle: k.stelle });
+    el.classList.add(k.stelle);
+    huelle.append(el);
+  }
+  ziel.replaceChildren(huelle);
 }
 
-/** Legt die Aufgabe auf die Matte: Zahlen aus Täfelchen, unter jeder Zahl ihr Material. @param {any} a */
-function legeAufgabe(a) {
-  leereMatte();
+/** Die Kundschaft sitzt (steht) an der Theke. @param {string} id */
+function setzeKunde(id) {
+  B.kunde = id;
+  kundeEl.replaceChildren();
+  kundeEl.insertAdjacentHTML("beforeend", kundeSvg(id));
+}
+
+/** Der Zettel zeigt die Bestellung bzw. die Aufgabe. @param {any} a */
+function setzeZettel(a) {
+  const z = neu("div", { class: `zettel${a.op === "minus" ? " minus" : ""}`, id: "zettel", "aria-label": `Zettel: ${anzeige(a)}` });
+  z.textContent = anzeige(a);
+  B.zettel = z;
+  kundeEl.append(z);
+}
+
+/** Alles weg: Stücke zurück in die Fächer, Tuch und Etikett weg, Zettel weg, nichts läuft mehr. */
+function leereLaden() {
+  bildNr++;
+  for (const s of [...stuecke.karton, ...stuecke.ei]) {
+    if (s.dataset.ort === "korb") nachHause(s, { leise: true, sofort: true });
+    s.classList.remove("markiert", "wackelt", "angehoben", "gezogen", "gedrueckt");
+    s.style.translate = "";
+    s.style.opacity = "";
+    s.style.visibility = "";
+  }
+  for (const s of B.schilder) s.remove();
+  B.schilder = [];
+  tuchEl.classList.remove("da");
+  etikettEl.classList.remove("da", "zwei");
+  etikettEl.replaceChildren();
+  korbEl.classList.remove("wackelt", "markiert");
+  fertigKnopf.classList.remove("markiert");
+  B.zettel?.remove();
+  B.zettel = null;
+  for (const f of document.querySelectorAll(".flug")) f.remove();
+  korbGruppe.style.transform = "";
+  kundeEl.style.transform = "";
+  kundeEl.style.rotate = "";
+  Object.assign(B, { a: null, lage: "leer" });
+}
+
+/**
+ * Legt die Aufgabe auf die Theke: bei Plus ist der Korb leer, bei Minus bringt die Kundschaft ihn voll mit (ein Karton und
+ * die Einer von c, Etikett c).
+ * @param {any} a @param {string} kunde
+ */
+function legeAufgabe(a, kunde) {
+  leereLaden();
   B.a = a;
   B.lage = "start";
-  stelleTimo(startX());
-  const t = aufgabenTaefelchen(a);
-  /** @type {any[]} */
-  const gruppen = [];
-  /** @type {any} */
-  let g = null;
-  for (const x of t.taefelchen) {
-    if (x.art === "zeichen") {
-      gruppen.push({ zeichen: x.zeichen });
-      g = null;
-    } else {
-      if (!g) gruppen.push((g = { ziffern: [] }));
-      g.ziffern.push(x);
+  setzeKunde(kunde);
+  setzeZettel(a);
+  if (a.op === "minus") {
+    const s = startKorb(a);
+    const k = stueckIm("karton", "heim");
+    if (k) nachKorb(/** @type {Stueck} */ (k), { leise: true, sofort: true });
+    for (let i = 0; i < s.e; i++) {
+      const e = stueckIm("ei", "heim");
+      if (e) nachKorb(/** @type {Stueck} */ (e), { leise: true, sofort: true });
     }
+    legeKarten(etikettEl, a.c);
+    etikettEl.classList.add("da");
   }
-  let zahlNr = 0;
-  for (const gr of gruppen) {
-    if (gr.zeichen) {
-      const el = neu("div", { class: "zeichen", "aria-hidden": "true" });
-      el.textContent = gr.zeichen;
-      aufgabeFeld.append(el);
-      continue;
-    }
-    const zahl = neu("div", { class: "zahl" });
-    const zif = neu("div", { class: "ziffern" });
-    const stoff = neu("div", { class: "stoff" });
-    for (const x of gr.ziffern) {
-      const el = taefelchen(x.ziffer, x.stelle);
-      zif.append(el);
-      B.ziffern.push({ el, info: x });
-    }
-    for (const m of t.material.filter((/** @type {any} */ m) => m.unter === zahlNr)) {
-      const el = neu("ls-perlenstab", { wert: String(m.wert), ausrichtung: "waagrecht" });
-      stoff.append(el);
-      B.stoff.push({ el, info: m, heim: stoff });
-    }
-    zahl.append(zif, stoff);
-    aufgabeFeld.append(zahl);
-    zahlNr++;
-  }
-  aufgabeFeld.setAttribute("aria-label", anzeige(a));
-  aufgabeFeld.classList.remove("still");
+  korbEl.setAttribute("aria-label", a.op === "minus" ? `Korb mit ${a.c} Eiern` : "Korb, leer");
+  erzaehler.aufgabe(a, kunde);
 }
 
-/**
- * Ein Teil zieht um (FLIP): es kommt in `ziel` und gleitet im Bogen von seinem alten Platz dorthin.
- * @param {HTMLElement} el @param {HTMLElement} ziel @param {{ ms?: number, verzoegerung?: number }} [o]
- */
-async function ziehtUm(el, ziel, { ms = 900, verzoegerung = 0 } = {}) {
-  if (el.parentElement === ziel) return;
-  const vor = el.getBoundingClientRect();
-  ziel.append(el);
-  const nach = el.getBoundingClientRect();
-  const dx = vor.left - nach.left;
-  const dy = vor.top - nach.top;
+// --- Kommen und Gehen der Kundschaft -----------------------------------------------------------------------
+/** Die Kundschaft stapft heran und stellt den Korb hin (0,5 s, Tippen überspringt). */
+async function kundeKommt() {
+  kundeEl.classList.remove("draussen");
   const rem = remPx();
-  await bewege(el, [
-    { transform: `translate(${dx}px, ${dy}px)` },
-    { transform: `translate(${dx * 0.45}px, ${dy * 0.45 - 4 * rem}px)`, offset: 0.5 },
-    { transform: "translate(0, 0)" },
-  ], ms, { transform: "" }, { easing: "ease-in-out", verzoegerung });
+  const hupf = (/** @type {number} */ x, /** @type {number} */ y) => ({ transform: `translate(${x * rem}px, ${y * rem}px)` });
+  await Promise.all([
+    bewege(kundeEl, [hupf(60, 0), hupf(44, -2.2), hupf(32, 0), hupf(18, -2.2), hupf(8, 0), hupf(0, -1.2), hupf(0, 0)], 600, { transform: "" }, { easing: "linear" }),
+    bewege(korbGruppe, [hupf(60, 0), hupf(0, -1)].concat([hupf(0, 0)]), 600, { transform: "" }, { easing: "ease-out" }),
+  ]);
+  // Frische Eier und Kartons liegen wieder da (kleine Landung, nur was gerade zurückkam).
+  await Promise.all([...stuecke.karton, ...stuecke.ei].filter((s) => s.dataset.ort === "heim" && s.dataset.neu === "1").map((s) => {
+    delete s.dataset.neu;
+    return bewege(s, [{ transform: "scale(0.4)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }], 280, { transform: "", opacity: "" });
+  }));
 }
-
-/**
- * Eine Kopie eines Täfelchens fliegt im Bogen von `von` zum Rechteck `ziel` (Mitte) und bleibt dort mit `versatz`
- * stehen (für einen Fehlversuch) oder verschwindet (dann liegt dort schon das getippte Täfelchen).
- * @param {HTMLElement} von @param {DOMRect} ziel @param {{ ms?: number, verzoegerung?: number, versatz?: [number, number], ziffer?: string, stelle?: "z" | "e" }} [o]
- * @returns {Promise<HTMLElement | null>} die schwebende Kopie (nur mit versatz)
- */
-async function fliegeZiffer(von, ziel, { ms = 800, verzoegerung = 0, versatz, ziffer, stelle } = {}) {
-  const r = von.getBoundingClientRect();
-  const el = /** @type {HTMLElement} */ (ziffer ? taefelchen(ziffer, stelle ?? "e") : von.cloneNode(true));
-  el.classList.remove("verblasst");
-  el.classList.add("flug");
-  Object.assign(el.style, { width: `${r.width - 0.4 * remPx()}px`, height: `${r.height - 0.4 * remPx()}px`, boxSizing: "border-box" });
-  fluege.append(el);
-  const x0 = r.left;
-  const y0 = r.top;
-  const [vx, vy] = versatz ?? [0, 0];
-  const x1 = ziel.left + ziel.width / 2 - r.width / 2 + vx;
-  const y1 = ziel.top + ziel.height / 2 - r.height / 2 + vy;
+/** Die Kundschaft geht mit dem Korb (0,35 s). Der Korb wird neu bestückt: Was im Korb lag, kommt als frisches zurück. */
+async function kundeGeht() {
   const rem = remPx();
-  const ende = { transform: `translate(${x1}px, ${y1}px)${versatz ? " rotate(6deg)" : ""}` };
-  el.style.transform = `translate(${x0}px, ${y0}px)`;
-  await bewege(el, [
-    { transform: `translate(${x0}px, ${y0}px) scale(1)` },
-    { transform: `translate(${x0 + (x1 - x0) * 0.4}px, ${Math.min(y0, y1) - 5 * rem}px) scale(1.08) rotate(-5deg)`, offset: 0.45 },
-    ende,
-  ], ms, ende, { easing: "cubic-bezier(.45,.05,.35,1)", verzoegerung });
-  if (versatz) return el;
-  el.remove();
-  return null;
+  const weg = (/** @type {number} */ x) => ({ transform: `translate(${x * rem}px, 0px)` });
+  await Promise.all([
+    bewege(kundeEl, [weg(0), weg(70)], 340, { visibility: "hidden" }, { easing: "ease-in" }),
+    bewege(korbGruppe, [weg(0), weg(90)], 340, { visibility: "hidden" }, { easing: "ease-in" }),
+  ]);
+  kundeEl.style.visibility = "";
+  korbGruppe.style.visibility = "";
+  for (const s of [...stuecke.karton, ...stuecke.ei]) if (s.dataset.ort === "korb") s.dataset.neu = "1";
 }
 
-/** Ein Täfelchen auf einem Platz rastet ein (kurzes Überschwingen). @param {"z" | "e"} k */
-function rastetEin(k) {
-  const t = /** @type {HTMLElement | null} */ (platzEl[k].firstElementChild);
-  klang.plopp(k === "z" ? 0.75 : 1);
-  if (t) bewege(t, [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.4 }, { transform: "scale(1)" }], 220);
-}
-
-/** Ein Platz wackelt (seine Ziffer passt nicht, oder er ist leer). @param {"z" | "e"} k @param {{ passtNicht?: boolean }} [o] */
-function wackelt(k, { passtNicht = true } = {}) {
-  if (passtNicht) platzEl[k].classList.add("passt-nicht");
-  bewege(platzEl[k], [{ transform: "rotate(0deg)" }, { transform: "rotate(-5deg)", offset: 0.25 }, { transform: "rotate(4deg)", offset: 0.55 }, { transform: "rotate(-2deg)", offset: 0.8 }, { transform: "rotate(0deg)" }], 460);
-}
-
-/** Ein Täfelchen rutscht von seinem Platz nach oben weg und verschwindet (die 0 im Zehner beim Haken). @param {Element | null} el */
-function rutschtWeg(el) {
-  if (!el) return;
+// --- Karten, Tuch, Etikett -------------------------------------------------------------------------------------
+/** @param {Element} el */
+const mitte = (el) => {
   const r = el.getBoundingClientRect();
-  const k = /** @type {HTMLElement} */ (el.cloneNode(true));
+  return { x: r.left + r.width / 2, y: r.top + r.height / 2, r };
+};
+
+/**
+ * Eine Kopie einer Stellenwertkarte fliegt im Bogen von `von` (Mitte) nach `ziel` (Mitte); in Fertigkeit „klatscht“ sie auf
+ * den Platz. @param {Element} karte @param {{ x: number, y: number }} von @param {{ x: number, y: number }} ziel
+ * @param {{ ms?: number, verzoegerung?: number, hoch?: number, behalten?: boolean }} [o] @returns {Promise<HTMLElement>}
+ */
+async function fliegeKarte(karte, von, ziel, { ms = 650, verzoegerung = 0, hoch = 8, behalten = false } = {}) {
+  const k = /** @type {HTMLElement} */ (karte.cloneNode(true));
   k.classList.add("flug");
-  Object.assign(k.style, { width: `${r.width}px`, height: `${r.height}px`, boxSizing: "border-box", transform: `translate(${r.left}px, ${r.top}px)` });
-  fluege.append(k);
-  bewege(k, [{ transform: `translate(${r.left}px, ${r.top}px)`, opacity: 1 }, { transform: `translate(${r.left}px, ${r.top - 4 * remPx()}px)`, opacity: 0 }], 320, { opacity: "0" }, { easing: "ease-in" }).then(() => k.remove());
+  k.style.setProperty("--karte-hoehe", `${karte.getBoundingClientRect().height / remPx()}rem`);
+  laden.append(k);
+  const r = k.getBoundingClientRect();
+  const x0 = von.x - r.width / 2;
+  const y0 = von.y - r.height / 2;
+  const x1 = ziel.x - r.width / 2;
+  const y1 = ziel.y - r.height / 2;
+  const hoehe = hoch * remPx();
+  k.style.transform = `translate(${x0}px, ${y0}px)`;
+  const ende = { transform: `translate(${x1}px, ${y1}px)` };
+  await bewege(k, [
+    { transform: `translate(${x0}px, ${y0}px) scale(0.8)` },
+    { transform: `translate(${x0 + (x1 - x0) * 0.5}px, ${Math.min(y0, y1) - hoehe}px) scale(1.12) rotate(-4deg)`, offset: 0.5 },
+    { transform: `translate(${x1}px, ${y1}px) scale(1)` },
+  ], ms, ende, { easing: "cubic-bezier(.45,.05,.35,1)", verzoegerung });
+  if (!behalten) k.remove();
+  return k;
 }
 
-/** Das getippte Täfelchen kommt aus dem Ziffernkasten geflogen. @param {string} ziffer @param {"z" | "e"} k */
-function ausDemKasten(ziffer, k) {
-  const t = /** @type {HTMLElement | null} */ (platzEl[k].firstElementChild);
-  const taste = tastatur.shadowRoot?.querySelector(`button[data-z="${ziffer}"]`);
-  if (!t || !taste) return;
-  const a = taste.getBoundingClientRect();
-  const b = t.getBoundingClientRect();
-  bewege(t, [{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(0.7)` }, { transform: "translate(0, 0) scale(1)" }], 220, { transform: "" }, { easing: "ease-out" });
+/** Das Tuch fällt über den Korb (0,3 s). */
+async function tuchLegen() {
+  tuchEl.classList.add("da");
+  klang.tuch();
+  await bewege(tuchEl, [{ transform: `translateY(${-30 * remPx()}px)`, opacity: 0.4 }, { transform: "translateY(0)", opacity: 1 }], 300, { transform: "" }, { easing: "cubic-bezier(.4,0,.8,1)" });
+}
+/** Das Tuch wird abgezogen (0,25 s). */
+async function tuchWeg() {
+  await bewege(tuchEl, [{ transform: "translateY(0)", opacity: 1 }, { transform: `translateY(${-30 * remPx()}px)`, opacity: 0 }], 250, { transform: "" }, { easing: "ease-in" });
+  tuchEl.classList.remove("da");
 }
 
-/** Das Material, das in die Tafel wandert, liegt still in seiner Spalte (Hilfe 1, die Probe); was geht, hat den Sonnenring. */
-function zeigeProbe() {
-  if (B.lage !== "start") return;
-  B.lage = "probe";
-  for (const m of B.stoff) {
-    if (m.info.rolle === "wandert") ziehtUm(m.el, realEl[/** @type {"z" | "e"} */ (m.info.stelle)], { ms: 500 });
-    else m.el.classList.add("markiert");
+/**
+ * Das Etikett am Henkel zeigt die Karten der Zahl w; sie fliegen aus ihren Fächern herbei: die Zehnerkarte aus dem Regal,
+ * die Einerkarte aus der Ablage, und schieben sich zusammen (die Einerkarte gleitet von oben über die Null). Mit
+ * `stapel` stehen sie danach untereinander.
+ * @param {number} w @param {number} nr Bild, für das diese Wirkung gilt
+ */
+async function klebeEtikett(w, nr) {
+  legeKarten(etikettEl, w);
+  etikettEl.classList.remove("da");
+  etikettEl.style.visibility = "hidden";
+  const ks = [...etikettEl.querySelectorAll("ls-stellenwertkarte")];
+  if (!ks.length) return;
+  const fluege = ks.map((k, i) => {
+    const istE = k.classList.contains("e");
+    const quelle = mitte(istE ? ablageEl : regalEl);
+    const ziel = mitte(k);
+    // Die Einerkarte kommt erst über die Zehnerkarte und gleitet dann von oben auf die Null.
+    if (istE && ks.length > 1) {
+      const darueber = { x: ziel.x, y: ziel.y - 1.1 * ziel.r.height };
+      return fliegeKarte(k, quelle, darueber, { ms: 520, verzoegerung: 120, behalten: true }).then(async (kopie) => {
+        if (nr !== bildNr) return kopie.remove();
+        const x = darueber.x - kopie.getBoundingClientRect().width / 2;
+        const y1 = ziel.y - kopie.getBoundingClientRect().height / 2;
+        await bewege(kopie, [{ transform: `translate(${x}px, ${darueber.y - kopie.getBoundingClientRect().height / 2}px)` }, { transform: `translate(${x}px, ${y1}px)` }], 220, { transform: `translate(${x}px, ${y1}px)` }, { easing: "ease-in" });
+        kopie.remove();
+      });
+    }
+    return fliegeKarte(k, quelle, ziel, { ms: 560, verzoegerung: i * 60 });
+  });
+  await Promise.all(fluege);
+  if (nr !== bildNr) return;
+  etikettEl.style.visibility = "";
+  etikettEl.classList.add("da");
+  klang.plopp(0.9);
+  await bewege(etikettEl, [{ scale: "1" }, { scale: "1.1", offset: 0.4 }, { scale: "1" }].map((f) => ({ ...f })), 220);
+}
+
+/**
+ * Die Karten eines Etiketts oder Zettels schieben sich auseinander und stehen untereinander (Daneben: so sieht man 10 + 4
+ * und 10 + 9 untereinander). @param {HTMLElement} ziel @param {number} w
+ */
+async function spreize(ziel, w) {
+  const vor = new Map([...ziel.querySelectorAll("ls-stellenwertkarte")].map((k) => [k.classList.contains("e") ? "e" : "z", k.getBoundingClientRect()]));
+  legeKarten(ziel, w, "stapel");
+  ziel.classList.add("zwei");
+  const tasks = [...ziel.querySelectorAll("ls-stellenwertkarte")].map((k) => {
+    const alt = vor.get(k.classList.contains("e") ? "e" : "z");
+    const neuR = k.getBoundingClientRect();
+    if (!alt) return Promise.resolve();
+    return bewege(/** @type {HTMLElement} */ (k), [{ transform: `translate(${alt.left - neuR.left}px, ${alt.top - neuR.top}px)` }, { transform: "translate(0, 0)" }], 320, { transform: "" }, { easing: "ease-out" });
+  });
+  await Promise.all(tasks);
+}
+
+/** Der Zettel zeigt statt der Zahl die Karten (Plus: 14 → 10 über 4). @param {number} w */
+async function zettelGetrennt(w) {
+  const z = B.zettel;
+  if (!z) return;
+  z.classList.add("getrennt");
+  legeKarten(z, w);
+  await spreize(z, w);
+}
+
+/** Das Etikett und der Zettel zeigen wieder, was sie zeigten (nach einem Fehlversuch räumt der nächste Tipp auf). */
+function raeumeDanebenBild() {
+  etikettEl.classList.remove("da", "zwei");
+  etikettEl.replaceChildren();
+  tuchEl.classList.remove("da");
+  korbEl.classList.remove("wackelt");
+  for (const s of [...stuecke.karton, ...stuecke.ei]) s.classList.remove("wackelt");
+  kundeEl.style.rotate = "";
+  if (B.zettel && B.a) {
+    B.zettel.classList.remove("getrennt");
+    B.zettel.textContent = anzeige(B.a);
   }
-}
-
-/** Nach einem Fehlversuch: schwebende Ziffern weg, Material zurück unter die Aufgabe, Plätze ruhig. */
-function holeZurueck() {
-  bildNr++;
-  for (const f of B.flieger) f.remove();
-  B.flieger = [];
-  for (const k of /** @type {("z" | "e")[]} */ (["z", "e"])) platzEl[k].classList.remove("passt-nicht");
-  if (B.lage === "start") for (const m of B.stoff) ziehtUm(m.el, m.heim, { ms: 300 });
-  timo.haltung("tragen", { ms: 160 });
 }
 
 // --- Wirkungen -----------------------------------------------------------------------------------------
@@ -548,159 +673,195 @@ let wirkungFertig = Promise.resolve();
 let vorigeFreude = /** @type {string | null} */ (null);
 let seitWitz = 0;
 
-/** Ein Teil fliegt zu Timo auf den Schoß und liegt dann dort (Minus: er nimmt es mit). @param {HTMLElement} el */
-async function zuTimo(el) {
-  const ziel = schoss.getBoundingClientRect();
-  const r = el.getBoundingClientRect();
-  const dx = ziel.left + 3 * remPx() - r.left;
-  const dy = ziel.top - r.top;
-  const rem = remPx();
-  await bewege(el, [
-    { transform: "translate(0, 0) scale(1)", opacity: 1 },
-    { transform: `translate(${dx * 0.55}px, ${dy * 0.55 - 5 * rem}px) scale(0.75)`, offset: 0.55, opacity: 1 },
-    { transform: `translate(${dx}px, ${dy}px) scale(0.5)`, opacity: 0 },
-  ], 520, { visibility: "hidden", transform: "" }, { easing: "ease-in" });
+/** Kofi freut sich (nicken oder hüpfen) – er hüpft auf der Stelle, die Theke verdeckt seine Füße. @param {string} was */
+async function kofiFreut(was) {
+  kofiEl.dataset.freude = was;
+  await kofi.bewegung(was === "huepfen" ? "huepfen" : "nicken");
+  kofiRuhig();
 }
 
-/**
- * Minus: was weggeht (Stange oder Stäbchen und die Ziffern dazu), fliegt zu Timo auf den Schoß; bei c − e kommt unter
- * der Einerziffer eine 0 zum Vorschein. Danach rollt Timo ein Stück weg. @param {any} a
- */
-async function gehtZuTimo(a) {
-  const geht = B.stoff.filter((m) => m.info.rolle === "geht");
-  const zif = B.ziffern.filter((z) => z.info.rolle === "geht");
+/** Der Witz des Spiels, selten (Idee §7): Kofi fängt das zehnte Ei im Flug, oder eine Henne guckt über die Theke. @param {"fangen" | "henne"} art */
+async function witzSpielen(art) {
+  const rem = remPx();
+  if (art === "henne") {
+    klang.gackern();
+    await bewege(henneEl, [{ transform: `translateY(${18 * rem}px)` }, { transform: `translateY(${4 * rem}px)`, offset: 0.35 }, { transform: `translateY(${4 * rem}px)`, offset: 0.75 }, { transform: `translateY(${18 * rem}px)` }], 1400, { transform: "" });
+    return;
+  }
+  // Das zehnte Ei fliegt aus der Ablage hoch, Kofi fängt es.
+  const ei = neu("ls-objekt", { art: "ei", still: "" });
+  ei.classList.add("flug");
+  ei.style.height = "8rem";
+  laden.append(ei);
+  const von = mitte(ablageEl);
+  const zu = mitte(kofiEl);
+  const x0 = von.x - 4 * rem;
+  const y0 = von.y;
+  const x1 = zu.x;
+  const y1 = zu.y - 6 * rem;
   await Promise.all([
-    ...geht.map((m) => zuTimo(m.el)),
-    ...zif.map((z) => fliegeZiffer(z.el, schoss.getBoundingClientRect(), { ms: 520 })),
+    bewege(ei, [{ transform: `translate(${x0}px, ${y0}px) rotate(0deg)` }, { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 16 * rem}px) rotate(200deg)`, offset: 0.5 }, { transform: `translate(${x1}px, ${y1}px) rotate(360deg)` }], 900, {}, { easing: "ease-in-out" }),
+    warte(500).then(() => kofi.haltung("freuen-klein", { ms: 200 })),
   ]);
-  for (const m of geht) schoss.append(neu("ls-perlenstab", { wert: String(m.info.wert) }));
-  klang.klack();
-  for (const z of zif) {
-    if (aufgabenTaefelchen(a).nullDarunter && z.info.stelle === "e") {
-      // Die 0 darunter kommt zum Vorschein; sie wandert gleich auf den Einer-Platz.
-      z.el.textContent = "0";
-      z.info = { ...z.info, ziffer: "0", rolle: "wandert" };
-      bewege(z.el, [{ transform: "scale(0.85)", opacity: 0.4 }, { transform: "scale(1)", opacity: 1 }], 220);
-    } else z.el.classList.add("verblasst");
-  }
-  await rolle(startX() - 9 * remPx(), 320);
+  ei.remove();
+  kofiRuhig();
 }
 
-/** Timo freut sich (zufällig, nie zweimal gleich) oder macht einen Witz. @param {any} a @returns {{ fertig: Promise<any>, art: string | null }} */
-function freue(a) {
-  const w = witz(a, ++seitWitz);
-  const bewegung = w ?? naechsteFreude(vorigeFreude);
-  if (w) seitWitz = 0;
-  else vorigeFreude = bewegung;
-  timoEl.dataset.freude = bewegung;
-  if (w === "winken") {
-    timo.haltung("winken", { ms: 160 });
-    const fertig = warte(700).then(() => timo.haltung("tragen", { ms: 200 }));
-    return { fertig, art: w };
-  }
-  if (w === "perle") return { fertig: rolltDavon(), art: w };
-  const fertig = timo.bewegung(w ? "nicken" : bewegung);
-  return { fertig, art: w };
-}
-/** Eine Perle rollt davon, Timo fängt sie mit der Hand (10 + 9). */
-async function rolltDavon() {
+/** Die Macke der Kundschaft beim Abgang (selten): der Bär wirft einen Pfannkuchen hoch, der Igel trägt den Korb auf den Stacheln, der Storch hängt ihn an den Schnabel. */
+async function mackeSpielen() {
   const rem = remPx();
-  const el = document.createElement("div");
-  Object.assign(el.style, { position: "absolute", left: "0", top: "0", width: `${3 * rem}px`, height: `${3 * rem}px`, borderRadius: "50%", background: "#D9A520", border: `${0.35 * rem}px solid #3B2A6B`, zIndex: "9" });
-  figuren.append(el);
-  const x0 = timoX + 4 * rem;
-  const y0 = bodenY() - 3.5 * rem;
-  const t = (/** @type {number} */ x, /** @type {number} */ w) => `translate(${x}px, ${y0}px) rotate(${w}deg)`;
-  await bewege(el, [{ transform: t(x0, 0) }, { transform: t(x0 + 14 * rem, 260), offset: 0.5 }, { transform: t(x0 + 2 * rem, 0) }], 700, {}, { easing: "ease-in-out" });
-  el.remove();
+  if (B.kunde === "baer") {
+    const p = neu("div", { class: "pfannkuchen" });
+    p.style.right = "16rem";
+    p.style.top = "18rem";
+    laden.append(p);
+    p.style.visibility = "visible";
+    await bewege(p, [{ transform: "translateY(0) rotate(0deg)" }, { transform: `translateY(${-13 * rem}px) rotate(360deg)`, offset: 0.5 }, { transform: "translateY(0) rotate(720deg)" }], 1100, {}, { easing: "ease-in-out" });
+    p.remove();
+    return;
+  }
+  const hoch = B.kunde === "igel" ? -8 : -20;
+  const dx = B.kunde === "igel" ? 12 : 4;
+  await bewege(korbGruppe, [{ transform: "translate(0, 0) rotate(0deg)" }, { transform: `translate(${dx * rem}px, ${hoch * rem}px) rotate(${B.kunde === "igel" ? 4 : -8}deg)`, offset: 0.5 }, { transform: "translate(0, 0) rotate(0deg)" }], 1200, { transform: "" }, { easing: "ease-in-out" });
 }
 
 /**
- * Richtig – die Wanderung (Christian, 2026-11-16): Bei Minus geht zuerst das Weggenommene zu Timo. Dann fliegen die
- * Ziffern der Aufgabe, die zur Antwort gehören, im Bogen auf ihre Plätze und rasten auf den getippten Täfelchen ein;
- * das Material wandert mit in seine Spalte; bei Plus verblasst die 0 der 10. Timo freut sich. Bei Plus sagt die
- * Stimme „Zehn und acht. Achtzehn.“, bei Minus nach Fehlversuch oder Hilfe die Gleichung. Bleibendes Bild: oben die
- * Aufgabe, unten Zehner und Einer mit Material.
+ * Richtig: Kofi legt das Tuch über den Korb, die Karten steigen aus ihren Fächern auf und schieben sich zusammen, das
+ * Etikett klebt am Henkel, die Ladenglocke klingelt, die Kundschaft hebt den Korb. Bei Minus zieht die Karte des Weggelegten
+ * unter der anderen heraus und fährt ins Fach zurück. Bleibendes Bild: der Korb mit dem Etikett (Idee §1, etwa 2,5 s).
  * @param {any} a @param {{ satz?: boolean, freude?: boolean }} [o]
  */
 async function wirkungRichtig(a, { satz = false, freude = true } = {}) {
-  B.lage = "fertig";
-  zeigeStellen(B.s, { ring: false });
-  timo.haltung("tragen", { ms: 120 });
-  if (a.op === "minus") await gehtZuTimo(a);
-  const wandern = B.ziffern.filter((z) => z.info.rolle === "wandert");
-  /** @type {Promise<any> | null} */
-  let gefreut = null;
-  const ziffern = wandern.map((z, i) => {
-    const k = /** @type {"z" | "e"} */ (z.info.stelle);
-    return fliegeZiffer(z.el, platzEl[k].getBoundingClientRect(), { verzoegerung: i * 150 }).then(() => rastetEin(k));
-  });
-  const stoff = B.stoff.filter((m) => m.info.rolle === "wandert").map((m, i) => ziehtUm(m.el, realEl[/** @type {"z" | "e"} */ (m.info.stelle)], { verzoegerung: i * 150 }).then(() => klang.klack()));
-  if (a.op === "plus") B.ziffern.filter((z) => z.info.rolle === "bleibt").forEach((z) => z.el.classList.add("verblasst"));
-  const freudeZeit = (async () => {
-    await warte(850);
-    if (freude) gefreut = freue(a).fertig;
-  })();
-  await Promise.all([...ziffern, ...stoff, freudeZeit]);
-  if (a.op === "plus") letzterSatz = erzaehler.richtig(a).catch(() => undefined);
-  else if (satz) letzterSatz = erzaehler.gleichung(a).catch(() => undefined);
-  await (gefreut ?? Promise.resolve());
-}
-
-/**
- * Daneben: Was passt, wandert und rastet ein; die Ziffer einer Stelle, die nicht passt, fliegt bis an ihren Platz und
- * bleibt schwebend neben der getippten Ziffer stehen, der Platz wackelt; ihr Material bleibt oben. Timo staunt.
- * Danach der Satz nach Spalte und der Auftrag. Nichts setzt zurück (N7); der nächste Tipp holt alles zurück.
- * @param {any} a @param {import("./logik.js").Stellen} s
- */
-async function wirkungDaneben(a, s) {
-  const falsch = falscheStellen(s, a.antwort);
-  const w = zahlAusStellen(s) ?? 0;
-  timo.haltung("staunen", { ms: 200 });
-  zeigeStellen(s, { ring: false });
-  const t = aufgabenTaefelchen(a);
   const nr = bildNr;
-  // Die Ziffern, die zur Antwort gehören (bei c − e die 0 unter der Einerziffer).
-  const ziele = B.ziffern.filter((z) => z.info.rolle === "wandert").map((z) => ({ von: z.el, stelle: /** @type {"z" | "e"} */ (z.info.stelle), ziffer: undefined }));
-  if (t.nullDarunter) {
-    const unter = B.ziffern.find((z) => z.info.rolle === "geht" && z.info.stelle === "e");
-    if (unter) ziele.push({ von: unter.el, stelle: "e", ziffer: /** @type {any} */ ("0") });
-  }
-  const fluegeFertig = ziele.map(async (z, i) => {
-    const passt = !falsch.includes(z.stelle);
-    const ziel = platzEl[z.stelle].getBoundingClientRect();
-    const kopie = await fliegeZiffer(z.von, ziel, { verzoegerung: i * 150, ziffer: z.ziffer, stelle: z.stelle, ...(passt ? {} : { versatz: [ziel.width * 0.62, -ziel.height * 0.42] }) });
-    // Hat das Kind inzwischen getippt (oder kam Hilfe oder Anleitung), ist dieses Bild schon weggeräumt.
-    if (nr !== bildNr) return kopie?.remove();
-    if (kopie) B.flieger.push(kopie);
-    if (passt) rastetEin(z.stelle);
-  });
-  const stoff = B.stoff.filter((m) => m.info.rolle === "wandert" && !falsch.includes(m.info.stelle)).map((m) => ziehtUm(m.el, realEl[/** @type {"z" | "e"} */ (m.info.stelle)]));
-  await Promise.all([...fluegeFertig, ...stoff]);
+  B.lage = "fertig";
+  ohneMarkierung();
+  await tuchLegen();
   if (nr !== bildNr) return;
-  klang.boing();
-  for (const k of falsch) wackelt(k);
-  const tipps = tippZaehler;
-  const gesagt = await erzaehler.daneben(w, a.antwort);
-  // Der Auftrag folgt nur, wenn der Satz zu Ende gesprochen ist und das Kind nicht schon wieder tippt.
-  if (gesagt === "gesprochen" && tipps === tippZaehler) await erzaehler.nochmal();
+  /** @type {Promise<any>} */
+  let gefreut = Promise.resolve();
+  const w = witz(seitWitz + 1);
+  const m = !w && macke(seitWitz + 1);
+  if (w || m) seitWitz = 0;
+  else seitWitz++;
+  if (freude && !w) gefreut = kofiFreut(naechsteFreudeMerken());
+  if (a.op === "plus") {
+    await klebeEtikett(a.antwort, nr);
+  } else {
+    // Die Karte des Weggelegten zieht unter der anderen heraus und fährt zurück ins Fach.
+    const wegZ = a.weg === 10;
+    const karte = /** @type {HTMLElement | null} */ (etikettEl.querySelector(wegZ ? "ls-stellenwertkarte.z" : "ls-stellenwertkarte.e"));
+    const bleibt = /** @type {HTMLElement | null} */ (etikettEl.querySelector(wegZ ? "ls-stellenwertkarte.e" : "ls-stellenwertkarte.z"));
+    if (karte && bleibt) {
+      const von = mitte(karte);
+      const ziel = mitte(wegZ ? regalEl : ablageEl);
+      const vorher = bleibt.getBoundingClientRect();
+      const flug = fliegeKarte(karte, von, ziel, { ms: 600, hoch: 6 });
+      karte.style.visibility = "hidden";
+      await warte(120);
+      karte.remove();
+      const nachher = bleibt.getBoundingClientRect();
+      bewege(bleibt, [{ transform: `translate(${vorher.left - nachher.left}px, ${vorher.top - nachher.top}px)` }, { transform: "translate(0, 0)" }], 260, { transform: "" }, { easing: "ease-out" });
+      await flug;
+      if (nr !== bildNr) return;
+      klang.plopp(0.9);
+    }
+  }
+  if (nr !== bildNr) return;
+  klang.glocke();
+  if (w) witzSpielen(w);
+  const hebt = bewege(korbGruppe, [{ transform: "translateY(0)" }, { transform: `translateY(${-2.4 * remPx()}px)`, offset: 0.4 }, { transform: "translateY(0)" }], 460, { transform: "" });
+  const macht = m ? mackeSpielen() : Promise.resolve();
+  if (a.op === "plus") letzterSatz = (satz ? erzaehler.gleichung(a) : Promise.resolve("still")).catch(() => undefined);
+  else if (satz) letzterSatz = erzaehler.gleichung(a).catch(() => undefined);
+  await Promise.all([hebt, gefreut, macht]);
+}
+/** Nächste Freude Kofis, nie zweimal dieselbe hintereinander. */
+function naechsteFreudeMerken() {
+  vorigeFreude = naechsteFreude(vorigeFreude);
+  return vorigeFreude;
 }
 
-/** Wohin die Eingaben gerade gehen (Aufgabe oder Einführung); null = nirgends. @type {{ taste: (t: string) => void, platz: (k: "z" | "e") => void, fertig: () => void } | null} */
-let eingabeZiel = null;
-tastatur.addEventListener("taste", (/** @type {any} */ e) => eingabeZiel?.taste(e.detail.zeichen));
-fertigKnopf.addEventListener("click", () => eingabeZiel?.fertig());
-platzEl.z.addEventListener("click", () => eingabeZiel?.platz("z"));
-platzEl.e.addEventListener("click", () => eingabeZiel?.platz("e"));
-
 /**
- * Sonnenring für einen Zug (Hilfe 2, Einführung): auf der Taste, dem Platz oder dem Knopf mit dem Haken.
- * @param {ReturnType<typeof naechsterStellenZug> | null} z
+ * Daneben: Kofi legt das Tuch über den Korb, die Karten des Korbs rasten zu einem Etikett zusammen, bei Plus schieben sich
+ * auch die Karten des Zettels auseinander, so stehen die Zerlegungen untereinander. Was zu viel ist, wackelt, der Henkel
+ * knarzt leise, die Kundschaft schaut in den Korb. Danach der Satz und der Auftrag. Nichts setzt zurück (N7); der nächste
+ * Tipp räumt das Bild ab.
+ * @param {any} a @param {import("./logik.js").Korb} k
  */
-function zeigeZug(z) {
-  tastatur.markiere(z?.art === "taste" ? z.taste : null);
-  fertigKnopf.classList.toggle("markiert", z?.art === "fertig");
-  zeigeStellen(B.s, { ringAuf: z?.art === "platz" ? z.stelle : z?.art === "taste" ? B.s.aktiv : z ? null : B.s.aktiv });
+async function wirkungDaneben(a, k) {
+  const nr = bildNr;
+  const w = wert(k);
+  kofi.haltung("staunen", { ms: 200 });
+  await tuchLegen();
+  if (nr !== bildNr) return;
+  if (w > 0) {
+    await klebeEtikett(w, nr);
+    if (nr !== bildNr) return;
+  } else {
+    etikettEl.replaceChildren();
+    etikettEl.classList.remove("da");
+  }
+  if (a.op === "plus" && w > 0) {
+    await Promise.all([zettelGetrennt(a.antwort), spreize(etikettEl, w)]);
+    if (nr !== bildNr) return;
+  }
+  await tuchWeg();
+  if (nr !== bildNr) return;
+  // Was zu viel ist, wackelt; der Henkel knarzt; die Kundschaft schaut in den Korb.
+  const viel = zuViel(k, a.antwort);
+  const zuViele = [
+    ...[...korbKartons.children].slice(korbKartons.children.length - viel.z),
+    ...[...korbEier.children].slice(korbEier.children.length - viel.e),
+  ];
+  klang.knarz();
+  for (const s of zuViele) s.classList.add("wackelt");
+  if (!zuViele.length) korbEl.classList.add("wackelt");
+  bewege(kundeEl, [{ rotate: "0deg" }, { rotate: "-4deg" }, { rotate: "0deg" }], 700, { rotate: "" });
+  const tipps = tippZaehler;
+  const gesagt = await erzaehler.daneben(a, k);
+  // Der Auftrag folgt nur, wenn der Satz zu Ende gesprochen ist und das Kind nicht schon wieder tippt.
+  if (nr === bildNr && gesagt === "gesprochen" && tipps === tippZaehler) await erzaehler.nochmal();
+  kofiRuhig();
+}
+
+/** Die Wirkung eines leeren Korbs: nichts im Korb, der Korb wackelt und bekommt den Ring (G12). */
+function wackeltKorb() {
+  korbEl.classList.remove("wackelt");
+  void korbEl.offsetWidth;
+  korbEl.classList.add("wackelt");
+  korbEl.classList.add("markiert");
+  setTimeout(() => korbEl.classList.remove("markiert", "wackelt"), 1100);
+}
+
+// --- Eingabe -------------------------------------------------------------------------------------------
+/**
+ * Wohin die Eingaben gerade gehen (Aufgabe oder Einführung); null = nirgends.
+ * @type {{ lege: (s: Stueck) => void, raus: (s: Stueck) => void, haken: () => void } | null}
+ */
+let eingabeZiel = null;
+fertigKnopf.addEventListener("click", () => eingabeZiel?.haken());
+
+/** Der Sonnenring auf einem Zug (Hilfe 2, Einführung): das Stück, das als Nächstes dran ist, bzw. der Haken. @param {import("./logik.js").ZugArt | null} art */
+function zeigeZug(art) {
+  for (const s of [...stuecke.karton, ...stuecke.ei]) s.classList.remove("markiert");
+  fertigKnopf.classList.toggle("markiert", art === "haken");
+  if (!art || art === "haken") return;
+  const el = stueckFuer(art);
+  el?.classList.add("markiert");
+}
+const ohneMarkierung = () => zeigeZug(null);
+
+/** Das Stück, das ein Zug bewegt. @param {Exclude<import("./logik.js").ZugArt, "haken">} art */
+function stueckFuer(art) {
+  const [was, ort] = art === "karton-rein" ? ["karton", "heim"] : art === "karton-raus" ? ["karton", "korb"] : art === "ei-rein" ? ["ei", "heim"] : ["ei", "korb"];
+  return /** @type {Stueck | null} */ (stueckIm(/** @type {"karton" | "ei"} */ (was), /** @type {"heim" | "korb"} */ (ort)));
+}
+/** Ein Zug der Logik als Zug des Prüfstands (Teil auf den Korb ziehen, Teil im Korb antippen, Haken tippen). @param {import("./logik.js").ZugArt} art */
+function zugVon(art) {
+  if (art === "haken") return { art: "tippen", von: "#fertig" };
+  const el = stueckFuer(art);
+  if (!el) return null;
+  return art.endsWith("rein") ? { art: "ziehen", von: `#${el.id}`, nach: "#korb" } : { art: "tippen", von: `#${el.id}` };
 }
 
 /**
@@ -710,95 +871,66 @@ function zeigeZug(z) {
 function stelleAufgabe(aufgabe, melde) {
   const a = aufgabeAus(aufgabe.ziel.key);
   if (!a) throw new Error(`Stellentafel: unbekannte Aufgabe ${aufgabe.ziel.key}`);
+  // Die Aufgabe liegt schon da (bereiteBild); sonst (Prüfstand, Vorschau) legt sie sich selbst hin.
+  if (B.a?.key !== a.key) legeAufgabe(a, kundeFuer(stand.nr));
   neuerLauf();
 
   let fertig = false;
   let loesungGezeigt = false;
   let hilfeGezeigt = false;
   let versuche = 0;
-  /** Zahlen, die bei dieser Aufgabe schon getippt wurden und nicht passten (nur für die Züge des Prüfstands). */
-  const versucht = new Set();
-  /** Das Bild eines Fehlversuchs steht; das nächste Tippen holt alles zurück. */
+  /** Das Bild eines Fehlversuchs steht; das nächste Tippen räumt es ab. */
   let fehlerBild = false;
 
-  const zeige = () => {
-    legeAufgabe(a);
-    erzaehler.aufgabe(a);
-    zeigeStellen(B.s);
-  };
-  zeige();
-
-  const markiere = () => zeigeZug(naechsterStellenZug(B.s, a.antwort));
-  const ohneRing = () => {
-    tastatur.markiere(null);
-    fertigKnopf.classList.remove("markiert");
-  };
+  const markiere = () => zeigeZug(naechsterZug(korbStand(), a.antwort));
   const raeumeFehlerBild = () => {
     if (!fehlerBild) return;
     fehlerBild = false;
+    bildNr++;
     ueberspringeAlles();
-    holeZurueck();
+    raeumeDanebenBild();
   };
   const nachEingabe = () => {
     if (loesungGezeigt) markiere();
-    else zeigeStellen(B.s);
   };
 
   const ziel = {
-    /** @param {string} t */
-    taste(t) {
-      if (fertig || E.laeuft) return;
+    /** @param {Stueck} teil */
+    lege(teil) {
+      if (fertig || teil.dataset.ort === "korb") return zurueck(teil);
       raeumeFehlerBild();
-      const k = B.s.aktiv;
-      B.s = t === "loeschen" ? loescheStelle(B.s) : tippeStelle(B.s, t);
-      nachEingabe();
-      if (t !== "loeschen") ausDemKasten(t, k);
-    },
-    /** @param {"z" | "e"} k */
-    platz(k) {
-      if (fertig || E.laeuft) return;
-      raeumeFehlerBild();
-      B.s = waehleStelle(B.s, k);
+      nachKorb(teil);
       nachEingabe();
     },
-    fertig() {
-      if (fertig || E.laeuft) return;
-      // Der Haken bleibt nie ohne Reaktion: fehlen die Einer, wackelt ihr Platz und bekommt den Ring; eine 0 im
-      // Zehner rutscht weg (Abschlussprüfung, ein Kind steckte sonst fest).
-      const v = vorFertig(B.s);
-      if (v.art === "einer-fehlt") {
-        raeumeFehlerBild();
-        B.s = v.s;
-        nachEingabe();
-        neuerLauf();
-        wackelt("e", { passtNicht: false });
-        return;
-      }
-      if (v.nullWeg) {
-        rutschtWeg(platzEl.z.firstElementChild);
-        B.s = v.s;
-        zeigeStellen(B.s);
-      }
-      const zahl = zahlAusStellen(B.s);
-      if (zahl === null) return;
+    /** @param {Stueck} teil */
+    raus(teil) {
+      if (fertig) return;
       raeumeFehlerBild();
-      if (zahl === a.antwort) {
+      nachHause(teil);
+      nachEingabe();
+    },
+    haken() {
+      if (fertig) return;
+      const k = korbStand();
+      raeumeFehlerBild();
+      // Der Haken bleibt nie ohne Reaktion: ein leerer Korb wackelt und bekommt den Ring.
+      if (wert(k) === 0) return wackeltKorb();
+      if (wert(k) === a.antwort) {
         fertig = true;
         eingabeZiel = null;
-        ohneRing();
-        // Gemeldet wird sofort (die Zeit der Aufgabe endet mit Fertig); die Wirkung läuft in der Zeit der Folge.
+        ohneMarkierung();
+        // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Haken); die Wirkung läuft in der Zeit der Folge.
         melde.geloest(aufgabe.ziel.key);
         neuerLauf();
         wirkungFertig = wirkungRichtig(a, { satz: versuche > 0 || hilfeGezeigt });
         return;
       }
-      // Passt nicht: die Ziffern zeigen, welche Stelle nicht passt (N7, nichts setzt zurück).
+      // Passt nicht: die Karten zeigen, was im Korb ist (N7, nichts setzt zurück).
       versuche++;
       melde.passtNicht();
-      versucht.add(zahl);
       fehlerBild = true;
       neuerLauf();
-      wirkungDaneben(a, B.s);
+      wirkungDaneben(a, k);
       if (loesungGezeigt) markiere();
     },
   };
@@ -806,23 +938,22 @@ function stelleAufgabe(aufgabe, melde) {
   aufraeumen = () => {
     if (eingabeZiel === ziel) eingabeZiel = null;
     fehlerBild = false;
-    ohneRing();
+    ohneMarkierung();
   };
 
   return {
-    // Prüfstand: Züge zu den Zahlen, die ein ratendes Kind hier am ehesten tippt (Ergebnis, Zahlendreher, nur die
-    // Einer, Nachbarn); eine Zahl, die eben nicht passte, tippt es nicht noch einmal.
+    // Prüfstand: die Züge, die ein Kind jetzt machen kann (ein Stück in den Korb, eines zurück, der Haken).
     zuege() {
       if (fertig) return [];
-      return zuegeZu(B.s, kandidaten(a.antwort).filter((x) => !versucht.has(x))).map(zugVon).filter(Boolean);
+      return ratZuege(korbStand(), a.antwort).map(zugVon).filter(Boolean);
     },
     richtigerZug() {
-      return fertig ? null : zugVon(naechsterStellenZug(B.s, a.antwort));
+      return fertig ? null : zugVon(naechsterZug(korbStand(), a.antwort));
     },
     /** Nach der Einführung über „Anleitung“: die Aufgabe steht wieder da. */
     zeigeWieder() {
       neuerLauf();
-      zeige();
+      legeAufgabe(a, B.kunde);
       eingabeZiel = ziel;
       if (hilfeGezeigt || loesungGezeigt) this.hilfe(loesungGezeigt ? 2 : 1);
     },
@@ -832,33 +963,37 @@ function stelleAufgabe(aufgabe, melde) {
       raeumeFehlerBild();
       hilfeGezeigt = true;
       ueberspringeAlles();
-      zeigeProbe();
-      if (hilfeStufe === 1) {
-        // Hat das Kind schon etwas getippt, das nicht passt, zeigt der Ring die Stelle.
-        const falsch = versuche > 0 ? falscheStellen(B.s, a.antwort) : [];
-        zeigeStellen(B.s, { ringAuf: falsch[0] ?? B.s.aktiv });
-        return erzaehler.probe(a);
-      }
-      // Lösung: der nächste Zug im Sonnenring; das Kind tippt selbst (L12).
+      if (hilfeStufe === 1) return zeigeProbe(a);
+      // Lösung: der nächste Zug im Sonnenring; das Kind packt selbst (L12).
       loesungGezeigt = true;
       markiere();
-      return erzaehler.loesung(a);
+      return erzaehler.loesung();
     },
   };
 }
 
-/** Selektor einer Taste („fertig“ ist der Knopf daneben). @param {string} t */
-function tastenOrt(t) {
-  if (t === "fertig") return "#fertig";
-  const knopf = [...tastatur.shadowRoot.querySelectorAll("button[data-z]")].find((k) => k.dataset.z === t);
-  return knopf ? selektor(knopf) : null;
+/**
+ * Hilfe 1, die Probe (nie die Lösung): die Ziffern des Zettels schweben über ihre Fächer und bleiben dort.
+ * @param {any} a
+ */
+async function zeigeProbe(a) {
+  for (const s of B.schilder) s.remove();
+  B.schilder = [];
+  const ziele = probeVon(a);
+  const von = B.zettel ? mitte(B.zettel) : { x: 0, y: 0 };
+  let sprechen = Promise.resolve();
+  for (const p of ziele) {
+    const fach = p.stelle === "z" ? regalEl : ablageEl;
+    const s = neu("div", { class: "schild", "data-stelle": p.stelle });
+    s.textContent = String(p.ziffer);
+    fach.append(s);
+    B.schilder.push(s);
+    const nach = mitte(s);
+    bewege(s, [{ transform: `translate(${von.x - nach.x}px, ${von.y - nach.y}px) scale(0.8)` }, { transform: "translate(0, 0) scale(1)" }], 520, { transform: "" }, { easing: "ease-out" });
+    sprechen = sprechen.then(() => erzaehler.probe(p.ziffer, p.stelle)).then(() => undefined);
+  }
+  return sprechen;
 }
-const zug = (/** @type {string} */ t) => {
-  const von = tastenOrt(t);
-  return von ? { art: "tippen", von } : null;
-};
-/** Ein Zug der Stellen-Logik als Zug des Prüfstands. @param {ReturnType<typeof naechsterStellenZug>} z */
-const zugVon = (z) => (z.art === "platz" ? { art: "tippen", von: `#platz-${z.stelle}` } : zug(z.art === "taste" ? z.taste : "fertig"));
 
 /** Räumt die Bedienung der letzten Aufgabe ab (das Bild bleibt stehen, bis die nächste Aufgabe es holt). @type {() => void} */
 let aufraeumen = () => {};
@@ -868,117 +1003,51 @@ function raeumeAuf() {
   aufraeumen = () => {};
 }
 
-/** Rechenart der Aufgabe, die zuletzt auf der Tafel stand (null vor der ersten). @type {"plus" | "minus" | null} */
+/** Rechenart der Aufgabe, die zuletzt auf der Theke stand (null vor der ersten). @type {"plus" | "minus" | null} */
 let letzteArt = null;
+/** Das erste Minus der Seite hat seine Mini-Einführung schon gehabt. */
+let minusGezeigt = false;
 
 /**
- * Vor einer Aufgabe: Wechselt die Rechenart, rollt Timo einmal über die Tafel, räumt alles auf den Schoß bzw. legt die
- * Startzahl hin, dazu höchstens ein Satz (Regeln §8, Idee §5). Sonst räumt Timo kurz auf (≤ 0,5 s). Ein Tipp kürzt ab.
- * Erst danach erscheint die Aufgabe (die Zeit läuft erst dann).
+ * Vor einer Aufgabe: Die Kundschaft der letzten Aufgabe geht mit dem Korb, die neue kommt und stellt ihren Korb hin (bei Minus
+ * voll). Beim ersten Minus der Seite erklärt eine Mini-Einführung, was „zu viel im Korb“ heißt. Ein Tipp kürzt ab. Erst danach
+ * beginnt die Aufgabe (die Zeit läuft erst dann).
  * @param {any} a Aufgabe, die kommt
  */
 async function bereiteBild(a) {
   stand.phase = "folge";
   neuerLauf();
-  aufgabeFeld.classList.add("still");
   const wechsel = bildWechsel(letzteArt, a.op);
-  /** @type {() => void} */
-  let getippt = () => {};
-  const tipp = new Promise((ok) => { getippt = () => ok(undefined); });
-  const abmelden = beimTippen(() => {
-    ueberspringeAlles();
-    getippt();
-  });
+  const abmelden = beimTippen(() => ueberspringeAlles());
   try {
-    let gesagt = Promise.resolve();
-    if (wechsel) {
-      await Promise.race([letzterSatz, tipp]);
-      gesagt = erzaehler.wechsel(wechsel).catch(() => undefined);
+    if (a.op === "minus" && !minusGezeigt) {
+      minusGezeigt = true;
+      if (B.lage !== "leer") await kundeGeht();
+      leereLaden();
+      await miniEinfuehrungMinus();
+      neuerLauf();
     }
-    const szene = (async () => {
-      if (B.lage !== "leer") await raeumeBrett(!!wechsel);
-    })();
-    const satzZeit = wechsel ? Promise.race([Promise.all([gesagt, warte(WECHSEL_SATZ_MS)]), tipp]) : Promise.resolve();
-    await Promise.all([szene, satzZeit]);
+    const kunde = kundeFuer(stand.nr + 1);
+    const hatte = B.lage !== "leer";
+    if (hatte) await kundeGeht();
+    // Wechselt die Rechenart, legt die Kundschaft sichtbar einen vollen bzw. leeren Korb hin (Regeln §8, kein Wechsel ohne Bild).
+    void wechsel;
+    kundeEl.classList.add("draussen");
+    legeAufgabe(a, kunde);
+    await kundeKommt();
   } finally {
     abmelden();
   }
   letzteArt = a.op;
 }
-/** Die Matte wird leer geräumt (Timo kommt zurück an seinen Platz); bei einem Wechsel rollt er dabei einmal vor die Matte. @param {boolean} ueberDieTafel */
-async function raeumeBrett(ueberDieTafel) {
-  const teile = [aufgabeFeld, realZ, realE, platzEl.z, platzEl.e].flatMap((el) => [...el.children]);
-  const weg = Promise.all(teile.map((el) => bewege(/** @type {HTMLElement} */ (el), [{ opacity: 1 }, { opacity: 0 }], ueberDieTafel ? 500 : 140, { opacity: "0" }, { easing: "ease-in" })));
-  for (const f of B.flieger) f.remove();
-  if (ueberDieTafel) {
-    await rolle(startX() + 10 * remPx(), 450);
-    await weg;
-    await rolle(startX(), 450);
-  } else {
-    await Promise.all([weg, rolle(startX(), 220)]);
-  }
-  leereMatte();
-}
 
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// Eine kleine Geschichte (Christian, 2026-11-16): die Aufgabe, ihr Material, die Köpfe Zehner und Einer, die beiden
-// Plätze – je mit dem Sonnenring; dann tippt das Kind das Beispiel selbst und sieht die Wanderung. Nicht gebucht.
+// Eine kleine Geschichte: der Stand, die Hennen, neun Mulden, der Karton, das Regal; Kofi packt 12 vor; dann packt das Kind
+// 15 selbst, Stück für Stück im Sonnenring. Nicht gebucht.
 
-/**
- * Das Kind tippt die Antwort selbst, Zug für Zug im Sonnenring (Platz, Ziffer, zuletzt der Knopf mit dem Haken);
- * andere Tipps tun nichts. Ohne `bisFertig` endet es, sobald nur noch der Haken fehlt. Jeder Zug ist ein Zug der
- * Einführung (E.kind, für den Prüfstand).
- * @param {number} antwort @param {boolean} bisFertig
- */
-async function kindTippt(antwort, bisFertig) {
-  try {
-    for (;;) {
-      const z = naechsterStellenZug(B.s, antwort);
-      if (z.art === "fertig" && !bisFertig) return;
-      zeigeZug(z);
-      await E.kind(zugVon(z), einTipp(z));
-      if (z.art === "fertig") return;
-    }
-  } finally {
-    eingabeZiel = null;
-    tastatur.markiere(null);
-    fertigKnopf.classList.remove("markiert");
-  }
-}
-
-/** Wartet, bis das Kind den Zug z tippt; andere Tipps tun nichts. @param {ReturnType<typeof naechsterStellenZug>} z */
-function einTipp(z) {
-  return new Promise((ok) => {
-    eingabeZiel = {
-      taste(t) {
-        if (z.art !== "taste" || z.taste !== t) return;
-        eingabeZiel = null;
-        const k = B.s.aktiv;
-        B.s = t === "loeschen" ? loescheStelle(B.s) : tippeStelle(B.s, t);
-        if (t !== "loeschen") {
-          zeigeStellen(B.s);
-          ausDemKasten(t, k);
-        }
-        ok(undefined);
-      },
-      platz(k) {
-        if (z.art !== "platz" || z.stelle !== k) return;
-        eingabeZiel = null;
-        B.s = waehleStelle(B.s, k);
-        ok(undefined);
-      },
-      fertig() {
-        if (z.art !== "fertig") return;
-        eingabeZiel = null;
-        ok(undefined);
-      },
-    };
-  });
-}
-
-/** Sonnenring auf Dingen der Einführung (Aufgabe, Material, Kopf, Platz). @type {Element[]} */
+/** Sonnenring auf Dingen der Einführung (Fach, Korb, Zettel). @type {Element[]} */
 let ringAuf = [];
 /** @param {(Element | null)[]} els */
 function ring(els) {
@@ -988,75 +1057,189 @@ function ring(els) {
 }
 
 /**
- * Die Einführung im echten Spielbild (docs/spielbau.md §8; Review Christian 2026-11-16): eine kleine Geschichte. Timo
- * räumt das Perlenmaterial ein; der Sonnenring zeigt die Köpfe Zehner und Einer und die Aufgabe. Das Beispiel (10 + 3,
- * in einer Minus-Runde 13 − 10) tippt das Kind selbst, Taste für Taste im Sonnenring, dann den Knopf mit dem Haken;
- * Timo legt bzw. nimmt. Danach: was bei einer anderen Zahl passiert, wie man korrigiert, was man lernt, und der
- * Übergang zur ersten Aufgabe. Weiter geht es bei den Tasten nur mit dem Tipp des Kindes. Die Hilfe sagt den Schritt
- * noch einmal (rahmen/einfuehrung-lauf.js: Sätze, Lesezeit ohne Ton mit eigenem Timer, Hilfe, Prüfstand). Mit `r` gilt
- * sie danach als gesehen, und die Rundenzeit beginnt. Nicht gebucht.
- * @param {"plus" | "minus"} art @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r]
+ * Wartet, bis das Kind den Zug `art` macht; andere Züge tun nichts (das Stück gleitet zurück).
+ * @param {import("./logik.js").ZugArt} art
  */
-function einfuehrung(art, r) {
+function einTipp(art) {
+  return new Promise((ok) => {
+    const nimmt = (/** @type {import("./logik.js").ZugArt} */ x, /** @type {() => void} */ tu) => {
+      if (x !== art) return false;
+      tu();
+      eingabeZiel = null;
+      ok(undefined);
+      return true;
+    };
+    eingabeZiel = {
+      lege(s) {
+        const x = istKarton(s) ? "karton-rein" : "ei-rein";
+        if (s.dataset.ort === "korb" || !nimmt(x, () => nachKorb(s))) zurueck(s);
+      },
+      raus(s) {
+        nimmt(istKarton(s) ? "karton-raus" : "ei-raus", () => nachHause(s));
+      },
+      haken() {
+        nimmt("haken", () => {});
+      },
+    };
+  });
+}
+
+/**
+ * Das Kind packt Zug für Zug im Sonnenring (Karton, Eier, Haken); andere Züge tun nichts. Jeder Zug ist ein Zug der
+ * Einführung (E.kind, für den Prüfstand). Ohne `bisHaken` endet es, sobald nur noch der Haken fehlt.
+ * @param {number} antwort @param {boolean} bisHaken
+ */
+async function kindPackt(antwort, bisHaken) {
+  try {
+    for (;;) {
+      const art = naechsterZug(korbStand(), antwort);
+      if (art === "haken" && !bisHaken) return;
+      zeigeZug(art);
+      await E.kind(zugVon(art), einTipp(art));
+      if (art === "haken") return;
+    }
+  } finally {
+    eingabeZiel = null;
+    ohneMarkierung();
+  }
+}
+
+/** Kofi packt vor: ein Stück gleitet in den Korb. @param {"karton" | "ei"} art */
+async function kofiLegt(art) {
+  const el = /** @type {Stueck | null} */ (stueckIm(art, "heim"));
+  if (!el) return;
+  kofi.haltung("zeigen", { ms: 160 });
+  nachKorb(el);
+  await warte(520);
+  kofiRuhig();
+}
+
+/** Das zehnte Ei rollt heran und passt nicht mehr in die Ablage: es prallt ab. */
+async function zehntesEi() {
+  const rem = remPx();
+  const ei = neu("ls-objekt", { art: "ei", still: "" });
+  ei.classList.add("flug");
+  ei.style.height = "11rem";
+  laden.append(ei);
+  const ziel = mitte(ablageEl);
+  const x1 = ziel.x + 4 * rem;
+  const y1 = ziel.y - 4 * rem;
+  await bewege(ei, [{ transform: `translate(${x1 + 40 * rem}px, ${y1 - 8 * rem}px) rotate(0deg)` }, { transform: `translate(${x1}px, ${y1}px) rotate(-200deg)`, offset: 0.55 }, { transform: `translate(${x1 + 6 * rem}px, ${y1 - 3 * rem}px) rotate(-240deg)`, offset: 0.7 }, { transform: `translate(${x1 + 44 * rem}px, ${y1 - 12 * rem}px) rotate(-90deg)` }], 1500, {}, { easing: "ease-in-out" });
+  klang.boing();
+  ei.remove();
+}
+
+/**
+ * Die Einführung im echten Spielbild (docs/spielbau.md §8): eine kleine Geschichte. Der Sonnenring zeigt die Ablage
+ * (Einer) und das Regal (Zehner). Kofi packt 12 für den Bären vor (ein Karton, zwei Eier, der Haken); die 15 für den Igel
+ * packt das Kind selbst, Stück für Stück im Sonnenring. Danach: was zu viel ist, was bei einer anderen Zahl passiert, wie man
+ * korrigiert, was man lernt, und der Übergang zur ersten Aufgabe. Weiter geht es nur mit dem Tipp des Kindes. Die Hilfe sagt
+ * den Schritt noch einmal (rahmen/einfuehrung-lauf.js). Mit `r` gilt sie danach als gesehen, und die Rundenzeit beginnt.
+ * Nicht gebucht.
+ * @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r]
+ */
+function einfuehrung(r) {
   const e = einleitung;
-  const minus = art === "minus";
   const satz = E.satz;
   return E.spiele(async () => {
     try {
-      const vor = /** @type {any} */ (aufgabeAus(minus ? "minus:13-10" : "plus:3+10"));
       neuerLauf();
-      // Die Matte mit der Aufgabe; sie erscheint, wenn von ihr die Rede ist.
-      legeAufgabe(vor);
-      aufgabeFeld.classList.add("still");
-      zeigeStellen(B.s, { ring: false });
-      await satz(e.raeumt);
-      aufgabeFeld.classList.remove("still");
-      ring([...aufgabeFeld.querySelectorAll(".ziffern")]);
-      await satz(e.aufgabe);
-      ring([...aufgabeFeld.querySelectorAll(".stoff")]);
-      await satz(e.perlen);
-      ring([document.querySelector(".kopf.z")]);
-      await satz(e.zehner);
-      ring([document.querySelector(".kopf.e")]);
-      await satz(e.einer);
-      ring([platzEl.z]);
-      await satz(e.platzZ);
-      ring([platzEl.e]);
-      await satz(e.platzE);
+      const baer = /** @type {any} */ (aufgabeAus("plus:2+10"));
+      legeAufgabe(baer, "baer");
+      kundeEl.classList.add("draussen");
+      await satz(e.stand);
+      henneEl.dataset.da = "1";
+      witzSpielen("henne");
+      await satz(e.hennen);
+      ring([ablageEl]);
+      await satz(e.platz);
+      zehntesEi();
+      await satz(e.zehntes);
       ring([]);
-      // Das Beispiel: das Kind tippt selbst.
-      await satz(minus ? e.beispielMinus : e.beispielPlus);
-      const tippSatz = minus ? e.tippeDrei : e.tippeDreizehn;
-      const ziffern = kindTippt(vor.antwort, false);
-      await satz(tippSatz);
-      await ziffern;
-      const haken = kindTippt(vor.antwort, true);
+      stueckIm("karton", "heim")?.classList.add("markiert");
+      await satz(e.karton);
+      stueckIm("karton", "heim")?.classList.remove("markiert");
+      ring([regalEl]);
+      await satz(e.regal);
+      ring([]);
+      // Der Bär kommt mit dem Zettel 12; Kofi packt vor.
+      await kundeKommt();
+      await satz(e.baer);
+      const k = kofiLegt("karton");
+      await satz(e.legtKarton);
+      await k;
+      const e1 = kofiLegt("ei");
+      await satz(e.zweiEier);
+      await e1;
+      await kofiLegt("ei");
+      ring([fertigKnopf]);
       await satz(e.haken);
-      await haken;
+      ring([]);
       neuerLauf();
-      if (minus) await Promise.all([wirkungRichtig(vor, { freude: false }), satz(e.nimmt)]);
-      else {
-        await wirkungRichtig(vor, { freude: false });
-        await letzterSatz;
-      }
-      // Was bei einer anderen Zahl passiert, wie man korrigiert, was man lernt.
-      await satz(e.andere);
+      await wirkungRichtig(baer, { freude: false });
+      // Jetzt der Igel mit der 15: das Kind packt selbst.
+      await kundeGeht();
+      const igel = /** @type {any} */ (aufgabeAus("plus:5+10"));
+      kundeEl.classList.add("draussen");
+      legeAufgabe(igel, "igel");
+      await kundeKommt();
+      await satz(e.igel);
+      const packen = kindPackt(igel.antwort, true);
+      await satz(e.packst);
+      await packen;
+      neuerLauf();
+      await wirkungRichtig(igel, { freude: false });
+      await letzterSatz;
+      // Was bei zu viel im Korb passiert, wie man korrigiert, was man lernt.
+      ring([korbEl]);
+      await satz(e.zuViel);
+      ring([]);
+      await satz(e.passtNicht);
       await satz(e.nochmal);
-      tastatur.markiere("loeschen");
-      await satz(e.vertippt);
-      tastatur.markiere(null);
       await satz(e.lernen);
-      // Übergang zur ersten Aufgabe (Christian, 2026-11-16).
+      // Übergang zur ersten Aufgabe.
       await satz(e.los);
     } finally {
       ueberspringeAlles();
       eingabeZiel = null;
       ring([]);
-      aufgabeFeld.classList.remove("still");
-      tastatur.markiere(null);
-      fertigKnopf.classList.remove("markiert");
+      ohneMarkierung();
+      kundeEl.classList.remove("draussen");
+      henneEl.style.transform = "";
     }
   }, r);
+}
+
+/**
+ * Mini-Einführung beim ersten Minus der Seite (Idee §6): Der Storch bringt einen vollen Korb mit (13), „zu viel im Korb“; das
+ * Kind tippt den Karton an, er geht zurück ins Regal, dann der Haken. Nicht gebucht.
+ */
+function miniEinfuehrungMinus() {
+  const e = einleitungMinus;
+  const satz = E.satz;
+  return E.spiele(async () => {
+    try {
+      const m = /** @type {any} */ (aufgabeAus("minus:13-10"));
+      kundeEl.classList.add("draussen");
+      legeAufgabe(m, "storch");
+      await kundeKommt();
+      await satz(e.manchmal);
+      await satz(e.storch);
+      const tippt = kindPackt(m.antwort, true);
+      await satz(e.tippKarton);
+      await tippt;
+      neuerLauf();
+      await wirkungRichtig(m, { freude: false });
+      await letzterSatz;
+      await kundeGeht();
+    } finally {
+      ueberspringeAlles();
+      eingabeZiel = null;
+      ring([]);
+      ohneMarkierung();
+      kundeEl.classList.remove("draussen");
+    }
+  });
 }
 
 // =====================================================================================================
@@ -1082,7 +1265,7 @@ async function ladeCtx() {
 const eingetragen = (/** @type {{ spiele: any }} */ c) => c.spiele.spiele.some((/** @type {any} */ s) => s.id === SPIEL_ID);
 
 // --- Prüfstand (rahmen/pruefen.js, nur im Testbetrieb ?pruefen) ------------------------------------
-// In der Einführung ist der richtige Zug die Taste im Sonnenring (das Kind tippt selbst), sonst wie in der Vorlage.
+// In der Einführung ist der richtige Zug das Stück im Sonnenring (das Kind packt selbst), sonst wie in der Vorlage.
 const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null) };
 /** @type {{ zuege: () => any[], richtigerZug: () => any, zeigeWieder: () => void } | null} */
 let offeneAufgabe = null;
@@ -1175,7 +1358,7 @@ function warteFolge() {
 async function zeigePause({ hinweis = null, zeit = { schluss: false, satz: null }, echteDinge = null } = {}) {
   const feld = $("sachmoment");
   fuelleSachmoment(feld, leiste.ton && !zeit.satz);
-  if (zeit.satz && leiste.ton) sage(zeit.satz);
+  if (zeit.satz && leiste.ton) sprich(zeit.satz);
   const spiel = hinweis ? (ctx?.spiele?.spiele ?? []).find((/** @type {any} */ s) => s.id === hinweis) : null;
   if (spiel) {
     const a = document.createElement("a");
@@ -1249,7 +1432,7 @@ let einfuehrungGespielt = false;
 $("anleitung")?.addEventListener("click", async () => {
   if (stand.phase !== "aufgabe" || E.laeuft || !B.a) return;
   const merke = offeneAufgabe;
-  await einfuehrung(B.a.op);
+  await einfuehrung();
   merke?.zeigeWieder();
   stand.phase = "aufgabe";
 });
@@ -1283,9 +1466,10 @@ async function spieleRunde(vorschau) {
   const erste = aufgabeAus(aufgabe?.ziel?.key);
   if (!einfuehrungGespielt && erste && (!vorschau || params.has("einfuehrung"))) {
     einfuehrungGespielt = true;
-    await einfuehrung(erste.op, r);
+    await einfuehrung(r);
     letzteArt = null;
-    leereMatte();
+    leereLaden();
+    minusGezeigt = false;
   }
   $("anleitung")?.removeAttribute("hidden");
 
@@ -1310,7 +1494,7 @@ async function spieleRunde(vorschau) {
   const { hinweisSpiel } = await r.ende();
   await zeigePause({ hinweis: hinweisSpiel, zeit: vorschau ? undefined : await amRundenende(), echteDinge: r.echteDinge });
   letzteArt = null;
-  leereMatte();
+  leereLaden();
   return spieleRunde(vorschau);
 }
 
@@ -1325,8 +1509,6 @@ async function start() {
   stand.vorschau = vorschau;
   if (!(await starteSpielzeit({ zaehlen: !vorschau }))) return;
   await new Promise((ok) => requestAnimationFrame(() => ok(undefined)));
-  stelleTimo(startX());
-  addEventListener("resize", () => stelleTimo(startX()));
   if (params.has("pause") || params.has("hinweis")) {
     const andere = (ctx?.spiele?.spiele ?? []).find((/** @type {any} */ s) => s.id !== SPIEL_ID)?.id ?? null;
     await zeigePause({ hinweis: params.has("hinweis") ? params.get("hinweis") || andere : null, echteDinge: { titel: VORSCHAU.thema } });

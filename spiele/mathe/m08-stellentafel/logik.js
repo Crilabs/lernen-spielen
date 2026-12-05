@@ -1,13 +1,18 @@
-// Stellentafel – reine Spiellogik ohne DOM (in Node testbar: tests/spiele/mathe/m08-stellentafel.test.mjs).
-// Idee: docs/spiele/mathe/m08-stellentafel.md. Eine Aufgabe 10 + e, c − 10 oder c − e (Art `rechnen`, Themen zehn-plus
-// und minus-zehner): Das Kind tippt das Ergebnis in die Plätze Zehner und Einer; die Ziffern der Aufgabe und ihr
-// Material wandern in die Stellentafel (Christian, 2026-11-16).
+// Eierstand (M08 Stellentafel) – reine Spiellogik ohne DOM (in Node testbar: tests/spiele/mathe/m08-stellentafel.test.mjs).
+// Idee: docs/spiele/mathe/m08-stellentafel.md („Kofis Eierstand“, 2026-12-05). Eine Aufgabe 10 + e, c − 10 oder c − e
+// (Art `rechnen`, Themen zehn-plus und minus-zehner): Das Kind packt ganze Zehnerkartons und einzelne Eier in den Korb,
+// so viele, wie bestellt sind. In der Ablage liegen nie mehr als neun lose Eier – Zehner und Einer sind Dinge des Ortes.
 
 /**
  * @typedef {{ op: "plus" | "minus", e: number, c: number, weg: number, antwort: number, key: string }} Aufgabe
  * plus: 10 + e = c (antwort c; weg 0). minus: c − weg = antwort; weg ist 10 oder die Einerzahl e (dann bleibt 10).
  * e: die Einer von c (1 bis 9).
+ * @typedef {{ z: number, e: number }} Korb Zehnerkartons und lose Eier im Korb.
  */
+
+/** Zehnerkartons im Regal und Mulden in der Ablage: Mehr Eier als Mulden liegen nie lose da. */
+export const KARTONS = 2;
+export const MULDEN = 9;
 
 /**
  * "plus:4+10" → { op: "plus", e: 4, c: 14 }; "minus:14-10" → { op: "minus", e: 4, c: 14, weg: 10, antwort: 4 };
@@ -31,203 +36,154 @@ export function aufgabeAus(key) {
   return null;
 }
 
-/** Die Aufgabe, wie sie an der Tafel steht (immer „10 + x“, nie „x + 10“). @param {Aufgabe} a */
-export const anzeige = (a) => (a.op === "plus" ? `10 + ${a.e} =` : `${a.c} − ${a.weg} =`);
+/** Was auf dem Zettel steht: bei Plus die Bestellung („14“), bei Minus die Aufgabe („13 − 10“). @param {Aufgabe} a */
+export const anzeige = (a) => (a.op === "plus" ? String(a.c) : `${a.c} − ${a.weg}`);
 
 /** Zehner und Einer einer Zahl bis 99. @param {number} w @returns {{ z: number, e: number }} */
 export const teile = (w) => ({ z: Math.floor(w / 10), e: w % 10 });
 
-/** Zahlendreher (14 → 41); bei gleichen Ziffern oder Einerzahlen null. @param {number} w @returns {number | null} */
-export function zahlendreher(w) {
-  if (w < 10 || w > 99) return null;
-  const { z, e } = teile(w);
-  return e === 0 || e === z ? null : e * 10 + z;
+/** Wie viele Eier im Korb liegen. @param {Korb} k */
+export const wert = (k) => k.z * 10 + k.e;
+
+/** Der Korb, wenn die Kundschaft ihn hinstellt: bei Plus leer, bei Minus voll (ein Karton und die Einer von c). @param {Aufgabe} a @returns {Korb} */
+export const startKorb = (a) => (a.op === "plus" ? { z: 0, e: 0 } : { z: 1, e: a.e });
+
+/** Der Korb, wenn die Aufgabe gelöst ist. @param {Aufgabe} a @returns {Korb} */
+export const zielKorb = (a) => teile(a.antwort);
+
+/**
+ * @typedef {"karton-rein" | "karton-raus" | "ei-rein" | "ei-raus" | "haken"} ZugArt
+ */
+
+/**
+ * Der nächste Zug auf dem Weg zum Ziel (Hilfe 2, Einführung, Prüfstand): erst die Kartons, dann die Eier, dann der Haken.
+ * @param {Korb} k @param {number} antwort @returns {ZugArt}
+ */
+export function naechsterZug(k, antwort) {
+  const t = teile(antwort);
+  if (k.z < t.z) return "karton-rein";
+  if (k.z > t.z) return "karton-raus";
+  if (k.e < t.e) return "ei-rein";
+  if (k.e > t.e) return "ei-raus";
+  return "haken";
 }
 
 /**
- * Zahlen, die ein ratendes Kind am ehesten tippt: das Ergebnis, der Zahlendreher, nur die Einer, die Nachbarn (nur für
- * die Test-Schnittstelle; das Kind kann jede Zahl tippen).
- * @param {number} antwort @returns {number[]}
+ * Alle Züge, die ein Kind jetzt machen kann (Prüfstand: ratende Kinder tippen irgendetwas davon). Der Haken ist immer
+ * dabei, bei leerem Korb aber ohne Wirkung (Korb wackelt).
+ * @param {Korb} k @returns {ZugArt[]}
  */
-export function kandidaten(antwort) {
-  const dreher = zahlendreher(antwort);
-  const l = [antwort, ...(dreher ? [dreher] : []), antwort % 10, antwort + 1, antwort - 1, antwort + 10];
-  return [...new Set(l)].filter((x) => x > 0 && x <= 99);
+export function moeglicheZuege(k) {
+  /** @type {ZugArt[]} */
+  const z = [];
+  if (k.z < KARTONS) z.push("karton-rein");
+  if (k.z > 0) z.push("karton-raus");
+  if (k.e < MULDEN) z.push("ei-rein");
+  if (k.e > 0) z.push("ei-raus");
+  z.push("haken");
+  return z;
 }
 
 /**
- * Welcher Satz sagt, was an der getippten Zahl w nicht passt (texte.json › daneben): unterscheiden sich die Zehner,
- * sagt er, wie viele Stangen dort liegen, sonst, wie viele Perlen.
- * @param {number} w getippt @param {number} antwort @returns {{ art: "stangen" | "perlen", n: number }}
+ * Die Züge, die ein ratendes Kind am ehesten macht (nur für die Test-Schnittstelle; das Kind kann jedes Stück jederzeit
+ * bewegen): der richtige Zug und ein naheliegender falscher – der Haken, bevor es stimmt, oder ein Stück zu viel, wenn
+ * es schon stimmt. Ein leerer Korb bietet nur den richtigen Zug an (der Haken wackelt dort nur).
+ * @param {Korb} k @param {number} antwort @returns {ZugArt[]}
  */
-export function danebenSatz(w, antwort) {
+export function ratZuege(k, antwort) {
+  const r = naechsterZug(k, antwort);
+  if (wert(k) === 0) return [r];
+  if (r !== "haken") return [r, "haken"];
+  return [r, k.e < MULDEN ? "ei-rein" : "karton-rein"];
+}
+
+/**
+ * Die Stellenwertkarten zu einer Zahl bis 99, die nicht Null sind: 14 → „10“ (Zehner) und „4“ (Einer), 3 → „3“, 20 → „20“.
+ * Die Einerkarte liegt über der Null der Zehnerkarte. @param {number} w @returns {{ zahl: string, stelle: "z" | "e" }[]}
+ */
+export function karten(w) {
   const t = teile(w);
-  return teile(antwort).z !== t.z ? { art: "stangen", n: t.z } : { art: "perlen", n: t.e };
+  return [...(t.z ? [{ zahl: `${t.z}0`, stelle: /** @type {const} */ ("z") }] : []), ...(t.e ? [{ zahl: String(t.e), stelle: /** @type {const} */ ("e") }] : [])];
 }
 
 /**
- * Hilfe Stufe 1, die Probe (nie die Lösung, nie Hochzählen): das Material der Aufgabe liegt still in der Tafel, ohne
- * Karten; bei Minus hat das Wegzunehmende den Sonnenring. @param {Aufgabe} a
- * @returns {{ stange: boolean, perlen: number, ring: "stange" | "perlen" | null, satz: string }}
+ * Was zu viel im Korb liegt (die Stücke wackeln): Kartons und Eier über dem Ziel.
+ * @param {Korb} k @param {number} antwort @returns {{ z: number, e: number }}
+ */
+export function zuViel(k, antwort) {
+  const t = teile(antwort);
+  return { z: Math.max(0, k.z - t.z), e: Math.max(0, k.e - t.e) };
+}
+
+/**
+ * Welcher Satz sagt, wie viele Eier im Korb sind (texte.json › daneben): bei Plus „sind“, bei Minus „bleiben“.
+ * @param {Aufgabe} a @param {Korb} k @returns {{ art: "sind" | "bleiben", n: number }}
+ */
+export const danebenSatz = (a, k) => ({ art: a.op === "plus" ? "sind" : "bleiben", n: wert(k) });
+
+/**
+ * Hilfe Stufe 1, die Probe (nie die Lösung, nie Hochzählen): die Ziffern des Zettels schweben über ihre Fächer. Bei Plus
+ * beide Ziffern der Bestellung, bei Minus die Ziffer dessen, was weggeht.
+ * @param {Aufgabe} a @returns {{ ziffer: number, stelle: "z" | "e" }[]}
  */
 export function probeVon(a) {
-  if (a.op === "plus") return { stange: true, perlen: a.e, ring: null, satz: `plus:${a.e}` };
-  return { stange: true, perlen: a.e, ring: a.weg === 10 ? "stange" : "perlen", satz: a.weg === 10 ? "stange" : "perlen" };
+  if (a.op === "plus") return [{ ziffer: 1, stelle: "z" }, { ziffer: a.e, stelle: "e" }];
+  return a.weg === 10 ? [{ ziffer: 1, stelle: "z" }] : [{ ziffer: a.e, stelle: "e" }];
 }
 
-// --- Stellen-Eingabe (Christian 2026-11-16): das Ergebnis in Zehner und Einer tippen ---------------------------
-/** @typedef {"z" | "e"} Stelle */
-/** @typedef {{ z: string, e: string, aktiv: Stelle }} Stellen Ziffer je Platz ("" = leer), aktiv trägt den Sonnenring. */
+/** Ziffer als Wort am Satzanfang („Die Vier steht bei den Einern.“). @param {number} n */
+export const ziffernWort = (n) => ["Null", "Eins", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun"][n] ?? String(n);
 
-/** @returns {Stellen} */
-export const leereStellen = () => ({ z: "", e: "", aktiv: "z" });
+// --- Kundschaft -----------------------------------------------------------------------------------------
+/** Wer an den Stand kommt (Idee §1: je eine, nie eine Schlange). */
+export const KUNDEN = ["baer", "igel", "storch"];
+/** Die Kundschaft der n-ten Aufgabe (n ab 1): reihum, nie zweimal dieselbe hintereinander. @param {number} n */
+export const kundeFuer = (n) => KUNDEN[(Math.max(1, n) - 1) % KUNDEN.length];
+/** Name mit Artikel am Satzanfang. @param {string} id */
+export const kundeName = (id) => ({ baer: "Der Bär", igel: "Der Igel", storch: "Der Storch" })[id] ?? id;
 
-/** Eine Ziffer auf den aktiven Platz; danach ist der Einer-Platz dran. @param {Stellen} s @param {string} ziffer @returns {Stellen} */
-export function tippeStelle(s, ziffer) {
-  if (!/^\d$/.test(ziffer)) return s;
-  return { ...s, [s.aktiv]: ziffer, aktiv: "e" };
-}
-
-/** Ein Tipp auf einen Platz wählt ihn aus. @param {Stellen} s @param {Stelle} stelle @returns {Stellen} */
-export const waehleStelle = (s, stelle) => ({ ...s, aktiv: stelle });
-
-/** Löschen: leert den aktiven Platz; ist er leer, den anderen gefüllten, und der Ring geht dorthin. @param {Stellen} s @returns {Stellen} */
-export function loescheStelle(s) {
-  if (s[s.aktiv]) return { ...s, [s.aktiv]: "" };
-  const andere = s.aktiv === "z" ? "e" : "z";
-  return s[andere] ? { ...s, [andere]: "", aktiv: andere } : s;
-}
-
-/**
- * Die getippte Zahl, oder null, wenn sie so nicht gilt: ohne Einer, oder mit einer Null als Zehner („08“). Ein leerer
- * Zehner-Platz heißt: keine Zehner (18 − 10 = 8). @param {Stellen} s @returns {number | null}
- */
-export function zahlAusStellen(s) {
-  if (!s.e || s.z === "0") return null;
-  return Number(s.z || "0") * 10 + Number(s.e);
-}
-
-/**
- * Was der Haken mit den Plätzen tut, bevor geprüft wird (der Haken bleibt nie ohne Reaktion): eine 0 auf dem
- * Zehner-Platz rutscht weg (0 Zehner = keine Zehner), fehlen die Einer, geht der Ring dorthin.
- * @param {Stellen} s @returns {{ s: Stellen, art: "zahl" | "einer-fehlt", nullWeg: boolean }}
- */
-export function vorFertig(s) {
-  if (!s.e) return { s: { ...s, aktiv: "e" }, art: "einer-fehlt", nullWeg: false };
-  if (s.z === "0") return { s: { ...s, z: "" }, art: "zahl", nullWeg: true };
-  return { s, art: "zahl", nullWeg: false };
-}
-
-/** Die Plätze, wie sie für `antwort` aussehen müssen. @param {number} antwort @returns {{ z: string, e: string }} */
-const zielStellen = (antwort) => ({ z: antwort >= 10 ? String(Math.floor(antwort / 10)) : "", e: String(antwort % 10) });
-
-/** Stellen, deren Ziffer nicht zur Antwort passt (leer zählt als 0). @param {Stellen} s @param {number} antwort @returns {Stelle[]} */
-export function falscheStellen(s, antwort) {
-  const t = zielStellen(antwort);
-  return /** @type {Stelle[]} */ (["z", "e"]).filter((k) => Number(s[k] || "0") !== Number(t[k] || "0"));
-}
-
-/**
- * Der nächste Zug auf dem Weg zur Zahl `antwort` (Hilfe 2 und Prüfstand): erst den Zehner-, dann den Einer-Platz
- * richtig machen (Platz wählen, falsche Ziffer löschen, Ziffer tippen), dann Fertig.
- * @param {Stellen} s @param {number} antwort
- * @returns {{ art: "platz", stelle: Stelle } | { art: "taste", taste: string } | { art: "fertig" }}
- */
-export function naechsterStellenZug(s, antwort) {
-  const t = zielStellen(antwort);
-  for (const k of /** @type {Stelle[]} */ (["z", "e"])) {
-    if (s[k] === t[k]) continue;
-    if (s.aktiv !== k) return { art: "platz", stelle: k };
-    return { art: "taste", taste: s[k] ? "loeschen" : t[k] };
-  }
-  return { art: "fertig" };
-}
-
-/** Die verschiedenen nächsten Züge zu mehreren Zahlen (für zuege() des Prüfstands). @param {Stellen} s @param {number[]} zahlen */
-export function zuegeZu(s, zahlen) {
-  const aus = new Map();
-  for (const x of zahlen) {
-    const z = naechsterStellenZug(s, x);
-    aus.set(JSON.stringify(z), z);
-  }
-  return [...aus.values()];
-}
-
-/**
- * Die Aufgabe aus Zifferntäfelchen (die Oberfläche ist das Spiel): jede Ziffer mit ihrer Stelle (Rand in
- * Stellenfarbe) und ihrer Rolle beim Haken – „wandert“ auf ihren Platz in der Tafel, „bleibt“ stehen, „geht“ mit Timo
- * weg. Dazu das Material unter den Zahlen (unter: Index der Zahl, 0 = links). Bei c − e kommt unter der Einerziffer
- * von c eine 0 zum Vorschein, die auf den Einer-Platz wandert (nullDarunter).
- * @param {Aufgabe} a
- */
-export function aufgabenTaefelchen(a) {
-  /** @param {string} ziffer @param {Stelle} stelle @param {"wandert" | "bleibt" | "geht"} rolle */
-  const t = (ziffer, stelle, rolle) => ({ art: "ziffer", ziffer, stelle, rolle });
-  /** @param {string} zeichen */
-  const z = (zeichen) => ({ art: "zeichen", zeichen });
-  const e = String(a.e);
-  if (a.op === "plus")
-    return {
-      taefelchen: [t("1", "z", "wandert"), t("0", "e", "bleibt"), z("+"), t(e, "e", "wandert"), z("=")],
-      nullDarunter: false,
-      material: [{ wert: 10, unter: 0, stelle: "z", rolle: "wandert" }, { wert: a.e, unter: 1, stelle: "e", rolle: "wandert" }],
-    };
-  const zehnerWeg = a.weg === 10;
-  return {
-    taefelchen: [
-      t("1", "z", zehnerWeg ? "geht" : "wandert"),
-      t(e, "e", zehnerWeg ? "wandert" : "geht"),
-      z("−"),
-      ...(zehnerWeg ? [t("1", "z", "bleibt"), t("0", "e", "bleibt")] : [t(e, "e", "bleibt")]),
-      z("="),
-    ],
-    nullDarunter: !zehnerWeg,
-    material: [
-      { wert: 10, unter: 0, stelle: "z", rolle: zehnerWeg ? "geht" : "wandert" },
-      { wert: a.e, unter: 0, stelle: "e", rolle: zehnerWeg ? "wandert" : "geht" },
-    ],
-  };
-}
-
-// --- Klang und Takt der Perlen ---------------------------------------------------------------------------
-/** Pentatonik (C-Dur ab C5): jede Perle einen Ton höher. */
+// --- Klang ------------------------------------------------------------------------------------------------
+/** Pentatonik (C-Dur ab C5): jedes Ei im Korb einen Ton höher. */
 const PENTATONIK = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98];
-/** Ton der i-ten Perle (1 bis 9). @param {number} i */
-export const perlenTon = (i) => PENTATONIK[Math.min(PENTATONIK.length, Math.max(1, i)) - 1];
-/** Ab der fünften Perle klingt ein heller Oberton mit. @param {number} i */
-export const perleHell = (i) => i >= 5;
+/** Ton des i-ten Eis (1 bis 9). @param {number} i */
+export const eiTon = (i) => PENTATONIK[Math.min(PENTATONIK.length, Math.max(1, i)) - 1];
+/** Ab dem fünften Ei klingt ein heller Oberton mit. @param {number} i */
+export const eiHell = (i) => i >= 5;
 
-// --- Freude und Witz ------------------------------------------------------------------------------------
+// --- Freude und Witz --------------------------------------------------------------------------------------
 /** Bewegungen für eine richtige Antwort (Idee §7): nie zweimal dieselbe hintereinander. */
-export const FREUDE = ["nicken", "bunny-hop"];
+export const FREUDE = ["nicken", "huepfen"];
 /**
- * Nächste Freude, zufällig; der Bunny-Hop seltener (etwa jede zweite bis dritte). Alle ohne Wende (Timo fällt nie zu einem Strich
- * zusammen) und kurz; sie beginnen schon mit den Perlen, damit die Folge unter 3 s bleibt. @param {string | null} vorige @param {() => number} [zufall]
+ * Nächste Freude, zufällig; der Hüpfer seltener. @param {string | null} vorige @param {() => number} [zufall]
  */
 export function naechsteFreude(vorige, zufall = Math.random) {
-  const wahl = zufall() < 0.4 ? "bunny-hop" : "nicken";
+  const wahl = zufall() < 0.4 ? "huepfen" : "nicken";
   if (wahl !== vorige) return wahl;
-  return wahl === "nicken" ? "bunny-hop" : "nicken";
+  return wahl === "nicken" ? "huepfen" : "nicken";
 }
 
 /**
- * Ein kleiner Witz, höchstens jede fünfte Aufgabe, nie bei Daneben (Idee §7): Timo linst auf die versteckte Null
- * (Plus mit Einern), eine Perle rollt davon (10 + 9), Timo winkt mit der Stange auf dem Schoß (Minus).
- * @param {Aufgabe} a @param {number} seit Aufgaben seit dem letzten Witz @param {() => number} [zufall]
- * @returns {"linsen" | "perle" | "winken" | null}
+ * Die Macke der Kundschaft beim Abgang (Idee §7): selten, höchstens jede fünfte Aufgabe, nie bei Daneben.
+ * @param {number} seit Aufgaben seit der letzten Macke oder dem letzten Witz @param {() => number} [zufall]
  */
-export function witz(a, seit, zufall = Math.random) {
+export const macke = (seit, zufall = Math.random) => seit >= 4 && zufall() < 0.5;
+
+/**
+ * Ein kleiner Witz, höchstens jede fünfte Aufgabe, nie bei Daneben (Idee §7): Kofi fängt das zehnte Ei im Flug, eine
+ * Henne guckt über die Theke. @param {number} seit @param {() => number} [zufall] @returns {"fangen" | "henne" | null}
+ */
+export function witz(seit, zufall = Math.random) {
   if (seit < 4 || zufall() > 0.6) return null;
-  if (a.op === "minus") return "winken";
-  return a.e === 9 && zufall() < 0.5 ? "perle" : "linsen";
+  return zufall() < 0.5 ? "fangen" : "henne";
 }
 
 /**
  * Was zwischen zwei Aufgaben gezeigt werden muss, wenn die Rechenart wechselt (Regeln §8, Idee §5): null am
- * Rundenanfang und ohne Wechsel, sonst der Satz.
- * @param {"plus" | "minus" | null} vorher @param {"plus" | "minus"} jetzt @returns {"wegnehmen" | "dazulegen" | null}
+ * Rundenanfang und ohne Wechsel, sonst die Szene (die Kundschaft bringt einen vollen Korb mit, bzw. kommt wieder
+ * mit leerem).
+ * @param {"plus" | "minus" | null} vorher @param {"plus" | "minus"} jetzt @returns {"voll" | "leer" | null}
  */
 export function bildWechsel(vorher, jetzt) {
   if (vorher === null || vorher === jetzt) return null;
-  return jetzt === "minus" ? "wegnehmen" : "dazulegen";
+  return jetzt === "minus" ? "voll" : "leer";
 }
