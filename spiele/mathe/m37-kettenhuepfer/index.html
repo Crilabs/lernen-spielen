@@ -4,101 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>Kettenhüpfer</title>
-<!-- M37 Kettenhüpfer (Idee docs/spiele/mathe/m37-kettenhuepfer.md). Das Spielbild ist die Straße über den ganzen
-     Bildschirm: Die Perlenkette ist mit Kreide leicht perspektivisch auf den Asphalt gemalt, Lena hüpft sie ab
-     (Christian, 2026-11-15). Rechts mit Kreide die Aufgabe, darunter das Ziffernbrett aus Holz. Leiste, Blase, Hilfe
-     und Pause an ihren festen Plätzen. -->
+<!-- M37 Kettenhüpfer (Idee docs/spiele/mathe/m37-kettenhuepfer.md, „Ketten für den Zoo“). Das Spielbild ist Timos Perlenstand am
+     Zooeingang an einem Sommermorgen über den ganzen Bildschirm: Holztresen unter einer gestreiften Markise, darauf als helles
+     Leinentuch die Matte mit der goldenen Perlenkette (100 Perlen in Zehnern hin und her gelegt, an jeder Wende ein Knoten).
+     Rechts hängt die Tafel mit der Bestellung, darunter steht das Tier. Das Kind tippt auf die Kette, die Schere schnippt dort.
+     Leiste, Blase, Hilfe und Pause an ihren festen Plätzen. Alle Maße in rem (1 rem = Bildhöhe/108); die Plätze setzt spiel.js. -->
 <link rel="stylesheet" href="../../rahmen/seite.css">
 <style>
-  /* ===== SPIELWELT: Straße mit Kreide. Alles in rem (1rem = Bildhöhe/108). ===== */
   :root {
-    --kreide: #FBF8F1;
-    --lena-hoehe: 43rem;      /* Feld der Figur vorn (320 × 280); die Figur selbst ist etwa 36 rem hoch, ein Drittel des Bilds */
+    --gold: #D9A520;
+    --seil: #8A6A3B;
+    --holz: #C99A5B;
+    --holz-hell: #E3BC82;
+    --holz-dunkel: #8A5F33;
+    --leinen: #FBF5E6;
+    --sand: #F3E7C8;
   }
-  .welt { background: #9C988F; }
+  .welt { background: linear-gradient(#CFE6EE 0, #E4F0EA 58rem, #BBD6A3 58rem, #9CC58A 100%); overflow: hidden; }
+  .feld { position: absolute; top: 0; height: 108rem; left: max(0rem, calc((100vw - 192rem) / 2)); width: min(100vw, 192rem); }
+  .feld > * { position: absolute; }
+  .welt-vorn { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .ebene { position: fixed; top: 0; height: 108rem; left: max(0rem, calc((100vw - 192rem) / 2)); width: min(100vw, 192rem); z-index: 1; pointer-events: none; }
+  .ebene > * { position: absolute; }
 
-  .spielflaeche {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 46rem;
-    grid-template-rows: 12rem minmax(0, 1fr);
-    column-gap: 2.4rem;
-    row-gap: 1.6rem;
-    padding: 1.6rem 2.4rem 2.4rem;
-  }
-  /* Keine sichtbare Blase (Christian, 2026-11-15): die Sätze werden gesprochen, der runde Knopf spielt den letzten noch einmal. */
-  ls-blase { grid-column: 1; grid-row: 1; align-self: start; justify-self: start; position: relative; z-index: 6; }
+  /* Zoo im Hintergrund: Zaun, Hecke, ein großer Baum (flach, ruhig). */
+  .kulisse { left: 0; top: 14rem; width: 100%; height: 56rem; }
+  .boden { left: -40rem; right: -40rem; top: 99rem; bottom: 0; background: linear-gradient(#E9D9AE, #DCC891); }
+  .boden::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 0.5rem; background: rgba(59, 42, 107, 0.25); }
 
-  /* Die Aufgabe mit Kreide auf den Asphalt geschrieben; das Kästchen nimmt die getippte Zahl auf. */
-  .gleichung {
-    grid-column: 2; grid-row: 1;
-    display: flex; align-items: center; justify-content: center; gap: 1.6rem;
-    color: var(--kreide);
-    font-size: 6.2rem; font-weight: 700; line-height: 1; white-space: nowrap;
-    -webkit-mask-image: var(--kreide-korn); mask-image: var(--kreide-korn);
-    -webkit-mask-size: 16rem; mask-size: 16rem;
-    transform: rotate(-1.5deg);
-  }
-  .gleichung.still { visibility: hidden; }
-  .gleichung .rechnung:empty::before { content: "\00a0"; }
-  .karte {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 11rem; height: 8.6rem; padding: 0 1.4rem;
-    border: 0.55rem solid var(--kreide);
-    border-radius: 2rem 1.4rem 2.2rem 1.2rem;
-    background: rgba(70, 64, 58, 0.22);
-    font-size: 6rem;
-  }
-  .karte.leer { color: transparent; }
+  /* Markise über dem Stand: sie schließt oben die Bühne, die Tafel hängt daran. */
+  .markise { left: 0; top: 0; width: 100%; height: 26rem; }
+  .markise svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-  /* Lena und ihr Schatten: über allem Bild, nehmen keine Tipps; spiel.js setzt sie mit transform auf ihr Stäbchen. */
-  .figuren { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
-  .lena { position: absolute; left: 0; top: 0; height: var(--lena-hoehe); width: calc(var(--lena-hoehe) * 320 / 280); transform-origin: 50% 90.7%; will-change: transform; }
-  .lena > .koerper { width: 100%; height: 100%; transform-origin: 50% 90.7%; }
-  .lena svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  .schatten {
-    position: absolute; left: 0; top: 0; width: 13rem; height: 3rem; margin: -1.5rem 0 0 -6.5rem;
-    border-radius: 50%; background: rgba(43, 38, 34, 0.32); filter: blur(0.25rem); will-change: transform, opacity;
-  }
-  /* Schwamm und Kreide, mit denen Lena die Kette wegwischt und hinmalt (spiel.js setzt sie mit transform aufs Stäbchen). */
-  .werkzeug { position: absolute; left: 0; top: 0; width: 12rem; height: 8rem; margin: -6rem 0 0 -6rem; will-change: transform; filter: drop-shadow(0 0.5rem 0.3rem rgba(43, 38, 34, 0.3)); }
-  .werkzeug[hidden] { display: none; }
-  .werkzeug svg { width: 100%; height: 100%; display: block; overflow: visible; }
-  /* Die getippte Zahl im Flug von der Aufgabe zur Kette: Kreide. */
-  .flug {
-    position: absolute; left: 0; top: 0;
-    color: var(--kreide); font-weight: 700; line-height: 1; white-space: nowrap;
-    -webkit-mask-image: var(--kreide-korn); mask-image: var(--kreide-korn); -webkit-mask-size: 16rem; mask-size: 16rem;
-    will-change: transform;
-  }
-  .flug.hohl { opacity: 0.8; }
+  /* Tresen: Holzfront unter der Matte; oben die Platte. */
+  .tresen { position: absolute; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 1.6rem 1.6rem 0 0; background: var(--holz); }
+  .tresen::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2rem; background: var(--holz-hell); border-bottom: 0.3rem solid var(--ls-tinte); border-radius: 1.2rem 1.2rem 0 0; }
+  .tresen::after { content: ""; position: absolute; left: 2rem; right: 2rem; top: 4.6rem; bottom: 1.4rem; border: 0.35rem solid var(--holz-dunkel); border-radius: 0.8rem; opacity: 0.55; }
+  /* Matte: Leinentuch, das Hellste im Bild; flach. */
+  .matte { border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 2rem; background: var(--leinen); }
+  .matte::after { content: ""; position: absolute; inset: 0.9rem; border: 0.3rem dashed rgba(138, 106, 59, 0.35); border-radius: 1.3rem; }
 
-  /* Ziffernbrett aus Holz, liegt rechts auf der Straße: Ziffernblock, darunter Fertig. Unten bleibt Platz für die Hilfe. */
-  .brett {
-    grid-column: 2; grid-row: 2;
-    align-self: start;
-    display: flex; flex-direction: column; align-items: center; gap: 2.4rem;
-    padding: 2.4rem 2rem 2.6rem;
-    max-height: calc(100% - 13.6rem);
-  }
-  #fertig { align-self: center; }
+  /* Spule am Anfang der Kette: Holzrolle auf einem Ständer. */
+  .spule { will-change: transform; }
+  .spule svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
-  /* Schmale Bildschirme (4:3): etwas kleinere Aufgabe. */
-  @media (max-aspect-ratio: 3/2) {
-    .spielflaeche { grid-template-columns: minmax(0, 1fr) 42rem; }
-    .gleichung { font-size: 5.2rem; }
-    .karte { font-size: 5rem; min-width: 9rem; }
-  }
+  /* Tafel an der Markise mit der Bestellung. Flach, kein Knopf: kein Schatten. */
+  .tafel { height: 15.6rem; display: flex; align-items: center; justify-content: center; gap: 1.4rem; padding: 0 2rem;
+    background: #F1DDB8; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: 2rem;
+    font: 700 9rem/1 "Andika", sans-serif; color: var(--ls-tinte); white-space: nowrap; will-change: transform; }
+  .tafel::before, .tafel::after { content: ""; position: absolute; top: -9rem; width: 0.7rem; height: 9rem; background: var(--ls-tinte); }
+  .tafel::before { left: 5rem; }
+  .tafel::after { right: 5rem; }
+  .tafel .gl { font-size: 7rem; color: var(--ls-tinte-weich); }
+  .tafel.leer { visibility: hidden; }
 
-  /* Pause: Sachmoment auf der Papierkarte. */
+  /* Stäbe unter der Tafel: so viele wie die erste Zahl, jeder mit so vielen Perlen wie die zweite. */
+  .stapel { border-radius: 1.6rem; background: var(--ls-papier); opacity: 0; transform-origin: 50% 0; will-change: opacity, transform; }
+  .stapel::before { content: ""; position: absolute; inset: 0; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: inherit; pointer-events: none; }
+  .stapel.da { opacity: 1; }
+  .stapel > ls-perlenstab { position: absolute; }
+  .stapel > .stab-platz { position: absolute; }
+
+  /* Tier und Kette um seinen Hals. */
+  .tier { will-change: transform; transform-origin: 50% 100%; }
+  .tier .koerper { width: 100%; height: 100%; transform-origin: 50% 100%; will-change: transform; }
+  .tier svg.tier-bild { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tier-schatten { height: 2.2rem; border-radius: 50%; background: rgba(43, 38, 34, 0.2); filter: blur(0.3rem); }
+  .halskette { width: 18rem; height: 12rem; margin: 0; will-change: transform, opacity; opacity: 0; }
+  .halskette svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+  /* Timo. */
+  .timo { width: 43.4rem; height: 38rem; will-change: transform; }
+  .timo > .koerper { width: 100%; height: 100%; transform-origin: 50% 90.7%; }
+  .timo svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .schatten { height: 2rem; border-radius: 50%; background: rgba(43, 38, 34, 0.22); filter: blur(0.3rem); }
+
+  /* Kette: Schnur, Knoten und Perlen auf der Matte; die Trefferflächen liegen obenauf. */
+  .kette { pointer-events: none; }
+  .kette > * { position: absolute; }
+  .schnur { left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+  .schnur path { fill: none; stroke: var(--seil); stroke-width: 0.5; stroke-linecap: round; }
+  .schnur .knoten-fleck { fill: #A9824A; stroke: #3B2A6B; stroke-width: 0.32; }
+  .schnur .knoten-rille { stroke: #3B2A6B; stroke-width: 0.25; opacity: 0.55; }
+  .perle { border-radius: 50%; border: 0.32rem solid var(--ls-tinte); background: var(--gold); box-sizing: border-box; will-change: transform, opacity; }
+  .perle::after { content: ""; position: absolute; left: 20%; top: 16%; width: 30%; height: 26%; border-radius: 50%; background: rgba(255, 255, 255, 0.55); }
+  .perle.verhuellt { background: #EBDFC0; border-color: rgba(59, 42, 107, 0.35); box-shadow: inset -0.4rem -0.5rem 0 rgba(138, 106, 59, 0.22); }
+  .perle.verhuellt::after { display: none; }
+  .kette .tuch { left: 0; top: 0; width: 100%; height: 100%; }
+  .treffer { pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .treffer:focus { outline: none; }
+  .treffer.markiert { outline: none; box-shadow: none; }
+  /* Sonnenring (Hilfe, Einführung): um die Perle, nie um die ganze Trefferfläche. */
+  .ring { border-radius: 50%; outline: 0.8rem solid var(--ls-sonne); box-shadow: 0 0 0 1.1rem var(--ls-tinte); opacity: 0; pointer-events: none; }
+  .ring.an { opacity: 1; }
+  .ring.cursor { opacity: 1; outline-width: 0.5rem; box-shadow: 0 0 0 0.8rem var(--ls-tinte); }
+  .umriss { border: 0.5rem solid #FFFFFF; border-radius: 99rem; box-shadow: 0 0 0 0.3rem var(--ls-tinte), inset 0 0 0 0.3rem var(--ls-tinte); pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+  .umriss.an { opacity: 0.95; }
+  .schere { width: 12rem; height: 12rem; margin: -6rem 0 0 -6rem; opacity: 0; pointer-events: none; will-change: transform, opacity; }
+  .schere svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .blitz { width: 7rem; height: 7rem; margin: -3.5rem 0 0 -3.5rem; border-radius: 50%; background: radial-gradient(#FFF 0 30%, rgba(255, 244, 190, 0.8) 55%, transparent 72%); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+  .flug { border-radius: 50%; border: 0.3rem solid var(--ls-tinte); box-sizing: border-box; background: var(--gold); will-change: transform, background-color; pointer-events: none; }
+  .tipp-ring { border-radius: 50%; border: 0.5rem solid var(--ls-sonne); pointer-events: none; opacity: 0; will-change: transform, opacity; }
+
+  ls-blase { position: absolute; left: 2.4rem; top: 1.6rem; z-index: 6; }
   .sachmoment { display: grid; justify-items: center; gap: 3rem; max-width: 110rem; font-size: 4rem; text-align: center; }
   .sachmoment p { margin: 0; }
-  .sachmoment .hinweis {
-    display: inline-flex; align-items: center; gap: 2.4rem; min-height: 11rem; padding: 1.6rem 4rem 1.6rem 1.6rem;
-    border: var(--ls-kontur) solid var(--ls-tinte); border-radius: var(--ls-radius); background: var(--ls-papier);
-    box-shadow: var(--ls-schatten); color: var(--ls-tinte); font-weight: 700; text-decoration: none;
-  }
-  .sachmoment .hinweis img { width: 8rem; height: 8rem; }
-  .sachmoment .hinweis:active { transform: translateY(0.3rem); box-shadow: var(--ls-schatten-unten); }
 
   .eltern { position: fixed; inset: 0; z-index: 200; overflow: auto; padding: 6rem 8rem; background: var(--ls-papier); }
   .eltern h1 { margin: 0 0 3rem; font-size: 6rem; }
@@ -108,7 +118,43 @@
 </style>
 </head>
 <body>
-<div class="welt" aria-hidden="true"><m37-kreidekette id="kette" reihe="2" bis="0"></m37-kreidekette></div>
+<div class="welt" aria-hidden="true">
+  <div class="feld">
+    <svg class="kulisse" viewBox="0 0 192 56" preserveAspectRatio="none" aria-hidden="true">
+      <g stroke="#3B2A6B" stroke-width="0.35" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M0 56 V30 C16 22 30 28 46 22 C64 16 78 26 98 22 C120 18 140 14 160 22 C174 26 184 22 192 24 V56 Z" fill="#B7D2A2" stroke="none"/>
+        <path d="M0 56 V40 C20 34 36 40 56 36 C80 32 100 40 124 36 C146 32 170 36 192 34 V56 Z" fill="#A5C690" stroke="none"/>
+        <rect x="150" y="14" width="3" height="30" fill="#8A5F33"/>
+        <ellipse cx="151.5" cy="10" rx="17" ry="13" fill="#7FB27E"/>
+        <ellipse cx="144" cy="14" rx="9" ry="8" fill="#92C190" stroke="none"/>
+        <g fill="none" stroke-width="0.5" stroke="#6E5A8A" opacity="0.6">
+          <path d="M0 44 H192"/>
+        </g>
+        <g fill="#7D6BA1" stroke="none" opacity="0.5">
+          <rect x="2" y="30" width="1" height="20"/><rect x="8" y="30" width="1" height="20"/><rect x="14" y="30" width="1" height="20"/><rect x="20" y="30" width="1" height="20"/>
+          <rect x="26" y="30" width="1" height="20"/><rect x="32" y="30" width="1" height="20"/><rect x="38" y="30" width="1" height="20"/><rect x="44" y="30" width="1" height="20"/>
+        </g>
+      </g>
+    </svg>
+    <div class="boden"></div>
+  </div>
+</div>
+
+<div class="welt-vorn" aria-hidden="true">
+  <div class="feld" id="vorn">
+    <div class="tresen" id="tresen"></div>
+    <div class="matte" id="matte"></div>
+    <div class="markise" id="markise"></div>
+    <div class="spule" id="spule"></div>
+    <div class="stapel" id="stapel"></div>
+    <div class="tafel leer" id="tafel"><span id="t-a"></span><span class="gl">·</span><span id="t-b"></span></div>
+    <div class="tier-schatten" id="tier-schatten"></div>
+    <div class="tier" id="tier"><div class="koerper" id="tier-koerper"></div></div>
+    <div class="halskette" id="halskette"></div>
+    <div class="schatten" id="schatten"></div>
+    <div class="timo" id="timo"><div class="koerper" id="timo-koerper"></div></div>
+  </div>
+</div>
 
 <ls-leiste id="leiste" spiel="kettenhuepfer" fach="mathe" titel="Kettenhüpfer" thema="">
   <!-- Einführung im Spielbild wieder ansehen (docs/spielbau.md §8) -->
@@ -116,19 +162,15 @@
 </ls-leiste>
 
 <div class="buehne">
-  <main class="spielflaeche" aria-label="Perlenkette auf der Straße">
+  <main class="spielflaeche" aria-label="Perlenstand: Kette abschneiden">
     <ls-blase id="blase" ohne-text></ls-blase>
-    <div class="gleichung" id="tafel" aria-live="polite"><span class="rechnung" id="rechnung"></span><span class="karte leer" id="eingabe">0</span></div>
-    <div class="brett tablett" id="brett">
-      <ls-tastatur id="tastatur" tasten="1234567890" je-reihe="3" loeschen></ls-tastatur>
-      <ls-knopf id="fertig" art="haupt" symbol="fertig.svg" wort="Fertig"></ls-knopf>
-    </div>
   </main>
 </div>
-<div class="figuren" aria-hidden="true"><div class="schatten" id="schatten"></div><div class="werkzeug" id="werkzeug" hidden></div><div class="lena" id="lena"><div class="koerper" id="lena-koerper"></div></div></div>
+<div class="ebene" id="ebene"></div>
 
 <ls-hilfe id="hilfe"></ls-hilfe>
 <ls-pause id="pause"><div class="sachmoment" id="sachmoment"></div></ls-pause>
+<ls-gekonnt id="gekonnt"></ls-gekonnt>
 
 <script type="module" src="spiel.js"></script>
 </body>

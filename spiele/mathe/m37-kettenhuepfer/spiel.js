@@ -1,36 +1,43 @@
-// M37 Kettenhüpfer (Idee: docs/spiele/mathe/m37-kettenhuepfer.md, Neubau 2026-11-15). Das Kind tippt das Ergebnis
-// einer Malaufgabe a · n und bestätigt mit Fertig; dann hüpft Lena a Stäbchen weit über die Perlenkette von n, die
-// mit Kreide auf die Straße gemalt ist (kreide.js), jeder Hüpfer ein Ton höher, und die getippte Zahl fliegt aus dem
-// Kästchen der Aufgabe an ihr Stäbchen und wird dort in ein Kreide-Kästchen geschrieben. Passt die Zahl nicht, hüpft Lena trotzdem a Stäbchen; unter ihr hängt ein „?“, und das Pfeilchen
-// der getippten Zahl fliegt hohl an den Ort, wo die Zahl wirklich liegt. Die Kette ist das Einmaleins.
+// M37 Kettenhüpfer (Idee: docs/spiele/mathe/m37-kettenhuepfer.md, Neubau 2026-12-05, „Ketten für den Zoo“). Timo hat am Zoo
+// einen Perlenstand. Ein Tier bestellt eine Halskette als Malaufgabe (Tafel „6 · 7“); über den Tresen läuft eine lange goldene
+// Perlenkette mit 100 Perlen, nach je zehn ein Knoten, sonst ohne Zahlen. Das Kind tippt auf eine Perle: Die Schere schnippt
+// dahinter, das abgeschnittene Stück springt hoch und rastet zu Stäben von so vielen Perlen zusammen, wie die zweite Zahl
+// sagt (je Stab ein Klick, jeder einen Ton höher). Passt es, legt Timo dem Tier die Kette um, das Schloss schnappt zu, das
+// Tier freut sich. Sonst bleiben Perlen übrig oder ein Stab fehlt, die Kette rutscht oder erreicht sich nicht, und die Perlen
+// laufen in die Kette zurück; das Kind schneidet neu. Die Kette ist das Einmaleins.
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
-//   AUFGABE    Lena, Kette, Tafel; eine Aufgabe darstellen, prüfen (die Kette urteilt), Hilfe-Stufen
-//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): Lena macht 2 · n vor, das Kind tippt 3 · n
-//   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde (kein AUFGABEN_JE_RUNDE). Ergänzt:
-//              vor einer Aufgabe auf einer neuen Kette rollt die Kette aus und der Erzähler nennt sie, bevor die
-//              Zeit der Aufgabe läuft; nach einer Lösung wartet die Folge, bis die Wirkung fertig ist.
+//   STAND      Plätze (Tresen, Matte, Tafel, Tier, Timo), die Kette aus 100 Perlen, Läufe (überspringbare Wirkungen)
+//   WIRKUNG    Schnitt, Stäbe, Kette um den Hals, Rücklauf, Freude, Szenen bei Stufenwechsel
+//   AUFGABE    eine Aufgabe darstellen, prüfen (die Kette urteilt), Hilfe-Stufen
+//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): Timo macht 2 · n vor, das Kind schneidet 3 · n
+//   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde
 //
-// Vorschau-Parameter wie in der Vorlage (?pause, ?hinweis, ?eltern, ?einfuehrung, ?thema=, ?pruefen, ?stufe=).
+// Vorschau-Parameter wie in der Vorlage (?pause, ?hinweis, ?eltern, ?einfuehrung, ?thema=, ?pruefen, ?stufe=, ?aufgaben=).
 
 import "../../rahmen/leiste.js";
 import "../../rahmen/blase.js";
 import "../../rahmen/hilfe.js";
 import "../../rahmen/pause.js";
+import "../../rahmen/gekonnt.js";
 import "../../rahmen/knopf.js";
-import "../../rahmen/tastatur.js";
-import "../../rahmen/perlenkette.js"; // nur für die Pause (Papierkarte)
-import "./kreide.js";
+import "../../rahmen/perlenstab.js";
 import * as Runde from "../../runde/runde.js";
 import { malAus } from "../../aufgabenarten.js";
 import { LERNFARBE } from "../../rahmen/stil.js";
+import { laenge as stabLaenge, perlenstab, HOEHE as STAB_HOEHE } from "../../rahmen/perlen-geometrie.js";
 import { meldePruefSchnittstelle, selektor, testbetrieb } from "../../rahmen/pruefen.js";
+import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
 import { sprich } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
-import { hilfeVon, kandidaten, naechsteTaste, tastenZu, tippe, pfeileWaehrend, einfuehrungsKette, hueperZeiten, hueperTon, naechsteFreude, witz, waehleAufgabe, bildWechsel } from "./logik.js";
+import { ZOOTIERE } from "./tiere.js";
+import {
+  PERLEN, masse, perleOrt, trefferFlaeche, schnittOrt, schnitt, tierFuer, hilfeVon, kandidaten, einfuehrungsReihe,
+  aufgabeTeile, gleichungTeile, danebenTeile, hilfeTeile, naechsteFreude, witz, bildWechsel, klickTon, klickZeiten,
+} from "./logik.js";
 
 sperreTouch();
 
@@ -39,18 +46,24 @@ const leiste = $("leiste");
 const blase = $("blase");
 const hilfe = $("hilfe");
 const pause = $("pause");
-const kette = $("kette");
-const brett = $("brett");
-const schatten = $("schatten");
-const rechnung = $("rechnung");
-const tafel = $("tafel");
-const karte = $("eingabe");
-const tastatur = $("tastatur");
-const fertigKnopf = $("fertig");
-const lenaEl = $("lena");
-const lenaKoerper = $("lena-koerper");
-const werkzeug = $("werkzeug");
-const figurenLage = /** @type {HTMLElement} */ (document.querySelector(".figuren"));
+const gekonntEl = $("gekonnt");
+const ebene = $("ebene");
+const vorn = $("vorn");
+const markiseEl = $("markise");
+const tresenEl = $("tresen");
+const matteEl = $("matte");
+const spuleEl = $("spule");
+const stapelEl = $("stapel");
+const tafelEl = $("tafel");
+const tAEl = $("t-a");
+const tBEl = $("t-b");
+const tierEl = $("tier");
+const tierKoerper = $("tier-koerper");
+const tierSchatten = $("tier-schatten");
+const halskette = $("halskette");
+const timoEl = $("timo");
+const timoKoerper = $("timo-koerper");
+const schattenEl = $("schatten");
 
 // =====================================================================================================
 // SPIELWELT
@@ -62,138 +75,1097 @@ const SPIEL_ID = leiste.getAttribute("spiel");
 /** Aufgabenarten (gilt nur, solange das Spiel nicht in spiele.json steht; dort steht dasselbe). */
 const ARTEN = [{ art: "mal", reihen: [2, 10], stufen: ["material", "vorstellung", "kopf"] }];
 
-/** Die Folge einer Lösung steht nach der Wirkung noch so lange, dann kommt die nächste Aufgabe (Tippen überspringt). */
-const NACH_WIRKUNG_MS = 150;
 /** Längstens so lange wartet die Folge auf das Ende der Wirkung (Regeln §1: etwa 2,5 s, höchstens 3 s). */
-const FOLGE_MAX_MS = 2600;
-/** Der Satz zu einem Wechsel (Reihe oder Stufe) steht mindestens so lange, auch ohne Ton. */
-const WECHSEL_SATZ_MS = 1400;
-/** Ein Stäbchen wischen oder malen (Lena hüpft drauf, Schwamm oder Kreide gehen darüber): zehn zusammen etwa 1,5 s. */
-const STAB_MS = 150;
+const FOLGE_MAX_MS = 3300;
+const NACH_WIRKUNG_MS = 150;
+/** So lange wartet die Pause längstens auf die letzten Sätze (eine Notbremse, falls die Stimme hängt). */
+const SATZ_WARTE_MS = 5000;
+/** Der Satz zu einem Wechsel (Stufe) steht mindestens so lange, auch ohne Ton. */
+const WECHSEL_SATZ_MS = 1300;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
 const VORSCHAU = { thema: "Siebenerreihe", aufgaben: ["mal:6*7", "mal:3*7", "mal:8*7", "mal:4*7"] };
 
-/** Sätze aus Daten (je Reihe, Aufgabe und getippter Zahl ausgeschrieben, texte.json). */
+/** Sätze aus Daten (Zahlen ausgeschrieben, texte.json). */
 const TEXTE = await fetch(new URL("texte.json", import.meta.url)).then((r) => r.json()).catch(() => null);
 
-/** Der zuletzt begonnene Satz nach einer Lösung; vor dem nächsten Satz des Spiels wartet es darauf (kein Satz wird abgeschnitten). @type {Promise<any>} */
-let letzterSatz = Promise.resolve();
+/**
+ * Alle Sätze des Spiels sprechen nacheinander: ein neuer Satz beginnt erst, wenn der vorige zu Ende ist, damit keiner
+ * abgeschnitten wird (spielbau.md §8). Ein Tipp des Kindes darf einen Satz abbrechen, das Spiel nie.
+ * @type {Promise<any>}
+ */
+let sprechSchlange = Promise.resolve();
+/** Zählt die Tipps des Kindes: ein Satz, der noch nicht begonnen hat und verwerfbar ist, fällt nach einem Tipp weg. */
+let tippZaehler = 0;
+document.addEventListener("pointerdown", () => { tippZaehler++; }, true);
+/** Ruhe zwischen zwei Sätzen (ohne Abstand wirkte die Stimme gehetzt, Christian 2026-11-16). */
+const SATZ_PAUSE_MS = 600;
+/** Ruhe zwischen den Stücken eines Satzes („Sechs“ – „mal“ – „Sieben.“). */
+const STUECK_PAUSE_MS = 60;
+/** Wann der letzte Satz zu Ende war (performance.now()). */
+let satzEnde = -Infinity;
+/** Die Stücke des zuletzt gesagten Satzes, wenn er aus Stücken besteht („Noch mal hören“ spricht sie wieder). @type {string[] | null} */
+let letzteFolge = null;
+/** @param {() => Promise<any>} sag @param {boolean} [verwerfbar] @returns {Promise<any>} */
+function spricht(sag, verwerfbar = false) {
+  const tipps = tippZaehler;
+  const p = sprechSchlange.catch(() => undefined)
+    .then(() => new Promise((ok) => setTimeout(ok, Math.max(0, SATZ_PAUSE_MS - (performance.now() - satzEnde)))))
+    .then(() => (verwerfbar && tipps !== tippZaehler ? "still" : sag()))
+    .then((e) => {
+      if (e !== "still") satzEnde = performance.now();
+      return e;
+    });
+  sprechSchlange = p;
+  return p;
+}
+/** @param {string | undefined} text @param {{ zeigen?: boolean, verwerfbar?: boolean }} [o] */
+const sagt = (text, { zeigen = false, verwerfbar = false } = {}) =>
+  text ? spricht(() => { letzteFolge = null; return blase.sage(text, { zeigen }); }, verwerfbar) : Promise.resolve("still");
+
+/**
+ * Ein Satz aus Stücken: jedes Stück ist eine feste Aufnahme aus texte.json, die Stücke folgen dicht aufeinander. Der Satz
+ * steht ganz in der Blase (Vorleser, ohne Ton als Blase), „Noch mal hören“ spricht ihn wieder.
+ * @param {(string | undefined)[]} teile @param {{ zeigen?: boolean, verwerfbar?: boolean }} [o]
+ */
+function sagtTeile(teile, { zeigen = false, verwerfbar = false } = {}) {
+  const l = teile.filter((t) => typeof t === "string" && t);
+  if (!l.length) return Promise.resolve("still");
+  return spricht(async () => {
+    letzteFolge = l;
+    blase.sage(anzeige(l), { sprechen: false, zeigen });
+    return spricheFolge(l);
+  }, verwerfbar);
+}
+/** Die Stücke als Text zum Lesen: nach einem Satzzeichen groß, sonst klein („Sechs mal sieben ist zweiundvierzig.“). @param {string[]} l */
+const anzeige = (l) => l.map((t, i) => (i > 0 && !/[.?!]$/.test(l[i - 1]) ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1))).join(" ");
+/** @param {string[]} l */
+async function spricheFolge(l) {
+  let ergebnis = "still";
+  for (const t of l) {
+    const e = await blase.spricht(t, undefined);
+    if (e === "still" && ergebnis === "still") return "still";
+    ergebnis = e;
+    await new Promise((ok) => setTimeout(ok, STUECK_PAUSE_MS));
+  }
+  return ergebnis;
+}
+// „Noch mal hören“ spricht bei einem Satz aus Stücken alle Stücke (die Blase kennt nur einen Text).
+blase.shadowRoot?.addEventListener("click", (/** @type {Event} */ e) => {
+  if (!letzteFolge || !e.composedPath().includes(blase.knopf)) return;
+  e.stopPropagation();
+  const l = letzteFolge;
+  spricht(() => spricheFolge(l));
+}, true);
+
 
 /** Der Erzähler (docs/stimme.md): beschreibt, was zu sehen ist, nie ein Urteil (grundsaetze.md 3.2). */
 const erzaehler = {
-  /** Eine Aufgabe einer anderen Reihe kommt: „Jetzt die Dreierkette.“ @param {number} b */
-  jetzt: (b) => (TEXTE?.jetzt?.[b] ? blase.sage(TEXTE.jetzt[b]) : Promise.resolve("still")),
-  /** Wechsel der Stufe (perlen-weg, perlen-hin, kette-weg, kette-hin). @param {string} art */
-  wechsel: (art) => (TEXTE?.wechsel?.[art] ? blase.sage(TEXTE.wechsel[art]) : Promise.resolve("still")),
-  /** „a · n = c.“ (nach Fehlversuch oder Hilfe, Probe der Kernaufgabe, Lösung); in der Hilfe kurz auch zu lesen.
-   * @param {number} a @param {number} b @param {boolean} [zeigen] */
-  gleichung: (a, b, zeigen = false) => blase.sage(TEXTE?.gleichung?.[`${a}*${b}`] ?? "", { zeigen }),
-  /** Ort der getippten Zahl, die nicht passt (bis 100; darüber zeigt es nur das Bild). @param {number} w */
-  daneben: (w) => (TEXTE?.daneben?.[w] ? blase.sage(TEXTE.daneben[w]) : Promise.resolve("still")),
-  einStaebchen: () => blase.sage("Lena hüpft nur ein Stäbchen.", { zeigen: true }),
-  einfuehrungVor: () => blase.sage("Lena hüpft zwei Stäbchen weit."),
-  einfuehrungDu: () => blase.sage("Jetzt tippst du."),
+  /** Die Aufgabe zum Anhören („Sechs mal sieben.“); nur auf Wunsch gesprochen, der Text steht für „Noch mal hören“ bereit. */
+  aufgabe: (/** @type {number} */ a, /** @type {number} */ n) => {
+    if (!TEXTE) return;
+    const l = aufgabeTeile(TEXTE, a, n);
+    blase.sage(anzeige(l), { sprechen: false });
+    letzteFolge = l;
+  },
+  /** Nach Fehlversuch oder Hilfe gelöst: die Gleichung. */
+  gleichung: (/** @type {number} */ a, /** @type {number} */ n) => (TEXTE ? sagtTeile(gleichungTeile(TEXTE, a, n), { verwerfbar: true }) : Promise.resolve("still")),
+  /** Was die Kette nach einem Schnitt zeigt, der nicht passt: „Sechs Siebener und sechs Perlen.“ */
+  daneben: (/** @type {number} */ n, /** @type {number} */ staebe, /** @type {number} */ rest) =>
+    (TEXTE ? sagtTeile(danebenTeile(TEXTE, n, staebe, rest), { verwerfbar: true }) : Promise.resolve("still")),
+  /** Hilfe 1: die Probe als Satz. */
+  probe: (/** @type {number} */ a, /** @type {number} */ n) => (TEXTE ? sagtTeile(hilfeTeile(TEXTE, a, n), { zeigen: true }) : Promise.resolve("still")),
+  /** Hilfe 2: wo die Schere wartet. */
+  schere: (/** @type {number} */ c) => (TEXTE ? sagtTeile([TEXTE.wort.schere, TEXTE.zahlEnde[c]], { zeigen: true }) : Promise.resolve("still")),
+  /** Wechsel der Stufe (staebe-weg, staebe-hin, tuch-hin, tuch-weg). @param {string} art */
+  wechsel: (art) => sagt(TEXTE?.wechsel?.[art]),
   gehtNicht: () => blase.sage("Das Spiel geht gerade nicht."),
+};
+
+/**
+ * Die Sätze der Einführung (docs/spielbau.md §8): in Ruhe, als kleine Geschichte. Die festen stehen als Zeichenkette in
+ * blase.sage (für `npm run audio`), die mit Zahlen sind Stücke aus texte.json; jeder Schritt wartet, bis der Satz zu Ende ist.
+ */
+const einleitung = {
+  stand: (/** @type {any} */ o) => spricht(() => blase.sage("Timo hat einen Perlenstand am Zoo.", o)),
+  tiere: (/** @type {any} */ o) => spricht(() => blase.sage("Die Tiere wollen Halsketten.", o)),
+  mausWill: (/** @type {number} */ n, /** @type {any} */ o) => sagtTeile([TEXTE.wort.mausWill, TEXTE.zahl[2], TEXTE.reiheEnde[n]], o),
+  schneidet: (/** @type {number} */ n, /** @type {any} */ o) => sagtTeile([TEXTE.wort.schneidet, TEXTE.zahlEnde[2 * n]], o),
+  passt: (/** @type {number} */ k, /** @type {number} */ n, /** @type {any} */ o) => sagtTeile([TEXTE.zahl[k], TEXTE.reiheEnde[n], TEXTE.wort.kettePasst], o),
+  knoten: (/** @type {any} */ o) => spricht(() => blase.sage("Nach zehn Perlen kommt immer ein Knoten.", o)),
+  dran: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt bist du dran.", o)),
+  pinguinWill: (/** @type {number} */ n, /** @type {any} */ o) => sagtTeile([TEXTE.wort.pinguinWill, TEXTE.zahl[3], TEXTE.reiheEnde[n]], o),
+  tippe: (/** @type {any} */ o) => spricht(() => blase.sage("Tipp auf die leuchtende Perle.", o)),
+  zuLang: (/** @type {any} */ o) => spricht(() => blase.sage("Ist sie zu lang, bleiben Perlen übrig.", o)),
+  nochmal: (/** @type {any} */ o) => spricht(() => blase.sage("Dann probierst du es einfach noch einmal.", o)),
+  lernen: (/** @type {any} */ o) => spricht(() => blase.sage("So lernst du das Einmaleins.", o)),
+  los: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt geht es los.", o)),
 };
 
 /** Elternansicht (?eltern): beschreibend, von Stärken aus, kein Vergleich (3.3). @param {HTMLElement} feld */
 function fuelleEltern(feld) {
-  feld.innerHTML = `<p>Lena hüpft so viele Stäbchen weit über eine Montessori-Perlenkette, wie die erste Zahl der Aufgabe
-    sagt; jedes Stäbchen hat so viele Perlen wie die zweite Zahl. Ihr Kind tippt vorher, wo sie landet. Passt die Zahl
-    nicht, zeigt die Kette, wo die getippte Zahl wirklich liegt.</p>
-    <p>Welche Reihen dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
+  feld.innerHTML = `<p>Timo hat am Zoo einen Perlenstand, und die Tiere bestellen Halsketten als Malaufgabe, etwa 6 · 7. Über den Tresen
+    läuft eine lange goldene Perlenkette, die nur nach jeweils zehn Perlen einen Knoten hat. Ihr Kind schneidet sie mit einem Tipp dort ab,
+    wo die Kette für das Tier lang genug ist. Das Stück rastet zu Stäben zusammen (6 Stäbe zu je 7 Perlen); passt es, legt Timo es dem
+    Tier um. Sonst bleiben Perlen übrig oder ein Stab fehlt, man sieht es an der Kette, und Ihr Kind schneidet noch einmal.</p>
+    <p>Wer in Siebenern über die Kette zählt, ist langsam: Wer 42 weiß, schneidet nach vier Knoten bei der zweiten Perle. Welche Reihen
+    dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
 }
 
 /**
- * Pause (K1, K8): die Kette der Runde mit ihren Pfeilchen, dazu das Angebot zum Mitmachen (Idee §6).
- * @param {HTMLElement} feld @param {boolean} ton
+ * Sachmoment der Pause (K1, K8, L13): ein Mach-mit-Satz, ruhig, nie Bedingung.
+ * @param {HTMLElement} karte @param {boolean} ton
  */
-function fuelleSachmoment(feld, ton) {
-  feld.replaceChildren();
-  const k = document.createElement("ls-perlenkette");
-  k.setAttribute("reihe", String(n ?? 2));
-  const pf = [...geloest].sort((x, y) => x - y).join(" ");
-  if (pf) k.setAttribute("pfeile", pf);
-  k.setAttribute("breite", "90");
-  k.setAttribute("perle", "3");
+function fuelleSachmoment(karte, ton) {
+  karte.replaceChildren();
   const satz = document.createElement("p");
   satz.textContent = "Legt zu zweit eine Kette aus Büroklammern.";
-  feld.append(k, satz);
-  if (ton) sprich("Legt zu zweit eine Kette aus Büroklammern.");
+  karte.append(satz);
+  // Derselbe Satz steht als feste Zeichenkette im Aufruf sprich, damit `npm run audio` ihn findet.
+  if (ton) spricht(() => sprich("Legt zu zweit eine Kette aus Büroklammern."));
 }
 
 // --- Klänge (Web Audio, leise; Ton aus gilt) ---------------------------------------------------------
 /** @type {AudioContext | null} */
 let audio = null;
+/** Der Audio-Kontext, erst nach der ersten Eingabe des Kindes (davor erlaubt der Browser keinen Ton). */
+function kontext() {
+  try {
+    if (!audio && navigator.userActivation && !navigator.userActivation.hasBeenActive) return null;
+    audio ??= new AudioContext();
+    if (audio.state === "suspended") audio.resume().catch(() => {});
+    return audio;
+  } catch {
+    return null;
+  }
+}
 /** @param {number} hz @param {{ dauer?: number, typ?: OscillatorType, laut?: number, gleiten?: number, spaeter?: number }} [o] */
 function ton(hz, { dauer = 0.13, typ = "triangle", laut = 0.07, gleiten = 0, spaeter = 0 } = {}) {
   if (!leiste.ton) return;
+  const a = kontext();
+  if (!a) return;
   try {
-    audio ??= new AudioContext();
-    if (audio.state === "suspended") audio.resume().catch(() => {});
-    const t = audio.currentTime + spaeter;
-    const o = audio.createOscillator();
-    const g = audio.createGain();
+    const t = a.currentTime + spaeter;
+    const o = a.createOscillator();
+    const g = a.createGain();
     o.type = typ;
     o.frequency.setValueAtTime(hz, t);
     if (gleiten) o.frequency.exponentialRampToValueAtTime(hz * gleiten, t + dauer);
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(laut, t + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
-    o.connect(g).connect(audio.destination);
+    o.connect(g).connect(a.destination);
     o.start(t);
     o.stop(t + dauer + 0.03);
   } catch {
     // ohne Web Audio: still
   }
 }
+/** Rauschen durch einen Filter, das abklingt. @param {number} dauer @param {BiquadFilterType} typ @param {number} hz @param {number} laut @param {number} [spaeter] */
+function rauschen(dauer, typ, hz, laut, spaeter = 0) {
+  if (!leiste.ton) return;
+  const a = kontext();
+  if (!a) return;
+  try {
+    const n = Math.max(1, Math.floor(a.sampleRate * dauer));
+    const puffer = a.createBuffer(1, n, a.sampleRate);
+    const d = puffer.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const quelle = a.createBufferSource();
+    quelle.buffer = puffer;
+    const filter = a.createBiquadFilter();
+    filter.type = typ;
+    filter.frequency.value = hz;
+    const g = a.createGain();
+    g.gain.value = laut;
+    quelle.connect(filter).connect(g).connect(a.destination);
+    quelle.start(a.currentTime + spaeter);
+  } catch {
+    // still
+  }
+}
 const klang = {
-  /** Hüpfer auf Stäbchen k: eine Stufe höher als der vorige; an 5 und 10 ein heller Doppelton. @param {number} k */
-  hueper: (k) => {
-    ton(hueperTon(k));
-    if (k === 5 || k === 10) ton(hueperTon(k) * 1.5, { spaeter: 0.07, laut: 0.05 });
-  },
-  plopp: () => ton(740, { dauer: 0.1, typ: "sine", laut: 0.1, gleiten: 0.55 }),
+  /** Die Schere schnippt: zwei helle, kurze Klicks. */
+  schnipp: () => { ton(2200, { dauer: 0.04, typ: "square", laut: 0.025 }); ton(1700, { dauer: 0.05, typ: "square", laut: 0.025, spaeter: 0.05 }); rauschen(0.05, "highpass", 4000, 0.05); },
+  /** Ein Stab rastet ein, je Stab eine Stufe höher. @param {number} k */
+  klick: (k) => { ton(klickTon(k), { dauer: 0.09, typ: "triangle", laut: 0.06 }); ton(klickTon(k) * 2, { dauer: 0.04, typ: "sine", laut: 0.025 }); },
+  /** Das Schloss schnappt zu: weich, mit hellem Nachklang. */
+  schnapp: () => { ton(330, { dauer: 0.08, typ: "sine", laut: 0.09, gleiten: 0.6 }); ton(1320, { dauer: 0.18, typ: "triangle", laut: 0.04, spaeter: 0.05 }); },
+  /** Perlen rieseln in die Kette zurück. */
+  rieseln: () => rauschen(0.4, "bandpass", 3200, 0.04),
   boing: () => ton(196, { dauer: 0.38, typ: "sine", laut: 0.06, gleiten: 1.5 }),
+  tuch: () => rauschen(0.18, "highpass", 1200, 0.04),
+  wisch: () => rauschen(0.22, "lowpass", 800, 0.06),
+  kurbel: () => { for (let i = 0; i < 4; i++) ton(520 + i * 40, { dauer: 0.05, typ: "square", laut: 0.015, spaeter: i * 0.09 }); },
 };
+
+// =====================================================================================================
+// STAND: Plätze, Kette, Läufe
+// =====================================================================================================
+
+const wenigBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
+/** @param {number} x rem */
+const px = (x) => x * remPx();
+
+/**
+ * Ein Lauf: alle überspringbaren Wirkungen und Wartezeiten einer Szene. Ein Tipp (`skip`) lässt alles sofort an seinem
+ * Ende stehen; danach laufen die übrigen Schritte der Szene ohne Zeit zu Ende (`ende` ist erst dann erfüllt).
+ */
+class Lauf {
+  fertig = false;
+  /** Wirkung eines Schnitts (nicht Ankunft oder Szene): ein Tipp darauf überspringt sie nur, er ist keine neue Antwort. */
+  wirkung = false;
+  /** Wann der Lauf endete (ms, performance.now). */
+  fertigAm = 0;
+  /** @type {Set<() => void>} */
+  #aus = new Set();
+  /** @type {Promise<any>} */
+  ende = Promise.resolve();
+  skip() {
+    if (this.fertig) return;
+    this.fertig = true;
+    this.fertigAm = performance.now();
+    for (const f of [...this.#aus]) f();
+    this.#aus.clear();
+  }
+  /** Ruft f beim Überspringen auf (sofort, wenn schon übersprungen). @param {() => void} f @returns {() => void} abmelden */
+  bei(f) {
+    if (this.fertig) {
+      f();
+      return () => {};
+    }
+    this.#aus.add(f);
+    return () => this.#aus.delete(f);
+  }
+}
+/** Der laufende Lauf (die Wirkung der letzten Aufgabe oder eine Szene). @type {Lauf | null} */
+let aktuell = null;
+/** Beendet den laufenden Lauf (alles an seinem Ende) und gibt einen neuen. */
+async function beginne() {
+  const alt = aktuell;
+  alt?.skip();
+  await alt?.ende.catch(() => undefined);
+  aktuell = new Lauf();
+  return aktuell;
+}
+/** Ein Versprechen, das nach ms erfüllt ist. @param {number} ms */
+const zeitlimit = (ms) => new Promise((ok) => setTimeout(ok, ms));
+/** Tipp irgendwo: die Wirkung springt ans Ende. */
+const ueberspringeAlles = () => aktuell?.skip();
+/** Beendet den laufenden Lauf und wartet, bis seine Schritte durch sind. */
+async function raeumeLauf() {
+  const alt = aktuell;
+  alt?.skip();
+  await alt?.ende.catch(() => undefined);
+}
+
+/** Wartet ms oder bis zum Überspringen. @param {Lauf} w @param {number} ms */
+const warte = (w, ms) => new Promise((ok) => {
+  if (w.fertig || ms <= 0) return ok(undefined);
+  const fertig = () => {
+    clearTimeout(uhr);
+    ab();
+    ok(undefined);
+  };
+  const uhr = setTimeout(fertig, ms);
+  const ab = w.bei(fertig);
+});
+/** Ruft fn nach ms auf, beim Überspringen sofort (einmal). @param {Lauf} w @param {number} ms @param {() => void} fn */
+function plane(w, ms, fn) {
+  if (w.fertig) return fn();
+  let getan = false;
+  const los = () => {
+    if (getan) return;
+    getan = true;
+    clearTimeout(uhr);
+    ab();
+    fn();
+  };
+  const uhr = setTimeout(los, ms);
+  const ab = w.bei(los);
+}
+
+/** Eigenschaften, die am Ende einer Animation ins Style geschrieben werden (die Endlage bleibt ohne haltende Animation). */
+const ENDE = ["transform", "opacity", "backgroundColor"];
+/**
+ * Eine Web-Animation, die beim Überspringen ans Ende springt; die Endlage steht danach im Style. Ohne Animation (wenig
+ * Bewegung) steht sie sofort da. @param {Lauf} w @param {HTMLElement} el @param {Keyframe[]} kf @param {KeyframeAnimationOptions} [opt]
+ * @returns {Promise<void>}
+ */
+function fl(w, el, kf, opt = {}) {
+  const letzte = /** @type {Record<string, any>} */ (kf[kf.length - 1]);
+  const schreibe = () => {
+    for (const k of ENDE) if (k in letzte) /** @type {any} */ (el.style)[k] = String(letzte[k]);
+  };
+  if (w.fertig || typeof el.animate !== "function" || wenigBewegung() || (Number(opt.duration) || 0) <= 0) {
+    schreibe();
+    return Promise.resolve();
+  }
+  const a = el.animate(kf, { fill: "both", ...opt });
+  let fertig = false;
+  const abschluss = () => {
+    if (fertig) return;
+    fertig = true;
+    ab();
+    schreibe();
+    try {
+      a.cancel();
+    } catch {
+      // schon weg
+    }
+  };
+  const ab = w.bei(() => {
+    try {
+      a.finish();
+    } catch {
+      // schon fertig
+    }
+    abschluss();
+  });
+  return a.finished.then(abschluss, abschluss).then(() => undefined);
+}
+
+/** Welche Stufe das Bild gerade zeigt (null: noch keine Aufgabe gestellt). @type {string | null} */
+let bildStufe = null;
+
+// --- Plätze (rem im Feld 192 × 108; die Breite ist höchstens 192) -----------------------------------------------
+const BODEN = 100;
+const L = {
+  W: 192, matL: 36, matT: 24, matB: 80, matH: 73.4,
+  tafelL: 147, tafelT: 29, tafelB: 40, stapelT: 46.6,
+  timoX: 20, tierR: 183,
+};
+let M = masse(L.matB, L.matH);
+
+/** @param {HTMLElement} el @param {number} x @param {number} y @param {number} [b] @param {number} [h] */
+function setze(el, x, y, b, h) {
+  el.style.left = `${x.toFixed(2)}rem`;
+  el.style.top = `${y.toFixed(2)}rem`;
+  if (b !== undefined) el.style.width = `${b.toFixed(2)}rem`;
+  if (h !== undefined) el.style.height = `${h.toFixed(2)}rem`;
+}
+
+/** Die Markise: gestreifte Bahn über dem Stand, unten Bögen. @param {number} W */
+function zeichneMarkise(W) {
+  const n = Math.ceil(W / 8);
+  const streifen = Array.from({ length: n }, (_, i) =>
+    `<path d="M${i * 8} 0 H${i * 8 + 8} V21.4 Q${i * 8 + 4} 25.6 ${i * 8} 21.4 Z" fill="${i % 2 ? "#F6EBD0" : "#D98C5F"}" stroke="#3B2A6B" stroke-width="0.4" stroke-linejoin="round"/>`).join("");
+  markiseEl.innerHTML = `<svg viewBox="0 0 ${W} 26" preserveAspectRatio="none" aria-hidden="true">${streifen}</svg>`;
+}
+
+/** Setzt alle Plätze nach der Bildbreite; baut die Kette neu, wenn sich ihre Maße ändern. */
+function layout() {
+  const W = Math.min(innerWidth / remPx(), 192);
+  const links = 36;
+  const rechts = 46;
+  const matB = Math.min(W - links - rechts, 90);
+  const matL = links + (W - links - rechts - matB) / 2;
+  Object.assign(L, { W, matB, matL, tafelL: W - 45, tierR: W - 9, timoX: matL - 14.5 });
+  const neu = masse(matB, L.matH);
+  const geaendert = Math.abs(neu.schritt - M.schritt) > 0.01 || Math.abs(neu.breite - M.breite) > 0.01;
+  M = neu;
+  zeichneMarkise(W);
+  setze(tresenEl, matL - 3.2, L.matT - 3.2, matB + 6.4, 108 - (L.matT - 3.2));
+  setze(matteEl, matL, L.matT, matB, L.matH);
+  const y0 = L.matT + M.y0;
+  setze(spuleEl, matL - 9.5, y0 - 5.5, 11, 11);
+  spuleEl.innerHTML = SPULE;
+  setze(tafelEl, L.tafelL, L.tafelT, L.tafelB, 15.6);
+  if (geaendert || !keteEl) baueKette();
+  platziereTier();
+  platziereTimo();
+  plazierePole();
+}
+
+/** Spule: Holzrolle mit goldener Kette, Kurbel; auf einem Ständer bis zum Boden. */
+const SPULE = `<svg viewBox="0 0 110 110"><g stroke="#3B2A6B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <g id="spule-dreh" style="transform-origin: 55px 55px">
+    <circle cx="55" cy="55" r="50" fill="#C99A5B"/>
+    <circle cx="55" cy="55" r="36" fill="#D9A520"/>
+    <circle cx="55" cy="55" r="22" fill="#E3BC82"/>
+    <circle cx="55" cy="55" r="7" fill="#8A5F33"/>
+    <path d="M55 20 V35 M55 75 V90 M20 55 H35 M75 55 H90" stroke="#8A5F33" stroke-width="4" fill="none"/>
+    <path d="M55 55 L88 38" stroke="#8A5F33" stroke-width="7" fill="none"/>
+    <circle cx="90" cy="37" r="7" fill="#8A5F33"/>
+  </g></g></svg>`;
+/** Ständer der Spule (Holzpfosten bis zum Boden), in der Ebene hinter allem. */
+const pfahl = document.createElement("div");
+pfahl.style.cssText = "position:absolute;background:#8A5F33;border:var(--ls-kontur) solid var(--ls-tinte);border-radius:0.8rem 0.8rem 0 0;box-sizing:border-box;z-index:0";
+vorn.insertBefore(pfahl, spuleEl);
+function plazierePole() {
+  const y0 = L.matT + M.y0;
+  setze(pfahl, L.matL - 4.8, y0 + 2, 2.6, BODEN - (y0 + 2));
+}
+
+// --- Kette: 100 goldene Perlen auf der Matte ---------------------------------------------------------------------
+/** @type {HTMLElement | null} */
+let keteEl = null;
+/** @type {HTMLElement[]} */
+let perlen = [];
+/** @type {HTMLElement[]} */
+let treffer = [];
+/** Schnurstücke: Eintrag i verbindet Perle i mit Perle i + 1 (0: Spule bis Perle 1, 100: Endstück). @type {SVGGElement[]} */
+let schnuere = [];
+/** @type {HTMLElement | null} */
+let ringEl = null;
+/** @type {HTMLElement | null} */
+let kursorEl = null;
+let kursorBei = 0;
+/** Perle p als Mitte in rem im Feld. @param {number} p */
+const perleAbs = (p) => {
+  const o = perleOrt(p, M);
+  return { x: L.matL + o.x, y: L.matT + o.y };
+};
+
+/** Pfad des Schnurstücks i und, an der Wende, die Lage des Knotens (rem auf der Matte). @param {number} i */
+function schnurStueck(i) {
+  const zeile = M.zeile;
+  if (i === 0) {
+    const o = perleOrt(1, M);
+    const x0 = -4.2;
+    return { d: `M${x0} ${o.y} H${o.x}`, knoten: null };
+  }
+  if (i >= PERLEN) {
+    const o = perleOrt(PERLEN, M);
+    const dir = o.nachRechts ? 1 : -1;
+    const xe = o.x + dir * 3.4;
+    return { d: `M${o.x} ${o.y} H${xe}`, knoten: { x: xe, y: o.y } };
+  }
+  const a = perleOrt(i, M);
+  const b = perleOrt(i + 1, M);
+  if (i % 10 !== 0) return { d: `M${a.x} ${a.y} H${b.x}`, knoten: null };
+  const dir = a.nachRechts ? 1 : -1;
+  const cx = a.x + (dir * M.wende * 0.95) / 0.75;
+  const apex = (a.x + b.x + 6 * cx) / 8;
+  return { d: `M${a.x} ${a.y} C${cx} ${a.y} ${cx} ${a.y + zeile} ${b.x} ${b.y}`, knoten: { x: apex, y: a.y + zeile / 2 } };
+}
+
+/** @param {string} tag @param {string} [klasse] @param {HTMLElement} [eltern] */
+function neu(tag, klasse = "", eltern) {
+  const e = document.createElement(tag);
+  if (klasse) e.className = klasse;
+  eltern?.append(e);
+  return e;
+}
+
+/** Baut die Kette aus 100 Perlen mit Schnur, Knoten und Trefferflächen neu auf. */
+function baueKette() {
+  keteEl?.remove();
+  keteEl = neu("div", "kette", ebene);
+  setze(keteEl, L.matL, L.matT, L.matB, L.matH);
+  const svgNS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(svgNS, "svg");
+  svg.setAttribute("class", "schnur");
+  svg.setAttribute("viewBox", `0 0 ${L.matB} ${L.matH}`);
+  svg.setAttribute("aria-hidden", "true");
+  schnuere = [];
+  for (let i = 0; i <= PERLEN; i++) {
+    const g = /** @type {SVGGElement} */ (document.createElementNS(svgNS, "g"));
+    g.style.transition = "opacity 0.2s";
+    const s = schnurStueck(i);
+    const pf = document.createElementNS(svgNS, "path");
+    pf.setAttribute("d", s.d);
+    g.append(pf);
+    if (s.knoten) {
+      const k = s.knoten;
+      const fleck = document.createElementNS(svgNS, "circle");
+      fleck.setAttribute("class", "knoten-fleck");
+      fleck.setAttribute("cx", String(k.x));
+      fleck.setAttribute("cy", String(k.y));
+      fleck.setAttribute("r", "1.45");
+      const rille = document.createElementNS(svgNS, "path");
+      rille.setAttribute("class", "knoten-rille");
+      rille.setAttribute("d", `M${k.x - 0.8} ${k.y - 1} L${k.x + 0.8} ${k.y + 1} M${k.x + 0.8} ${k.y - 1} L${k.x - 0.8} ${k.y + 1}`);
+      g.append(fleck, rille);
+    }
+    svg.append(g);
+    schnuere.push(g);
+  }
+  keteEl.append(svg);
+  perlen = [/** @type {any} */ (null)];
+  treffer = [/** @type {any} */ (null)];
+  const d = M.d;
+  for (let p = 1; p <= PERLEN; p++) {
+    const o = perleOrt(p, M);
+    const pe = neu("div", "perle", keteEl);
+    setze(pe, o.x - d / 2, o.y - d / 2, d, d);
+    perlen.push(pe);
+  }
+  for (let p = 1; p <= PERLEN; p++) {
+    const t = trefferFlaeche(p, M);
+    const h = neu("div", "treffer", keteEl);
+    h.id = `perle-${p}`;
+    h.dataset.p = String(p);
+    h.setAttribute("role", "button");
+    h.setAttribute("aria-label", `Perle ${p}`);
+    setze(h, t.links, t.oben, t.breite, t.hoehe);
+    h.style.setProperty("--px", `${t.perleX}rem`);
+    h.style.setProperty("--py", `${t.perleY}rem`);
+    treffer.push(h);
+  }
+  ringEl = neu("div", "ring", keteEl);
+  ringEl.style.width = ringEl.style.height = `${d * 1.16}rem`;
+  kursorEl = neu("div", "ring", keteEl);
+  kursorEl.style.width = kursorEl.style.height = `${d * 1.16}rem`;
+  keteEl.addEventListener("pointerdown", (e) => {
+    const t = /** @type {HTMLElement | null} */ ((/** @type {Element} */ (e.target)).closest?.(".treffer"));
+    if (!t) return;
+    // Ein Tipp, der eine laufende Wirkung überspringt, ist nur das: kein neuer Schnitt (Regeln §1).
+    const w = aktuell;
+    if (w?.wirkung && (!w.fertig || performance.now() - w.fertigAm < 80)) {
+      w.skip();
+      return;
+    }
+    beiPerle(Number(t.dataset.p));
+  });
+  stelleVerhuellt(bildStufe === "kopf");
+}
+
+/** Der Ring (Sonnenring) auf Perle p oder weg. @param {HTMLElement | null} ring @param {number | null} p */
+function legeRing(ring, p) {
+  if (!ring) return;
+  if (p === null) return void ring.classList.remove("an", "cursor");
+  const o = perleOrt(p, M);
+  const r = M.d * 1.16;
+  ring.style.left = `${(o.x - r / 2).toFixed(2)}rem`;
+  ring.style.top = `${(o.y - r / 2).toFixed(2)}rem`;
+  ring.classList.add("an");
+}
+/** Ring an einem Knoten (nach Perle 10 · k), für die Einführung. @param {number | null} k */
+function legeRingKnoten(k) {
+  if (!ringEl) return;
+  if (k === null) return void ringEl.classList.remove("an");
+  const s = schnurStueck(10 * k).knoten;
+  if (!s) return;
+  const r = 4.2;
+  ringEl.style.width = ringEl.style.height = `${r}rem`;
+  ringEl.style.left = `${(s.x - r / 2).toFixed(2)}rem`;
+  ringEl.style.top = `${(s.y - r / 2).toFixed(2)}rem`;
+  ringEl.classList.add("an");
+}
+const ringGroesse = () => {
+  if (ringEl) ringEl.style.width = ringEl.style.height = `${M.d * 1.16}rem`;
+};
+
+/** Mit Tuch bedeckt (Stufe kopf): die Perlen sind nur Buckel, die Knoten schauen heraus. @param {boolean} an */
+function stelleVerhuellt(an) {
+  for (let p = 1; p <= PERLEN; p++) perlen[p]?.classList.toggle("verhuellt", an);
+}
+
+/** Alles an der Kette in den Ruhezustand: Perlen an ihrem Platz, Schnur da, keine Ringe und Umrisse. */
+function ruheKette() {
+  for (let p = 1; p <= PERLEN; p++) {
+    const s = perlen[p].style;
+    s.transform = s.opacity = s.backgroundColor = "";
+    perlen[p].getAnimations().forEach((a) => a.cancel());
+  }
+  for (const g of schnuere) g.style.opacity = "";
+  legeRing(ringEl, null);
+  ringGroesse();
+  legeRing(kursorEl, null);
+  for (const t of treffer) t?.classList.remove("markiert");
+  keteEl?.querySelectorAll(".umriss").forEach((u) => u.remove());
+}
+
+/**
+ * Stabumrisse (Hilfe Stufe 1): die Perlen der Stäbe `bis` bekommen weiße Umrisse, je Stab und Zeile ein Streifen.
+ * @param {number} bis Stäbe 1 … bis @param {number} n
+ */
+function legeUmrisse(bis, n) {
+  keteEl?.querySelectorAll(".umriss").forEach((u) => u.remove());
+  for (let s = 0; s < bis; s++) {
+    let von = s * n + 1;
+    const ende = (s + 1) * n;
+    while (von <= ende) {
+      const zeile = Math.floor((von - 1) / 10);
+      const bisP = Math.min(ende, (zeile + 1) * 10);
+      const a = perleOrt(von, M);
+      const b = perleOrt(bisP, M);
+      const x1 = Math.min(a.x, b.x) - M.d / 2 - 0.55;
+      const x2 = Math.max(a.x, b.x) + M.d / 2 + 0.55;
+      const u = neu("div", "umriss", keteEl ?? undefined);
+      setze(u, x1, a.y - M.d / 2 - 0.6, x2 - x1, M.d + 1.2);
+      requestAnimationFrame(() => u.classList.add("an"));
+      von = bisP + 1;
+    }
+  }
+}
+
+// =====================================================================================================
+// WIRKUNG: Tier, Timo, Tafel, Stäbe; Schnitt, Kette um den Hals, Rücklauf, Freude, Szenen
+// =====================================================================================================
+
+// --- Timo --------------------------------------------------------------------------------------------------------
+timoKoerper.innerHTML = Runde.zeichne("timo", { haltung: "stehen", ansicht: "profil", blick: "rechts" });
+const timo = Runde.steuere(timoKoerper.querySelector("svg"), { tempo: 0.7 });
+/** @param {string} h @param {number} [ms] */
+const timoHaltung = (h, ms = 200) => Promise.resolve(timo.haltung(h, { ms })).catch(() => undefined);
+function platziereTimo() {
+  setze(timoEl, L.timoX - 21.7, BODEN - 34.5, 43.4, 38);
+  setze(schattenEl, L.timoX - 9, BODEN - 1.2, 18, 2.2);
+}
+
+// --- Tier --------------------------------------------------------------------------------------------------------
+/** Welches Tier steht am Stand (null: keins). @type {string | null} */
+let tierId = null;
+function platziereTier() {
+  const t = tierId ? ZOOTIERE[tierId] : null;
+  if (!t) return;
+  setze(tierEl, L.tierR - t.breite, BODEN - t.hoehe, t.breite, t.hoehe);
+  setze(tierSchatten, L.tierR - t.breite * 0.92, BODEN - 1.2, t.breite * 0.84, 2.2);
+}
+/** Mitte des Halses im Feld (rem). @param {string} id */
+function halsOrt(id) {
+  const t = ZOOTIERE[id];
+  return { x: L.tierR - t.breite + t.hals[0], y: BODEN - t.hoehe + t.hals[1] };
+}
+
+/**
+ * Das nächste Tier kommt an den Tresen: das alte geht nach rechts hinaus, das neue kommt von rechts herein.
+ * @param {Lauf} w @param {string} id
+ */
+async function kommtTier(w, id) {
+  const hinaus = px(L.W - L.tierR + 60);
+  if (tierId) {
+    fl(w, halskette, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
+    const weg = [{ transform: "translateX(0px)" }, { transform: `translateX(${hinaus}px)` }];
+    await Promise.all([
+      fl(w, tierEl, weg, { duration: 360, easing: "ease-in" }),
+      fl(w, tierSchatten, weg, { duration: 360, easing: "ease-in" }),
+    ]);
+  }
+  tierId = id;
+  tierKoerper.innerHTML = ZOOTIERE[id].svg;
+  tierKoerper.style.transform = "";
+  platziereTier();
+  const hin = [
+    { transform: `translateX(${hinaus}px)` },
+    { transform: `translateX(${hinaus * 0.5}px) translateY(-0.9rem)`, offset: 0.5 },
+    { transform: "translateX(0px)" },
+  ];
+  await Promise.all([
+    fl(w, tierEl, hin, { duration: 520, easing: "cubic-bezier(0.25, 0.8, 0.35, 1)" }),
+    fl(w, tierSchatten, [hin[0], hin[2]], { duration: 520, easing: "cubic-bezier(0.25, 0.8, 0.35, 1)" }),
+  ]);
+}
+/** Das Tier steht sofort da (ohne Gang). @param {string} id */
+function stelleTier(id) {
+  tierId = id;
+  tierKoerper.innerHTML = ZOOTIERE[id].svg;
+  tierKoerper.style.transform = "";
+  tierEl.style.transform = tierSchatten.style.transform = "";
+  platziereTier();
+}
+
+// --- Tafel und Stäbe ---------------------------------------------------------------------------------------------
+/** Die Bestellung an der Tafel; mit `ergebnis` bleibt „= 42“ stehen. @param {number} a @param {number} n @param {number | null} [ergebnis] */
+function zeigeTafel(a, n, ergebnis = null) {
+  tAEl.textContent = String(a);
+  const zeichen = `${a} · ${n}${ergebnis === null ? "" : ` = ${ergebnis}`}`.length;
+  tafelEl.style.fontSize = `${Math.min(9, 36 / (zeichen * 0.62)).toFixed(2)}rem`;
+  tBEl.textContent = ergebnis === null ? String(n) : `${n} = ${ergebnis}`;
+  tafelEl.classList.remove("leer");
+}
+/** Die Tafel ist leer (während einer Szene). */
+const leereTafel = () => tafelEl.classList.add("leer");
+
+/**
+ * Maße des Stapels aus `reihen` Stäben zu je n Perlen: bis fünf Stäbe untereinander, darüber in zwei Spalten, damit er
+ * nicht bis zum Tier herunterreicht. Die Perlengröße `ds` richtet sich nach der Breite. @param {number} reihen @param {number} n
+ */
+function stapelMasse(reihen, n) {
+  const spalten = reihen > 5 ? 2 : 1;
+  const zeilen = Math.ceil(Math.max(1, reihen) / spalten);
+  const pad = 1.5;
+  const luft = 1.6;
+  const ds = Math.min(2, (37 - 2 * pad - (spalten - 1) * luft) / (spalten * stabLaenge(n)));
+  const H = STAB_HOEHE * ds;
+  const pitch = H + 0.7;
+  const stabB = stabLaenge(n) * ds;
+  const b = spalten * stabB + (spalten - 1) * luft + 2 * pad;
+  const h = zeilen * pitch - 0.7 + 2 * pad;
+  return { ds, H, pitch, pad, stabB, luft, spalten, zeilen, b, h, links: L.tafelL + (L.tafelB - b) / 2, oben: L.stapelT };
+}
+/** Links und oben von Stab s im Stapel (rem im Stapel). @param {ReturnType<typeof stapelMasse>} m @param {number} s */
+function stabEcke(m, s) {
+  return { x: m.pad + (s % m.spalten) * (m.stabB + m.luft), y: m.pad + Math.floor(s / m.spalten) * m.pitch };
+}
+let stapelN = 0;
+let stapelReihen = 0;
+/** Ein Stab im Stapel, Reihe s. @param {number} s @param {number} n @param {boolean} geist */
+function legeStab(s, n, geist) {
+  const m = stapelMasse(stapelReihen, n);
+  const e = stabEcke(m, s);
+  const st = neu("ls-perlenstab", geist ? "geist" : "stab");
+  st.setAttribute("wert", String(n));
+  stapelEl.append(st);
+  st.style.cssText = `left:${e.x.toFixed(2)}rem;top:${e.y.toFixed(2)}rem;height:${m.H.toFixed(2)}rem`;
+  if (geist) st.style.opacity = "0.5";
+  st.dataset.reihe = String(s);
+  return st;
+}
+/**
+ * Baut den Stapel für `reihen` Stäbe zu je n Perlen; `geister` Stäbe der Bestellung stehen blass darin.
+ * @param {number} reihen @param {number} n @param {number} geister
+ */
+function stapelBauen(reihen, n, geister) {
+  stapelEl.getAnimations().forEach((a) => a.cancel());
+  stapelEl.replaceChildren();
+  stapelN = n;
+  stapelReihen = reihen;
+  const m = stapelMasse(reihen, n);
+  setze(stapelEl, m.links, m.oben, m.b, m.h);
+  for (let s = 0; s < geister; s++) legeStab(s, n, true);
+  stapelEl.classList.toggle("da", geister > 0);
+  stapelEl.style.opacity = "";
+  stapelEl.style.transform = "";
+}
+/** Mitte von Perle j im Stab s des Stapels (rem im Feld). @param {number} s @param {number} j @param {number} n */
+function stabPerle(s, j, n) {
+  const m = stapelMasse(stapelReihen, n);
+  const e = stabEcke(m, s);
+  const geo = /** @type {NonNullable<ReturnType<typeof perlenstab>>} */ (perlenstab(n));
+  return { x: m.links + e.x + geo.perlen[j] * m.ds, y: m.oben + e.y + m.H / 2 };
+}
+
+// --- Kette um den Hals -------------------------------------------------------------------------------------------
+/**
+ * Die Halskette als Bild, Mitte bei (0, 0) in rem. richtig: geschlossener Ring mit Schloss; zuLang: weit und lose;
+ * zuKurz: offener Ring mit gestrichelter Lücke.
+ * @param {"richtig" | "zuLang" | "zuKurz"} art @param {string} id @param {number} n
+ */
+function bauHalskette(art, id, n) {
+  const t = ZOOTIERE[id];
+  const col = LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (n)] ?? "#D9A520";
+  const rx0 = t.halsBreite * 0.6 + 0.8;
+  const rx = art === "zuLang" ? rx0 * 1.9 : rx0;
+  const ry = art === "zuLang" ? rx * 0.95 : rx0 * 0.5;
+  const anz = art === "zuLang" ? 20 : 14;
+  /** @type {string[]} */
+  const teile = [];
+  const luecke = art === "zuKurz" ? [-0.35 * Math.PI, -0.05 * Math.PI] : null;
+  for (let i = 0; i < anz; i++) {
+    const wi = (i / anz) * 2 * Math.PI + Math.PI / 2;
+    const wn = ((wi + Math.PI) % (2 * Math.PI)) - Math.PI;
+    if (luecke && wn > luecke[0] && wn < luecke[1]) continue;
+    teile.push(`<circle cx="${(Math.cos(wi) * rx).toFixed(2)}" cy="${(Math.sin(wi) * ry).toFixed(2)}" r="0.7" fill="${col}" stroke="#3B2A6B" stroke-width="0.28"/>`);
+  }
+  const schnur = `<ellipse cx="0" cy="0" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="none" stroke="#8A6A3B" stroke-width="0.35"/>`;
+  let extra = "";
+  if (luecke) {
+    const punkt = (/** @type {number} */ aw) => `${(Math.cos(aw) * rx).toFixed(2)} ${(Math.sin(aw) * ry).toFixed(2)}`;
+    extra = `<path d="M${punkt(luecke[0])} L${punkt(luecke[1])}" stroke="#3B2A6B" stroke-width="0.4" stroke-dasharray="0.7 0.7" fill="none"/>`;
+  } else {
+    extra = `<g transform="translate(0 ${ry.toFixed(2)})"><rect x="-0.9" y="-0.7" width="1.8" height="1.4" rx="0.4" fill="#E3BC82" stroke="#3B2A6B" stroke-width="0.3"/><circle cx="0" cy="0" r="0.28" fill="#3B2A6B"/></g>`;
+  }
+  halskette.innerHTML = `<svg viewBox="-15 -10 30 20" aria-hidden="true"><g>${schnur}${teile.join("")}${extra}</g></svg>`;
+  halskette.style.cssText = "position:absolute;left:-15rem;top:-10rem;width:30rem;height:20rem;opacity:0";
+}
+
+/** Freude des Tiers nach einer richtigen Kette (Idee §7). @param {Lauf} w @param {string} art */
+function freudeTier(w, art) {
+  if (art === "stolzieren") {
+    klang.schnapp();
+    return fl(w, tierKoerper, [
+      { transform: "none" },
+      { transform: "translateY(-1.4rem) rotate(-3deg)", offset: 0.25 },
+      { transform: "translateY(0)", offset: 0.5 },
+      { transform: "translateY(-0.9rem) rotate(2deg)", offset: 0.75 },
+      { transform: "none" },
+    ], { duration: 650, easing: "ease-in-out" });
+  }
+  if (art === "drehen") {
+    return fl(w, tierKoerper, [
+      { transform: "scaleX(1)" },
+      { transform: "scaleX(0.04) translateY(-1rem)", offset: 0.4 },
+      { transform: "scaleX(1)" },
+    ], { duration: 560, easing: "ease-in-out" });
+  }
+  return fl(w, tierKoerper, [
+    { transform: "none" },
+    { transform: "translateY(-4.2rem) scaleY(1.04)", offset: 0.22 },
+    { transform: "translateY(0) scaleY(0.9)", offset: 0.44 },
+    { transform: "translateY(-3rem)", offset: 0.7 },
+    { transform: "translateY(0) scaleY(0.94)", offset: 0.88 },
+    { transform: "none" },
+  ], { duration: 860, easing: "ease-in-out" });
+}
+
+/** Wie lange die Kette bei einem Schnitt, der nicht passt, am Tier hängt, bevor sie zurückläuft. */
+const HAENGT_MS = 1500;
+let vorigeFreude = /** @type {string | null} */ (null);
+let seitWitz = 0;
+
+/** Die Schere: offen und zu (zwei Lagen, `wirkungSchnitt` blendet um). */
+const SCHERE = `<svg viewBox="0 0 120 120"><g stroke="#3B2A6B" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <g class="offen"><path d="M22 14 L62 62 L72 52 Z" fill="#DCE3EA"/><path d="M98 14 L58 62 L48 52 Z" fill="#C5CFDA"/>
+    <circle cx="26" cy="100" r="13" fill="#F07C1E"/><circle cx="94" cy="100" r="13" fill="#F07C1E"/><path d="M33 90 L60 62 M87 90 L60 62" fill="none"/></g>
+  <g class="zu" style="opacity:0"><path d="M58 12 L66 70 L56 70 Z" fill="#DCE3EA"/><path d="M62 12 L64 70 L54 70 Z" fill="#C5CFDA"/>
+    <circle cx="40" cy="100" r="13" fill="#F07C1E"/><circle cx="80" cy="100" r="13" fill="#F07C1E"/><path d="M44 90 L60 68 M76 90 L60 68" fill="none"/></g>
+  <circle cx="60" cy="64" r="4" fill="#8A5F33"/></g></svg>`;
+
+/**
+ * Die Wirkung eines Schnitts hinter Perle p bei a · n (Idee §4): Schnipp, das Stück springt hoch und rastet zu Stäben
+ * zusammen (je Stab ein Klick), Timo legt die Kette um (Schloss, Freude) oder – wenn es nicht passt – bleiben Perlen
+ * übrig bzw. fehlt ein Stab, die Kette rutscht oder erreicht sich nicht, und die Perlen laufen zurück. Am Ende ist die
+ * Kette wieder ganz. @param {Lauf} w @param {{ a: number, n: number, p: number, stufe: string, freude?: boolean }} o
+ */
+async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
+  const s = schnitt(p, a, n);
+  const g = s.staebe;
+  const r = s.rest;
+  const richtig = s.art === "richtig";
+  const id = tierId ?? tierFuer(s.c);
+  const material = stufe === "material";
+  const col = LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (n)] ?? "#D9A520";
+  const gold = LERNFARBE.perle[10];
+  const rem = remPx();
+  legeRing(ringEl, null);
+  legeRing(kursorEl, null);
+  keteEl?.querySelectorAll(".umriss").forEach((u) => u.remove());
+  const verwendetWitz = richtig && freude ? witz(id, seitWitz) : null;
+  if (richtig && freude) seitWitz = verwendetWitz ? 0 : seitWitz + 1;
+
+  // 0 · Schnipp: die Schere schnappt hinter Perle p zu, die Schnur des Stücks verschwindet
+  klang.schnipp();
+  const ort = schnittOrt(p, M);
+  const schere = neu("div", "schere", keteEl ?? undefined);
+  schere.style.left = `${ort.x}rem`;
+  schere.style.top = `${ort.y}rem`;
+  schere.innerHTML = SCHERE;
+  const blitz = neu("div", "blitz", keteEl ?? undefined);
+  blitz.style.left = `${ort.x}rem`;
+  blitz.style.top = `${ort.y}rem`;
+  const spiegel = ort.nachRechts ? "" : " scaleX(-1)";
+  fl(w, schere, [
+    { opacity: 0, transform: `translateY(-2rem) rotate(-14deg)${spiegel}` },
+    { opacity: 1, transform: `translateY(0) rotate(0deg)${spiegel}`, offset: 0.35 },
+    { opacity: 1, transform: `translateY(0) rotate(0deg)${spiegel}`, offset: 0.75 },
+    { opacity: 0, transform: `translateY(-1rem) rotate(6deg)${spiegel}` },
+  ], { duration: 460, easing: "ease-out" }).then(() => schere.remove());
+  plane(w, 150, () => {
+    schere.querySelector(".zu")?.setAttribute("style", "opacity:1");
+    schere.querySelector(".offen")?.setAttribute("style", "opacity:0");
+  });
+  fl(w, blitz, [{ opacity: 0, transform: "scale(0.3)" }, { opacity: 1, transform: "scale(1.1)", offset: 0.4 }, { opacity: 0, transform: "scale(1.5)" }], { duration: 300, delay: 120 }).then(() => blitz.remove());
+  for (let i = 0; i < p; i++) schnuere[i].style.opacity = "0";
+  for (let i = 1; i <= p; i++) perlen[i].classList.remove("verhuellt"); // unter dem Tuch hebt sich das Stück hervor
+
+  // Stapel: Platz für alle Stäbe (und die losen Perlen)
+  const reihen = Math.max(material ? a : 0, g + (r ? 1 : 0), 1);
+  if (!material || stapelN !== n || stapelReihen !== reihen) stapelBauen(reihen, n, material ? Math.min(a, reihen) : 0);
+  const klick = klickZeiten(g);
+  const LAND0 = 720;
+  const land = klick.map((t) => LAND0 + t);
+  const ende = (g ? land[g - 1] : LAND0) + (r ? 140 : 0);
+  if (!material) fl(w, stapelEl, [{ opacity: 0, transform: "scaleY(0.6)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 380 }).then(() => stapelEl.classList.add("da"));
+
+  // 1 · Springen und Zusammenrasten: Perle i fliegt an ihren Platz im Stab und wird farbig
+  const sk = stapelMasse(stapelReihen, n).ds / M.d;
+  for (let i = 1; i <= p; i++) {
+    const st = Math.floor((i - 1) / n);
+    const j = (i - 1) % n;
+    const von = perleAbs(i);
+    const ziel = stabPerle(st, j, n);
+    const dx = (ziel.x - von.x) * rem;
+    const dy = (ziel.y - von.y) * rem;
+    const lose = st >= g;
+    const landen = lose ? ende + 60 : land[st];
+    const t1 = 60 + (i / p) * 200 + 240; // oben angekommen
+    const t2 = Math.max(landen - 460 + j * 9, t1 + 20); // Abflug
+    const t3 = t2 + 220; // Scheitel des Bogens
+    const dauer = Math.max(landen + 20, t3 + 100);
+    const hoch = `translate(0px, ${(-2.6 * rem).toFixed(1)}px)`;
+    const off = (/** @type {number} */ t) => Math.min(1, t / dauer);
+    perlen[i].style.zIndex = "3";
+    fl(w, perlen[i], [
+      { transform: "none", backgroundColor: gold, offset: 0 },
+      { transform: hoch, backgroundColor: gold, offset: off(t1) },
+      { transform: hoch, backgroundColor: gold, offset: off(t2) },
+      { transform: `translate(${(dx * 0.5).toFixed(1)}px, ${(dy * 0.5 - 5 * rem).toFixed(1)}px) scale(${(0.5 + sk * 0.5).toFixed(3)})`, backgroundColor: gold, offset: off(t3) },
+      { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sk.toFixed(3)})`, backgroundColor: lose ? gold : col, offset: 1 },
+    ], { duration: dauer, easing: "cubic-bezier(0.4, 0, 0.3, 1)" });
+  }
+  // Je Stab ein Klick; dann ist er fest (der echte Stab ersetzt die Flugperlen)
+  for (let st = 0; st < g; st++) {
+    plane(w, land[st], () => {
+      klang.klick(st + 1);
+      stapelEl.querySelector(`.geist[data-reihe="${st}"]`)?.remove();
+      const stab = legeStab(st, n, false);
+      fl(w, stab, [{ transform: "scale(1.08)" }, { transform: "none" }], { duration: 140 });
+      for (let j = 0; j < n; j++) perlen[st * n + j + 1].style.opacity = "0";
+    });
+  }
+  if (r) plane(w, ende + 60, () => klang.klick(1));
+  await warte(w, ende + 80);
+
+  // 2 · Timo legt die Kette um
+  const hals = halsOrt(id);
+  if (verwendetWitz === "guertel") hals.y += ZOOTIERE[id].hoehe * 0.2;
+  bauHalskette(s.art, id, n);
+  const start = { x: L.timoX + 5, y: BODEN - 26 };
+  const wohin = `translate(${px(hals.x)}px, ${px(hals.y)}px)`;
+  const mitte = `translate(${px((start.x + hals.x) / 2)}px, ${px(Math.min(start.y, hals.y) - 9)}px) scale(0.95)`;
+  timoHaltung("tragen", 160);
+  await fl(w, halskette, [
+    { opacity: 0, transform: `translate(${px(start.x)}px, ${px(start.y)}px) scale(0.5)` },
+    { opacity: 1, transform: mitte, offset: 0.55 },
+    { opacity: 1, transform: `${wohin} scale(1)` },
+  ], { duration: 520, easing: "ease-in-out" });
+
+  if (richtig) {
+    zeigeTafel(a, n, s.c);
+    klang.schnapp();
+    fl(w, halskette, [{ transform: `${wohin} scale(1.16)` }, { transform: `${wohin} scale(1)` }], { duration: 200, easing: "ease-out" });
+    timoHaltung("freuen-klein", 220);
+    // Timo kurbelt, die Kette läuft wieder voll nach, das Tier freut sich
+    klang.kurbel();
+    const nach = fuelleNach(w, p);
+    /** @type {Promise<any>} */
+    let freu = Promise.resolve();
+    if (freude) {
+      if (verwendetWitz === "hals-beugen" || verwendetWitz === "spiegel") {
+        const wi = verwendetWitz === "hals-beugen" ? "rotate(-12deg) translateX(-1.6rem)" : "rotate(-7deg) translateY(0.4rem)";
+        freu = fl(w, tierKoerper, [{ transform: "none" }, { transform: wi, offset: 0.4 }, { transform: wi, offset: 0.75 }, { transform: "none" }], { duration: 760, easing: "ease-in-out" });
+      } else {
+        const f = verwendetWitz ? "stolzieren" : naechsteFreude(vorigeFreude);
+        if (!verwendetWitz) vorigeFreude = f;
+        freu = freudeTier(w, f);
+      }
+    }
+    await Promise.all([nach, freu]);
+    ruheKette();
+    stelleVerhuellt(bildStufe === "kopf");
+    return;
+  }
+
+  // Passt nicht: die Kette rutscht (zu lang) oder erreicht sich nicht (zu kurz), das Tier schaut hin
+  if (s.art === "zuLang") {
+    klang.boing();
+    const tief = ZOOTIERE[id].hoehe * 0.2;
+    fl(w, halskette, [{ transform: `${wohin} scale(1)` }, { transform: `translate(${px(hals.x)}px, ${px(hals.y + tief)}px) scale(1.04, 0.94)`, offset: 0.7 }, { transform: `translate(${px(hals.x)}px, ${px(hals.y + tief * 0.85)}px) scale(1)` }], { duration: 520, easing: "ease-in" });
+    await fl(w, tierKoerper, [{ transform: "none" }, { transform: "rotate(5deg) translateY(0.6rem)" }], { duration: 400, easing: "ease-out" });
+  } else {
+    await fl(w, tierKoerper, [{ transform: "none" }, { transform: "rotate(-6deg) translateY(0.3rem)" }], { duration: 400, easing: "ease-out" });
+  }
+  await warte(w, HAENGT_MS - 400);
+
+  // Timo nimmt sie zurück, die Perlen laufen in die Kette zurück
+  timoHaltung("stehen", 200);
+  klang.rieseln();
+  fl(w, tierKoerper, [{ transform: "none" }], { duration: 300 });
+  fl(w, halskette, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
+  stapelEl.querySelectorAll(".stab").forEach((e) => fl(w, /** @type {HTMLElement} */ (e), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
+  await fuelleZurueck(w, { a, n, p, material, gold, col });
+}
+
+/** Perlen laufen vom Stapel in die Kette zurück (der Schnitt passte nicht). @param {Lauf} w @param {{ a: number, n: number, p: number, material: boolean, gold: string, col: string }} o */
+async function fuelleZurueck(w, { a, n, p, material, gold, col }) {
+  const rem = remPx();
+  const sk = stapelMasse(stapelReihen, n).ds / M.d;
+  const g = Math.floor(p / n);
+  /** @type {Promise<void>[]} */
+  const alle = [];
+  for (let i = 1; i <= p; i++) {
+    const st = Math.floor((i - 1) / n);
+    const ziel = stabPerle(st, (i - 1) % n, n);
+    const von = perleAbs(i);
+    const dx = (ziel.x - von.x) * rem;
+    const dy = (ziel.y - von.y) * rem;
+    alle.push(fl(w, perlen[i], [
+      { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sk.toFixed(3)})`, opacity: 1, backgroundColor: st < g ? col : gold },
+      { transform: `translate(${(dx * 0.5).toFixed(1)}px, ${(dy * 0.5 - 4 * rem).toFixed(1)}px) scale(${(0.5 + sk * 0.5).toFixed(3)})`, opacity: 1, backgroundColor: gold, offset: 0.5 },
+      { transform: "none", opacity: 1, backgroundColor: gold },
+    ], { duration: 520, delay: (i / p) * 380, easing: "cubic-bezier(0.4, 0, 0.3, 1)" }));
+  }
+  await Promise.all(alle);
+  ruheKette();
+  stelleVerhuellt(bildStufe === "kopf");
+  if (material) stapelBauen(a, n, a);
+  else {
+    stapelEl.classList.remove("da");
+    stapelEl.replaceChildren();
+  }
+  await warte(w, 100);
+}
+
+/**
+ * Die Kette läuft wieder voll nach: die Perlen 1 … p kommen von der Spule her, eine nach der anderen.
+ * @param {Lauf} w @param {number} p @returns {Promise<any>}
+ */
+function fuelleNach(w, p) {
+  const rem = remPx();
+  const gold = LERNFARBE.perle[10];
+  const von = { x: L.matL - 4, y: L.matT + M.y0 };
+  const kopf = bildStufe === "kopf";
+  /** @type {Promise<any>[]} */
+  const alle = [];
+  for (let i = 1; i <= p; i++) {
+    const hier = perleAbs(i);
+    const dx = (von.x - hier.x) * rem;
+    const dy = (von.y - hier.y) * rem;
+    perlen[i].classList.toggle("verhuellt", kopf);
+    alle.push(fl(w, perlen[i], [
+      { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(0.3)`, opacity: 0, backgroundColor: gold },
+      { transform: "none", opacity: 1, backgroundColor: gold },
+    ], { duration: 360, delay: (i / p) * 460, easing: "ease-out" }));
+  }
+  plane(w, 560, () => {
+    klang.rieseln();
+    for (let i = 0; i < p; i++) schnuere[i].style.opacity = "1";
+  });
+  const dreh = /** @type {HTMLElement} */ (spuleEl.querySelector("#spule-dreh") ?? spuleEl);
+  alle.push(fl(w, dreh, [{ transform: "rotate(0deg)" }, { transform: "rotate(-300deg)" }], { duration: 760, easing: "ease-in-out" }));
+  return Promise.all(alle);
+}
+
+// --- Szenen beim Wechsel der Stufe (Regeln §8: nichts ändert sich ohne Bild) -------------------------------------
+/** Die Stufe steht sofort da (ohne Szene). @param {string} stufe @param {{ a: number, b: number }} z */
+function stelleStufe(stufe, z) {
+  stelleVerhuellt(stufe === "kopf");
+  stapelBauen(stufe === "material" ? z.a : 0, z.b, stufe === "material" ? z.a : 0);
+}
+
+/**
+ * Eine Szene beim Stufenwechsel: Timo wischt die Stäbe weg oder malt sie hin, legt das Tuch oder nimmt es weg.
+ * @param {Lauf} w @param {string} art @param {{ a: number, b: number }} z
+ */
+async function szene(w, art, z) {
+  timoHaltung("zeigen", 140);
+  if (art === "staebe-weg") {
+    klang.wisch();
+    const alle = [...stapelEl.querySelectorAll(".geist")];
+    await Promise.all(alle.map((e, i) => fl(w, /** @type {HTMLElement} */ (e), [{ opacity: 0.5, transform: "none" }, { opacity: 0, transform: `translateX(${px(-5)}px)` }], { duration: 380, delay: i * 50 })));
+    stapelEl.classList.remove("da");
+    stapelEl.replaceChildren();
+  } else if (art === "staebe-hin") {
+    klang.wisch();
+    stapelBauen(z.a, z.b, z.a);
+    const alle = [...stapelEl.querySelectorAll(".geist")];
+    await Promise.all(alle.map((e, i) => fl(w, /** @type {HTMLElement} */ (e), [{ opacity: 0, transform: `translateX(${px(-5)}px)` }, { opacity: 0.5, transform: "none" }], { duration: 380, delay: i * 50 })));
+  } else {
+    const an = art === "tuch-hin";
+    for (let zl = 0; zl < 10; zl++) {
+      plane(w, zl * 110, () => {
+        if (zl % 3 === 0) klang.tuch();
+        for (let k = 1; k <= 10; k++) perlen[zl * 10 + k].classList.toggle("verhuellt", an);
+      });
+    }
+    await warte(w, 1100);
+  }
+  timoHaltung("stehen", 200);
+}
 
 // =====================================================================================================
 // AUFGABE
 // =====================================================================================================
 
-const wenigBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const warte = (/** @type {number} */ ms) => new Promise((ok) => setTimeout(ok, ms));
-const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
-
-/** Reihe der Kette (null vor der ersten Aufgabe). @type {number | null} */
-let n = null;
-/** Stäbchen mit gelöster Aufgabe auf der Kette von n (ihre Pfeilchen tragen die Zahl). @type {Set<number>} */
-let geloest = new Set();
-/** Auf welchem Stäbchen Lena steht (0: Startplatz). */
-let lenaBei = 0;
-/** Laufende Wirkungen; Tippen und die nächste Aufgabe springen ans Ende. @type {(() => void)[]} */
-let laufend = [];
-/** Die Wirkung der letzten Lösung (die Folge wartet darauf). @type {Promise<any>} */
-let wirkungFertig = Promise.resolve();
-/** Die Einführung läuft: die Aufgabe nimmt keine Tasten an. */
-let einfuehrungLaeuft = false;
-let vorigeFreude = /** @type {string | null} */ (null);
-let seitWitz = 0;
-
-function ueberspringeAlles() {
-  while (laufend.length) {
-    const l = laufend;
-    laufend = [];
-    for (const f of l) f();
-  }
-}
-
 /** Tasten, die eine Folge oder Szene abkürzen (wie ein Tipp). */
 const KUERZT = new Set(["Enter", " ", "Escape"]);
 /**
- * Ruft fn beim nächsten Tipp irgendwo auf der Seite (auch auf Kette, Lena oder Leiste) oder bei Enter, Leertaste,
- * Escape (Regeln §1: der nächste Tipp überspringt Folge und Szene). @param {() => void} fn @returns {() => void} abmelden
+ * Ruft fn beim nächsten Tipp irgendwo auf der Seite oder bei Enter, Leertaste, Escape (Regeln §1: der nächste Tipp
+ * überspringt Folge und Szene). @param {() => void} fn @returns {() => void} abmelden
  */
 function beimTippen(fn) {
   const hoer = (/** @type {Event} */ e) => {
@@ -208,636 +1180,169 @@ function beimTippen(fn) {
   };
 }
 
-// --- Kette: die Straße reicht bis ans Ziffernbrett (Breite in rem an <m37-kreidekette>) ---------------------
-function passeStrasseAn() {
-  const neu = brett.getBoundingClientRect().left / remPx() - 1.6;
-  if (neu > 0 && Math.abs(neu - Number(kette.getAttribute("breite") ?? 0)) > 0.3) kette.setAttribute("breite", neu.toFixed(1));
-  requestAnimationFrame(() => stelleLena(lenaBei));
-}
-new ResizeObserver(passeStrasseAn).observe(brett);
-addEventListener("resize", passeStrasseAn);
+/** Die Wirkung der letzten Lösung (die Folge wartet darauf). @type {Promise<any>} */
+let wirkungFertig = Promise.resolve();
+/** Die Einführung läuft: die Aufgabe nimmt keine Tipps an. */
+let einfuehrungLaeuft = false;
+/** Reihe der Aufgabe, die gerade gestellt ist (für „Anleitung“). */
+let aktuelleReihe = 2;
+/** Wer die getippte Perle bekommt: die offene Aufgabe oder die Einführung. @type {((p: number) => void) | null} */
+let perleHandler = null;
+const beiPerle = (/** @type {number} */ p) => perleHandler?.(p);
 
-/** Stellt die Kette auf n um (leert sie bei einem Wechsel). @param {number} neu @returns {boolean} gewechselt */
-function kettenWechsel(neu) {
-  if (n === neu) return false;
-  n = neu;
-  geloest = new Set();
-  for (const a of ["pfeile", "leer", "frage", "markiert", "hell", "ring", "hohl"]) kette.removeAttribute(a);
-  kette.setAttribute("reihe", String(neu));
-  return true;
-}
-
-/** Was die Kette zwischen zwei Aufgaben zeigt: die Stufe, in der sie gemalt ist (null: noch keine Kette). @type {string | null} */
-let bildStufe = null;
-const ALLE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-/** Stäbchen, die gerade zu sehen sind (Stufe kopf: nur die beim Hüpfen entstandenen). */
-function sichtbareStaebchen() {
-  const bis = kette.getAttribute("bis");
-  const weg = new Set((kette.getAttribute("weg") ?? "").split(/\s+/).filter(Boolean).map(Number));
-  const max = bis === null ? 10 : Number(bis);
-  return ALLE.filter((k) => k <= max && !weg.has(k));
-}
-/** Die Kette ohne Zwischenstand einer Szene in der Stufe (verdeckt, bis, perlen, weg). @param {string} stufe */
-function setzeStufe(stufe) {
-  kette.removeAttribute("perlen");
-  kette.removeAttribute("weg");
-  kette.toggleAttribute("verdeckt", stufe === "vorstellung");
-  if (stufe === "kopf") kette.setAttribute("bis", "0");
-  else kette.removeAttribute("bis");
+/** Sichtbare Antwort auf jeden Tipp (G12): ein Ring um die getippte Perle. @param {number} p */
+function tippRing(p) {
+  if (!keteEl || wenigBewegung()) return;
+  const o = perleOrt(p, M);
+  const r = M.d * 1.3;
+  const ring = neu("div", "tipp-ring", keteEl);
+  setze(ring, o.x - r / 2, o.y - r / 2, r, r);
+  ring.animate([{ opacity: 0.9, transform: "scale(0.7)" }, { opacity: 0, transform: "scale(1.25)" }], { duration: 320, easing: "ease-out" }).finished.then(() => ring.remove(), () => ring.remove());
 }
 
-// --- Schwamm und Kreide ------------------------------------------------------------------------------
-/** Gelber Küchenschwamm mit grüner Scheuerseite, unten weiß von Kreide (von schräg oben). */
-const SCHWAMM = `<svg viewBox="0 0 120 80"><path d="M14 30 Q14 18 26 18 L96 14 Q108 14 108 26 L108 50 Q108 62 96 62 L26 66 Q14 66 14 54 Z" fill="#F2C94C" stroke="#3B2A6B" stroke-width="3"/>
-  <path d="M14 30 Q14 18 26 18 L96 14 Q108 14 108 26 L108 32 L14 36 Z" fill="#4E9A54" stroke="#3B2A6B" stroke-width="3" stroke-linejoin="round"/>
-  <g fill="#D9A92E"><circle cx="34" cy="48" r="3"/><circle cx="52" cy="54" r="2.4"/><circle cx="70" cy="46" r="3.2"/><circle cx="88" cy="52" r="2.6"/><circle cx="44" cy="58" r="1.8"/><circle cx="80" cy="58" r="2"/></g>
-  <path d="M18 58 Q50 70 104 56" stroke="#FBF8F1" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.85"/></svg>`;
-/** Dickes Stück Straßenkreide in der Farbe der Reihe, die Spitze unten weiß bestäubt. @param {string} farbe */
-const KREIDE_STUECK = (farbe) => `<svg viewBox="0 0 120 80"><g transform="rotate(-32 60 40)"><rect x="22" y="26" width="76" height="28" rx="12" fill="${farbe}" stroke="#3B2A6B" stroke-width="3"/>
-  <rect x="30" y="30" width="56" height="6" rx="3" fill="#fff" opacity="0.35"/><path d="M22 34 Q14 40 22 46" stroke="#FBF8F1" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
-
-/** Zeigt Schwamm oder Kreide (Farbe der Reihe n). @param {"schwamm" | "kreide"} art */
-function nimmWerkzeug(art) {
-  werkzeug.innerHTML = art === "schwamm" ? SCHWAMM : KREIDE_STUECK(farbeVon(n));
-  werkzeug.hidden = false;
-}
-function legeWerkzeugWeg() {
-  werkzeug.getAnimations().forEach((a) => a.cancel());
-  werkzeug.hidden = true;
-}
-/** Montessori-Farbe der Reihe (wie die Perlen der Kreidekette). @param {number | null} r */
-function farbeVon(r) {
-  return LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (r ?? 1)] ?? "#fff";
-}
-/**
- * Schwamm oder Kreide gehen einmal über Stäbchen k (vorwärts von links, rückwärts von rechts), vorn vor Lenas Füßen.
- * @param {number} k @param {boolean} rueckwaerts @param {number} ms
- */
-function strichUeber(k, rueckwaerts, ms) {
-  const o = kette.stabOrt(k);
-  if (!o || wenigBewegung()) return Promise.resolve();
-  const vorn = 2.2 * o.s * remPx();
-  const [a, e] = rueckwaerts ? [o.ende, o.anfang] : [o.anfang, o.ende];
-  const t = (/** @type {{ x: number, y: number }} */ p, /** @type {number} */ w) => `translate(${p.x.toFixed(1)}px, ${(p.y + vorn).toFixed(1)}px) scale(${o.s.toFixed(3)}) rotate(${w}deg)`;
-  const mitte = { x: (a.x + e.x) / 2, y: (a.y + e.y) / 2 - 0.6 * remPx() };
-  return werkzeug.animate([
-    { transform: t(a, -6) },
-    { transform: t(mitte, 5), offset: 0.5 },
-    { transform: t(e, -4) },
-  ], { duration: ms, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => undefined);
-}
-
-/** Die Szene eines Wechsels wurde durch Tippen abgekürzt: der Rest geschieht sofort. */
-let abgekuerzt = false;
-
-/**
- * Lena hüpft die Stäbchen der Folge ab; auf jedem geht das Werkzeug darüber und tut seine Arbeit (je Stäbchen etwa
- * STAB_MS, zehn zusammen etwa 1,5 s). Rückwärts schaut sie nach links. Abgekürzt: der Rest sofort.
- * @param {number[]} folge @param {"schwamm" | "kreide"} art @param {(k: number, sofort: boolean) => Promise<void> | void} aufStab
- */
-async function geheAb(folge, art, aufStab) {
-  const rueckwaerts = folge.length > 1 && folge[1] < folge[0];
-  if (abgekuerzt || wenigBewegung()) {
-    for (const k of folge) await aufStab(k, true);
-    return;
+// Tastatur: Pfeiltasten wählen eine Perle (Ring), Enter oder Leertaste schneidet dahinter (G12: alles auch ohne Zeiger).
+/** Platz einer Perle von links (0 bis 9) und ihre Zeile. @param {number} p */
+const platzVon = (p) => {
+  const o = perleOrt(p, M);
+  return { zeile: o.zeile, k: o.nachRechts ? o.i : 9 - o.i };
+};
+/** Perle in Zeile z auf Platz k von links. @param {number} z @param {number} k */
+const perleBei = (z, k) => z * 10 + (z % 2 === 0 ? k : 9 - k) + 1;
+document.addEventListener("keydown", (e) => {
+  if (!perleHandler || e.ctrlKey || e.metaKey || e.altKey) return;
+  const pfeil = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[/** @type {"ArrowRight"} */ (e.key)];
+  if (pfeil) {
+    e.preventDefault();
+    const von = kursorBei ? platzVon(kursorBei) : { zeile: 0, k: 0 };
+    const z = kursorBei ? Math.max(0, Math.min(9, von.zeile + pfeil[0])) : 0;
+    const k = kursorBei ? Math.max(0, Math.min(9, von.k + pfeil[1])) : 0;
+    kursorBei = perleBei(z, k);
+    legeRing(kursorEl, kursorBei);
+    kursorEl?.classList.add("cursor");
+  } else if ((e.key === "Enter" || e.key === " ") && kursorBei) {
+    e.preventDefault();
+    beiPerle(kursorBei);
   }
-  spiegel = rueckwaerts;
-  nimmWerkzeug(art);
-  lena.haltung("zeigen", { ms: 140 });
-  try {
-    for (const k of folge) {
-      if (abgekuerzt) {
-        await aufStab(k, true);
-        continue;
-      }
-      const h = lenaHuepft(k, { folge: [k], ms: STAB_MS });
-      laufend.push(h.ueberspringe);
-      await Promise.all([h.fertig, strichUeber(k, rueckwaerts, STAB_MS), aufStab(k, false)]);
-    }
-  } finally {
-    legeWerkzeugWeg();
-  }
-}
-
-/** Stäbchenliste als Attributwert. @param {Iterable<number>} l */
-const alsListe = (l) => [...l].sort((x, y) => x - y).join(" ");
-
-/** Lena wischt die ganze Kette weg (vorwärts, Schwamm). */
-async function wischeKette() {
-  const da = sichtbareStaebchen();
-  if (!da.length) return;
-  await lenaZumStart();
-  const weg = new Set(ALLE.filter((k) => !da.includes(k)));
-  kette.setAttribute("weg", alsListe(weg));
-  kette.removeAttribute("bis");
-  await geheAb(da, "schwamm", async (k, sofort) => {
-    if (!sofort) await kette.wische(k, { ganz: true, ms: STAB_MS });
-    weg.add(k);
-    kette.setAttribute("weg", alsListe(weg));
-  });
-}
-
-/** Die beim Hüpfen entstandene Kette (Stufe kopf) geht schnell zurück, Stäbchen für Stäbchen (ohne Schwamm, wie gebaut). */
-async function rolleEin() {
-  const da = sichtbareStaebchen();
-  if (!da.length) return kette.setAttribute("bis", "0");
-  kette.removeAttribute("verdeckt");
-  for (let k = Math.max(...da) - 1; k >= 0; k--) {
-    kette.setAttribute("bis", String(k));
-    if (!abgekuerzt && !wenigBewegung()) await warte(18);
-  }
-}
+});
 
 /**
- * Lena malt die Kette von b in der Stufe hin (mit Perlen oder als leere Kästchen); steht sie hinten (nach dem
- * Wegwischen), malt sie rückwärts zurück zum Start. @param {number} b @param {string} stufe
- */
-async function maleKette(b, stufe) {
-  const weg = new Set(ALLE);
-  kette.setAttribute("weg", alsListe(weg));
-  kettenWechsel(b);
-  kette.removeAttribute("bis");
-  kette.toggleAttribute("verdeckt", stufe === "vorstellung");
-  const rueckwaerts = lenaBei >= 6;
-  await geheAb(rueckwaerts ? [...ALLE].reverse() : ALLE, "kreide", (k) => {
-    weg.delete(k);
-    kette.setAttribute("weg", alsListe(weg));
-  });
-}
-
-/** Lena wischt die Perlen weg (material → vorstellung): die Kästchen bleiben sauber stehen. */
-async function wischePerlen() {
-  await lenaZumStart();
-  const mit = new Set(ALLE);
-  await geheAb(ALLE, "schwamm", async (k, sofort) => {
-    if (!sofort) await kette.wische(k, { ms: STAB_MS });
-    mit.delete(k);
-    kette.setAttribute("perlen", alsListe(mit));
-  });
-}
-
-/** Lena malt die Perlen wieder in die Kästchen (vorstellung → material). */
-async function malePerlen() {
-  await lenaZumStart();
-  const mit = new Set();
-  kette.setAttribute("perlen", "");
-  kette.removeAttribute("verdeckt");
-  await geheAb(ALLE, "kreide", (k) => {
-    mit.add(k);
-    kette.setAttribute("perlen", alsListe(mit));
-  });
-}
-
-// --- Lena ------------------------------------------------------------------------------------------
-/** Fußpunkt im Feld der Figur (spiele/runde: viewBox 320 × 280, Fuß bei 160, 254). */
-const FUSS = 254 / 280;
-lenaKoerper.innerHTML = Runde.zeichne("lena", { haltung: "stehen", blick: "rechts" });
-const lena = Runde.steuere(lenaKoerper.querySelector("svg"));
-
-/**
- * Lena steht mit den Füßen auf p (px) und ist so groß, wie die Tiefe der Straße dort sagt (p.s; vorn 1).
- * @param {{ x: number, y: number, s: number }} p @param {number} [hoch] px über dem Punkt
- */
-const lenaTransform = (p, hoch = 0) => `translate(${(p.x - lenaEl.offsetWidth / 2).toFixed(1)}px, ${(p.y - lenaEl.offsetHeight * FUSS - hoch).toFixed(1)}px) scale(${(spiegel ? -p.s : p.s).toFixed(3)}, ${p.s.toFixed(3)})`;
-/** Lena schaut nach links (sie malt die neue Kette rückwärts, von Stäbchen 10 zurück zum Start). */
-let spiegel = false;
-/** Wo Lena zuletzt stand (px): der nächste Hüpfer beginnt dort, auch wenn die Kette inzwischen eine andere ist. @type {{ x: number, y: number, s: number } | null} */
-let lenaP = null;
-/** Schatten am Boden unter Lena (kleiner und blasser, je höher sie ist). @param {{ x: number, y: number, s: number }} p @param {number} [luft] 0 … 1 */
-const schattenTransform = (p, luft = 0) => `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) scale(${(p.s * (1 - 0.35 * luft)).toFixed(3)}, ${(p.s * p.s * (1 - 0.35 * luft)).toFixed(3)})`;
-
-/** Lena steht auf Stäbchen k (0: Startplatz), ohne Bewegung. @param {number} k */
-function stelleLena(k) {
-  const p = kette.standPunkt(k);
-  if (!p) return;
-  lenaBei = k;
-  lenaP = p;
-  lenaEl.getAnimations().forEach((a) => a.cancel());
-  schatten.getAnimations().forEach((a) => a.cancel());
-  lenaEl.style.transform = lenaTransform(p);
-  schatten.style.transform = schattenTransform(p);
-  schatten.style.opacity = "1";
-}
-
-/**
- * Lena hüpft von Stäbchen `von` Stäbchen für Stäbchen bis `bis` (Bogen, beim Abspringen geduckt, Landung gestaucht).
- * Rückwärts (bis < von): ein großer Bogen. beiLandung(k) nach jeder Landung (Ton, Leuchten, Kette rollt aus).
- * folge: eigene Folge von Stäbchen (Wischen und Malen), ms: Dauer je Hüpfer statt zeiten.
- * @param {number} bis @param {{ zeiten?: number[], folge?: number[], ms?: number, vorher?: (k: number) => void, beiLandung?: (k: number) => void }} [o]
- * @returns {{ fertig: Promise<void>, gelandet: Promise<void>, ueberspringe: () => void }} gelandet: nach der letzten
- *   Landung, vor dem Nachfedern (dort darf die nächste Bewegung schon beginnen)
- */
-function lenaHuepft(bis, { zeiten = [], folge, ms: jeMs, vorher = () => {}, beiLandung = () => {} } = {}) {
-  const von = lenaBei;
-  const schritte = folge ?? (bis >= von ? Array.from({ length: bis - von }, (_, i) => von + i + 1) : [bis]);
-  let aus = false;
-  let i = 0;
-  /** @type {Animation[]} */
-  let jetzt = [];
-  /** @type {() => void} */
-  let lande = () => {};
-  const gelandet = new Promise((ok) => { lande = () => ok(undefined); });
-  const ende = () => {
-    lande();
-    if (aus) return;
-    aus = true;
-    jetzt.forEach((a) => a.cancel());
-    for (; i < schritte.length; i++) {
-      vorher(schritte[i]);
-      beiLandung(schritte[i]);
-    }
-    stelleLena(bis);
-    lenaKoerper.getAnimations().forEach((a) => a.cancel());
-  };
-  const fertig = (async () => {
-    if (wenigBewegung()) return ende();
-    const rem = remPx();
-    lena.haltung("freuen-klein", { ms: 120 });
-    for (; i < schritte.length && !aus; i++) {
-      const k = schritte[i];
-      const p0 = lenaP ?? kette.standPunkt(lenaBei);
-      const p1 = kette.standPunkt(k);
-      if (!p0 || !p1) break;
-      vorher(k);
-      const zurueck = !folge && k < lenaBei;
-      const reihenwechsel = Math.abs(p1.y - p0.y) > 1;
-      const ms = jeMs ? (reihenwechsel ? jeMs * 1.8 : jeMs) : zurueck ? 360 : zeiten[k - 1] ?? 220;
-      // Bogen: auf derselben Reihe 2,5 rem plus ein wenig je Weite; in die andere Reihe und zurück an den Start ein
-      // flacher großer Bogen (nie bis in die Blase).
-      const sm = (p0.s + p1.s) / 2;
-      const hoch = (reihenwechsel || zurueck ? 7 : jeMs ? 2.6 : Math.min(7, 4.5 + Math.abs(p1.x - p0.x) / rem * 0.12)) * rem * sm;
-      const mitte = { x: (p0.x + p1.x) / 2, y: reihenwechsel || zurueck ? Math.min(p0.y, p1.y) : (p0.y + p1.y) / 2, s: sm };
-      const boden = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2, s: sm };
-      jetzt = [
-        lenaEl.animate([
-          { transform: lenaTransform(p0), easing: "ease-out" },
-          { transform: lenaTransform(mitte, hoch), offset: 0.5, easing: "ease-in" },
-          { transform: lenaTransform(p1) },
-        ], { duration: ms, fill: "forwards" }),
-        schatten.animate([
-          { transform: schattenTransform(p0), opacity: 1 },
-          { transform: schattenTransform(boden, 1), opacity: 0.55, offset: 0.5 },
-          { transform: schattenTransform(p1), opacity: 1 },
-        ], { duration: ms, fill: "forwards" }),
-        lenaKoerper.animate([
-          { transform: "scale(1.07, 0.9)" },
-          { transform: "scale(0.95, 1.07)", offset: 0.22 },
-          { transform: "scale(1, 1)", offset: 0.6 },
-          { transform: "scale(1.09, 0.88)" },
-        ], { duration: ms, fill: "forwards" }),
-      ];
-      await jetzt[0].finished.catch(() => undefined);
-      if (aus) return;
-      lenaEl.style.transform = lenaTransform(p1);
-      schatten.style.transform = schattenTransform(p1);
-      jetzt.forEach((a) => a.cancel());
-      lenaBei = k;
-      lenaP = p1;
-      if (!zurueck) kette.staub(p1.x, p1.y, p1.s);
-      beiLandung(k);
-    }
-    lande();
-    if (aus) return;
-    // Nach der letzten Landung federt sie zurück.
-    const zurueck = lenaKoerper.animate([{ transform: "scale(1.09, 0.88)" }, { transform: "scale(0.98, 1.03)", offset: 0.6 }, { transform: "scale(1, 1)" }], { duration: 160 });
-    jetzt = [zurueck];
-    await zurueck.finished.catch(() => undefined);
-    aus = true;
-  })();
-  return { fertig: fertig.finally(lande), gelandet, ueberspringe: ende };
-}
-
-/** Der Heimweg zum Start läuft noch (die neue Aufgabe steht schon da): springt ans Ende. @type {(() => void) | null} */
-let heimweg = null;
-
-/** Lena hüpft zurück an den Start (ein Bogen, 0,36 s) und steht still. */
-function lenaZumStart() {
-  lena.haltung("stehen", { ms: 200 });
-  if (lenaBei === 0) return Promise.resolve();
-  const h = lenaHuepft(0);
-  laufend.push(h.ueberspringe);
-  heimweg = h.ueberspringe;
-  return h.fertig.then(() => {
-    if (heimweg === h.ueberspringe) heimweg = null;
-    lena.haltung("stehen", { ms: 160 });
-  });
-}
-
-// --- Tafel und Pfeilchen im Flug -------------------------------------------------------------------
-/** Die Aufgabe auf der Tafel, das Kärtchen leer. @param {number} a @param {number} b */
-function zeigeAufgabe(a, b) {
-  tafel.classList.remove("still");
-  rechnung.textContent = `${a} · ${b} =`;
-  setzeEingabe("");
-}
-/** @param {string} text */
-function setzeEingabe(text) {
-  karte.textContent = text || "0";
-  karte.classList.toggle("leer", !text);
-}
-
-/**
- * Die getippte Zahl fliegt aus dem Kästchen der Aufgabe an ihren Platz an der Kette (Mitte des Kreide-Kästchens
- * `ziel`) und wird dabei so klein, wie die Tiefe der Straße dort sagt.
- * @param {string} text @param {{ x: number, y: number, rem: number, s: number, schrift?: number } | null} ziel
- * @param {{ hohl?: boolean }} [o] @returns {{ fertig: Promise<void>, ueberspringe: () => void }}
- */
-function fliege(text, ziel, { hohl = false } = {}) {
-  const start = karte.getBoundingClientRect();
-  setzeEingabe("");
-  if (!ziel || wenigBewegung()) return { fertig: Promise.resolve(), ueberspringe: () => {} };
-  const r = ziel.rem;
-  const el = document.createElement("div");
-  el.className = `flug${hohl ? " hohl" : ""}`;
-  el.textContent = text;
-  const schrift = 6 * r; // wie im Kästchen der Aufgabe
-  el.style.fontSize = `${schrift}px`;
-  figurenLage.append(el);
-  const b = el.offsetWidth;
-  const h = el.offsetHeight;
-  const f1 = ((ziel.schrift ?? 5.4 * ziel.s) * r) / schrift; // Schrift des Kreide-Kästchens
-  const x0 = start.left + start.width / 2 - b / 2;
-  const y0 = start.top + start.height / 2 - h / 2;
-  const x1 = ziel.x - b / 2;
-  const y1 = ziel.y - h / 2;
-  const a = el.animate([
-    { transform: `translate(${x0}px, ${y0}px) scale(1)`, easing: "ease-out" },
-    { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 4 * r}px) scale(${(1 + f1) / 2}) rotate(-8deg)`, offset: 0.45, easing: "ease-in" },
-    { transform: `translate(${x1}px, ${y1}px) scale(${f1})` },
-  ], { duration: 320, fill: "forwards" });
-  const weg = () => el.remove();
-  return { fertig: a.finished.then(weg, weg), ueberspringe: () => { a.cancel(); weg(); } };
-}
-
-// --- Die Wirkungen ---------------------------------------------------------------------------------
-/** Kopf: vor dem Tipp keine Kette; nach Fertig rollt unter jedem Hüpfer ein Stäbchen aus. */
-let kopfStufe = false;
-
-/**
- * Lena hüpft a Stäbchen (wenn sie nicht schon dort steht), Ton und Leuchten je Hüpfer; in Kopf rollt die Kette dabei aus.
- * @param {number} a @returns {{ fertig: Promise<void>, gelandet: Promise<void> }}
- */
-function hinHuepfen(a) {
-  heimweg?.(); // tippt das Kind schnell, ist Lena noch auf dem Heimweg: sie steht sofort am Start
-  heimweg = null;
-  if (lenaBei === a) return { fertig: Promise.resolve(), gelandet: Promise.resolve() };
-  if (lenaBei !== 0) stelleLena(0);
-  const h = lenaHuepft(a, {
-    zeiten: hueperZeiten(a),
-    vorher: (k) => { if (kopfStufe && kette.hasAttribute("bis")) kette.setAttribute("bis", String(k)); },
-    beiLandung: (k) => {
-      kette.leuchte(k);
-      klang.hueper(k);
-    },
-  });
-  laufend.push(h.ueberspringe);
-  return h;
-}
-
-/**
- * Richtig: Lena hüpft hin; mit der letzten Landung fliegt das Pfeilchen an ihr Stäbchen und rastet ein, und Lena freut
- * sich zugleich (oder ein Witz) – die Folge bleibt so unter etwa 2,5 s (Regeln §1).
- * Endbild: Lena auf Stäbchen a, darunter das Pfeilchen mit c. Überspringbar (laufend).
- * @param {number} a @param {number} b @param {{ satz?: boolean, freude?: boolean }} [o]
- */
-function wirkungRichtig(a, b, { satz = false, freude = true } = {}) {
-  const c = a * b;
-  const meine = geloest;
-  let gesetzt = false;
-  const setze = () => {
-    if (gesetzt) return;
-    gesetzt = true;
-    if (meine !== geloest) return; // die Kette ist schon gewechselt
-    meine.add(a);
-    kette.removeAttribute("frage");
-    kette.removeAttribute("hohl");
-    kette.setAttribute("pfeile", [...meine].sort((x, y) => x - y).join(" "));
-  };
-  laufend.push(setze);
-  const freueDich = () => {
-    const w = witz(a, ++seitWitz);
-    const bewegung = w ?? naechsteFreude(vorigeFreude);
-    if (w) seitWitz = 0;
-    else vorigeFreude = bewegung;
-    lenaEl.dataset.freude = bewegung;
-    const fertig = lena.bewegung(bewegung);
-    laufend.push(() => lena.halt());
-    return fertig;
-  };
-  const ablauf = (async () => {
-    const h = hinHuepfen(a);
-    await h.gelandet;
-    if (gesetzt) return;
-    const f = fliege(String(c), kette.pfeilPunkt(a));
-    laufend.push(f.ueberspringe);
-    const gefreut = freude ? freueDich() : Promise.resolve();
-    await f.fertig;
-    if (!gesetzt) {
-      setze();
-      kette.einrasten(a);
-      klang.plopp();
-      if (satz) letzterSatz = erzaehler.gleichung(a, b).catch(() => undefined);
-    }
-    await Promise.all([gefreut, h.fertig]);
-  })();
-  return ablauf;
-}
-
-/** Bis zu welchem Stäbchen die Kette in Kopf steht, wenn w gezeigt wird (a gehüpft, w liegt auf Stäbchen ⌈w / n⌉). @param {number} a @param {number} w */
-const bisZu = (a, w) => Math.max(a, Math.min(10, Math.ceil(w / n)));
-
-/**
- * Daneben: Lena hüpft trotzdem a Stäbchen, unter ihr hängt ein „?“; das Pfeilchen der getippten Zahl fliegt hohl an
- * den Ort, wo sie wirklich liegt, und wackelt; Lena staunt hin. Nie reizvoller als richtig (N7).
- * @param {number} a @param {number} w getippt @param {boolean} kopfZu Kopf ohne Hilfe: die Kette malt sich bis zur Zahl weiter
- */
-function wirkungDaneben(a, w, kopfZu) {
-  let gesetzt = false;
-  const setze = () => {
-    if (gesetzt) return;
-    gesetzt = true;
-    if (kopfZu) kette.setAttribute("bis", String(bisZu(a, w)));
-    kette.setAttribute("frage", String(a));
-    kette.setAttribute("hohl", String(w));
-    lena.haltung("staunen", { ms: 220 });
-  };
-  laufend.push(setze);
-  return (async () => {
-    await hinHuepfen(a).gelandet;
-    if (gesetzt) return;
-    // Kopf: dasselbe Bild wie beim Hüpfen (Felder mit Perlen); die Kette malt sich bis zum Feld der getippten Zahl weiter.
-    if (kopfZu) kette.setAttribute("bis", String(bisZu(a, w)));
-    kette.setAttribute("frage", String(a));
-    const f = fliege(String(w), kette.hohlPunkt(w), { hohl: true });
-    laufend.push(f.ueberspringe);
-    await f.fertig;
-    if (gesetzt) return;
-    setze();
-    klang.boing();
-    await erzaehler.daneben(w);
-  })();
-}
-
-/**
- * @param {{ ziel: { key: string, thema?: string }, stufe?: string }} aufgabe
- * @param {{ passtNicht: () => void, geloest: (key: string) => void }} melde
+ * Stellt eine Aufgabe a · n und gibt ihre Bedienung zurück: tippen (Schnitt hinter Perle p), prüfen (die Kette urteilt),
+ * Hilfe-Stufen und die Test-Schnittstelle. @param {any} aufgabe @param {{ passtNicht(): void, geloest(key: string): void }} melde
  */
 function stelleAufgabe(aufgabe, melde) {
-  const ziel = malAus(aufgabe.ziel.key);
-  if (!ziel) throw new Error(`Kettenhüpfer: unbekannte Aufgabe ${aufgabe.ziel.key}`);
-  ueberspringeAlles();
-  const { a, b, c } = ziel;
+  const z = malAus(aufgabe?.ziel?.key);
+  if (!z) throw new Error(`Aufgabe ${aufgabe?.ziel?.key}: keine Malaufgabe`);
+  const { a, b: n, c } = z;
   const stufe = aufgabe.stufe ?? "material";
-  kettenWechsel(b); // gewechselt (sichtbar) hat schon bereiteBild im RAHMEN; hier nur zur Sicherheit
-
-  let eingabe = "";
+  const tier = tierFuer(c);
+  aktuelleReihe = n;
   let fertig = false;
-  let loesungGezeigt = false;
-  let hilfeGezeigt = false;
-  /** Zahlen, die bei dieser Aufgabe schon getippt wurden und nicht passten (nur für die Züge des Prüfstands). */
-  const versucht = new Set();
   let versuche = 0;
-  /** Das Bild eines Fehlversuchs; das nächste Tippen räumt es weg. @type {(() => void) | null} */
-  let fehlerBild = null;
+  let hilfeGezeigt = false;
+  let loesungGezeigt = false;
+  let beschaeftigt = false;
+  /** Perlen, die schon einmal nicht passten (ein ratendes Kind tippt sie nicht noch einmal). */
+  const versucht = new Set();
 
   const zeige = () => {
-    kopfStufe = stufe === "kopf";
-    kette.setAttribute("pfeile", pfeileWaehrend(geloest, a).join(" "));
-    for (const x of ["leer", "frage", "hohl", "markiert", "hell", "ring", "perlen", "weg"]) kette.removeAttribute(x);
-    kette.toggleAttribute("verdeckt", stufe === "vorstellung");
-    if (kopfStufe) kette.setAttribute("bis", "0");
-    else kette.removeAttribute("bis");
-    zeigeAufgabe(a, b);
-    eingabe = "";
+    bildStufe = stufe;
+    ruheKette();
+    stelleStufe(stufe, z);
+    zeigeTafel(a, n);
+    erzaehler.aufgabe(a, n);
+    kursorBei = 0;
   };
   zeige();
-  lenaZumStart();
+  // Das nächste Tier kommt an den Tresen (die Aufgabe steht schon da; Tippen kürzt ab).
+  const kommt = neuLauf();
+  kommt.ende = kommtTier(kommt, tier);
 
-  const markiereNaechste = () => {
-    const t = naechsteTaste(eingabe, c);
-    tastatur.markiere(t === "fertig" ? null : t);
-    fertigKnopf.classList.toggle("markiert", t === "fertig");
-  };
-  const ohneMarkierung = () => {
-    tastatur.markiere(null);
-    fertigKnopf.classList.remove("markiert");
-  };
-  const raeumeFehlerBild = () => {
-    fehlerBild?.();
-    fehlerBild = null;
-  };
-
-  /** @param {string} taste */
-  const beiTaste = (taste) => {
-    if (fertig || einfuehrungLaeuft) return;
-    raeumeFehlerBild();
-    eingabe = tippe(eingabe, taste);
-    setzeEingabe(eingabe);
-    if (loesungGezeigt) markiereNaechste();
-  };
-
-  const pruefe = () => {
-    if (fertig || einfuehrungLaeuft || !eingabe) return;
-    raeumeFehlerBild();
-    const zahl = Number(eingabe);
-    eingabe = "";
-    if (zahl === c) {
-      fertig = true;
-      abmelden();
-      ohneMarkierung();
-      // Gemeldet wird sofort (die Zeit der Aufgabe endet mit Fertig); die Wirkung läuft in der Zeit der Folge.
-      melde.geloest(aufgabe.ziel.key);
-      if (kopfStufe) kette.removeAttribute("verdeckt");
-      wirkungFertig = wirkungRichtig(a, b, { satz: versuche > 0 || hilfeGezeigt });
-      return;
-    }
-    // Passt nicht: die Kette zeigt, wo die Zahl wirklich liegt (N7, nichts setzt zurück).
-    versuche++;
-    melde.passtNicht();
-    versucht.add(zahl);
-    const kopfZu = kopfStufe && !hilfeGezeigt;
-    const lauf = wirkungDaneben(a, zahl, kopfZu);
-    fehlerBild = () => {
-      ueberspringeAlles();
-      void lauf;
-      kette.removeAttribute("hohl");
-      kette.removeAttribute("frage");
-      lena.haltung("stehen", { ms: 200 });
-      if (kopfZu) {
-        kette.removeAttribute("verdeckt");
-        kette.setAttribute("bis", "0");
+  const handler = async (/** @type {number} */ p) => {
+    if (fertig || einfuehrungLaeuft || beschaeftigt || p < 1 || p > PERLEN) return;
+    beschaeftigt = true;
+    try {
+      const w = await beginne(); // eine Wirkung davor (Ankunft, Rücklauf) steht sofort am Ende
+      tippRing(p);
+      const s = schnitt(p, a, n);
+      if (s.art === "richtig") {
+        fertig = true;
+        perleHandler = null;
+        ohneMarkierung();
+        // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Schnitt); die Wirkung läuft in der Zeit der Folge.
+        w.wirkung = true;
+        wirkungFertig = w.ende = wirkungSchnitt(w, { a, n, p, stufe });
+        if (versuche > 0 || hilfeGezeigt) erzaehler.gleichung(a, n);
+        melde.geloest(aufgabe.ziel.key);
+        return;
       }
-    };
-    if (loesungGezeigt) markiereNaechste();
+      versuche++;
+      versucht.add(p);
+      melde.passtNicht();
+      w.wirkung = true;
+      w.ende = wirkungSchnitt(w, { a, n, p, stufe });
+      erzaehler.daneben(n, s.staebe, s.rest);
+    } finally {
+      beschaeftigt = false;
+    }
+  };
+  perleHandler = handler;
+
+  const ohneMarkierung = () => {
+    legeRing(ringEl, null);
+    for (const t of treffer) t?.classList.remove("markiert");
+  };
+  const markiere = (/** @type {number} */ p) => {
+    legeRing(ringEl, p);
+    treffer[p]?.classList.add("markiert");
   };
 
-  const tasteEreignis = (/** @type {any} */ e) => beiTaste(e.detail.zeichen);
-  const fertigEreignis = () => pruefe();
-  tastatur.addEventListener("taste", tasteEreignis);
-  fertigKnopf.addEventListener("click", fertigEreignis);
-  const abmelden = () => {
-    tastatur.removeEventListener("taste", tasteEreignis);
-    fertigKnopf.removeEventListener("click", fertigEreignis);
-  };
   aufraeumen = () => {
-    abmelden();
-    fehlerBild = null;
+    perleHandler = null;
     ohneMarkierung();
+    legeRing(kursorEl, null);
   };
 
+  const zug = (/** @type {number} */ p) => ({ art: "tippen", von: selektor(/** @type {Element} */ (treffer[p])) });
   return {
-    // Prüfstand: Tasten zu den Zahlen, die ein ratendes Kind hier am ehesten tippt (Ergebnis und Nachbarn um ein
-    // Stäbchen); eine Zahl, die die Kette eben als „passt nicht“ gezeigt hat, tippt es nicht noch einmal.
+    // Prüfstand: die Perlen, die ein ratendes Kind hier am ehesten antippt (Ergebnis und Nachbarn um einen Stab); eine
+    // Perle, die eben nicht passte, tippt es nicht noch einmal.
     zuege() {
       if (fertig) return [];
-      return tastenZu(eingabe, kandidaten(a, b).filter((x) => !versucht.has(x))).map(zug).filter(Boolean);
+      const l = kandidaten(a, n).filter((p) => !versucht.has(p));
+      return (l.length ? l : [c]).map(zug);
     },
     richtigerZug() {
-      return fertig ? null : zug(naechsteTaste(eingabe, c));
+      return fertig ? null : zug(c);
     },
-    /** Nach der Einführung über „Anleitung“: die Kette kommt sichtbar in ihre Stufe zurück, die Aufgabe steht wieder da. */
+    /** Nach der Einführung über „Anleitung“: die Aufgabe steht wieder da. */
     async zeigeWieder() {
-      await bereiteBild(b, stufe);
+      await raeumeLauf();
       zeige();
-      stelleLena(0);
-      lena.haltung("stehen", { ms: 0 });
-      if (hilfeGezeigt || loesungGezeigt) this.hilfe(loesungGezeigt ? 2 : 1);
+      stelleTier(tier);
+      perleHandler = fertig ? null : handler;
+      if (hilfeGezeigt || loesungGezeigt) await this.hilfe(loesungGezeigt ? 2 : 1);
     },
     /** @param {1 | 2} hilfeStufe */
-    hilfe(hilfeStufe) {
+    async hilfe(hilfeStufe) {
       if (fertig) return;
-      raeumeFehlerBild();
+      await raeumeLauf();
       hilfeGezeigt = true;
-      kette.removeAttribute("verdeckt");
-      kette.removeAttribute("bis");
+      if (stufe === "kopf") stelleVerhuellt(false);
       const h = hilfeVon(a);
-      // Probe (Stufe 1) und Lösung (Stufe 2): das Pfeilchen der Kernaufgabe im Sonnenring, die Stäbchen bis zum Ziel.
-      if (h.kern !== null) {
-        kette.setAttribute("pfeile", [...pfeileWaehrend(geloest, a), h.kern].join(" "));
-        kette.setAttribute("markiert", String(h.kern));
-      }
-      kette.setAttribute("hell", h.hell.join(" "));
-      if (hilfeStufe === 1) return h.kern === null ? erzaehler.einStaebchen() : erzaehler.gleichung(h.kern, b, true);
-      // Lösung: die nächste Taste im Sonnenring; das Kind tippt selbst (L12).
+      // Probe (Stufe 1): die Perlen der Kernaufgabe bekommen Stabumrisse, an ihrem Ende der Sonnenring.
+      legeUmrisse(h.kern ?? 1, n);
+      if (h.kern !== null) legeRing(ringEl, h.kern * n);
+      if (hilfeStufe === 1) return erzaehler.probe(a, n);
+      // Lösung: der Sonnenring auf der Perle, hinter der die Schere schnippt; das Kind schneidet selbst (L12).
       loesungGezeigt = true;
-      markiereNaechste();
-      return erzaehler.gleichung(a, b, true);
+      ohneMarkierung();
+      markiere(c);
+      return erzaehler.schere(c);
     },
   };
 }
 
-/** Selektor einer Taste („fertig“ ist der Knopf daneben). @param {string} t */
-function tastenOrt(t) {
-  if (t === "fertig") return "#fertig";
-  const knopf = [...tastatur.shadowRoot.querySelectorAll("button[data-z]")].find((k) => k.dataset.z === t);
-  return knopf ? selektor(knopf) : null;
-}
-const zug = (/** @type {string} */ t) => {
-  const von = tastenOrt(t);
-  return von ? { art: "tippen", von } : null;
-};
-
-/** Räumt die Bedienung der letzten Aufgabe ab (die Kette mit ihren Pfeilchen bleibt stehen). @type {() => void} */
+/** Räumt die Bedienung der letzten Aufgabe ab (die Kette bleibt, wie sie ist). @type {() => void} */
 let aufraeumen = () => {};
 function raeumeAuf() {
   ueberspringeAlles();
@@ -845,153 +1350,150 @@ function raeumeAuf() {
   aufraeumen = () => {};
 }
 
+/** Ein neuer Lauf, ohne auf den alten zu warten (nur dort, wo der alte schon zu Ende ist). */
+function neuLauf() {
+  aktuell?.skip();
+  aktuell = new Lauf();
+  return aktuell;
+}
+
 /**
- * Vor einer Aufgabe: Wechseln Reihe oder Stufe, geschieht es sichtbar in einer kurzen Szene (Christian 2026-11-15,
- * Regeln §8): Lena wischt mit dem Schwamm weg und malt mit Kreide hin, Feld für Feld, dazu höchstens ein Satz. Erst
- * danach erscheint die Aufgabe (die Zeit läuft erst dann). Ein Tipp irgendwo (oder Enter) kürzt die Szene ab, auch das
- * Warten auf den Satz davor. Danach bleibt die Stufe, bis die Lernsteuerung eine andere verlangt. Ohne Wechsel (oder
- * nur mit Einrollen in Stufe kopf) hüpft Lena erst mit der neuen Aufgabe heim, nicht davor (der Takt bleibt kurz).
- * @param {number} b Reihe der nächsten Aufgabe @param {string} stufe ihre Stufe @param {{ satz?: boolean }} [o]
+ * Vor einer Aufgabe: Wechselt die Stufe, geschieht es sichtbar in einer kurzen Szene (Regeln §8): Timo wischt die Stäbe
+ * weg oder malt sie hin, legt das Tuch über die Kette oder nimmt es weg, dazu höchstens ein Satz. Erst danach erscheint
+ * die Aufgabe (die Zeit läuft erst dann). Ein Tipp irgendwo kürzt ab. Ein Reihenwechsel braucht keine Szene: Die Kette ist
+ * immer dieselbe goldene, nur das nächste Tier bestellt anders. @param {string} stufe @param {{ a: number, b: number }} z
  */
-async function bereiteBild(b, stufe, { satz = true } = {}) {
+async function bereiteBild(stufe, z) {
   stand.phase = "folge";
-  ueberspringeAlles();
-  rechnung.textContent = "";
-  setzeEingabe("");
-  tafel.classList.add("still"); // während der Szene keine Aufgabe (die nächste kommt danach)
-  kopfStufe = false;
-  const plan = bildWechsel({ n, stufe: bildStufe }, { n: b, stufe });
-  abgekuerzt = false;
+  const w = await beginne();
+  leereTafel();
+  const schritte = bildWechsel(bildStufe, stufe);
+  if (!schritte.length) return;
   /** @type {() => void} */
   let getippt = () => {};
   const tipp = new Promise((ok) => { getippt = () => ok(undefined); });
   const abmelden = beimTippen(() => {
-    abgekuerzt = true;
-    ueberspringeAlles();
+    w.skip();
     getippt();
   });
-  const nurHeim = plan.schritte.every((x) => x === "einrollen");
-  try {
-    let gesagt = Promise.resolve();
-    if (satz && plan.satz) {
-      await Promise.race([letzterSatz, tipp]);
-      gesagt = (plan.satz === "jetzt" ? erzaehler.jetzt(b) : erzaehler.wechsel(plan.satz)).catch(() => undefined);
+  w.ende = (async () => {
+    let erster = true;
+    for (const art of schritte) {
+      // Ein Rückstau an Sätzen (nach Fehlversuchen) hält die Szene nicht länger als eine Sekunde auf.
+      if (erster) await Promise.race([sprechSchlange, tipp, zeitlimit(1000)]);
+      erster = false;
+      const gesagt = erzaehler.wechsel(art).catch(() => undefined);
+      // Der Satz steht, bis er gesprochen ist (mindestens WECHSEL_SATZ_MS, höchstens 2,5 s); ein Tipp kürzt ab.
+      const satzZeit = Promise.race([Promise.all([gesagt, warte(w, WECHSEL_SATZ_MS)]), tipp, zeitlimit(2500)]);
+      await Promise.all([szene(w, art, z), satzZeit]);
     }
-    const szene = (async () => {
-      for (const schritt of plan.schritte) {
-        if (schritt === "kette-weg") await wischeKette();
-        else if (schritt === "einrollen") await rolleEin();
-        else if (schritt === "perlen-weg") await wischePerlen();
-        else if (schritt === "perlen-hin") await malePerlen();
-        else if (schritt === "kette-hin") await maleKette(b, stufe);
-      }
-      kettenWechsel(b);
-      setzeStufe(stufe);
-      bildStufe = stufe;
-      if (nurHeim) return; // Lena hüpft mit der Aufgabe heim (stelleAufgabe)
-      await lenaZumStart();
-      spiegel = false;
-      stelleLena(0);
-    })();
-    // Der Satz steht, bis er gesprochen ist (mindestens WECHSEL_SATZ_MS, wenn es einen gibt); ein Tipp kürzt ab.
-    const satzZeit = satz && plan.satz ? Promise.race([Promise.all([gesagt, warte(WECHSEL_SATZ_MS)]), tipp]) : Promise.resolve();
-    await Promise.all([szene, satzZeit]);
+    stelleStufe(stufe, z);
+    bildStufe = stufe;
+  })();
+  try {
+    await w.ende;
   } finally {
     abmelden();
-    abgekuerzt = false;
   }
 }
 
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// Schritt 1: Lena macht 2 · n vor – die Tasten sinken von selbst ein, Fertig, sie hüpft zwei Stäbchen, das Pfeilchen
-// rastet ein. Schritt 2: 3 · n, der Sonnenring liegt auf der Taste, die das Kind tippt (erst die Ziffern, dann
-// Fertig), und Lena hüpft. Weiter geht es nur mit dem Tipp des Kindes, nie nach einer Zeit. Nicht gebucht.
+// Timo hat einen Perlenstand, die Maus will 2 · n, er schneidet vor (Schnipp, Stäbe, Kette um den Hals); der Sonnenring
+// zeigt den ersten Knoten; dann der Pinguin: 3 · n, der Sonnenring liegt auf der Perle, die das Kind antippt. Weiter geht
+// es nur mit dem Tipp des Kindes, nie nach einer Zeit. Nicht gebucht.
 
-/** Taste, auf der in der Einführung der Sonnenring liegt (für richtigerZug). @type {string | null} */
-let einfuehrungTaste = null;
-
-/** Eine Taste sinkt von selbst ein (Vormachen). @param {string} t */
-function drueckeVor(t) {
-  const el = t === "fertig" ? fertigKnopf : tastatur.shadowRoot.querySelector(`button[data-z="${t}"]`);
-  if (!el) return;
-  if (typeof el.animate === "function" && !wenigBewegung()) el.animate([{ transform: "translateY(0)" }, { transform: "translateY(0.7rem)", offset: 0.4 }, { transform: "translateY(0)" }], { duration: 260 });
-}
-
-/** Das Kind tippt die Folge von Tasten, je eine im Sonnenring; andere Tasten tun nichts. @param {string[]} folge */
-function kindTippt(folge) {
+/** Das Kind tippt die Perle p (im Sonnenring); andere Perlen tun nichts. @param {number} p @returns {Promise<void>} */
+function kindTippt(p) {
   return new Promise((ok) => {
-    let i = 0;
-    let eingabe = "";
-    const ring = () => {
-      const t = folge[i];
-      einfuehrungTaste = t;
-      tastatur.markiere(t === "fertig" ? null : t);
-      fertigKnopf.classList.toggle("markiert", t === "fertig");
-    };
-    const weiter = (/** @type {string} */ t) => {
-      if (t !== folge[i]) return;
-      if (t !== "fertig") {
-        eingabe += t;
-        setzeEingabe(eingabe);
-      }
-      i++;
-      if (i < folge.length) return ring();
-      tastatur.removeEventListener("taste", taste);
-      fertigKnopf.removeEventListener("click", fertig);
-      einfuehrungTaste = null;
-      tastatur.markiere(null);
-      fertigKnopf.classList.remove("markiert");
+    legeRing(ringEl, p);
+    treffer[p]?.classList.add("markiert");
+    perleHandler = (/** @type {number} */ q) => {
+      if (q !== p) return tippRing(q);
+      perleHandler = null;
+      legeRing(ringEl, null);
+      treffer[p]?.classList.remove("markiert");
       ok(undefined);
     };
-    const taste = (/** @type {any} */ e) => weiter(e.detail.zeichen);
-    const fertig = () => weiter("fertig");
-    tastatur.addEventListener("taste", taste);
-    fertigKnopf.addEventListener("click", fertig);
-    ring();
   });
 }
 
-/** Spielt die Einführung auf der Kette von b, in der Stufe der ersten Aufgabe (in Kopf wächst die Kette erst beim Hüpfen). @param {number} b @param {string} [stufe] */
-async function einfuehrung(b, stufe = "material") {
-  einfuehrungLaeuft = true;
-  try {
-    // Die Kette der Einführung kommt sichtbar (Lena malt sie hin oder wischt, was nicht passt; ohne Satz).
-    await bereiteBild(b, stufe, { satz: false });
-    kopfStufe = stufe === "kopf";
-    stand.phase = "einfuehrung";
-    lena.haltung("stehen", { ms: 0 });
-    // Schritt 1: Lena macht es vor.
-    zeigeAufgabe(2, b);
-    await warte(900);
-    let vor = "";
-    for (const z of String(2 * b)) {
-      drueckeVor(z);
-      vor += z;
-      setzeEingabe(vor);
-      await warte(450);
+/**
+ * Spielt die Einführung auf der Reihe n (rahmen/einfuehrung-lauf.js: Sätze, Lesezeit ohne Ton, Hilfe, Prüfstand). Mit `r`
+ * gilt sie danach als gesehen, und die Rundenzeit beginnt. @param {number} n @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r]
+ */
+function einfuehrung(n, r) {
+  const e = einleitung;
+  const satz = E.satz;
+  return E.spiele(async () => {
+    einfuehrungLaeuft = true;
+    try {
+      let w = await beginne();
+      ruheKette();
+      leereTafel();
+      bildStufe = "material";
+      stelleVerhuellt(false);
+      stapelBauen(0, n, 0);
+      stapelEl.classList.remove("da");
+      tierId = null;
+      tierKoerper.innerHTML = "";
+      // Die Geschichte: Timo, der Stand, die Tiere.
+      await satz(e.stand);
+      w = await beginne();
+      await Promise.all([satz(e.tiere), kommtTier(w, "maus")]);
+      stapelBauen(2, n, 2);
+      zeigeTafel(2, n);
+      await satz((o) => e.mausWill(n, o));
+      // Timo macht vor: Schnipp, Stäbe, Kette um den Hals.
+      w = await beginne();
+      stand.phase = "einfuehrung";
+      const lauf = wirkungSchnitt(w, { a: 2, n, p: 2 * n, stufe: "material", freude: false });
+      w.ende = lauf;
+      await Promise.all([satz((o) => e.schneidet(n, o)), lauf]);
+      await satz((o) => e.passt(2, n, o));
+      // Nach zehn Perlen kommt immer ein Knoten.
+      legeRingKnoten(1);
+      await satz(e.knoten);
+      legeRingKnoten(null);
+      ringGroesse();
+      await satz(e.dran);
+      // Jetzt das Kind: der Pinguin will 3 · n.
+      w = await beginne();
+      await kommtTier(w, "pinguin");
+      stapelBauen(3, n, 3);
+      zeigeTafel(3, n);
+      await satz((o) => e.pinguinWill(n, o));
+      const ziel = 3 * n;
+      const getippt = kindTippt(ziel);
+      // Die Hilfe gilt schon während der Sätze des Schritts, bis das Kind getippt hat.
+      E.hilfe(() => satz(e.tippe), { bis: getippt });
+      const sagt = satz(e.tippe);
+      await E.kind({ art: "tippen", von: `#perle-${ziel}` }, getippt);
+      void sagt;
+      w = await beginne();
+      const lauf2 = wirkungSchnitt(w, { a: 3, n, p: ziel, stufe: "material", freude: false });
+      w.ende = lauf2;
+      await Promise.all([satz((o) => e.passt(3, n, o)), lauf2]);
+      // Was bei einer anderen Zahl passiert, wie man korrigiert, was man lernt.
+      await satz(e.zuLang);
+      await satz(e.nochmal);
+      await satz(e.lernen);
+      await satz(e.los);
+    } finally {
+      perleHandler = null;
+      einfuehrungLaeuft = false;
+      legeRing(ringEl, null);
+      legeRingKnoten(null);
+      ringGroesse();
+      await raeumeLauf();
+      ruheKette();
+      stelleVerhuellt(false);
+      leereTafel();
+      stapelEl.classList.remove("da");
+      stapelEl.replaceChildren();
     }
-    drueckeVor("fertig");
-    await warte(300);
-    const satz1 = erzaehler.einfuehrungVor();
-    await Promise.all([wirkungRichtig(2, b, { freude: false }), satz1]);
-    await warte(500);
-    // Schritt 2: das Kind tippt.
-    await lenaZumStart();
-    if (kopfStufe) await rolleEin();
-    geloest = new Set();
-    kette.removeAttribute("pfeile");
-    zeigeAufgabe(3, b);
-    const satz2 = erzaehler.einfuehrungDu();
-    await kindTippt([...String(3 * b), "fertig"]);
-    await Promise.all([wirkungRichtig(3, b), satz2]);
-    await warte(600);
-  } finally {
-    ueberspringeAlles();
-    einfuehrungLaeuft = false;
-    einfuehrungTaste = null;
-  }
+  }, r);
 }
 
 // =====================================================================================================
@@ -1002,6 +1504,8 @@ const params = new URLSearchParams(location.search);
 const wunsch = einmal(params.get("thema")); // ?thema= gilt nur für die erste Runde der Seite
 // ?stufe=<id> nur im Testbetrieb: jede Aufgabe auf dieser Lernstufe; die Runde ist dann eine Vorschau (schreibt nicht).
 const PRUEF_STUFE = testbetrieb() ? params.get("stufe") || null : null;
+/** ?aufgaben=<Schlüssel,Schlüssel> nur im Testbetrieb: genau diese Aufgaben nacheinander (Vorschau, schreibt nicht). */
+const PRUEF_AUFGABEN = testbetrieb() && params.get("aufgaben") ? String(params.get("aufgaben")).split(",") : null;
 /** @param {any} a */
 const aufStufe = (a) => (a && PRUEF_STUFE ? { ...a, stufe: PRUEF_STUFE } : a);
 
@@ -1022,19 +1526,27 @@ const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr
 /** @type {{ zuege: () => any[], richtigerZug: () => any, zeigeWieder: () => Promise<void> } | null} */
 let offeneAufgabe = null;
 const ORTE = { hilfe: "#hilfe >>> ls-knopf", haus: "#leiste >>> a.haus", weiter: "#pause >>> ls-knopf.weiter" };
-const WEITER = { art: "tippen", von: ORTE.weiter };
-const einfuehrungsZug = () => (einfuehrungTaste ? zug(einfuehrungTaste) : null);
+/** Wo Weiter liegt: in der Pause oder auf dem Bildschirm „Gekonnt“. */
+let weiterOrt = ORTE.weiter;
+const weiterZug = () => ({ art: "tippen", von: weiterOrt });
+/** Die Einführung: Sätze, Hilfe und Zug für den Prüfstand (rahmen/einfuehrung-lauf.js). */
+const E = einfuehrungsLauf({ ton: () => leiste.ton, text: () => blase.text, stand });
+// Ohne Ton kürzt nur ein Tipp des Kindes die Lesezeit ab, nie die Einstellung (spielbau.md §8). Hilfe, Pause und
+// Leiste nicht – die Hilfe sagt den Schritt noch einmal.
+E.verbindeTippen(document, { ausser: [hilfe, pause, leiste] });
+const einfuehrungsZug = () => E.zug;
 meldePruefSchnittstelle({
   zustand: () => ({ ...stand }),
-  zuege: () => (stand.phase === "aufgabe" ? offeneAufgabe?.zuege() ?? [] : stand.phase === "pause" ? [WEITER] : stand.phase === "einfuehrung" ? [einfuehrungsZug()].filter(Boolean) : []),
-  richtigerZug: () => (stand.phase === "aufgabe" ? offeneAufgabe?.richtigerZug() ?? null : stand.phase === "pause" ? WEITER : stand.phase === "einfuehrung" ? einfuehrungsZug() : null),
+  zuege: () => (stand.phase === "aufgabe" ? offeneAufgabe?.zuege() ?? [] : stand.phase === "pause" ? [weiterZug()] : stand.phase === "einfuehrung" ? [einfuehrungsZug()].filter(Boolean) : []),
+  richtigerZug: () => (stand.phase === "aufgabe" ? offeneAufgabe?.richtigerZug() ?? null : stand.phase === "pause" ? weiterZug() : stand.phase === "einfuehrung" ? einfuehrungsZug() : null),
   orte: ORTE,
 });
 
 // --- Hilfe-Leiter (grundsaetze.md L12, bedienung.md 6) ---------------------------------------------
 /** @type {(() => void) | null} */
 let hilfeTippen = null;
-hilfe.addEventListener("hilfe", () => { if (!einfuehrungLaeuft) hilfeTippen?.(); });
+// In der Einführung sagt die Hilfe den Schritt noch einmal (sonst hörte das Kind nur den Namen „Hilfe“).
+hilfe.addEventListener("hilfe", () => { if (!E.hilfeGedrueckt()) hilfeTippen?.(); });
 
 /**
  * Spielt eine Aufgabe bis zur Lösung.
@@ -1091,28 +1603,35 @@ function warteFolge() {
       ok(undefined);
     };
     const uhr = setTimeout(fertig, FOLGE_MAX_MS + NACH_WIRKUNG_MS);
-    const abmelden = beimTippen(fertig);
-    wirkungFertig.catch(() => undefined).then(() => warte(NACH_WIRKUNG_MS)).then(fertig);
+    const abmelden = beimTippen(() => {
+      ueberspringeAlles();
+      fertig();
+    });
+    wirkungFertig.catch(() => undefined).then(() => new Promise((w) => setTimeout(w, NACH_WIRKUNG_MS))).then(fertig);
   });
 }
 
 // --- Pause am Rundenende (bedienung.md 7.1) --------------------------------------------------------
-/** @param {{ hinweis?: string | null, zeit?: { schluss: boolean, satz: string | null }, echteDinge?: { thema?: string, fach?: string, titel?: string, text?: string } | null }} [optionen] */
-async function zeigePause({ hinweis = null, zeit = { schluss: false, satz: null }, echteDinge = null } = {}) {
-  const feld = $("sachmoment");
-  fuelleSachmoment(feld, leiste.ton && !zeit.satz);
+// Der Mach-mit-Satz (L13) steht als Sachmoment in der Pause; sonst nur „Weiter“ und „Alle Spiele“. Der Satz der Spielzeit bleibt.
+/** @param {{ zeit?: { schluss: boolean, satz: string | null } }} [optionen] */
+async function zeigePause({ zeit = { schluss: false, satz: null } } = {}) {
+  fuelleSachmoment($("sachmoment"), leiste.ton && !zeit.satz);
   if (zeit.satz && leiste.ton) sage(zeit.satz);
-  const spiel = hinweis ? (ctx?.spiele?.spiele ?? []).find((/** @type {any} */ s) => s.id === hinweis) : null;
-  if (spiel) {
-    const a = document.createElement("a");
-    a.className = "hinweis";
-    a.href = spiel.datei;
-    a.tabIndex = 0; // WebKit (Safari, macOS-Vorgabe) erreicht Links mit Tab nur mit tabindex
-    a.innerHTML = `<img src="${esc(new URL(spiel.symbol, new URL("../../", import.meta.url)).href)}" alt=""><span>${esc(spiel.titel)}</span>`;
-    feld.append(a);
-  }
   stand.phase = "pause";
-  await pause.zeige({ ...zeit, echteDinge }); // „Alle Spiele“ navigiert selbst (speichert vorher), „Weiter“ löst auf
+  weiterOrt = ORTE.weiter;
+  await pause.zeige({ ...zeit, echteDinge: null }); // „Alle Spiele“ navigiert selbst (speichert vorher), „Weiter“ löst auf
+  stand.phase = "laden";
+}
+
+/**
+ * Ein Thema ist gekonnt: statt der Pause der Bildschirm „Gekonnt“, Timo feiert mit dem Kind.
+ * @param {{ name: string, sprich?: string }} thema
+ */
+async function zeigeGekonnt(thema) {
+  stand.phase = "pause"; // für den Prüfstand wie die Pause: der nächste Zug ist Weiter
+  weiterOrt = "#gekonnt >>> ls-knopf.weiter";
+  await gekonntEl.zeige({ thema, figur: "timo" });
+  weiterOrt = ORTE.weiter;
   stand.phase = "laden";
 }
 
@@ -1139,6 +1658,9 @@ async function starteRunde(vorschau) {
   const plan = r.thema ? c.plan.themen.find((/** @type {any} */ t) => t.id === r.thema?.id) : null;
   return {
     thema: r.thema?.name ?? "",
+    themaId: plan?.id ?? null,
+    /** Sprechname des Themas (aufgenommen über lernplan.json). */
+    sprich: plan?.sprich ?? null,
     echteDinge: plan ? { thema: plan.id, fach: plan.strang, titel: plan.name, text: plan.eltern ?? "" } : null,
     einfuehrungGesehen: () => r.einfuehrungGesehen(),
     beginneZeit: () => r.beginneZeit(),
@@ -1150,9 +1672,11 @@ async function starteRunde(vorschau) {
 
 /** Feste Aufgaben ohne Lernsteuerung, nur in der Vorschau. */
 function vorschauRunde() {
-  const keys = [...VORSCHAU.aufgaben];
+  const keys = [...(PRUEF_AUFGABEN ?? VORSCHAU.aufgaben)];
   return {
     thema: VORSCHAU.thema,
+    themaId: null,
+    sprich: null,
     echteDinge: { titel: VORSCHAU.thema },
     einfuehrungGesehen() {},
     beginneZeit() {},
@@ -1165,18 +1689,19 @@ function vorschauRunde() {
   };
 }
 
-/** Name eines Themas des Lernplans (für die Leiste, wenn eine Aufgabe einer anderen Reihe kommt). @param {string | undefined} id */
+/** Name eines Themas des Lernplans (für die Leiste). @param {string | undefined} id */
 const themaName = (id) => (id ? ctx?.plan?.themen?.find((/** @type {any} */ t) => t.id === id)?.name ?? null : null);
 
 /** Die Einführung lief schon (sie kommt bei jedem Start einmal, danach über „Anleitung“). */
 let einfuehrungGespielt = false;
+/** Thema der letzten Runde (für den Satz am Rundenanfang). */
+let letztesThema = /** @type {string | null} */ (null);
 
 // „Anleitung“: die Einführung im Spielbild jederzeit wieder (während einer Aufgabe); danach steht die Aufgabe wieder da.
 $("anleitung")?.addEventListener("click", async () => {
-  if (stand.phase !== "aufgabe" || einfuehrungLaeuft || n === null) return;
-  const merke = { n, geloest: new Set(geloest), aufgabe: offeneAufgabe };
-  await einfuehrung(n, stand.lernstufe === "kopf" ? "kopf" : "material");
-  geloest = merke.geloest;
+  if (stand.phase !== "aufgabe" || E.laeuft) return;
+  const merke = { aufgabe: offeneAufgabe };
+  await einfuehrung(einfuehrungsReihe(2, aktuelleReihe));
   await merke.aufgabe?.zeigeWieder();
   stand.phase = "aufgabe";
 });
@@ -1186,7 +1711,7 @@ async function spieleRunde(vorschau) {
   /** @type {any} */
   let r;
   try {
-    r = await starteRunde(vorschau);
+    r = PRUEF_AUFGABEN ? vorschauRunde() : await starteRunde(vorschau);
   } catch (e) {
     protokoll(`${SPIEL_ID}: Runde starten: ${/** @type {any} */ (e)?.message ?? e}`);
     if (!vorschau) {
@@ -1196,41 +1721,37 @@ async function spieleRunde(vorschau) {
     r = vorschauRunde();
   }
 
-  /** Aufgaben, die in dieser Runde nicht passten oder Hilfe brauchten (kommen als Wiedervorlage; nie getauscht). */
-  const wieder = new Set();
-  const naechste = () => waehleAufgabe(aufStufe(r.naechste()), n, wieder);
+  // Die Rundenzeit beginnt nach der Einführung (E.spiele ruft r.beginneZeit(), G14); in den letzten 30 s gibt die
+  // Lernsteuerung keine neue Aufgabe mehr.
+  const naechste = () => aufStufe(r.naechste());
   let aufgabe = naechste();
   if (!aufgabe && vorschau) {
     r = vorschauRunde();
     aufgabe = naechste();
   }
   leiste.setAttribute("thema", r.thema);
+  const erste = malAus(aufgabe?.ziel?.key);
 
   // Das Spiel beginnt mit der Einführung im echten Spielbild (bei jedem Start; in der Vorschau nur mit ?einfuehrung).
-  const erste = malAus(aufgabe?.ziel?.key);
   if (!einfuehrungGespielt && erste && (!vorschau || params.has("einfuehrung"))) {
     einfuehrungGespielt = true;
-    await einfuehrung(einfuehrungsKette(erste.a, erste.b), aufgabe?.stufe === "kopf" ? "kopf" : "material");
-    r.einfuehrungGesehen();
-    r.beginneZeit(); // die Rundenzeit zählt erst ab der ersten Aufgabe
+    await einfuehrung(einfuehrungsReihe(erste.a, erste.b), r);
+  } else if (aufgabe) {
+    // Später: hat sich das Thema geändert, sagt die Stimme es (ein Satz).
+    if (r.themaId && letztesThema && r.themaId !== letztesThema && r.sprich) await E.satz((o) => spricht(() => blase.sage(r.sprich, o)));
   }
+  if (r.themaId) letztesThema = r.themaId;
   $("anleitung")?.removeAttribute("hidden");
 
-  // Rundenanfang: die Pfeilchen der vorigen Runde gehen mit (die Pause lag darüber); kein Satz – die Leiste nennt
-  // das Thema (Christian, 2026-11-15).
-  geloest = new Set();
-  kette.removeAttribute("pfeile");
   while (aufgabe) {
     raeumeAuf();
     const z = malAus(aufgabe.ziel.key);
     if (z) {
-      // Die Leiste nennt das Thema der Aufgabe (eine Wiederholung einer anderen Reihe kommt mit ihrer Kette).
       leiste.setAttribute("thema", themaName(aufgabe.ziel.thema) ?? r.thema);
-      await bereiteBild(z.b, aufgabe.stufe ?? "material");
+      await bereiteBild(aufgabe.stufe ?? "material", { a: z.a, b: z.b });
     }
     const e = await spieleAufgabe(aufgabe);
     const ergebnis = { key: e.key, ok: e.versuche === 0, hilfe: e.hilfe, ms: e.ms };
-    if (!ergebnis.ok || ergebnis.hilfe) wieder.add(e.key);
     r.melde(e.key, ergebnis);
     document.dispatchEvent(new CustomEvent("ls-ergebnis", { detail: ergebnis })); // für die Browser-Prüfung
     await warteFolge();
@@ -1238,9 +1759,18 @@ async function spieleRunde(vorschau) {
   }
 
   raeumeAuf();
-  await letzterSatz;
-  const { hinweisSpiel } = await r.ende();
-  await zeigePause({ hinweis: hinweisSpiel, zeit: vorschau ? undefined : await amRundenende(), echteDinge: r.echteDinge });
+  // Die Wirkung der letzten Lösung läuft zu Ende, dann spricht die Pause erst, wenn der letzte Satz zu Ende ist (kein Satz
+  // wird abgeschnitten); steht die Stimme länger still als ein Satz dauert, geht es weiter.
+  await wirkungFertig.catch(() => undefined);
+  await Promise.race([sprechSchlange, new Promise((ok) => setTimeout(ok, SATZ_WARTE_MS))]);
+  const { gekonnt } = await r.ende();
+  const zeit = vorschau ? undefined : await amRundenende();
+  if (gekonnt) {
+    await zeigeGekonnt(gekonnt);
+    if (zeit?.schluss) await zeigePause({ zeit });
+  } else {
+    await zeigePause({ zeit });
+  }
   return spieleRunde(vorschau);
 }
 
@@ -1251,15 +1781,15 @@ async function start() {
   const c = await ladeCtx().catch(() => null);
   const nichtEingetragen = c !== null && !eingetragen(c);
   if (nichtEingetragen) protokoll(`${SPIEL_ID}: nicht in spiele.json – Vorschau, schreibt nicht`);
-  const vorschau = ["pause", "hinweis", "eltern", "einfuehrung"].some((p) => params.has(p)) || PRUEF_STUFE !== null || !c || nichtEingetragen;
+  const vorschau = ["pause", "hinweis", "eltern", "einfuehrung", "gekonnt"].some((p) => params.has(p)) || PRUEF_STUFE !== null || PRUEF_AUFGABEN !== null || !c || nichtEingetragen;
   stand.vorschau = vorschau;
   if (!(await starteSpielzeit({ zaehlen: !vorschau }))) return;
   await new Promise((ok) => requestAnimationFrame(() => ok(undefined)));
-  stelleLena(0);
-  if (params.has("pause") || params.has("hinweis")) {
-    const andere = (ctx?.spiele?.spiele ?? []).find((/** @type {any} */ s) => s.id !== SPIEL_ID)?.id ?? null;
-    await zeigePause({ hinweis: params.has("hinweis") ? params.get("hinweis") || andere : null, echteDinge: { titel: VORSCHAU.thema } });
-  }
+  layout();
+  addEventListener("resize", layout);
+  // ?gekonnt: der Bildschirm „Gekonnt“ mit einem Beispielthema (Vorschau)
+  if (params.has("gekonnt")) await zeigeGekonnt({ name: "Siebenerreihe", sprich: "Siebenerreihe" });
+  if (params.has("pause") || params.has("hinweis")) await zeigePause();
   await spieleRunde(vorschau);
 }
 

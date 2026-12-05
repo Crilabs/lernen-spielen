@@ -1,10 +1,101 @@
 // Kettenhüpfer – reine Spiellogik ohne DOM (in Node testbar: tests/spiele/mathe/m37-kettenhuepfer.test.mjs).
-// Idee: docs/spiele/mathe/m37-kettenhuepfer.md. Eine Aufgabe a · n (Art `mal`, daten { a, b: n, c }) liegt auf der
-// Kette von n: Lena hüpft a Stäbchen zu je n Perlen weit, das Pfeilchen an ihrem Stäbchen trägt c.
+// Idee: docs/spiele/mathe/m37-kettenhuepfer.md („Ketten für den Zoo“). Eine Aufgabe a · n (Art `mal`, daten { a, b: n, c })
+// liegt auf der goldenen Kette von 100 Perlen: Das Kind schneidet hinter Perle p, das abgeschnittene Stück rastet zu
+// Stäben von n Perlen zusammen. Die Antwort ist die Nummer der Perle vor dem Schnitt.
+
+/** Perlen der Kette und Perlen zwischen zwei Knoten. */
+export const PERLEN = 100;
+export const ZEHN = 10;
+
+// --- Geometrie der Kette auf dem Tresen (alle Maße in rem) -----------------------------------------------------
 
 /**
- * Hilfe Stufe 1, die Probe über eine nahe Kernaufgabe (nie Hochzählen, Idee §4): das Pfeilchen der Kernaufgabe `kern`
- * im Sonnenring, die Stäbchen `hell` zwischen ihr und dem Ziel leuchten. Bei 1 · n leuchtet nur das erste Stäbchen.
+ * Maße der Schlangenlinie für eine Matte der Breite `breite` und Höhe `hoehe` (rem): zehn Zeilen zu je zehn Perlen,
+ * je Zeile ein Zehner, nach der fünften Perle die kleine Lücke, an jeder Wende Platz für den Knoten.
+ * @param {number} breite @param {number} hoehe
+ */
+export function masse(breite, hoehe) {
+  const rand = 1.4; // Luft am Mattenrand
+  const wende = 4.6; // vom Zeilenende bis zum Scheitel der Wende
+  const lueckeAnteil = 0.5; // Lücke nach der fünften Perle in Perlenabständen
+  const schritt = Math.min(6.8, (breite - 2 * rand - 2 * wende) / (10 + lueckeAnteil));
+  const zeile = Math.min(7.6, (hoehe - 1.2) / 10);
+  const luecke = schritt * lueckeAnteil;
+  return {
+    breite,
+    hoehe,
+    rand,
+    wende,
+    schritt,
+    zeile,
+    luecke,
+    /** Durchmesser einer Perle. */
+    d: Math.min(schritt, zeile) * 0.82,
+    /** Breite einer Zeile von der ersten bis zur letzten Perle (Außenkante). */
+    zeileBreite: 10 * schritt + luecke,
+    /** x der linken Außenkante der Zeile. */
+    x0: (breite - (10 * schritt + luecke)) / 2,
+    /** y der Mitte von Zeile 0. */
+    y0: 0.6 + zeile / 2,
+  };
+}
+
+/**
+ * Wo Perle p (1 bis 100) liegt: Zeile r, Platz i in Laufrichtung (0 bis 9), Mitte (x, y) in rem auf der Matte.
+ * Zeilen laufen hin und her: gerade Zeilen von links nach rechts, ungerade zurück.
+ * @param {number} p @param {ReturnType<typeof masse>} m
+ * @returns {{ p: number, zeile: number, i: number, nachRechts: boolean, x: number, y: number }}
+ */
+export function perleOrt(p, m) {
+  const r = Math.floor((p - 1) / ZEHN);
+  const i = (p - 1) % ZEHN;
+  const nachRechts = r % 2 === 0;
+  const k = nachRechts ? i : 9 - i; // Platz von links
+  const x = m.x0 + (k + 0.5) * m.schritt + (k >= 5 ? m.luecke : 0);
+  return { p, zeile: r, i, nachRechts, x, y: m.y0 + r * m.zeile };
+}
+
+/**
+ * Trefferfläche von Perle p: die Perle plus die Lücke dahinter (in Laufrichtung); hinter der fünften die Lücke, hinter
+ * der zehnten der Knoten. Rechteck (links, oben, breite, hoehe) in rem; Höhe = eine Zeile.
+ * @param {number} p @param {ReturnType<typeof masse>} m
+ */
+export function trefferFlaeche(p, m) {
+  const o = perleOrt(p, m);
+  const extra = o.i === 4 ? m.luecke : o.i === 9 ? m.wende * 0.7 : 0;
+  const breite = m.schritt + extra;
+  // Perle liegt am Anfang der Fläche (Laufrichtung), die Lücke hinter ihr.
+  const links = o.nachRechts ? o.x - m.schritt / 2 : o.x + m.schritt / 2 - breite;
+  return { links, oben: o.y - m.zeile / 2, breite, hoehe: m.zeile, perleX: o.x - links, perleY: m.zeile / 2 };
+}
+
+/** Wo die Schere schnippt: in der Lücke hinter Perle p (in Laufrichtung). @param {number} p @param {ReturnType<typeof masse>} m */
+export function schnittOrt(p, m) {
+  const o = perleOrt(p, m);
+  const halb = o.i === 4 ? (m.schritt + m.luecke) / 2 : m.schritt / 2;
+  return { x: o.x + (o.nachRechts ? halb : -halb), y: o.y, nachRechts: o.nachRechts };
+}
+
+// --- Schnitt und Folge -----------------------------------------------------------------------------------------
+
+/**
+ * Was ein Schnitt hinter Perle p ergibt: `staebe` volle Stäbe zu je n Perlen, dazu `rest` lose Perlen.
+ * @param {number} p @param {number} a @param {number} n
+ * @returns {{ c: number, art: "richtig" | "zuLang" | "zuKurz", staebe: number, rest: number }}
+ */
+export function schnitt(p, a, n) {
+  const c = a * n;
+  return { c, art: p === c ? "richtig" : p > c ? "zuLang" : "zuKurz", staebe: Math.floor(p / n), rest: p % n };
+}
+
+/** Tier nach Kettenlänge (Idee §7): Maus bis 12, Pinguin bis 24, Zebra bis 39, Giraffe ab 40. @param {number} c */
+export function tierFuer(c) {
+  return c <= 12 ? "maus" : c <= 24 ? "pinguin" : c <= 39 ? "zebra" : "giraffe";
+}
+
+/**
+ * Hilfe Stufe 1, die Probe über eine nahe Kernaufgabe (nie Hochzählen, Idee §4): die Perlen der Kernaufgabe `kern`
+ * bekommen Stabumrisse, an ihrem Ende der Sonnenring. Bei 1 · n leuchtet nur das erste Stäbchen (ohne Ring).
  * Bei 10 · n ist die Probe 5 · n (die Hälfte der Kette), nicht die Tauschaufgabe – die wäre schon die Lösung.
  * @param {number} a
  * @returns {{ kern: number | null, hell: number[] }}
@@ -21,119 +112,99 @@ export function hilfeVon(a) {
   if (a === 5) return { kern: 10, hell: [1, 2, 3, 4, 5] };
   const kern = KERN[a];
   if (!kern) return { kern: null, hell: [] };
-  // Rückwärts (4, 8, 9): die Stäbchen, die von der Kernaufgabe weggehen, liegen zwischen Ziel und Kern.
   return { kern, hell: kern < a ? zwischen(kern, a) : zwischen(a, kern) };
 }
 
 /**
- * Zahlen, die ein ratendes Kind auf dieser Kette am ehesten tippt: das Ergebnis und die Nachbarn um ein Stäbchen
- * (nur für die Test-Schnittstelle: deren Züge führen zu diesen Zahlen; das Kind kann jede Zahl tippen).
+ * Perlen, die ein ratendes Kind am ehesten antippt: das Ergebnis und die Nachbarn um einen Stab (nur für die
+ * Test-Schnittstelle; das Kind kann jede Perle antippen).
  * @param {number} a @param {number} n @returns {number[]}
  */
 export function kandidaten(a, n) {
-  return [a * n, (a - 1) * n, (a + 1) * n].filter((x) => x > 0);
+  return [a * n, (a - 1) * n, (a + 1) * n].filter((x) => x > 0 && x <= PERLEN);
 }
 
 /**
- * Nächste Taste auf dem Weg zur Zahl `ziel`: die nächste Ziffer, "loeschen", wenn die Eingabe nicht mehr passt, sonst "fertig".
- * @param {string} eingabe @param {number} ziel @returns {string}
- */
-export function naechsteTaste(eingabe, ziel) {
-  const z = String(ziel);
-  if (eingabe === z) return "fertig";
-  if (!z.startsWith(eingabe)) return "loeschen";
-  return z[eingabe.length];
-}
-
-/**
- * Tasten, die die Eingabe zu einer der Zahlen weiterführen (für zuege()), dazu "fertig", wo es geht, und "loeschen",
- * wenn nichts anderes mehr geht.
- * @param {string} eingabe @param {number[]} zahlen @returns {string[]}
- */
-export function tastenZu(eingabe, zahlen) {
-  const t = new Set();
-  for (const x of zahlen.map(String)) if (x.startsWith(eingabe) && x.length > eingabe.length) t.add(x[eingabe.length]);
-  const aus = [...t].sort();
-  if (zahlen.map(String).includes(eingabe)) aus.push("fertig");
-  // Löschen nur, wenn die Eingabe zu keiner der Zahlen mehr führt (sonst irrt der Prüfstand lange hin und her).
-  if (eingabe && !aus.length) aus.push("loeschen");
-  return aus;
-}
-
-/** Eingabe nach einer Taste (höchstens drei Ziffern, keine führende Null). @param {string} eingabe @param {string} taste */
-export function tippe(eingabe, taste) {
-  if (taste === "loeschen") return eingabe.slice(0, -1);
-  if (!/^\d$/.test(taste) || eingabe.length >= 3 || (eingabe === "" && taste === "0")) return eingabe;
-  return eingabe + taste;
-}
-
-/**
- * Pfeilchen auf der Kette während einer Aufgabe a: die schon gelösten mit Zahl, das eigene nie (eine Aufgabe, die
- * noch einmal dran ist, zeigt nichts zum Ablesen; Idee §3).
- * @param {Iterable<number>} geloest Stäbchen der gelösten Aufgaben dieser Kette @param {number} a
- * @returns {number[]}
- */
-export function pfeileWaehrend(geloest, a) {
-  return [...new Set(geloest)].filter((k) => k !== a).sort((x, y) => x - y);
-}
-
-/**
- * Kette der Einführung (Idee §6): die Kette der ersten Aufgabe; Lena macht 2 · n vor, das Kind tippt 3 · n. Ist die
- * erste Aufgabe selbst 2 · n oder 3 · n, nimmt die Einführung eine andere Kette, damit das Kind nie nachtippt, was es
+ * Kette der Einführung (Idee §6): die Kette der ersten Aufgabe; Timo macht 2 · n vor, das Kind tippt 3 · n. Ist die
+ * erste Aufgabe selbst 2 · n oder 3 · n, nimmt die Einführung eine andere Reihe, damit das Kind nie nachtippt, was es
  * eben gesehen hat (L1). @param {number} a @param {number} n @returns {number}
  */
-export function einfuehrungsKette(a, n) {
+export function einfuehrungsReihe(a, n) {
   if (a !== 2 && a !== 3) return n;
   return n === 10 ? 9 : n + 1;
 }
 
+// --- Sätze aus Stücken (texte.json) ----------------------------------------------------------------------------
+
 /**
- * Dauer der Hüpfer (ms) über a Stäbchen: je Hüpfer 0,22 s, bei vielen Stäbchen schneller (alle zusammen höchstens
- * etwa 1,2 s, damit die ganze Folge unter 3 s bleibt); der Hüpfer von Stäbchen 5 auf 6 in die zweite Reihe ist ein
- * größerer Bogen (1,6-mal so lang, höchstens 0,34 s).
- * @param {number} a @returns {number[]} Dauer des Hüpfers auf Stäbchen 1 … a
+ * Stücke der Aufgabe auf Wunsch: „Sechs mal sieben.“ @param {Record<string, any>} T @param {number} a @param {number} n
  */
-export function hueperZeiten(a) {
-  const je = Math.round(Math.min(220, 1050 / Math.max(1, a)));
-  const gross = Math.round(Math.min(340, je * 1.6));
-  return Array.from({ length: a }, (_, i) => (i === 5 ? gross : je));
+export function aufgabeTeile(T, a, n) {
+  return [T.zahl[a], T.wort.mal, T.zahlEnde[n]];
 }
 
-/** Pentatonik ab c'' (Hz): Hüpfer k klingt eine Stufe höher als Hüpfer k − 1. @param {number} k 1 … 10 */
-export function hueperTon(k) {
-  const STUFEN = [0, 2, 4, 7, 9];
-  const i = Math.max(0, k - 1);
-  const halbton = 12 * Math.floor(i / 5) + STUFEN[i % 5];
-  return 523.25 * 2 ** (halbton / 12);
+/** Stücke der Gleichung: „Sechs mal sieben ist zweiundvierzig.“ @param {Record<string, any>} T @param {number} a @param {number} n */
+export function gleichungTeile(T, a, n) {
+  return [T.zahl[a], T.wort.mal, T.zahl[n], T.wort.ist, T.zahlEnde[a * n]];
 }
-
-/** Freude nach einer richtigen Landung (Idee §7): kleiner Sprung, Drehung, Freudentanz (seltener, etwa jede vierte). */
-export const FREUDE = Object.freeze(["huepfen", "umdrehen", "freudentanz"]);
 
 /**
- * Nächste Freude: nie zweimal dieselbe hintereinander, zufällig; der Freudentanz etwa jedes vierte Mal.
+ * Stücke des Satzes nach einem Schnitt, der nicht passt (beschreibt, was die Kette zeigt): „Sechs Siebener.“ ·
+ * „Sechs Siebener und sechs Perlen.“ · „Sechs Perlen.“ @param {Record<string, any>} T @param {number} n @param {number} staebe @param {number} rest
+ */
+export function danebenTeile(T, n, staebe, rest) {
+  const perlen = rest === 1 ? T.wort.perle : T.wort.perlen;
+  const anzahl = rest === 1 ? T.wort.eine : T.zahl[rest];
+  if (staebe === 0) return rest === 1 ? [T.wort.einePerle] : [T.zahl[rest], perlen];
+  const stab = staebe === 1 ? T.wort.ein : T.zahl[staebe];
+  if (rest === 0) return [stab, T.reiheEnde[n]];
+  return [stab, T.reihe[n], T.wort.und, anzahl, perlen];
+}
+
+/**
+ * Stücke der Probe (Hilfe Stufe 1): „Fünf mal sieben ist fünfunddreißig. Und noch zwei Siebener?“ ·
+ * „… Und zwei Siebener weniger?“ · „Zehn mal sieben ist siebzig. Und die Hälfte?“ · „Nur ein Siebener.“
+ * @param {Record<string, any>} T @param {number} a @param {number} n
+ */
+export function hilfeTeile(T, a, n) {
+  const h = hilfeVon(a);
+  if (h.kern === null) return [T.wort.nurEin, T.reiheEnde[n]];
+  const probe = [T.zahl[h.kern], T.wort.mal, T.zahl[n], T.wort.ist, T.zahlEnde[h.kern * n]];
+  if (a === 5) return [...probe, T.wort.haelfte];
+  const d = Math.abs(a - h.kern);
+  const zahl = d === 1 ? T.wort.ein : T.zahl[d];
+  return h.kern < a ? [...probe, T.wort.undNoch, zahl, T.reiheFrage[n]] : [...probe, T.wort.und, zahl, T.reihe[n], T.wort.weniger];
+}
+
+// --- Freude und Witz (Idee §7) ---------------------------------------------------------------------------------
+
+/** Freude des Tiers nach einer richtigen Kette: stolzieren, drehen, hüpfen (selten, der eigentliche „Kettenhüpfer“). */
+export const FREUDE = Object.freeze(["stolzieren", "drehen", "huepfen"]);
+
+/**
+ * Nächste Freude: nie zweimal dieselbe hintereinander, zufällig; das Hüpfen etwa jedes vierte Mal.
  * @param {string | null} vorige @param {() => number} [rnd] @returns {string}
  */
 export function naechsteFreude(vorige, rnd = Math.random) {
   const gross = rnd() < 0.25;
-  const wahl = gross ? ["freudentanz"] : ["huepfen", "umdrehen"];
+  const wahl = gross ? ["huepfen"] : ["stolzieren", "drehen"];
   const frei = wahl.filter((f) => f !== vorige);
   const liste = frei.length ? frei : FREUDE.filter((f) => f !== vorige);
   return liste[Math.floor(rnd() * liste.length) % liste.length];
 }
 
 /**
- * Ein kleiner Witz der Figur statt der Freude (Idee §7), höchstens jede fünfte Aufgabe: bei 10 · n balanciert Lena am
- * Kettenende, bei 1 · n schaut sie nach dem winzigen Hüpfer zweimal hin. Sonst null.
- * @param {number} a @param {number} seitWitz gelöste Aufgaben seit dem letzten Witz
- * @returns {string | null} Bewegung der Runde
+ * Ein kleiner Witz des Tiers statt der Freude, höchstens jede fünfte richtige Aufgabe: die Giraffe beugt den Hals zu
+ * Timo, die Maus trägt ihre Kette als Gürtel, das Zebra betrachtet sich in der Schere. Sonst null.
+ * @param {string} tier @param {number} seitWitz richtig gelöste Aufgaben seit dem letzten Witz
+ * @returns {string | null}
  */
-export function witz(a, seitWitz) {
+export function witz(tier, seitWitz) {
   if (seitWitz < 5) return null;
-  if (a === 10) return "fast-umfallen";
-  if (a === 1) return "doppelblick";
-  return null;
+  return tier === "giraffe" ? "hals-beugen" : tier === "maus" ? "guertel" : tier === "zebra" ? "spiegel" : null;
 }
+
+// --- Aufgabe wählen, Bildwechsel -------------------------------------------------------------------------------
 
 /** Reihe n einer Aufgabe „mal:a*n“ (null, wenn der Schlüssel keine Malaufgabe ist). @param {string | undefined} key */
 const reiheVon = (key) => {
@@ -142,48 +213,48 @@ const reiheVon = (key) => {
 };
 
 /**
- * Aufgabe aus dem Angebot der Lernsteuerung { ziel, auch, stufe } (spiele/lernsteuerung.js, naechstesAngebot): Das
- * Spiel darf statt des Ziels eine Aufgabe aus `auch` nehmen (dasselbe Thema, ein Angebot). Liegt das Ziel auf einer
- * anderen Kette als der, die gerade gemalt ist, und hat `auch` eine Aufgabe auf dieser Kette, bleibt die Kette (gleiche
- * Reihe nacheinander, kein Wechsel ohne Grund; Christian 2026-11-15). Nie getauscht wird ein Ziel, das in dieser Runde
- * schon einmal nicht passte oder mit Hilfe gelöst wurde (es kommt als Wiedervorlage und muss drankommen).
- * @template {{ ziel: { key: string }, auch?: { key: string }[] }} A
- * @param {A | null} angebot @param {number | null} n Reihe der gemalten Kette @param {Set<string>} [wieder]
- * @returns {A | null}
+ * Aufgabe aus dem Angebot der Lernsteuerung { ziel, auch, stufe }: Das Spiel darf statt des Ziels eine Aufgabe aus `auch`
+ * nehmen (dasselbe Thema, ein Angebot). Die Kette ist immer dieselbe goldene; das Tier bestellt nur anders. Deshalb
+ * bleibt das Angebot, wie es ist.
+ * @template A @param {A | null} angebot @returns {A | null}
  */
-export function waehleAufgabe(angebot, n, wieder = new Set()) {
-  if (!angebot || n === null) return angebot;
-  const r = reiheVon(angebot.ziel?.key);
-  if (r === null || r === n || wieder.has(angebot.ziel.key)) return angebot;
-  const auch = angebot.auch ?? [];
-  const gleich = auch.find((a) => reiheVon(a.key) === n);
-  if (!gleich) return angebot;
-  return { ...angebot, ziel: gleich, auch: [angebot.ziel, ...auch.filter((a) => a !== gleich)] };
+export function waehleAufgabe(angebot) {
+  return angebot;
 }
 
 /**
- * Was zwischen zwei Aufgaben im Bild geschieht, wenn Reihe oder Stufe wechseln (Christian 2026-11-15, Regeln §8:
- * nichts ändert sich, was man nicht sieht). Schritte nacheinander:
- *   "kette-weg"  Lena wischt die ganze Kette mit dem Schwamm weg (Feld für Feld)
- *   "einrollen"  die beim Hüpfen entstandene Kette (Stufe kopf) geht zurück, ohne Schwamm (wie gebaut)
- *   "kette-hin"  Lena malt die Kette mit Kreide hin (in der Stufe: mit Perlen oder als leere Kästchen)
- *   "perlen-weg" Lena wischt nur die Perlen weg (material → vorstellung), Kästchen bleiben
- *   "perlen-hin" Lena malt die Perlen wieder in die Kästchen (vorstellung → material)
- * satz: Schlüssel in texte.json – "jetzt" (texte.jetzt[n]) beim Reihenwechsel, sonst texte.wechsel[satz]; null ohne Satz.
- * @param {{ n: number | null, stufe: string | null }} von @param {{ n: number, stufe: string }} nach
- * @returns {{ schritte: string[], satz: string | null }}
+ * Was zwischen zwei Aufgaben im Bild geschieht, wenn die Stufe wechselt (Regeln §8: nichts ändert sich, was man nicht
+ * sieht; ein Reihenwechsel braucht keine Szene, die Kette ist immer dieselbe). Schritte nacheinander, je mit einem Satz
+ * (Schlüssel in `wechsel` von texte.json):
+ *   "staebe-weg" Timo wischt die Stäbe von der Tafel   "staebe-hin" Timo malt sie wieder hin
+ *   "tuch-hin"   Timo legt das Tuch über die Kette     "tuch-weg"   Timo nimmt das Tuch weg
+ * @param {string | null} von @param {string} nach
+ * @returns {string[]}
  */
 export function bildWechsel(von, nach) {
-  const kopf = (/** @type {string | null} */ s) => s === "kopf";
-  if (von.n !== nach.n) {
-    const schritte = [];
-    if (von.n !== null) schritte.push(kopf(von.stufe) ? "einrollen" : "kette-weg");
-    if (!kopf(nach.stufe)) schritte.push("kette-hin");
-    return { schritte, satz: von.n === null ? null : "jetzt" };
-  }
-  if (von.stufe === nach.stufe) return { schritte: kopf(nach.stufe) ? ["einrollen"] : [], satz: null };
-  if (kopf(nach.stufe)) return { schritte: kopf(von.stufe) ? [] : ["kette-weg"], satz: "kette-weg" };
-  if (kopf(von.stufe)) return { schritte: ["einrollen", "kette-hin"], satz: "kette-hin" };
-  if (nach.stufe === "vorstellung") return { schritte: ["perlen-weg"], satz: "perlen-weg" };
-  return { schritte: ["perlen-hin"], satz: "perlen-hin" };
+  if (von === null || von === nach) return [];
+  const schritte = [];
+  if (von === "material") schritte.push("staebe-weg");
+  if (von === "kopf") schritte.push("tuch-weg");
+  if (nach === "material") schritte.push("staebe-hin");
+  if (nach === "kopf") schritte.push("tuch-hin");
+  return schritte;
+}
+
+/** Pentatonik ab c'' (Hz): Klick k eines Stabs klingt eine Stufe höher als Klick k − 1. @param {number} k 1 … 10 */
+export function klickTon(k) {
+  const STUFEN = [0, 2, 4, 7, 9];
+  const i = Math.max(0, k - 1);
+  const halbton = 12 * Math.floor(i / 5) + STUFEN[i % 5];
+  return 523.25 * 2 ** (halbton / 12);
+}
+
+/**
+ * Wann die Stäbe einrasten (ms nach Beginn der Stab-Phase): je Stab ein Klick, bei vielen Stäben dichter, damit die
+ * ganze Phase höchstens `gesamt` ms dauert. @param {number} staebe @param {number} [gesamt]
+ * @returns {number[]}
+ */
+export function klickZeiten(staebe, gesamt = 1150) {
+  const je = Math.min(230, gesamt / Math.max(1, staebe));
+  return Array.from({ length: staebe }, (_, i) => Math.round(i * je));
 }
