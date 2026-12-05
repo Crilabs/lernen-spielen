@@ -76,13 +76,14 @@ export function gespiegelt(striche) {
 /**
  * Wie weit liegt der Linienzug des Kindes von der Vorlage? Das Kind wird links an die Vorlage gelegt (wo in der Zeile
  * es schreibt, ist gleich); senkrecht zählt das Band, nur bei freien Schwüngen schreibt man überall.
- * @param {Punkt[][]} kind @param {Punkt[][]} vorlage @param {boolean} freiHoch
+ * Mit `ausrichten` false liegt das Kind dort, wo es geschrieben hat (S18: das Kind fährt die Ideallinie auf dem Blatt nach).
+ * @param {Punkt[][]} kind @param {Punkt[][]} vorlage @param {boolean} freiHoch @param {boolean} [ausrichten]
  * @returns {{ mittel: number, groesst: number, start: number }}
  */
-export function abstand(kind, vorlage, freiHoch) {
+export function abstand(kind, vorlage, freiHoch, ausrichten = true) {
   const k = huelle(kind);
   const v = huelle(vorlage);
-  const ks = versetzt(kind, v.minX - k.minX, freiHoch ? v.minY - k.minY : 0);
+  const ks = ausrichten ? versetzt(kind, v.minX - k.minX, freiHoch ? v.minY - k.minY : 0) : kind;
   const a = gleichmaessig(zug(ks));
   const b = gleichmaessig(zug(vorlage));
   let summe = 0;
@@ -97,8 +98,8 @@ export function abstand(kind, vorlage, freiHoch) {
   return { mittel: summe / N, groesst, start: Math.hypot(s0[0] - v0[0], s0[1] - v0[1]) };
 }
 
-/** @param {{ mittel: number, groesst: number }} d */
-const nah = (d) => d.mittel <= TOLERANZ.mittel && d.groesst <= TOLERANZ.groesst;
+/** @param {{ mittel: number, groesst: number }} d @param {number} [faktor] Genauigkeit: 1 großzügig, kleiner = genauer (S18) */
+const nah = (d, faktor = 1) => d.mittel <= TOLERANZ.mittel * faktor && d.groesst <= TOLERANZ.groesst * faktor;
 
 /** Alle Reihenfolgen von bis zu drei Strichen. @template T @param {T[]} l @returns {T[][]} */
 function folgen(l) {
@@ -143,26 +144,28 @@ export function bereit(striche, vorlage) {
  * Urteil über die Linie des Kindes.
  * @param {Punkt[][]} striche das Kind (in Haus-Einheiten, in der Reihenfolge des Ziehens)
  * @param {Punkt[][]} vorlage Striche der Vorlage
- * @param {{ frei?: boolean }} [o] frei: Schwung auf freier Fläche (die Höhe zählt nicht)
+ * @param {{ frei?: boolean, faktor?: number, ausrichten?: boolean }} [o] frei: Schwung auf freier Fläche (die Höhe zählt nicht);
+ *   faktor: Genauigkeit als Faktor auf die Abstandstoleranz (Vorgabe 1); ausrichten: das Kind links an die Vorlage legen (Vorgabe true)
  * @returns {{ ok: boolean, grund: null | "kurz" | "start" | "richtung" | "spiegel" | "reihenfolge" | "form" }}
  */
-export function erkenne(striche, vorlage, { frei = false } = {}) {
+export function erkenne(striche, vorlage, { frei = false, faktor = 1, ausrichten = true } = {}) {
   const punkte = vorlage.filter((s) => s.length === 1).length;
   const k = saeubere(striche, punkte);
   if (!k.striche.length) return { ok: false, grund: "kurz" };
   const ist = tinte(k.striche);
   const soll = tinte(vorlage);
   if (ist < MIN_ANTEIL * soll || k.tupfer < punkte) return { ok: false, grund: "kurz" };
-  const d = abstand(k.striche, vorlage, frei);
-  if (ist <= MAX_ANTEIL * soll && nah(d) && d.start <= TOLERANZ.start) return { ok: true, grund: null };
+  const d = abstand(k.striche, vorlage, frei, ausrichten);
+  const startR = TOLERANZ.start * Math.max(faktor, 0.7);
+  if (ist <= MAX_ANTEIL * soll && nah(d, faktor) && d.start <= startR) return { ok: true, grund: null };
 
   // Warum nicht? Vom Besonderen zum Allgemeinen.
-  if (nah(abstand(k.striche, gespiegelt(vorlage), frei))) return { ok: false, grund: "spiegel" };
+  if (nah(abstand(k.striche, gespiegelt(vorlage), frei, ausrichten))) return { ok: false, grund: "spiegel" };
   const rueck = k.striche.map((s) => [...s].reverse()).reverse();
-  if (nah(abstand(rueck, vorlage, frei))) return { ok: false, grund: "richtung" };
+  if (nah(abstand(rueck, vorlage, frei, ausrichten))) return { ok: false, grund: "richtung" };
   if (k.striche.length === vorlage.length && k.striche.length > 1 && k.striche.length <= 3) {
-    for (const f of folgen(k.striche)) if (f.some((s, i) => s !== k.striche[i]) && nah(abstand(f, vorlage, frei))) return { ok: false, grund: "reihenfolge" };
+    for (const f of folgen(k.striche)) if (f.some((s, i) => s !== k.striche[i]) && nah(abstand(f, vorlage, frei, ausrichten))) return { ok: false, grund: "reihenfolge" };
   }
-  if (d.start > TOLERANZ.start) return { ok: false, grund: "start" };
+  if (d.start > startR) return { ok: false, grund: "start" };
   return { ok: false, grund: "form" };
 }

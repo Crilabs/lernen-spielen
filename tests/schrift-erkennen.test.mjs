@@ -100,3 +100,19 @@ test("viel zu viel ist sofort bereit, Tippen allein ist kein Strich", () => {
   assert.deepEqual(saeubere([[[5, 5], [6, 6]]], 0), { striche: [], tupfer: 0 });
   assert.equal(saeubere([[[5, 5], [6, 6]]], 1).tupfer, 1);
 });
+
+test("Genauigkeit (S18): ein Faktor kleiner als 1 verlangt eine engere Linie", () => {
+  const o = vorlage("o");
+  // eine Linie, die gleichmäßig 22 Einheiten neben der Vorlage liegt
+  const daneben = [o[0].map(([x, y]) => [x + 22, y])];
+  assert.equal(erkenne(daneben, o, { ausrichten: false }).ok, true, "großzügig: 22 sind in Ordnung");
+  assert.equal(erkenne(daneben, o, { ausrichten: false, faktor: 0.4 }).ok, false, "sehr genau: 22 sind zu weit");
+  assert.equal(erkenne(o, o, { ausrichten: false, faktor: 0.4 }).ok, true);
+});
+
+test("ohne Ausrichten liegt die Linie, wo das Kind geschrieben hat (Nachfahren), mit Ausrichten zählt nur die Form (frei schreiben)", () => {
+  const d = vorlage("d");
+  const weiter = d.map((s) => s.map(([x, y]) => [x + 120, y]));
+  assert.equal(erkenne(weiter, d).ok, true, "ausgerichtet: dieselbe Form weiter rechts");
+  assert.equal(erkenne(weiter, d, { ausrichten: false }).ok, false, "nachgefahren: 120 Einheiten neben der Spur");
+});
