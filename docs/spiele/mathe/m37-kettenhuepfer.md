@@ -1,59 +1,63 @@
-# M37 Kettenhüpfer – Spielidee (Neubau 2026-11-15)
+# M37 Kettenhüpfer – Spielidee (Neubau 2026-12-05, „Ketten für den Zoo“)
 
-Katalog M37 · Mathe · `spiele/mathe/m37-kettenhuepfer/` · Kl. 2 · Vorbild: altes Kettenhüpfer (`4633d0a`). **(Annahme)** = korrigierbar.
+Katalog M37 · Mathe · `spiele/mathe/m37-kettenhuepfer/` · Kl. 2 · Vorgabe: Karte 2 aus `docs/spiele/ideen/m37.md`. **(Annahme)** = korrigierbar.
 ## 1. Spielkern
-- **Held:** Lena (hüpft; Hörgeräte beiläufig). Sie steht am Anfang der Perlenkette und hüpft Stäbchen für Stäbchen über sie, so weit wie die erste Zahl sagt.
-- **Handlung:** Ergebnis von a · n tippen, dann „Fertig“ (erst festlegen, dann sehen). Nur diese eine.
-- **Wirkung (sofort, ≤ 2,8 s):** Lena hüpft a Stäbchen im Bogen (je 0,24 s, Landung gestaucht; der Hüpfer von 5 auf 6 in die zweite Reihe ist ein großer Bogen, 0,4 s), jeder Hüpfer ein Ton eine Stufe höher, das Stäbchen leuchtet kurz auf. Dann fliegt das Pfeilchen mit der getippten Zahl aus der Anzeige an Lenas Stäbchen und rastet mit Plopp und Überschwingen ein. Bleibendes Bild: Lena steht auf Stäbchen a, darunter das Pfeilchen. Tippen überspringt.
-- **Takt:** sicheres Kind ≈ 2 s tippen + ≤ 2,8 s Wirkung + 0,4 s Lena hüpft zurück zum Anfang, neue Aufgabe → unter 6 s.
-- Ein Kind sieht Lena am Anfang der Kette und „6 · 7 = ▢“ und weiß sofort, dass es die Zahl tippen soll, bei der Lena nach sechs Stäbchen landet.
+- **Held:** Timo (Rollstuhl, trägt Dinge auf dem Schoß) hat am Zoo einen Perlenstand. Die Tiere stehen an und wollen Halsketten; Timo legt jedem die fertige Kette um. Neben ihm die Spule, von der eine lange goldene Perlenkette über den Tresen läuft.
+- **Die Kette:** 100 goldene Perlen, in zehn Zehnern hin und her über den Tresen gelegt (je Zeile ein Zehner, an jeder Wende ein dicker Knoten, in jedem Zehner nach der fünften Perle die kleine Lücke wie bei der Zehnerstange). Keine Zahlen. **(Annahme)** Schlangenlinie statt Hunderterfeld, weil eine Kette nur so liegt.
+- **Handlung:** Das Kind tippt einmal auf die Kette: Die Schere schnippt in der Lücke hinter der getippten Perle (Trefferfläche = Perle plus Lücke dahinter, etwa 8 × 8 rem). Das ist die Antwort; kein Fertig, keine Tastatur.
+- **Wirkung (≤ 3 s, beginnt sofort):** „Schnipp!“, das Stück springt vom Tresen hoch und zieht sich gerade; die Perlen rutschen zu Stäbchen der Reihe zusammen und werden in deren Montessori-Farbe (6 · 7: sechs weiße Siebener, „klick“ je Stab, jeder Klick einen Ton höher). Timo hebt die Kette dem Tier um den Hals, das Schloss schnappt zu, das Tier reckt sich. Bleibendes Bild: Tier mit Kette, an der Tafel „6 · 7 = 42“. Tippen überspringt.
+- **Takt:** sicheres Kind ≈ 1,5 s finden und tippen + 2,8 s Wirkung + 0,8 s (Tier geht, das nächste rückt vor, Timo kurbelt, die Kette läuft wieder voll nach) → etwa 5 s.
+- Ein Kind sieht an der Tafel „6 · 7“ und die lange Kette vor der Schere und weiß sofort, dass es die Kette dort abschneiden soll, wo sie für das Tier lang genug ist.
+- **Lernweg:** Umweg ist, in Siebenern über die Kette zu zählen (sieben Perlen, noch sieben …) oder Perle für Perle bis 42. Die Kette trägt aber nur Zehner: Wer 42 weiß, tippt nach 4 Knoten die zweite Perle, ein Blick. Zählen in Siebenern über goldene Zehner ist mühsam, und blind schneiden zeigt sofort Rest oder Lücke.
 ## 2. Woher die Schwierigkeit kommt
-- Aus dem Stoff: weiter weg von den Kernaufgaben (7, 8 schwerer als 2, 5, 10), größere Reihen, und von Stufe zu Stufe weniger Kette zum Ablesen.
-## 3. Bühne (ganzer Bildschirm, kein Kartenrahmen)
-- Eine Straße, leicht perspektivisch; darauf ist die Perlenkette mit Kreide gemalt, groß in zwei Reihen zu fünf, jedes Stäbchen in seinem Feld (`kreide.js`, Christian 2026-11-15). Lena steht am Startkreis (die Kette ist ihr Weg).
-- Darüber hängt eine kleine Tafel mit „6 · 7 = ▢“ (Anzeige der Eingabe im Kästchen). Rechts ein Ziffernbrett aus Holz mit `<ls-tastatur>` und „Fertig“. Leiste, Blase, Hilfe, Pause an ihren festen Plätzen.
-- Gelöste Pfeilchen bleiben an der Kette hängen: die Kette füllt sich mit Zahlen (Fortschritt zeigt die Sache). Kommt eine Aufgabe wieder, ist ihr Pfeilchen leer, bis das Kind getippt hat (nichts abzulesen).
-## 4. Eine Aufgabe, Sekunde für Sekunde (6 · 7)
-- **0 s:** Tafel „6 · 7 = ▢“, Lena am Anfang, schaut zur Tafel. Kein Satz (Stimme liest „6 mal 7“ nur über Noch-mal-hören).
-- **Richtig (42, Fertig):** 0,1 s erster Hüpfer … 1,6 s Landung auf Stäbchen 6, Pfeilchen „42“ fliegt und rastet ein (2,0 s), Freude-Variante (§7) bis 2,6 s. Kein Satz. Lena hüpft zum Anfang, nächste Aufgabe.
-- **Daneben (48):** Lena hüpft trotzdem sechs Stäbchen. Das Pfeilchen „48“ fliegt hohl und gestrichelt an den Ort, wo 48 wirklich liegt (über Stäbchen 7, sechste Perle; hinter dem Kettenende, wenn größer als 10 · n), wackelt einmal; Lena dreht den Kopf hin. Unter Lena hängt ein leeres „?“. Satz: „Die 48 liegt dort drüben.“ Die Aufgabe bleibt, Lena bleibt stehen; beim nächsten Tipp fliegt nur das neue Pfeilchen.
-- **Hilfe Stufe 1 (nach 2. Versuch, Probe):** das Pfeilchen der nahen Kernaufgabe erscheint mit Sonnenring („30“ an Stäbchen 5), die Stäbchen bis zum Ziel leuchten (`hilfeVon`: nachbar, zwei, haelfte, doppelt, tausch, eins). Satz nach Muster unten. Das Kind rechnet selbst.
-- **Hilfe Stufe 2 (Lösung, das Kind führt aus):** Sonnenring an der nächsten Taste, dann an „Fertig“ (`markiere`). Zählt nicht als gekonnt.
+- Aus dem Stoff: Aufgaben weiter weg von den Kernaufgaben (7, 8, 9 schwerer als 2, 5, 10), und von Stufe zu Stufe weniger zum Abzählen (Stäbe an der Tafel, dann Perlen unter dem Tuch).
+## 3. Bühne
+- Perlenstand am Zooeingang an einem Sommermorgen: Holztresen unter einer gestreiften Markise (Sand und Ahorn, keine Bedeutungsfarben), dahinter Zaun, Grün und ein großer Baum. Der Tresen trägt ein helles Leinentuch: die Matte, darauf die Kette; sie ist das Hellste im Bild.
+- Zwei Dinge: Spule links am Kettenanfang, Schere (erscheint nur am Schnitt). Rechts von der Matte hängt an der Markise eine kleine Tafel mit der Bestellung „6 · 7“ (≥ 6 rem); darunter steht das Tier, ein zweites wartet dahinter.
+- Timo steht links neben der Spule, nie über der Matte; er rollt nur zum Umlegen nach rechts ans Tier.
+## 4. Eine Aufgabe, Sekunde für Sekunde (6 · 7, die Giraffe)
+- **0 s:** Die Giraffe tritt an den Tresen, an der Tafel „6 · 7“ (Stufe material: darunter sechs weiße Siebenerstäbe). Kein Satz; „Noch mal hören“ liest „6 mal 7“.
+- **Richtig (Perle 42):** 0,0 Schnipp · 0,2–0,7 Stück springt hoch · 0,7–1,9 sechs Klicks, sechs weiße Siebener · 1,9–2,5 Timo legt um, Schloss schnappt (Überschwingen) · bis 2,8 Giraffe reckt sich (Freude §7). Kein Satz.
+- **Zu lang (48):** sechs Klicks, dann bleiben 6 goldene Perlen ohne Stab; die Kette rutscht der Giraffe bis auf die Brust, sie schaut verdutzt hinunter (≈ 2 s). Timo nimmt sie zurück, die Perlen laufen in die Kette zurück, die Kette ist wieder ganz. Satz: „6 Siebener und 6 Perlen.“ Die Aufgabe bleibt.
+- **Zu kurz (35 oder 40):** fünf Siebener (bei 40 dazu 5 goldene Perlen); das Schloss erreicht sich nicht, zwischen den Enden steht gestrichelt die Lücke eines Stabs, die Giraffe neigt den Kopf. Zurück wie oben. Satz: „5 Siebener.“ bzw. „5 Siebener und 5 Perlen.“
+- **Hilfe Stufe 1 (nach dem 2. Versuch, Probe):** die Perlen der nahen Kernaufgabe bekommen weiße Stabumrisse, an ihrem Ende der Sonnenring („5 · 7 = 35“ auf der Kette, `hilfeVon` aus `logik.js`); die Stäbe bis zum Ziel bleiben unmarkiert. Das Kind rechnet weiter.
+- **Hilfe Stufe 2 (Lösung, das Kind führt aus):** Sonnenring um Perle 42 und ihre Lücke; das Kind tippt. Zählt nicht als gekonnt.
 ## 5. Stufen
-- **material:** Kette offen, jede Perle zählbar. **vorstellung:** die Perlen sind weggewischt: saubere leere Kreidekästchen mit Stäbchengrenzen und Fünfermarke (nicht verschmiert). **kopf:** vor dem Tipp keine Kette, Lena steht am Startkreis; nach „Fertig“ entsteht unter jedem Hüpfer ein Stäbchen (Bedeutung danach), zur nächsten Aufgabe geht die Kette wieder zurück.
-- **Wechsel sichtbar (Christian, 2026-11-15, Regeln §8):** Wechselt die Stufe oder kommt eine Aufgabe einer anderen Reihe, geschieht es vor der nächsten Aufgabe in einer kurzen Szene: Lena hüpft Feld für Feld über die Kette und wischt mit dem Schwamm die Perlen (bzw. die ganze Kette) weg oder malt sie mit Kreide in der Farbe der Reihe hin, je etwa 1,5 s, Tippen kürzt ab; dazu höchstens ein Satz. Danach bleibt die Stufe bis zum nächsten Wechsel. Aufgaben derselben Reihe kommen nacheinander, wenn die Lernsteuerung es freigibt (`auch` im Angebot); Wiedervorlagen und Wiederholungen anderer Reihen kommen, wann sie die Lernsteuerung verlangt.
-## 6. Alle Sätze wörtlich (Erzähler, dritte Person)
-- Keine sichtbare Sprechblase (Christian, 2026-11-15): Die Sätze werden gesprochen, der runde Knopf „Noch mal hören“ spielt den letzten noch einmal; nur die Hilfe-Sätze erscheinen kurz zum Lesen und verschwinden von selbst (`<ls-blase ohne-text>`, `sage(…, { zeigen: true })`).
-- Rundenanfang: kein Satz (die Leiste nennt das Thema). Reihenwechsel: „Jetzt die {Zweier…Zehner}kette.“
-- Stufenwechsel: „Lena wischt die Perlen weg.“ · „Lena malt die Perlen wieder hin.“ · „Lena wischt die Kette weg.“ · „Lena malt die Kette wieder hin.“
-- Aufgabe (nur Vorlesen, auf Wunsch): „{a} mal {n}.“ · Richtig: kein Satz; nach Fehlversuch oder Hilfe: „{a} · {n} = {c}.“
-- Daneben: „Die {w} liegt dort drüben.“
-- Hilfe 1: nachbar/zwei „{k} · {n} = {p}. Und noch {r} Stäbchen?“ bzw. rückwärts „{k} · {n} = {p}. Und {r} Stäbchen weniger?“ · haelfte „10 · {n} = {p}. Und die Hälfte?“ · doppelt „1 · {n} = {n}. Und noch ein Stäbchen?“ · tausch „{n} · 10 = {c}. Andersherum genauso?“ · eins „Lena hüpft nur ein Stäbchen.“
-- Hilfe 2: „Lena landet bei {c}.“
-- Einführung: (1) „Lena hüpft zwei Stäbchen weit.“ (2) „Jetzt tippst du.“
-- Pause (Mach mit): „Legt zu zweit eine Kette aus Büroklammern.“ · Feste Texte zusammen ≈ 550 Zeichen.
-- **Einführung im echten Spielbild** (§8; bei jedem Start, Knopf „Anleitung“):
-- Schritt 1: Kette der ersten Aufgabe, Tafel „2 · {n} = ▢“; die Tasten sinken von selbst ein (Lena schaut zum Brett), „Fertig“ sinkt, Lena hüpft zwei Stäbchen, Pfeilchen rastet. Satz 1. Weiter mit dem Tipp des Kindes auf die Taste im Sonnenring.
-- Schritt 2: Lena zurück am Anfang, „3 · {n} = ▢“, Sonnenring auf der ersten Ziffer, dann der nächsten, dann „Fertig“; Satz 2; Lena hüpft. Danach beginnt die Runde. Nicht gebucht. Eine neue Sache: Hüpfer = Stäbchen.
+- **material:** Tafel mit Aufgabe und den Stäben der Bestellung, Kette offen. **vorstellung:** Tafel nur „6 · 7“, Kette offen. **kopf:** ein Tuch liegt über der Kette, nur die Knoten schauen heraus, die Perlen ahnt man als Buckel (Tippziele gleich); nach dem Schnitt hebt sich das Stück unter dem Tuch hervor (Bedeutung danach).
+- **Wechsel als Szene (§8, ≈ 1,5 s, Tippen kürzt ab):** Timo wischt die Stäbe von der Tafel / malt sie wieder hin; Timo legt das Tuch über die Kette / zieht es weg. Ein Reihenwechsel braucht keine Szene: Die Kette ist immer dieselbe goldene, nur das nächste Tier bestellt anders.
+## 6. Alle Sätze wörtlich (Erzähler, dritte Person, ≤ 8 Wörter)
+- Keine sichtbare Blase; `<ls-blase ohne-text>`, Hilfe-Sätze kurz zum Lesen (`zeigen: true`). Rundenanfang: kein Satz. Aufgabe (nur auf Wunsch): „{a} mal {n}.“
+- Richtig: kein Satz; nach Fehlversuch oder Hilfe: „{a} · {n} = {c}.“ Daneben: „{g} {N}.“ · „{g} {N} und {r} Perlen.“ · „{r} Perlen.“ ({N} = Zweier … Zehner; der beschreibende Satz ersetzt hier „Versuch es noch einmal.“, je Aufgabe ein Satz).
+- Hilfe 1: „{k} · {n} = {p}. Und noch {d} {N}?“ · „{k} · {n} = {p}. Und {d} {N} weniger?“ · „10 · {n} = {p}. Und die Hälfte?“ · „Nur ein {N}.“ Hilfe 2: „Die Schere wartet hinter Perle {c}.“
+- Stufenwechsel: „Timo wischt die Stäbe weg.“ · „Timo malt die Stäbe wieder hin.“ · „Timo legt ein Tuch über die Kette.“ · „Timo nimmt das Tuch weg.“ Pause (Mach mit): „Legt zu zweit eine Kette aus Büroklammern.“
+- **Einführung im Spielbild** (`einfuehrung-lauf.js`, jeder Start und Knopf „Anleitung“; n = Reihe der ersten Aufgabe):
+  „Timo hat einen Perlenstand am Zoo.“ · „Die Tiere wollen Halsketten.“ · „Die Maus will 2 {N}.“ (Tafel „2 · {n}“) · „Timo schneidet hinter Perle {2n}.“ (Schnipp, Wirkung) · „2 {N}. Die Kette passt.“ ·
+  „Nach zehn Perlen kommt immer ein Knoten.“ (Sonnenring auf dem ersten Knoten) · „Jetzt bist du dran.“ · „Der Pinguin will 3 {N}.“ · „Tipp auf die leuchtende Perle.“ (Sonnenring auf Perle 3n; weiter erst nach dem Tipp) · „3 {N}. Die Kette passt.“ ·
+  „Ist sie zu lang, bleiben Perlen übrig.“ · „Dann probierst du es einfach noch einmal.“ · „So lernst du das Einmaleins.“ · „Jetzt geht es los.“ Feste Texte zusammen ≈ 900 Zeichen.
 ## 7. Freude
-- Landung richtig, zufällig, nie zweimal gleich hintereinander, verschieden groß: kleiner Freudensprung auf der Stelle · Pirouette (`pirouette`) · Arme hoch (`freuen-gross`, seltener, etwa jede vierte).
-- Klänge (Web Audio, leise): Hüpfer als steigende Tonleiter (Pentatonik, je Stäbchen ein Ton höher; an 5 und 10 ein heller Doppelton), Plopp beim Einrasten, weiches „Boing“ beim hohlen Pfeilchen.
-- Witz ab und zu (höchstens jede fünfte Aufgabe): bei 10 · n balanciert Lena kurz am Kettenende auf einem Bein; bei 1 · n macht sie einen winzigen Hüpfer und schaut auf ihre Füße; manchmal pustet sie sich nach der Landung eine Haarsträhne aus dem Gesicht. Daneben nie ein Witz.
+- Richtig, zufällig und nie zweimal gleich hintereinander: das Tier stolziert davon · dreht sich einmal, dass die Stäbe klimpern · hüpft vor Freude davon (selten, etwa jede vierte, der eigentliche „Kettenhüpfer“).
+- Tiere nach Kettenlänge **(Annahme)**: Maus bis 12, Pinguin bis 24, Zebra bis 39, Giraffe ab 40 Perlen; die Größe sagt grob „kurz“ oder „lang“, nie die Zahl.
+- Klänge (Web Audio, leise): „Schnipp“ hell und kurz · „klick“ je Stab, steigend pentatonisch · weiches „Schnapp“ des Schlosses · Rieseln, wenn Perlen in die Kette zurücklaufen · weiches „Boing“, wenn die Kette rutscht.
+- Witz ab und zu (höchstens jede fünfte richtige Aufgabe, nie nach daneben): die Giraffe beugt den langen Hals ganz zu Timo hinunter · die Maus trägt ihre Kette wie einen Gürtel · das Zebra betrachtet sich in Timos Schere.
 ## 8. Daten
-- `spiele/spiele.json`, Eintrag `kettenhuepfer` neu: titel „Kettenhüpfer“, thema „Einmaleins“, kategorie „mathe“, symbol `mathe/m37-kettenhuepfer/symbol.svg` (Lenas Kopf, siehe Freigabe), datei `mathe/m37-kettenhuepfer/index.html`, text „Ergebnis tippen, Lena hüpft über die Kreidekette auf der Straße.“, beschreibung „Das Kind tippt das Ergebnis einer Malaufgabe der Reihen 2 bis 10. Lena hüpft so viele Stäbchen weit über eine Montessori-Perlenkette, wie die erste Zahl sagt, und das Pfeilchen mit der Zahl rastet an ihrem Stäbchen ein. Passt die Zahl nicht, zeigt die Kette, wo sie wirklich liegt.“, arten `[{ "art": "mal", "reihen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }]`, regal `null` (das Regal zeigt schon die Perlenkette n über `material.js`), bild `mathe/m37-kettenhuepfer/spielbild.webp` (Spielbild aus Screenshots, `werkzeuge/bilder/spielbild.mjs`).
-- Aufgabenart vorhanden: `mal` (`spiele/aufgabenarten.js`, `ZIEL_MS` 8000). Teilen und Teiler brauchen später eine Art `geteilt` (gesuchte Sprungzahl) – nicht in diesem Bau.
+- `spiele/spiele.json`, Eintrag `kettenhuepfer`: titel „Kettenhüpfer“, thema „Einmaleins“, kategorie „mathe“, symbol `mathe/m37-kettenhuepfer/symbol.svg` (neu: Timos Kopf, Kopfform der Figur des Spiels wie Christian 2026-11-14), datei `mathe/m37-kettenhuepfer/index.html`, text „Kette abschneiden, Timo legt sie den Zootieren um.“, beschreibung „Ein Tier bestellt eine Halskette als Malaufgabe, etwa 6 · 7. Das Kind schneidet die goldene Perlenkette, die nur Zehnerknoten hat, hinter der richtigen Perle ab. Das Stück rastet zu Stäbchen der Reihe zusammen; bleiben Perlen übrig oder fehlt ein Stab, sieht man es an der Kette.“, arten `[{ "art": "mal", "reihen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }]`, regal `null`.
+- Aufgabenart vorhanden: `mal` (daten `{ a, b: n, c }`); die Antwort ist die Nummer der Perle vor dem Schnitt. Teilen („Das Zebra will 42 Perlen“, Schnitt auf der Siebenerkette) braucht später eine Art `geteilt`.
 ## 9. Bausteine
-- vorhanden: `spiele/rahmen/` leiste, blase, hilfe, pause, tastatur (`markiere`), knopf; `spiele/lernsteuerung.js` (`runde`, `einmal`); `spiele/rahmen/pruefen.js`; aus dem alten Ordner `logik.js` (`hilfeVon`, `kandidaten`, `naechsteTaste`, `tastenZu`, `tippe`) und die Lernsteuerungs- und Prüf-Teile des RAHMEN in `spiel.js`.
-- vorhanden: Lena aus `spiele/runde/` mit `huepfen`, `pirouette`, `freuen-gross`, `nicken`; neu im Spielordner: Kettenhüpfer-Bogen (Versatz je Stäbchen, Landung gestaucht, Haare schwingen nach).
-- **Änderung an `spiele/rahmen/perlenkette.js` (Lernzeichen, Bedeutung gleich):** (1) keine zweite Pfeilchen-Ebene je Reihe mehr: das hohle Pfeilchen steht über der Kette und zeigt von oben auf seine Perle (spart 5,4 rem je Reihe); (2) neues Attribut `luft` (rem Freiraum über jeder Reihe für den Helden) und Methode `standPunkt(k)` (oben Mitte von Stäbchen k); (3) größte Perle 7 rem statt 4,4, Pfeilchen wachsen mit der Perle mit (nicht kleiner als heute); (4) Attribut `bis` (nur Stäbchen 1 … k sichtbar, für `kopf`). `huepfe()` und `kurz` bleiben für andere Nutzer, M37 braucht sie nicht. `bedienung.md` §9 nachziehen.
-- neu im Spielordner: Szene (Straße mit Kreidekette, Tafel, Ziffernbrett), Klänge, Einführung im Spielbild.
+- vorhanden: `spiele/rahmen/` leiste, blase (`ohne-text`), hilfe, pause, knopf, `einfuehrung-lauf.js`, `pruefen.js`; `spiele/lernsteuerung.js`; Lernsteuerungs- und Prüfteile des RAHMEN aus dem alten `spiel.js`; `logik.js` (`hilfeVon` bleibt, `kandidaten` wird zu Perlen, `naechsteTaste`/`tastenZu`/`tippe` entfallen).
+- vorhanden: `<ls-perlenstab>` für die Stäbe der Reihe (Tafel, Kette am Hals); Timo aus `spiele/runde/`.
+- neu im Spielordner: Goldkette (Schlangenlinie, Perlen- und Fünfermarken-Geometrie wie `perlen-geometrie.js`, Knoten, Schnitt, Zusammenrasten, Zurücklaufen, Tuch), Stand-Szene, vier Tiere (Silhouette im Stil der Runde), Klänge, Einführung, `symbol.svg`.
+- Kein neues Lernzeichen: Goldene Perlen sind Einer und zehn davon ein Zehner wie in `<ls-goldmaterial>` und `<ls-perlenstab wert="10">`; die Stäbe der Reihe sind `<ls-perlenstab>`.
 ## 10. Gestrichen
-- Vorratskorb, Packungen, Vorratskammer, Regal mit dem Ding der Reihe: Sachwelt entfällt (§6); die Kette selbst ist das Einmaleins.
-- Vorratsliste mit Kurzketten und verwischte Zeile (Sanft): zweite Anzeige ohne Satz im Spielkern; die Pfeilchen an der Kette zeigen den Fortschritt.
-- Hüpfendes Zählpfeilchen und Einkaufskorb als Figur: Held ist ein Kind der Runde (Christian, 2026-11-15).
-- Timo legt jede Runde vor: Vorzeigen nur in der Einführung (§6, L5); die Runde bleibt kurz.
-- Sachgrund-Tabelle, Fakten, Wechselsätze je Reihe, Abenteuer „Schulfest“: Sachwelt entfällt, Textbudget §3.
-- Abspieler `einfuehrung.js` und `einfuehrung.json`: die Einführung spielt im echten Spielbild (§8).
-- Feste Rundenlänge `AUFGABEN_JE_RUNDE` und `vorzeigeAufgabe`: die Lernsteuerung steuert die Runde (G14).
-- Teilen und Teiler: brauchen eine eigene Aufgabenart, später auf derselben Kette.
-- Objekte `ballroehre`, `wochenschachtel`, `stiftebox`, `muffinkarton` bleiben in `spiele/objekte/`, das Spiel nutzt sie nicht mehr.
+- Lena hüpft über die Kreidekette, Straße, `kreide.js`, `kreide-geometrie.js`: ersetzt durch Timos Stand (Christian 2026-12-05, „langweilig“).
+- Tastatur, Fertig, Pfeilchen und `<ls-perlenkette>` in diesem Spiel: Das Kind antwortet mit dem Schnitt; die Kette selbst zeigt die Zahl.
+- Vorratskorb, Packungen, Einkaufskorb als Symbol: Sachwelt und Figur des alten Eintrags (§6).
+- Parade aller Tiere am Rundenende: zweite Szene ohne Lerninhalt (§7); das letzte Tier mit Kette bleibt das Schlussbild.
+- Teilen und Teiler (Stab zerbricht, Perlen spritzen): brauchen eine eigene Aufgabenart, später auf derselben Kette.
+- Mehr als ein wartendes Tier: eines genügt für „Schlange“ (§2, wenige Figuren).
+## 11. Abweichungen von der Vorgabe
+- Wischen → Tippen auf Perle/Lücke, die Schere schnippt dort (Zusatz Christian, `bedienung.md` §5).
+- Zu lang: Timo knipst den Rest nicht ab, zu kurz: er knotet keinen Stab an – das wäre die Lösung für das Kind (G5, G6); stattdessen läuft die Kette zurück, und das Kind schneidet neu.
+- „Die Giraffe schnappt nach Luft“ → das Schloss geht nicht zu, die Giraffe neigt den Kopf (G9: keine Enge am Hals).
+- „Weiße Siebenerstäbe“ verallgemeinert: die Stäbe haben die Montessori-Farbe der Reihe (§4).
+- Zehnerkette bekommt die Lücke nach der fünften Perle (Zehnerstange nach Montessori); unter dem Tuch (kopf) nur die Knoten.
+- Parade am Rundenende gestrichen (§7, siehe oben).
