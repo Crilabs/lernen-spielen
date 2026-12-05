@@ -47,7 +47,7 @@ test("jedes Zeichen hat seinen Satz in texte.json (Laut, Ziffer als Zahlwort, Sc
   assert.equal(Object.keys(TEXTE.aufgabe).length, ZEICHEN.length);
 });
 
-test("vorlageImBlatt: links an den Rand der Vorlage gerückt; Reihe nur für Schwünge auf vorstellung und kopf", () => {
+test("vorlageImBlatt: links an den Rand der Vorlage gerückt; Reihe nur für Schwünge auf vorstellung, auf kopf ein einziges Element", () => {
   const o = daten("o");
   const v = L.vorlageImBlatt(o, "material");
   assert.equal(Math.min(...v.flat().map((p) => p[0])), L.LINKS);
@@ -56,10 +56,14 @@ test("vorlageImBlatt: links an den Rand der Vorlage gerückt; Reihe nur für Sch
   assert.equal(L.vorlageImBlatt(g, "material").length, 1);
   assert.equal(L.alsReihe(g, "material"), false);
   assert.equal(L.alsReihe(g, "vorstellung"), true);
-  const reihe = L.vorlageImBlatt(g, "kopf");
+  assert.equal(L.alsReihe(g, "kopf"), false);
+  const reihe = L.vorlageImBlatt(g, "vorstellung");
   assert.equal(reihe.length, 1);
   assert.ok(L.breiteVon(reihe) > 2.5 * L.breiteVon(L.vorlageImBlatt(g, "material")));
-  assert.equal(L.vorlageImBlatt(daten("schwung-senkrecht"), "kopf").length, 3, "Regen: drei Striche");
+  assert.equal(L.vorlageImBlatt(g, "kopf").length, 1);
+  assert.equal(L.breiteVon(L.vorlageImBlatt(g, "kopf")), L.breiteVon(L.vorlageImBlatt(g, "material")), "kopf: ein Schwung, ein Element");
+  assert.equal(L.vorlageImBlatt(daten("schwung-senkrecht"), "vorstellung").length, 3, "Regen: drei Striche");
+  assert.equal(L.vorlageImBlatt(daten("schwung-senkrecht"), "kopf").length, 1, "kopf: ein Strich");
   for (const z of ZEICHEN) for (const st of ["material", "vorstellung", "kopf"]) {
     const x = L.vorlageImBlatt(daten(z.id), st);
     for (const [px, py] of x.flat()) assert.ok(px >= 0 && px <= L.BREITE && py >= 0 && py <= L.HOEHE, `${z.id} ${st} ${px},${py}`);
@@ -91,7 +95,7 @@ test("alle Sätze der Idee stehen wörtlich in spiel.js und halten acht Wörter"
     "Jetzt ohne graue Spur.", "Jetzt hörst du nur das Wort.", "Probier es mit Stift auf Papier.", "Auf dem Tisch liegt ein Blatt.", "Darauf steht ein graues i.", "Am Punkt Nummer eins fängt es an.",
     "Der Pfeil zeigt, wohin der Strich geht.", "Setz den Stift auf den Punkt.", "Fahr den Strich nach unten nach.", "Jetzt noch der Punkt.", "Wo deine Linie nah ist, ist sie dunkelblau.",
     "Wo sie danebengeht, wird sie gestrichelt.", "Das i trocknet und kommt in dein Heft.", "Fängst du woanders an, kommt keine Tinte.", "Dann probierst du es einfach noch einmal.",
-    "So lernst du, wie Buchstaben geschrieben werden.", "Jetzt geht es los."]) {
+    "Jetzt geht es los."]) {
     assert.ok(code.includes(`"${satz}"`), satz);
     assert.ok(satz.split(/\s+/).length <= 8, satz);
   }
@@ -234,12 +238,16 @@ test("Heft: 24 Zeichen je Seite, dann blättert es um (die Seite beginnt neu, di
 
 // ---------- Prüfstand ----------
 
-test("Prüfzüge: richtig, gegenlauf (Ansatz stimmt, der Strich läuft weg), bei mehreren Strichen auch die umgekehrte Reihenfolge", () => {
+test("Prüfzüge: richtig, gegenlauf (Ansatz stimmt, jeder Strich ist umgekehrt), bei mehreren Strichen auch die umgekehrte Reihenfolge", () => {
   assert.deepEqual(L.pruefZuege(ver("o")), ["richtig", "gegenlauf"]);
   assert.deepEqual(L.pruefZuege(ver("t")), ["richtig", "gegenlauf", "reihenfolge"]);
   const t = ver("t");
   assert.deepEqual(L.pruefZug(t, "richtig"), t);
   assert.deepEqual(L.pruefZug(t, "gegenlauf")[0][0], t[0][0], "der Anfang liegt am Startpunkt");
+  const kr = ver("o");
+  const rueck = L.pruefZug(kr, "gegenlauf")[0];
+  assert.deepEqual(rueck[0], kr[0][0], "jeder Strich beginnt an seinem Startpunkt");
+  assert.deepEqual(rueck[1], kr[0].at(-2).map((v, i) => v - kr[0].at(-1)[i] + kr[0][0][i]), "und läuft in umgekehrter Richtung");
   assert.deepEqual(L.pruefZug(t, "reihenfolge")[0], t[1]);
 });
 

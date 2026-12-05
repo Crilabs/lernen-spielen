@@ -111,7 +111,6 @@ const einleitung = {
   heft: (/** @type {any} */ o) => blase.sage("Das i trocknet und kommt in dein Heft.", o),
   woanders: (/** @type {any} */ o) => blase.sage("Fängst du woanders an, kommt keine Tinte.", o),
   nochmal: (/** @type {any} */ o) => blase.sage("Dann probierst du es einfach noch einmal.", o),
-  lernen: (/** @type {any} */ o) => blase.sage("So lernst du, wie Buchstaben geschrieben werden.", o),
   los: (/** @type {any} */ o) => blase.sage("Jetzt geht es los.", o),
 };
 
@@ -569,8 +568,12 @@ async function verblasse(L, g) {
   g.remove();
 }
 
-/** Nähe: die eigene Linie Abschnitt für Abschnitt gefärbt, die Ideallinie dünn darunter (Idee §3). @param {Punkt[][]} striche @param {Punkt[][]} ideal @returns {SVGElement} */
-function faerbeSpur(striche, ideal) {
+/**
+ * Nähe: die eigene Linie Abschnitt für Abschnitt gefärbt, die Ideallinie dünn darunter (Idee §3). Mit `blass` (Richtung, Folge) bleibt die
+ * Linie grau-blass, ohne Nähe-Farben: das Urteil ist dort nicht „zu weit weg“.
+ * @param {Punkt[][]} striche @param {Punkt[][]} ideal @param {boolean} [blass] @returns {SVGElement}
+ */
+function faerbeSpur(striche, ideal, blass = false) {
   spurKind.replaceChildren();
   duennEl.replaceChildren();
   for (const s of ideal) {
@@ -578,6 +581,14 @@ function faerbeSpur(striche, ideal) {
     else duennEl.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: SPUR_DUENN, "stroke-width": 2.4 }));
   }
   const gruppe = svgEl("g", {});
+  if (blass) {
+    for (const k of striche) {
+      if (k.length === 1) gruppe.append(svgEl("circle", { cx: k[0][0], cy: k[0][1], r: 4.5, fill: BLASS }));
+      else gruppe.append(stil(svgEl("path", { d: pfadD(k) }), { ...LINIE, stroke: BLASS, "stroke-width": 9 }));
+    }
+    spurKind.append(gruppe);
+    return gruppe;
+  }
   const farbe = { nah: TINTE, mittel: TINTE_HELL, weit: TINTE_WEIT };
   for (const laeufe of naeheLaeufe(striche, ideal, B.faktor)) {
     for (const l of laeufe) {
@@ -886,7 +897,8 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     const n = B.striche.length;
     if (!n || n >= B.vor.length) return;
     // Auf kopf ist Vorzeigen sonst nur Hilfe: es zählt wie Hilfe Stufe 1 (nie gekonnt ohne Hilfe).
-    if (B.stufe === "kopf") { B.hilfe1 = true; melde.hilfeAuf?.(1); zeigeNurHinweis(n); hinweiseEl.style.opacity = "1"; }
+    // Auf kopf nur Vorzeigen, keine Hilfe: sie zählt erst, wenn das Kind sie antippt oder nach dem 2. Fehlversuch (G6).
+    if (B.stufe === "kopf") { zeigeNurHinweis(n); hinweiseEl.style.opacity = "1"; }
     const L = neuerLauf();
     void pulsiere(L, n);
     void laufePfeil(L, n);
@@ -914,14 +926,12 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     }
     planeFehltKopf();
   }
-  /** kopf: ruht das Kind, malt die Hilfe den Startpunkt des fehlenden Strichs (zählt wie Hilfe 1). */
+  /** kopf: ruht das Kind, zeigt der Startpunkt des fehlenden Strichs, wo es weitergeht (zählt nicht als Hilfe). */
   function planeFehltKopf() {
     clearTimeout(B.fehltUhr);
     B.fehltUhr = window.setTimeout(() => {
       if (B.lage !== "start" || !miss() || B.offen || B.imDaneben) return;
       const n = Math.min(B.striche.length, B.vor.length - 1);
-      B.hilfe1 = true;
-      melde.hilfeAuf?.(1);
       zeigeNurHinweis(n);
       hinweiseEl.style.opacity = "1";
       const L = neuerLauf();
@@ -962,11 +972,14 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     if (ganz) {
       // die ganze Linie in Farbe (Nähe), die Ideallinie dünn darunter; sie trocknet nicht, sie verblasst nach 1,5 s
       const ideal = aufKind(B.vor, kind, B.frei, B.ausrichten);
-      const gruppe = faerbeSpur(kind, ideal);
+      // Richtung oder Folge falsch: keine Nähe-Farben; die Linie ist blass, der richtige Pfeil läuft einmal an der Ideallinie entlang
+      const nurForm = grund === "form";
+      const gruppe = faerbeSpur(kind, ideal, !nurForm);
       idealEl.style.opacity = "0";
-      hinweiseEl.style.opacity = "0";
+      hinweiseEl.style.opacity = nurForm ? "0" : "1";
       B.striche = [];
       B.imDaneben = true;
+      if (!nurForm) B.vor.forEach((_, i) => void laufePfeil(L, i));
       sagen(...(satz === "nochmal" ? /** @type {const} */ (["nochmal"]) : /** @type {const} */ ([satz, "nochmal"])));
       void (async () => {
         await mit(L).warte(1500);
@@ -1237,7 +1250,6 @@ function einfuehrung(r) {
       await wirkungFertigDemo(aufgabe, satz, e);
       await satz(e.woanders);
       await satz(e.nochmal);
-      await satz(e.lernen);
       await satz(e.los);
     } finally {
       ueberspringeAlles();

@@ -20,8 +20,8 @@ export const LINKS = 110;
 /** Hat das Blatt Lineatur? Schwünge liegen zuerst frei auf der Fläche. @param {{ art?: string }} daten @param {string} stufe */
 export const mitLineatur = (daten, stufe) => daten.art !== "schwung" || stufe !== "material";
 
-/** Schwünge sind auf vorstellung und kopf eine Reihe in der Zeile. @param {{ art?: string, reihe?: boolean }} daten @param {string} stufe */
-export const alsReihe = (daten, stufe) => daten.art === "schwung" && stufe !== "material" && daten.reihe === true;
+/** Schwünge sind auf vorstellung eine Reihe in der Zeile; auf kopf ist ein Schwung ein einziges Element (die Zahl der Wiederholungen wäre nicht zu sehen). @param {{ art?: string, reihe?: boolean }} daten @param {string} stufe */
+export const alsReihe = (daten, stufe) => daten.art === "schwung" && stufe === "vorstellung" && daten.reihe === true;
 
 /**
  * Die Ideallinie im Blatt: die Striche der Aufgabe, bei Reihen die ganze Reihe, nach rechts an LINKS gerückt.
@@ -282,15 +282,18 @@ export function heftMit(h, eintrag) {
 /** Das Zeichen, das der Prüfstand wie ein Kind schreibt. @typedef {"richtig" | "gegenlauf" | "reihenfolge"} PruefWie */
 
 /**
- * Striche für den Prüfstand. richtig: die Ideallinie; gegenlauf: alles am ersten Startpunkt gespiegelt (der Ansatz stimmt, der Strich
- * läuft weg); reihenfolge: die Striche in umgekehrter Folge.
+ * Striche für den Prüfstand. richtig: die Ideallinie; gegenlauf: jeder Strich umgekehrt und mit seinem Anfang an den Startpunkt des
+ * Strichs gelegt (der Ansatz stimmt, die Richtung nicht); reihenfolge: die Striche in umgekehrter Folge.
  * @param {Punkt[][]} vorlage @param {PruefWie} wie
  * @returns {Punkt[][]}
  */
 export function pruefZug(vorlage, wie) {
   if (wie === "gegenlauf") {
-    const [sx, sy] = vorlage[0][0];
-    return vorlage.map((s) => s.map(([x, y]) => /** @type {Punkt} */ ([2 * sx - x, 2 * sy - y])));
+    return vorlage.map((s) => {
+      const [sx, sy] = s[0];
+      const [ex, ey] = s[s.length - 1];
+      return [...s].reverse().map(([x, y]) => /** @type {Punkt} */ ([x - ex + sx, y - ey + sy]));
+    });
   }
   if (wie === "reihenfolge") return [...vorlage].reverse();
   return vorlage;
