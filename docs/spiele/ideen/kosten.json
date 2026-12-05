@@ -151,5 +151,56 @@
   "thema": [
    "m14"
   ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "ideen",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 40982,
+  "einheit": "tokens",
+  "menge": 533864,
+  "notiz": "M08, Ideen neu",
+  "cache_lesen": 332926,
+  "cache_schreiben": 159942,
+  "themen": 1,
+  "thema": [
+   "m08"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "ideen",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 14704,
+  "einheit": "tokens",
+  "menge": 382272,
+  "notiz": "M20, Ideen neu",
+  "cache_lesen": 297773,
+  "cache_schreiben": 69783,
+  "themen": 1,
+  "thema": [
+   "m20"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "ideen",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 12,
+  "ausgabe": 21559,
+  "einheit": "tokens",
+  "menge": 397764,
+  "notiz": "M37, Ideen neu",
+  "cache_lesen": 298993,
+  "cache_schreiben": 77200,
+  "themen": 1,
+  "thema": [
+   "m37"
+  ]
  }
 ]
