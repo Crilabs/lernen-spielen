@@ -1,20 +1,20 @@
 {
  "spielbild.webp": {
-  "datum": "2026-11-16",
+  "datum": "2026-12-05",
   "modell": "gpt-image-2-5-sunburst",
-  "prompt": "Create the key art (game card image) for a children's learning game, landscape format, based on the attached screenshots of the real game. Keep exactly what the game is: the same main character (same hair, clothes, face, body), the same playing field and objects, the same idea and colours of the learning material. Add nothing to the character that is not in the screenshots and in the character description below (no glasses, hearing aids, hats or jewellery of your own). Make it look plastic and attractive: soft three-dimensional, rounded shapes, gentle light and soft shadows, a little depth of field, like a polished illustration of a premium children's app – friendly, bright, calm, never scary. Show one lively moment of play (the character in motion, e.g. mid-jump), the playing field clearly recognisable. Absolutely no text, no letters, no words, no user interface, no buttons, no keypad, no logos. Digits only if they are part of the learning material itself, and then few and large. IMPORTANT: this image is only shown as a small thumbnail on a game card (about 300 pixels wide). Show only very few, large, simple elements: the character big and close, a short section of the playing field, a calm plain background. Leave out small objects, background scenery, fences, plants and fine details – everything must still read at thumbnail size. Nothing important at the very edges.\n\nWhat the game is (German description by the makers, follow it): Das Kind tippt das Ergebnis von Aufgaben wie 10 + 4 oder 13 − 10. Timo legt eine goldene Zehnerstange und ein farbiges Perlenstäbchen in eine Stellentafel mit Zehnern und Einern, und die Stellenwertkarten schieben sich zur Zahl zusammen. Passt die Zahl nicht, zeigt hohles Material, wie die getippte Zahl wirklich aussieht. Ein heller Montessori-Werkraum mit Holzboden und Fensterlicht. Timo sitzt links neben einer hellen Arbeitsmatte und schaut fröhlich zu, wie zwei große Zifferntäfelchen im Bogen nach unten fliegen: eine 1 mit orangem Rand zur orangen Spalte, eine 8 mit türkisem Rand zur türkisen Spalte. Mit ihnen gleitet Perlenmaterial: genau EINE goldene Zehnerstange mit exakt 10 goldenen Perlen in die orange Spalte und genau EIN Stäbchen mit exakt 8 BRAUNEN Perlen (Montessori: acht ist braun) in die türkise Spalte. Keine weiteren Ziffern, keine Schrift auf den Spaltenköpfen.\n\nThe character (draw exactly like this, add nothing): Timo: a roundish boy with fair to olive skin and straight, tousled light-brown hair, fairly long (side parting with a cowlick, down to the middle of the ears). He sits in a wheelchair that he drives himself, fast and skilfully, and carries things on his lap. No hearing aids, no glasses.\n\nScreenshots: 2-getippt.png, 3-wanderung.png, 4-endlage.png",
+  "prompt": "Create the key art (game card image) for a children's learning game, landscape format, based on the attached screenshots of the real game. Keep exactly what the game is: the same main character (same hair, clothes, face, body), the same playing field and objects, the same idea and colours of the learning material. Add nothing to the character that is not in the screenshots and in the character description below (no glasses, hearing aids, hats or jewellery of your own). Make it look plastic and attractive: soft three-dimensional, rounded shapes, gentle light and soft shadows, a little depth of field, like a polished illustration of a premium children's app – friendly, bright, calm, never scary. Show one lively moment of play (the character in motion, e.g. mid-jump), the playing field clearly recognisable. Absolutely no text, no letters, no words, no user interface, no buttons, no keypad, no logos. Digits only if they are part of the learning material itself, and then few and large. IMPORTANT: this image is only shown as a small thumbnail on a game card (about 300 pixels wide). Show only very few, large, simple elements: the character big and close, a short section of the playing field, a calm plain background. Leave out small objects, background scenery, fences, plants and fine details – everything must still read at thumbnail size. Nothing important at the very edges.\n\nWhat the game is (German description by the makers, follow it): Kundschaft bestellt Eier, etwa 14 oder 13 − 10. Das Kind packt ganze Zehnerkartons und einzelne Eier in den Korb; lose passen nie mehr als neun. Die Stellenwertkarten schieben sich zum Etikett zusammen; passt es nicht, stehen die Karten des Korbs neben denen des Zettels.\n\nThe character (draw exactly like this, add nothing): Kofi: a slim boy with dark-brown skin and short black curls. He runs and jumps. No glasses, no hearing aids, no wheelchair.\n\nScreenshots: spielbild-1.png, spielbild-2.png, spielbild-3.png",
   "usage": {
-   "input_tokens": 3664,
+   "input_tokens": 4773,
    "input_tokens_details": {
-    "image_tokens": 3000,
-    "text_tokens": 664
+    "image_tokens": 4320,
+    "text_tokens": 453
    },
    "output_tokens": 1372,
    "output_tokens_details": {
     "image_tokens": 1372,
     "text_tokens": 0
    },
-   "total_tokens": 5036
+   "total_tokens": 6145
   }
  }
 }
