@@ -1011,6 +1011,11 @@
    "hand": true,
    "gehoert": true
   },
+  "Am Punkt Nummer eins fängt es an.": {
+   "datei": "livia/5746b17209ca.mp3",
+   "h": "d69aa8880b",
+   "gehoert": false
+  },
   "Am Verb fehlt das Ende.": {
    "datei": "livia/df042c69ab0f.mp3",
    "h": "ec8337b48c",
@@ -1099,6 +1104,11 @@
   "Andersherum geht es auch. Die Brücke ist genauso lang.": {
    "datei": "florian/303bf15f1fe1.mp3",
    "h": "f4a4165cbf",
+   "gehoert": false
+  },
+  "Andersherum.": {
+   "datei": "livia/d8e093077b8c.mp3",
+   "h": "c8391036ab",
    "gehoert": false
   },
   "Anfang, Mitte, Ende": {
@@ -1235,6 +1245,11 @@
    "datei": "livia/81a5d89110d4.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Auf dem Tisch liegt ein Blatt.": {
+   "datei": "livia/d650c1ed4606.mp3",
+   "h": "689588bb65",
+   "gehoert": false
   },
   "Auf den ganzen Hund": {
    "datei": "livia/2c6444f5eeb7.mp3",
@@ -2006,6 +2021,11 @@
    "h": "eb850d997b",
    "gehoert": false
   },
+  "Darauf steht ein graues i.": {
+   "datei": "livia/df61366ef0e8.mp3",
+   "h": "1351bc5a5a",
+   "gehoert": false
+  },
   "Darstellungen bewerten": {
    "datei": "florian/4d0e9bfe33b2.mp3",
    "h": "3903b43619",
@@ -2199,6 +2219,11 @@
   "Das i kommt an das Schild.": {
    "datei": "livia/3b0a8099c22a.mp3",
    "h": "848671c266",
+   "gehoert": false
+  },
+  "Das i trocknet und kommt in dein Heft.": {
+   "datei": "livia/3a6f24267d43.mp3",
+   "h": "cfe19f3a41",
    "gehoert": false
   },
   "Das Ich-mag-Gedicht": {
@@ -3339,6 +3364,11 @@
   "Der Opa liest.": {
    "datei": "florian/e7e71195e094.mp3",
    "h": "90c89f7023",
+   "gehoert": false
+  },
+  "Der Pfeil zeigt, wohin der Strich geht.": {
+   "datei": "livia/20b0b2ff3403.mp3",
+   "h": "36e379085d",
    "gehoert": false
   },
   "Der Pfeilknopf löscht eine Ziffer.": {
@@ -6426,6 +6456,16 @@
    "h": "344ddfa6a3",
    "gehoert": false
   },
+  "Erst der Bogen.": {
+   "datei": "livia/b4d39d95157b.mp3",
+   "h": "c5885a9114",
+   "gehoert": false
+  },
+  "Erst der lange Strich.": {
+   "datei": "livia/18e5c008045b.mp3",
+   "h": "595630b94b",
+   "gehoert": false
+  },
   "Erst die": {
    "datei": "livia/111250409921.mp3",
    "h": "242a96dba5",
@@ -6681,6 +6721,11 @@
    "h": "8817cc8f6a",
    "gehoert": false
   },
+  "Fahr den Strich nach unten nach.": {
+   "datei": "livia/f6334214fc9d.mp3",
+   "h": "0375f2d071",
+   "gehoert": false
+  },
   "Fahr Elas Spur in einem Zug nach.": {
    "datei": "livia/c1a76a75a68a.mp3",
    "h": "794968993e",
@@ -6709,6 +6754,11 @@
   "Faltschnitte und Spiegelbilder": {
    "datei": "florian/df16531e748a.mp3",
    "h": "ffa5fd0fa2",
+   "gehoert": false
+  },
+  "Fängst du woanders an, kommt keine Tinte.": {
+   "datei": "livia/a9e9b49aea0a.mp3",
+   "h": "c731acc637",
    "gehoert": false
   },
   "Fast zwei Jahre ist Zuri im Bauch ihrer Mutter gewachsen. Ein Menschenkind wächst nur neun Monate im Bauch. Bei der Geburt wog sie ungefähr hundert Kilogramm. Das ist so schwer wie ein großer Mann. Schon bald nach der Geburt stand Zuri auf ihren vier Beinen. Oft dauert das nur eine Viertelstunde. Sie wackelte noch und plumpste wieder hin. Doch nach zwei Tagen lief sie schon mit der Familie mit. Ihre Mutter blieb dabei immer dicht neben ihr.": {
@@ -7601,6 +7651,11 @@
    "h": "d1b86cdd96",
    "gehoert": false
   },
+  "Hier fängt es an.": {
+   "datei": "livia/4b255309935d.mp3",
+   "h": "0b97c08b8e",
+   "gehoert": false
+  },
   "Hier fehlt was": {
    "datei": "florian/1853f4596377.mp3",
    "h": "34d06b0300",
@@ -7609,6 +7664,11 @@
   "Hier geht die Spur über die Linie.": {
    "datei": "livia/a93c837ec495.mp3",
    "h": "23f1358352",
+   "gehoert": false
+  },
+  "Hier geht es weiter.": {
+   "datei": "livia/ddf0729aaf11.mp3",
+   "h": "09bd33affc",
    "gehoert": false
   },
   "Hier ist die Spur unterbrochen.": {
@@ -9311,6 +9371,11 @@
    "hand": true,
    "gehoert": true
   },
+  "Jetzt hörst du nur das Wort.": {
+   "datei": "livia/fa911493b63a.mp3",
+   "h": "d5c37c3de2",
+   "gehoert": false
+  },
   "Jetzt hörst du nur den Laut.": {
    "datei": "livia/d4798c3fca80.mp3",
    "h": "56e5fb408f",
@@ -9394,6 +9459,16 @@
   "Jetzt nimmt Timo etwas weg.": {
    "datei": "florian/bf9aa603d27b.mp3",
    "h": "35666bf098",
+   "gehoert": false
+  },
+  "Jetzt noch der Punkt.": {
+   "datei": "livia/6a8d12e3f578.mp3",
+   "h": "5d3b6ae218",
+   "gehoert": false
+  },
+  "Jetzt ohne graue Spur.": {
+   "datei": "livia/5faed5ab2a9c.mp3",
+   "h": "2b6a6f6aaf",
    "gehoert": false
   },
   "Jetzt rechnest du. Schau zuerst auf den kleinen Stab.": {
@@ -12511,6 +12586,11 @@
    "h": "d878e7842a",
    "gehoert": false
   },
+  "Probier es mit Stift auf Papier.": {
+   "datei": "livia/8001cb674574.mp3",
+   "h": "412a32ccca",
+   "gehoert": false
+  },
   "Probieren mit Tabelle": {
    "datei": "florian/cc76f1a19a11.mp3",
    "h": "1ad7d43c9c",
@@ -13461,6 +13541,11 @@
    "h": "0f6c815788",
    "gehoert": false
   },
+  "Setz den Stift auf den Punkt.": {
+   "datei": "livia/972fd961e311.mp3",
+   "h": "a8be2fae22",
+   "gehoert": false
+  },
   "Setz dich auf den Boden und streck die Beine aus. Oben am Bein ist die Hüfte, danach kommt der dicke Oberschenkel. In der Mitte liegt das Knie. Vorn darauf sitzt eine flache, runde Knochenscheibe, die Kniescheibe. Hinten am Knie ist eine weiche Mulde, die Kniekehle. Unter dem Knie beginnt der Unterschenkel. Vorn fühlst du einen harten Knochen, das Schienbein. Hinten ist die weiche Wade. Unten, wo das Bein in den Fuß übergeht, stehen innen und außen zwei Knubbel heraus. Das sind die Knöchel.": {
    "datei": "livia/cba5df22de92.mp3",
    "h": "701280d20e",
@@ -14004,6 +14089,11 @@
   "So findest du die Verben.": {
    "datei": "livia/7aae38509df1.mp3",
    "h": "32161ca73b",
+   "gehoert": false
+  },
+  "So geht es. Jetzt du.": {
+   "datei": "livia/facfbaaaf1d2.mp3",
+   "h": "36c5c20120",
    "gehoert": false
   },
   "So hab ich's gelernt": {
@@ -16886,6 +16976,11 @@
    "h": "1f7f5ca49b",
    "gehoert": false
   },
+  "Wo deine Linie nah ist, ist sie dunkelblau.": {
+   "datei": "livia/acdfecfd6ee3.mp3",
+   "h": "99fc544b2d",
+   "gehoert": false
+  },
   "Wo ist der Laut?": {
    "datei": "florian/bf74475c6a08.mp3",
    "h": "4abf57d509",
@@ -16909,6 +17004,11 @@
   "Wo muss die Sonne sein, damit du einen Regenbogen siehst?": {
    "datei": "livia/d8474656e4a3.mp3",
    "h": "b7e365bda8",
+   "gehoert": false
+  },
+  "Wo sie danebengeht, wird sie gestrichelt.": {
+   "datei": "livia/8a5a935822b2.mp3",
+   "h": "f6ef8c34cb",
    "gehoert": false
   },
   "Wo spielt es?": {
