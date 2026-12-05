@@ -1,95 +1,57 @@
-# M08 Stellentafel – Spielidee (2026-11-16)
+# M08 Stellentafel – Spielidee „Kofis Eierstand“ (2026-12-05)
 
-Katalog M08 · Mathe · `spiele/mathe/m08-stellentafel/` · zuerst Kl. 1 (zehn-plus, minus-zehner, Stufe kopf). **(Annahme)** = korrigierbar.
+Ersetzt die Fassung vom 2026-11-16 (Timo, Matte, Ziffern tippen). Vorgabe: Karte 1 aus `docs/spiele/ideen/m08.md`. **(Annahme)** = korrigierbar.
 
-> **Stand 2026-11-16:** §12 (Wanderung) ersetzt §1, §3, §4 und §6; §11 hält das Review davor fest. Goldene Einerperlen
-> (§9) und Stellenwertkarten im Spiel gibt es nicht mehr.
 ## 1. Spielkern
-- **Held:** Timo (Rollstuhl, trägt Dinge auf dem Schoß). Er rollt an der Stellentafel entlang und legt goldenes Material hinein: die Zehnerstange in die Spalte Z, einzelne Perlen in die Spalte E. Bei Minus nimmt er Material auf den Schoß und rollt ein Stück weg.
-- **Handlung:** Ergebnis tippen, dann „Fertig“ (erst festlegen, dann sehen). Nur diese eine.
-- **Wirkung (sofort, ≤ 2,8 s):** Timo rollt an Z, legt die Stange (dumpfes Klack, 0,5 s), rollt an E, legt die Perlen einzeln (je ein Ton höher, zusammen ≤ 1,1 s). Unter jeder Spalte landet eine Stellenwertkarte („10“ orange gerahmt, „4“ türkis gerahmt); die „4“ rutscht über die Null der „10“ und rastet mit Plopp und Überschwingen ein: „14“. Die getippte Zahl fliegt aus der Anzeige auf die Karte und deckt sie genau. Bleibendes Bild: Stange, Perlen, Karte „14“. Tippen überspringt.
-- **Takt:** sicheres Kind ≈ 2 s tippen + ≤ 2,8 s Wirkung + 0,5 s Timo räumt das Material auf den Schoß → unter 6 s.
-- Ein Kind sieht Timo mit Stange und Perlen auf dem Schoß neben der leeren Tafel und „10 + 4 = ▢“ und weiß sofort, dass es die Zahl tippen soll, die Timo gleich legt.
+- **Held:** Kofi verkauft im Hofladen Eier. Er springt flink zwischen Regal und Theke hin und her, packt ein, deckt das Tuch über den Korb. Kundschaft: Bär, Igel, Storch (je eine, nie eine Schlange).
+- **Handlung:** ziehen (oder antippen, `ziehbar()`): ganze Zehnerkartons aus dem Regal und einzelne Eier aus der Ablage in den Korb, dann der Knopf mit dem Haken. Ein Tipp auf etwas im Korb legt es zurück.
+- **Wirkung (sofort, 2,5 s):** Kofi legt das Tuch über den Korb (0,3 s), aus der Karton-Seite steigt die Karte „10“, aus der Eier-Seite die „4“; die 4 schiebt sich über die Null und rastet mit Plopp ein: „14“ klebt als Etikett am Henkel (bis 1,8 s), Ladenglocke, der Kunde hebt den Korb (bis 2,5 s). Bleibt: Korb mit Etikett 14. Der nächste Tipp überspringt.
+- **Takt:** 14 = ein Karton, vier Eier, Haken: 6 Tipps ≈ 3,5 s + 2,5 s Wirkung + 0,8 s nächster Kunde → unter 7 s (19: unter 9 s).
+- Ein Kind sieht den Bären mit Zettel „14“ vor dem leeren Korb, links volle Kartons, rechts lose Eier, und weiß sofort, dass es so viele Eier in den Korb packen soll.
+- **Lernweg:** Der Umweg wäre, 14 lose Eier abzuzählen. Den gibt es nicht: In der Ablage liegen nie mehr als neun. Wer 14 als „ein Zehner, vier Einer“ liest, ist mit fünf Griffen fertig; wer zählt, steht nach neun Eiern vor leeren Mulden.
 ## 2. Woher die Schwierigkeit kommt
-- Aus dem Stoff: welche Ziffer an welche Stelle gehört (14, nicht 41; 3, nicht 13), bei Minus, welcher Teil weggeht (13 − 10 und 13 − 3); später größere Zahlen und Nullen an einer Stelle.
-## 3. Bühne (ganzer Bildschirm, kein Kartenrahmen)
-- Ein heller Pausenhof, leicht perspektivisch; darauf mit Kreide eine große Stellentafel aus zwei Feldern, oben die Köpfe Z (orange Fläche mit Kontur) und E (türkis), darunter ein Streifen für die Karten. Timo steht links neben Z. Sonst nur ein Kreidestück am Rand.
-- Darüber eine kleine Tafel mit „10 + 4 = ▢“ (Eingabe erscheint im Kästchen). Rechts `<ls-tastatur>` mit „Fertig“. Leiste, Blase (`ohne-text`), Hilfe, Pause an ihren festen Plätzen. Keine Sammelanzeige: nach jeder Aufgabe ist die Tafel wieder leer.
+- Aus dem Stoff: welche Ziffer Kartons und welche lose Eier sind (14, nicht 41 lose oder 4 Kartons); bei Minus, ob der Karton oder die Eier zurückgehen (13 − 10 und 13 − 3).
+## 3. Bühne
+- Hofladen am Morgen: Holzstand unter einem Vordach, dahinter Wiese, Hühnerstall und Hennen, rechts weit hinten die Höhle des Bären. Die Theke ist das Lernfeld, das Hellste im Bild.
+- In der Theke zwei Fächer = die Stellentafel: links das Regal **Zehner** (Kartons, Kante orange), rechts die Ablage **Einer** mit genau neun Mulden (Kante türkis); Beschriftung ausgeschrieben. Davor in der Mitte der Korb (Kartons legen sich links, Eier rechts hinein). Kofi steht hinter dem Regal, Oberkörper über der Theke, verdeckt nichts. Kundschaft rechts vor dem Stand, Zettel am Korb.
+- Leiste, Blase (`ohne-text`), Hilfe, Pause an festen Plätzen; der Haken-Knopf rechts neben dem Korb. Keine Tastatur.
 ## 4. Eine Aufgabe, Sekunde für Sekunde
-- **0 s (10 + 4):** Tafel leer, Timo schaut zur Aufgabe. Kein Satz (Vorlesen nur über Noch-mal-hören).
-- **Richtig (14, Fertig):** 0,1 s Timo rollt an; 0,6 s Stange liegt; 0,7–1,5 s vier Perlen; 1,6 s Karten landen; 2,0 s „4“ rastet über der Null ein, „14“ fliegt drauf; Freude bis 2,6 s. Kein Satz. Timo räumt ab, nächste Aufgabe.
-- **Daneben (41):** Timo legt trotzdem, was die Aufgabe sagt (eine Stange, vier Perlen), die Karten stapeln sich zu „14“. Ab 2,0 s erscheint die getippte Zahl als hohles, gestricheltes Material über der Tafel (fertig bei 2,8 s): vier hohle Stangen über Z, eine hohle Perle über E, daneben hohl die Karte „41“; sie wackelt einmal, Timo schaut verdutzt zu den hohlen Stangen. Im Kästchen bleibt ein leeres „?“. Satz nach Spalte (§6). Die Aufgabe bleibt; beim nächsten Tipp wechselt nur das hohle Bild.
-- **Minus (13 − 10):** die Karte „13“ liegt gestapelt im Kartenstreifen, Tafel leer. Nach „Fertig“ erscheint das Material zu 13 (0,3 s), Timo nimmt die Stange auf den Schoß und rollt ein Stück weg; die Karte „10“ zieht unter der „3“ heraus und fährt mit. Bleibt: drei Perlen, Karte „3“. Bei 13 − 3 nimmt Timo die Perlen, die „3“ fährt mit, und unter ihr kommt die Null der „10“ wieder zum Vorschein.
-- **Größer als 99 getippt:** die hohle Karte steht links über die Tafel hinaus (keine Spalte dafür), Timo schaut hin.
-- **Hilfe Stufe 1 (nach 2. Versuch, Probe):** das Material der Aufgabe liegt still in der Tafel (Plus: Stange und Perlen; Minus: Material zu 13, das Wegzunehmende mit Sonnenring), aber keine Karte. Das Kind liest selbst ab.
-- **Hilfe Stufe 2 (Lösung, das Kind führt aus):** Sonnenring an der nächsten Taste, dann an „Fertig“ (`markiere`). Zählt nicht als gekonnt.
+- **0 s:** Der Bär stapft heran, stellt den Korb hin, Zettel „14“. Erzähler: „Der Bär möchte vierzehn Eier.“ Regal: 3 Kartons, Ablage: 9 Eier.
+- **Richtig:** wie §1. Danach rollen frische Eier in die Ablage nach (0,6 s, parallel zum Gehen); ist sie voll und kommt ein zehntes, klappt Kofi einen Karton zu und stellt ihn ins Regal (gelegentlich, ≤ 1 s).
+- **Daneben (ein Karton, neun Eier = 19):** Tuch, die Karten 10 und 9 rasten zu „19“; neben dem Zettel schieben sich dessen Karten auseinander (10 + 4), so stehen 10 + 4 und 10 + 9 untereinander, die fünf Eier zu viel wackeln einmal, der Henkel knarzt leise, der Bär schaut in den Korb. „Im Korb sind neunzehn Eier.“ Tuch weg, alles bleibt liegen, das Kind korrigiert nur die Eier. Zwei Kartons und vier Eier (24): unter 10 + 4 steht 20 + 4, der zweite Karton wackelt.
+- **Minus (13 − 10):** Der Igel kommt mit vollem Korb (1 Karton, 3 Eier, Etikett 13), Zettel „13 − 10“: „Der Igel hat zehn Eier zu viel.“ Das Kind legt den Karton ins Regal zurück, Haken: die Karte 10 zieht unter der 3 heraus und fährt mit ins Regal, Etikett „3“. Bei 13 − 3 gehen drei Eier in die Ablage (sie hat dann freie Mulden), die 3 fährt mit, unter ihr kommt die Null wieder zum Vorschein: „10“.
+- **Hilfe Stufe 1 (Probe, nach dem 2. Versuch):** Die Ziffern des Zettels schweben über ihre Fächer, die 1 über die Zehner, die 4 über die Einer, und bleiben dort. „Die Eins steht bei den Zehnern.“ Packen muss das Kind selbst.
+- **Hilfe Stufe 2:** Sonnenring Zug für Zug: Karton, dann jedes Ei (bzw. was zurückgeht), dann der Haken. Zählt nicht als gekonnt.
 ## 5. Stufen
-- **material:** Material liegt vor dem Tipp in der Tafel, das Kind legt nichts, liest ab; Wirkung nur die Karten. **vorstellung:** Karten nur als Umriss mit Spaltenfarbe, Material erscheint erst nach „Fertig“. **kopf:** leere Tafel, Material und Karten erst nach „Fertig“ (Bau zuerst nur kopf, weil zehn-plus und minus-zehner nur kopf haben).
-- **Wechsel sichtbar (§8):** Kommt nach Plus eine Minusaufgabe oder umgekehrt, rollt Timo einmal über die Tafel und räumt alles auf den Schoß bzw. legt die Startzahl hin (≤ 1,5 s, Tippen kürzt ab), dazu höchstens ein Satz.
-## 6. Alle Sätze wörtlich (Erzähler, dritte Person, ≤ 8 Wörter)
-- Rundenanfang: kein Satz. Wechsel: „Jetzt nimmt Timo etwas weg.“ · „Jetzt legt Timo etwas dazu.“
-- Aufgabe (nur Vorlesen): „{a} plus {b}.“ · „{c} minus {b}.“ · Richtig: kein Satz; nach Fehlversuch oder Hilfe: „{a} + {b} = {c}.“ bzw. „{c} − {b} = {a}.“
-- Daneben, Zehner verschieden: „Hier liegt {keine|eine} Stange.“ · nur Einer verschieden: „Hier liegen {e} Perlen.“ (bei 1: „Hier liegt eine Perle.“) · über 99: „Die Karte passt nicht auf die Tafel.“
-- Hilfe 1: Plus „Eine Stange und {e} Perlen.“ · Minus „Timo nimmt die {Stange|Perlen} weg.“ · Hilfe 2: „Timo legt {c}.“ bzw. „Es bleiben {a}.“
-- Einführung (im echten Spielbild, bei jedem Start, Knopf „Anleitung“; eine neue Sache: die Karten schieben sich zur Zahl): (1) Aufgabe „10 + 3“, die Tasten 1, 3 und „Fertig“ sinken von selbst ein, Timo legt, die Karten stapeln sich: „Timo legt eine Stange und drei Perlen.“ Weiter mit dem Tipp des Kindes. (2) „10 + 5“, Sonnenring nacheinander auf 1, 5, „Fertig“: „Jetzt tippst du.“ Nicht gebucht. Bei einer Minus-Runde Schritt 1 mit „13 − 10“: „Timo nimmt die Stange mit.“
-- Pause (Mach mit): „Leg eine Zahl mit Bündeln und einzelnen Stiften.“ · feste Texte zusammen ≈ 600 Zeichen.
+- Gebaut nur **kopf** (zehn-plus, minus-zehner): Zettel nur mit Ziffern. Später für zehner-und-einer-bis-20: **material** Zettel mit Bild (Karton + Eier), **vorstellung** Zettel mit Stellenwertkarten 10 und 4 nebeneinander.
+- Wechsel Plus/Minus ist eine Szene: Die Kundschaft bringt einen vollen Korb mit; beim ersten Mal Mini-Einführung (§6).
+## 6. Alle Sätze wörtlich (Erzähler, ≤ 8 Wörter)
+- Aufgabe: „{Kunde} möchte {c} Eier.“ · „{Kunde} hat {b} Eier zu viel.“ ({Kunde}: Der Bär, Der Igel, Der Storch)
+- Richtig: kein Satz; nach Fehlversuch oder Hilfe: „{zehner} plus {einer} gleich {c}.“ bzw. „{c} minus {b} gleich {a}.“
+- Daneben: „Im Korb sind {n} Eier.“ · Minus: „Im Korb bleiben {n} Eier.“ · danach „Versuch es noch einmal.“
+- Hilfe 1: „Die {Ziffer} steht bei den {Zehnern|Einern}.“ · Hilfe 2: „Tipp, wo es leuchtet.“
+- Einführung (im Spielbild, jedes Mal, Knopf „Anleitung“; neue Sache: zehn Eier werden ein Karton): „Kofi hat einen Eierstand.“ · „Die Hennen legen jeden Tag Eier.“ · „Hier ist Platz für neun Eier.“ (Ring Ablage, Wort „Einer“) · „Das zehnte Ei passt nicht mehr.“ · „Kofi packt zehn Eier in einen Karton.“ · „Die Kartons stehen bei den Zehnern.“ (Ring Regal, Wort „Zehner“) · „Der Bär möchte zwölf Eier.“ · „Kofi legt einen Karton in den Korb.“ · „Und zwei Eier.“ · „Dann tippt er den Knopf mit dem Haken.“ · „Der Igel möchte fünfzehn Eier.“ · „Jetzt packst du.“ (Ring Regal, Ablage, Haken; das Kind tut es, nicht gebucht) · „Zu viel im Korb? Tipp es an.“ · „Passt es nicht, siehst du es am Korb.“ · „Dann probierst du es einfach noch einmal.“ · „So lernst du Zehner und Einer.“ · „Jetzt geht es los.“
+- Mini-Einführung Minus: „Manchmal ist zu viel im Korb.“ · „Der Storch hat zehn Eier zu viel.“ · „Tipp den Karton an.“ (das Kind tut es) · Feste Texte zusammen ≈ 1 100 Zeichen.
 ## 7. Freude
-- Richtig, zufällig, nie zweimal gleich, verschieden groß: Timo nickt (`nicken`) · Bunny-Hop (`bunny-hop`, seltener, etwa jede zweite bis dritte); ohne Wende, und sie beginnen schon mit den Perlen, damit die Folge unter 3 s bleibt.
-- Klänge (Web Audio, leise): weiches Klack der Stange, Perlen als steigende Töne (Pentatonik, ab der fünften heller), Plopp beim Einrasten der Karte, weiches „Boing“ beim hohlen Bild.
-- Witz ab und zu (höchstens jede fünfte Aufgabe): Timo hebt die Einerkarte kurz an und linst auf die versteckte Null; bei 10 + 9 rollt eine Perle davon, Timo fängt sie mit der Hand; bei Minus winkt er mit der Stange auf dem Schoß. Daneben nie ein Witz.
+- Wirkung in drei Varianten, verschieden groß: Kofi nickt · Kofi springt einmal hoch · selten: der Kunde geht mit seiner Macke ab (Bär wirft hinten vor der Höhle einen Pfannkuchen hoch, Igel trägt den Korb auf den Stacheln, Storch hängt ihn an den Schnabel und flattert davon).
+- Klänge (Web Audio, leise): dumpfes Klack für den Karton, Eier als steigende Töne (ab dem fünften heller), Plopp beim Einrasten der Karte, Ladenglocke, leises Knarzen bei Daneben; die Hennen gackern selten.
+- Witz ab und zu (höchstens jede fünfte Aufgabe, nie bei Daneben): Kofi fängt das zehnte Ei im Flug und klappt den Karton zu; eine Henne guckt über die Theke. Rundenende: Kofi setzt sich zu den Hühnern.
 ## 8. Daten
-- `spiele/spiele.json`, Eintrag `stellentafel` neu: titel „Zahlen legen“, thema „Zehner und Einer“, kategorie „mathe“, symbol `mathe/m08-stellentafel/symbol.svg` (Spalten Z und E mit Stange und Perle), datei `mathe/m08-stellentafel/index.html`, text „Zahl tippen, Timo legt sie in die Stellentafel.“, beschreibung „Das Kind tippt das Ergebnis von Aufgaben wie 10 + 4 oder 13 − 10. Timo legt goldenes Material in eine Stellentafel mit Zehnern und Einern, und die Stellenwertkarten schieben sich zur Zahl zusammen. Passt die Zahl nicht, zeigt hohles Material, wie die getippte Zahl wirklich aussieht.“, arten `[{ "art": "rechnen", "max": 20, "zehner": true, "stufen": ["kopf"] }]`, regal `null` (Annahme; die Mini-Stellentafel fürs Regal kommt mit den Kl.-2-Themen).
-- Aufgabenart vorhanden: `rechnen` (Themen zehn-plus, minus-zehner). **Neu in `darstellbar`:** Filter `zehner: true` (ein Summand ist 10), sonst landen alle Rechenthemen bis 20 in diesem Spiel. Anzeige „10 + x“ statt „x + 10“ (Schlüssel bleibt, Annahme nach Ziel des Themas). Die übrigen Themen (Zehner und Einer bis 20, Darstellungen, Zerlegen, Null) brauchen später eine Art `stellen` (Zahl ↔ Z/E-Teile) – nicht in diesem Bau.
+- `spiele/spiele.json`, Eintrag `stellentafel`: titel „Eierstand“ (Annahme, statt „Zahlen legen“), thema „Zehner und Einer“, kategorie „mathe“, symbol `mathe/m08-stellentafel/symbol.svg` (neu: Karton und Ei in zwei Fächern), datei `mathe/m08-stellentafel/index.html`, text „Kartons und Eier packen, so viele wie bestellt.“, beschreibung „Kundschaft bestellt Eier, etwa 14 oder 13 − 10. Das Kind packt ganze Zehnerkartons und einzelne Eier in den Korb; lose passen nie mehr als neun. Die Stellenwertkarten schieben sich zum Etikett zusammen; passt es nicht, stehen die Karten des Korbs neben denen des Zettels.“, arten `[{ "art": "rechnen", "max": 20, "zehner": true, "stufen": ["kopf"] }]` (wie bisher), regal `null`.
+- Aufgabenart vorhanden: `rechnen` (zehn-plus, minus-zehner). Plus zeigt den Zettel als Zahl c (Annahme: 14 packen statt „10 + 4“ ausrechnen, Ziel „als Zehner und Einer sehen“); gemeldet wird die Zahl im Korb. Später neue Art `stellen` (Schlüssel `stellen:n`, Daten n, Zehner, Einer) für zehner-und-einer-bis-20 und die Kl.-2-Themen; Regal und Ablage tragen bis 9 Kartons.
 ## 9. Bausteine
-- vorhanden: `spiele/rahmen/` leiste, blase, hilfe, pause, tastatur (`markiere`), knopf; `spiele/lernsteuerung.js`; `spiele/rahmen/pruefen.js`; Vorlage `spiele/vorlage/`; Timo aus `spiele/runde/` mit `tragen`, `nicken`, `bunny-hop`, `staunen`; Kreide-Bühne nach `spiele/mathe/m37-kettenhuepfer/`.
-- vorhanden: `<ls-perlenstab>` mit n = 10 als goldene Zehnerstange; **Änderung (Bedeutung gleich):** einzelne goldene Einerperle (Attribut `gold`), weil `n=1` rot ist.
-- **neu (Lernzeichen):** Stellenwertkarten `spiele/rahmen/stellenwertkarte.js` (Montessori: Karte so lang wie ihre Stellen, Rahmen in Stellenwertfarbe, rechtsbündig übereinander schiebbar, die kürzere deckt die Nullen).
-- neu im Spielordner: Szene (Hof mit Kreidetafel, Aufgabentafel), Timos Leg-Bewegung (Arm zur Spalte, Ablegen mit kurzem Nachfedern), Klänge, Einführung im Spielbild.
-- **Freigabe nötig:** Christian, darf die Stellenwertkarte (Montessori-Karten in den Rahmenfarben türkis/orange/schiefer, übereinander schiebbar) als neues Lernzeichen für alle Spiele in `spiele/rahmen/` kommen, und die goldene Einerperle als Variante von `<ls-perlenstab>`?
+- vorhanden: `spiele/rahmen/` leiste, blase, hilfe, pause, knopf (Haken), `ziehen.js`, `stellenwertkarte.js`, `einfuehrung-lauf.js`, `pruefen.js`; `spiele/lernsteuerung.js`; Kofi aus `spiele/runde/` (rennen, springen, nicken); Lernsteuerung, Test-Schnittstelle und Logik aus dem bisherigen `m08-stellentafel/` übernehmen.
+- neu in `spiele/objekte/`: `zehnerkarton` (zehn Eier 2 × 5 mit Lücke nach fünf, Klarsichtdeckel, Farben aus `eierpappe`). Neu im Spielordner: Hofladen-Bühne mit Theke, Regal, Ablage, Korb, Tuch, Hennen; Bär, Igel, Storch; Klänge; Einführung.
+- Kein neues Lernzeichen (Stellenwertkarte gibt es; die Fächer sind spieleigen).
 ## 10. Gestrichen
-- Zahl wird zum Schild, zur Bestellung oder zum Preis in der Szene: Sachwelt (§6), die Karte selbst ist die Zahl.
-- Das Kind legt Material und schiebt Karten selbst (Ziehen): zweite Handlung; Timo legt, das Kind tippt (eine Handlung, §1).
-- Ela wundert sich über die verdeckte Null: Zweitfigur ohne Satz im Spielkern; der Witz „Timo linst auf die Null“ trägt es.
-- Hunderter-, Tausender- und Größen-Spalten (km | m, € | ct, Komma): spätere Themen mit eigener Art; die Tafel ist dafür gebaut, wächst aber erst mit ihnen.
-- Platte (Hunderterplatte) im Bild: in Kl. 1 nicht nötig.
-- Regal-Material Mini-Stellentafel: kommt mit den Themen, die sie brauchen.
-- Fehlerbild ziffernweises Rechnen (Übung): gehört zu späteren Themen.
-## 11. Review Christian (2026-11-16)
-- **Raum:** statt grauem Hof ein heller Montessori-Werkraum (`raum.js`): oben ein Streifen Wand mit Fenster und niedrigem
-  Regal, darunter Ahornboden mit Lichtfleck; die Stellentafel liegt als Arbeitsmatte (Papier, Naht) auf dem Boden, die
-  Aufgabe steht auf einer flachen Papierkarte. Keine Bedeutungsfarben in der Welt (C3, per Test).
-- **Zehner und Einer** statt „Z“ und „E“ in den Köpfen, in der Einführung und im Elternhinweis.
-- **Einer als farbiges Perlenstäbchen** (Montessori-Farben, wie M06); die Zehner bleiben goldene Stangen. Die Variante
-  `gold` von `<ls-perlenstab>` entfällt.
-- **Einführung als kleine Geschichte** (spielbau.md §8): Timo räumt das Perlenmaterial ein; Sonnenring auf „Zehner“,
-  „Einer“ und der Aufgabe; das Kind tippt 10 + 3 (bzw. 13 − 10) selbst und dann den Knopf mit dem Haken; andere Zahl,
-  Korrigieren, was man lernt, „Jetzt geht es los.“ Die Hilfe sagt in der Einführung den Schritt noch einmal.
-- **Übergang nach Fehlversuch:** „Versuch es noch einmal.“, nur wenn der Satz davor zu Ende ist und das Kind nicht schon
-  wieder tippt.
-- **Rundenzeit** beginnt nach der Einführung (sonst endete die Runde eines sicheren Kindes vor „gekonnt“, G14).
-- Neue Aufnahmen per Spracherkennung geprüft (keine Ordnungszahlen). Browser-Prüfung `tests/browser/m08.spec.mjs`.
-
-## 12. Wanderung (Christian, 2026-11-16)
-Anlass: „Es soll klar werden, dass vor die 8 einfach eine 1 kommt – rechnen ohne zu rechnen. Wer jede Aufgabe mit den
-Fingern abzählt, kommt sonst auch durch.“ Die Oberfläche ist das Spiel, kein Hintergrund.
-- **Matte:** Die Aufgabe steht groß aus Zifferntäfelchen, jedes mit dem Rand seiner Stelle (die 1 der 10 orange, die 0
-  und die Einer türkis); unter jeder Zahl ihr Material (goldene Zehnerstange, farbiges Einerstäbchen). Darunter die
-  Stellentafel mit den Köpfen Zehner und Einer und je einem leeren Platz in Täfelchengröße.
-- **Handlung:** Das Kind tippt das Ergebnis in die beiden Plätze (Ring springt vom Zehner- zum Einer-Platz, ein Tipp
-  auf einen Platz wählt ihn, Löschen nimmt die letzte Ziffer), dann den Haken. Eine Zahl ohne Zehner (18 − 10) hat
-  einen leeren Zehner-Platz; „08“ gilt nicht.
-- **Wirkung richtig:** Die 1 der 10 und die 8 fliegen im Bogen auf ihre Plätze und rasten auf den getippten Täfelchen
-  ein, Stange und Stäbchen wandern in ihre Spalten, die 0 verblasst; Timo (links neben der Matte) freut sich; bei Plus
-  „Zehn und acht. Achtzehn.“ Bei Minus geht zuerst das Weggenommene mit seinen Ziffern zu Timo auf den Schoß; bei
-  c − e kommt unter der Einerziffer eine 0 zum Vorschein und wandert auf den Einer-Platz.
-- **Daneben:** Was passt, rastet ein; die Ziffer einer Stelle, die nicht passt, bleibt schwebend neben der getippten
-  Ziffer stehen, der Platz wackelt, ihr Material bleibt oben. Satz nach Spalte, dann „Versuch es noch einmal.“ Der
-  nächste Tipp holt alles zurück; die getippten Täfelchen bleiben, das Kind korrigiert nur die falsche Stelle.
-- **Hilfe:** Stufe 1 legt das Material still in die Spalten (was geht, mit Sonnenring), Ring auf der falschen Stelle;
-  Stufe 2 Ring Zug für Zug.
-- **Einführung:** Timo räumt das Perlenmaterial ein · Oben steht eine Aufgabe · Unter jeder Zahl liegen ihre Perlen ·
-  Zehnerstangen/Stäbchen in ihre Felder · Die Zehner/Einer tippst du hier (Ring auf den Plätzen) · Beispiel 10 + 3
-  bzw. 13 − 10, das Kind tippt selbst · Haken · Passt eine Zahl nicht, siehst du es · noch einmal · Vertippt? · So
-  lernst du Zehner und Einer · Jetzt geht es los.
-- **Gestrichen:** Aufgabenkarte, Stellenwertkarten-Reihe, hohles Material, Timo legt selbst (dauerte zu lange und
-  verdeckte die Plätze), Lückenaufgaben (Christian: erst einmal nicht).
+- Matte, Werkraum, Timo, Tastatur, Ziffernplätze, Perlenmaterial: Christians Rückmeldung 2026-12-05, Ort und Lernfeld sind eins.
+- Schlange, die länger wird: Zeitdruck (G3); immer genau eine Kundschaft.
+- Kasse: Geld wäre eine Münz-Anmutung (G2); dafür die Ladenglocke.
+- Feierabend mit leerem Regal: die Lernsteuerung beendet die Runde, das Regal füllt sich nach.
+- Ela, Größen-Spalten, Hunderter-Paletten: spätere Themen (§7).
+## 11. Abweichungen von der Vorgabe
+- Kundschaft ruft nicht selbst, der Erzähler sagt die Bestellung (G10).
+- Bär geht bei zu viel nicht in die Knie, nur der Henkel knarzt leise (G4, nie reizvoller als richtig).
+- Zahlen bis 20 statt 23 und 40 (Kl.-1-Themen); Storch-„vierzig“ kommt mit zehnerzahlen-bis-100.
+- Minus neu: Die Kundschaft hat zu viel eingepackt, das Kind legt zurück (minus-zehner braucht Wegnehmen).
+- Eier statt Montessori-Perlen (Regel 2026-11-16) folgt der Vorgabe 2026-12-05; der Karton zeigt 2 × 5 wie die Zehnerstange.
