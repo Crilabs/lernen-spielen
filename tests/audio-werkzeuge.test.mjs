@@ -235,8 +235,8 @@ test("sammle findet die Stücke aus texte.json von M37 (Zahlwörter, Reihen, Wö
   const { eintraege } = sammle(WURZEL);
   const q = "mathe/m37-kettenhuepfer/texte.json";
   const aus = eintraege.filter((x) => x.quellen.includes(q));
-  assert.ok(aus.length >= 200, `Zahlwörter und Reihen, gefunden ${aus.length}`);
-  assert.ok(aus.some((x) => x.text === "Achtundachtzig."));
+  assert.ok(aus.length >= 90, `Zahlwörter und Reihen, gefunden ${aus.length}`);
+  assert.ok(aus.some((x) => x.text === "Achtundvierzig."));
   assert.ok(aus.some((x) => x.text === "mal"));
   assert.ok(aus.some((x) => x.text === "Siebener?"));
 });

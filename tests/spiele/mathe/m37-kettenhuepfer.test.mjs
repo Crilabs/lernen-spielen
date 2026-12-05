@@ -17,7 +17,7 @@ test("hilfeVon: Probe über eine nahe Kernaufgabe, nie die Lösung selbst", () =
   for (let a = 2; a <= 10; a++) assert.notEqual(L.hilfeVon(a).kern, a);
 });
 
-test("Geometrie: 100 Perlen liegen verschieden, in der Matte, Zeilen laufen hin und zurück", () => {
+test("Geometrie: 100 Perlen liegen verschieden, in der Matte, jede Zeile läuft von links nach rechts", () => {
   const m = L.masse(72, 73.4);
   const orte = Array.from({ length: 100 }, (_, i) => L.perleOrt(i + 1, m));
   assert.equal(new Set(orte.map((o) => `${o.x.toFixed(2)}/${o.y.toFixed(2)}`)).size, 100);
@@ -25,10 +25,23 @@ test("Geometrie: 100 Perlen liegen verschieden, in der Matte, Zeilen laufen hin 
     assert.ok(o.x > 0 && o.x < m.breite, `x von ${o.p}`);
     assert.ok(o.y > 0 && o.y < m.hoehe, `y von ${o.p}`);
   }
-  assert.equal(orte[0].nachRechts, true);
-  assert.equal(orte[10].nachRechts, false);
-  assert.ok(orte[10].x > orte[19].x);
+  for (let r = 0; r < 10; r++) {
+    for (let i = 1; i < 10; i++) assert.ok(orte[r * 10 + i].x > orte[r * 10 + i - 1].x, `Zeile ${r + 1}: Perle ${i + 1} rechts von ${i}`);
+    assert.ok(Math.abs(orte[r * 10].x - orte[0].x) < 1e-9, `Zeile ${r + 1} beginnt links wie Zeile 1`);
+    if (r > 0) assert.ok(orte[r * 10].y > orte[r * 10 - 1].y, "nächste Zeile liegt tiefer");
+  }
   assert.ok(orte[4].x < orte[5].x, "Lücke nach der fünften");
+});
+
+test("Perle 14 liegt in Zeile 2 an vierter Stelle von links; bei 7 · 2 nimmt das Stück die 4 linken Perlen von Zeile 2", () => {
+  const m = L.masse(72, 73.4);
+  const o = L.perleOrt(14, m);
+  assert.equal(o.zeile, 1);
+  assert.equal(o.i, 3);
+  assert.ok(Math.abs(o.x - L.perleOrt(4, m).x) < 1e-9, "unter Perle 4");
+  const s = L.schnitt(14, 7, 2);
+  assert.equal(s.art, "richtig");
+  assert.equal(L.perleOrt(11, m).x < L.perleOrt(14, m).x && L.perleOrt(14, m).x < L.perleOrt(15, m).x, true);
 });
 
 test("Trefferflächen: gleich hoch, überlappen sich nicht in einer Zeile, tragen ihre Perle", () => {
@@ -39,10 +52,7 @@ test("Trefferflächen: gleich hoch, überlappen sich nicht in einer Zeile, trage
     assert.ok(f.perleX >= 0 && f.perleX <= f.breite, `Perle ${p} liegt in ihrer Fläche`);
     if (p % 10 !== 0) {
       const n = L.trefferFlaeche(p + 1, m);
-      const rechts = L.perleOrt(p, m).nachRechts;
-      const ende = rechts ? f.links + f.breite : n.links + n.breite;
-      const anfang = rechts ? n.links : f.links;
-      assert.ok(ende <= anfang + 1e-6, `Flächen ${p} und ${p + 1} überlappen`);
+      assert.ok(f.links + f.breite <= n.links + 1e-6, `Flächen ${p} und ${p + 1} überlappen`);
     }
   }
   const o = L.perleOrt(5, m);
@@ -77,6 +87,12 @@ test("einfuehrungsReihe: nie dieselbe Aufgabe wie die erste", () => {
   assert.equal(L.einfuehrungsReihe(5, 7), 7);
   assert.equal(L.einfuehrungsReihe(2, 7), 8);
   assert.equal(L.einfuehrungsReihe(3, 10), 9);
+  // Das Beispiel des Kindes (3 · n) geht über den ersten Knoten: 3n > 10.
+  for (let a = 1; a <= 10; a++) for (let n = 2; n <= 10; n++) {
+    const e = L.einfuehrungsReihe(a, n);
+    assert.ok(3 * e > 10, `3 · ${e} liegt hinter dem ersten Knoten (${a} · ${n})`);
+    if (a === 2 || a === 3) assert.notEqual(e, n, `Einführung wiederholt ${a} · ${n} nicht`);
+  }
 });
 
 test("Sätze: Zahlen aus texte.json, alle Stücke vorhanden", () => {
@@ -122,4 +138,14 @@ test("klickZeiten und klickTon: steigend, höchstens die Gesamtzeit", () => {
   assert.ok(z.at(-1) <= 1150);
   assert.ok(L.klickTon(2) > L.klickTon(1));
   assert.ok(L.klickTon(6) > L.klickTon(5));
+});
+
+test("anzeigeText: Nomen bleiben groß, nur mal, ist, und, ein und Zahlwörter werden klein", () => {
+  assert.equal(L.anzeigeText(T, L.hilfeTeile(T, 3, 2)), "Zwei mal zwei ist vier. Und noch ein Zweier?");
+  assert.equal(L.anzeigeText(T, L.hilfeTeile(T, 7, 7)), "Fünf mal sieben ist fünfunddreißig. Und noch zwei Siebener?");
+  assert.equal(L.anzeigeText(T, L.hilfeTeile(T, 4, 7)), "Fünf mal sieben ist fünfunddreißig. Und ein Siebener weniger?");
+  assert.equal(L.anzeigeText(T, L.danebenTeile(T, 7, 6, 6)), "Sechs Siebener und sechs Perlen.");
+  assert.equal(L.anzeigeText(T, L.danebenTeile(T, 7, 6, 1)), "Sechs Siebener und eine Perle.");
+  assert.equal(L.anzeigeText(T, L.gleichungTeile(T, 6, 7)), "Sechs mal sieben ist zweiundvierzig.");
+  assert.equal(L.anzeigeText(T, [T.wort.schere, T.zahlEnde[42]]), "Die Schere wartet hinter Perle zweiundvierzig.");
 });

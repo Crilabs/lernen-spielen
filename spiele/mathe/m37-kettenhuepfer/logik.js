@@ -10,8 +10,8 @@ export const ZEHN = 10;
 // --- Geometrie der Kette auf dem Tresen (alle Maße in rem) -----------------------------------------------------
 
 /**
- * Maße der Schlangenlinie für eine Matte der Breite `breite` und Höhe `hoehe` (rem): zehn Zeilen zu je zehn Perlen,
- * je Zeile ein Zehner, nach der fünften Perle die kleine Lücke, an jeder Wende Platz für den Knoten.
+ * Maße der Kette für eine Matte der Breite `breite` und Höhe `hoehe` (rem): zehn Zeilen zu je zehn Perlen,
+ * je Zeile ein Zehner, nach der fünften Perle die kleine Lücke, am Zeilenende Platz für den Knoten.
  * @param {number} breite @param {number} hoehe
  */
 export function masse(breite, hoehe) {
@@ -41,39 +41,36 @@ export function masse(breite, hoehe) {
 }
 
 /**
- * Wo Perle p (1 bis 100) liegt: Zeile r, Platz i in Laufrichtung (0 bis 9), Mitte (x, y) in rem auf der Matte.
- * Zeilen laufen hin und her: gerade Zeilen von links nach rechts, ungerade zurück.
+ * Wo Perle p (1 bis 100) liegt: Zeile r, Platz i von links (0 bis 9), Mitte (x, y) in rem auf der Matte. Jede Zeile läuft
+ * von links nach rechts (wie die Zehnerstange und das Hunderterfeld); der Faden geht am Zeilenende über den Knoten zurück
+ * an den Anfang der nächsten Zeile. So liegt Perle 14 in Zeile 2 an vierter Stelle von links.
  * @param {number} p @param {ReturnType<typeof masse>} m
- * @returns {{ p: number, zeile: number, i: number, nachRechts: boolean, x: number, y: number }}
+ * @returns {{ p: number, zeile: number, i: number, x: number, y: number }}
  */
 export function perleOrt(p, m) {
   const r = Math.floor((p - 1) / ZEHN);
   const i = (p - 1) % ZEHN;
-  const nachRechts = r % 2 === 0;
-  const k = nachRechts ? i : 9 - i; // Platz von links
-  const x = m.x0 + (k + 0.5) * m.schritt + (k >= 5 ? m.luecke : 0);
-  return { p, zeile: r, i, nachRechts, x, y: m.y0 + r * m.zeile };
+  const x = m.x0 + (i + 0.5) * m.schritt + (i >= 5 ? m.luecke : 0);
+  return { p, zeile: r, i, x, y: m.y0 + r * m.zeile };
 }
 
 /**
- * Trefferfläche von Perle p: die Perle plus die Lücke dahinter (in Laufrichtung); hinter der fünften die Lücke, hinter
- * der zehnten der Knoten. Rechteck (links, oben, breite, hoehe) in rem; Höhe = eine Zeile.
+ * Trefferfläche von Perle p: die Perle plus die Lücke dahinter (rechts); hinter der fünften die Lücke, hinter der
+ * zehnten der Knoten. Rechteck (links, oben, breite, hoehe) in rem; Höhe = eine Zeile.
  * @param {number} p @param {ReturnType<typeof masse>} m
  */
 export function trefferFlaeche(p, m) {
   const o = perleOrt(p, m);
   const extra = o.i === 4 ? m.luecke : o.i === 9 ? m.wende * 0.7 : 0;
-  const breite = m.schritt + extra;
-  // Perle liegt am Anfang der Fläche (Laufrichtung), die Lücke hinter ihr.
-  const links = o.nachRechts ? o.x - m.schritt / 2 : o.x + m.schritt / 2 - breite;
-  return { links, oben: o.y - m.zeile / 2, breite, hoehe: m.zeile, perleX: o.x - links, perleY: m.zeile / 2 };
+  const links = o.x - m.schritt / 2;
+  return { links, oben: o.y - m.zeile / 2, breite: m.schritt + extra, hoehe: m.zeile, perleX: m.schritt / 2, perleY: m.zeile / 2 };
 }
 
-/** Wo die Schere schnippt: in der Lücke hinter Perle p (in Laufrichtung). @param {number} p @param {ReturnType<typeof masse>} m */
+/** Wo die Schere schnippt: in der Lücke hinter Perle p (rechts davon). @param {number} p @param {ReturnType<typeof masse>} m */
 export function schnittOrt(p, m) {
   const o = perleOrt(p, m);
   const halb = o.i === 4 ? (m.schritt + m.luecke) / 2 : m.schritt / 2;
-  return { x: o.x + (o.nachRechts ? halb : -halb), y: o.y, nachRechts: o.nachRechts };
+  return { x: o.x + halb, y: o.y };
 }
 
 // --- Schnitt und Folge -----------------------------------------------------------------------------------------
@@ -125,16 +122,34 @@ export function kandidaten(a, n) {
 }
 
 /**
- * Kette der Einführung (Idee §6): die Kette der ersten Aufgabe; Timo macht 2 · n vor, das Kind tippt 3 · n. Ist die
- * erste Aufgabe selbst 2 · n oder 3 · n, nimmt die Einführung eine andere Reihe, damit das Kind nie nachtippt, was es
- * eben gesehen hat (L1). @param {number} a @param {number} n @returns {number}
+ * Reihe der Einführung (Idee §6): Timo macht 2 · n vor, das Kind tippt 3 · n. Das Beispiel des Kindes geht über den ersten
+ * Knoten (3n > 10, also n ab 4), damit es einmal sieht, wie nach dem Knoten weitergezählt wird. Ist die erste Aufgabe selbst
+ * 2 · n oder 3 · n, nimmt die Einführung eine andere Reihe, damit das Kind nie nachtippt, was es eben gesehen hat (L1).
+ * @param {number} a @param {number} n @returns {number}
  */
 export function einfuehrungsReihe(a, n) {
-  if (a !== 2 && a !== 3) return n;
+  const reihe = Math.max(4, n);
+  if (a !== 2 && a !== 3) return reihe;
+  if (reihe !== n) return reihe;
   return n === 10 ? 9 : n + 1;
 }
 
 // --- Sätze aus Stücken (texte.json) ----------------------------------------------------------------------------
+
+/** Wörter, die mitten im Satz klein stehen, neben den Zahlwörtern. */
+const KLEIN = new Set(["mal", "ist", "und", "ein", "eine", "weniger?"]);
+
+/**
+ * Die Stücke eines Satzes als Text zum Lesen: nach einem Satzzeichen und am Anfang groß, mitten im Satz nur „mal“, „ist“,
+ * „und“, „ein“, „weniger“ und Zahlwörter klein; Nomen (Zweier, Perlen) behalten ihren Großbuchstaben.
+ * „Eins mal zwei ist zwei. Und noch ein Zweier?“ @param {Record<string, any> | null} T @param {string[]} l
+ */
+export function anzeigeText(T, l) {
+  const zahlen = new Set(T ? [...Object.values(T.zahl), ...Object.values(T.zahlEnde)].map((z) => String(z).toLowerCase()) : []);
+  const klein = (/** @type {string} */ t) => KLEIN.has(t.toLowerCase()) || zahlen.has(t.toLowerCase());
+  const gross = (/** @type {string} */ t) => t.charAt(0).toUpperCase() + t.slice(1);
+  return l.map((t, i) => (i > 0 && !/[.?!]$/.test(l[i - 1]) && klein(t) ? t.charAt(0).toLowerCase() + t.slice(1) : gross(t))).join(" ");
+}
 
 /**
  * Stücke der Aufgabe auf Wunsch: „Sechs mal sieben.“ @param {Record<string, any>} T @param {number} a @param {number} n

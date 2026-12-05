@@ -36,7 +36,7 @@ import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { ZOOTIERE } from "./tiere.js";
 import {
   PERLEN, masse, perleOrt, trefferFlaeche, schnittOrt, schnitt, tierFuer, hilfeVon, kandidaten, einfuehrungsReihe,
-  aufgabeTeile, gleichungTeile, danebenTeile, hilfeTeile, naechsteFreude, witz, bildWechsel, klickTon, klickZeiten,
+  aufgabeTeile, anzeigeText, gleichungTeile, danebenTeile, hilfeTeile, naechsteFreude, witz, bildWechsel, klickTon, klickZeiten,
 } from "./logik.js";
 
 sperreTouch();
@@ -137,8 +137,8 @@ function sagtTeile(teile, { zeigen = false, verwerfbar = false } = {}) {
     return spricheFolge(l);
   }, verwerfbar);
 }
-/** Die Stücke als Text zum Lesen: nach einem Satzzeichen groß, sonst klein („Sechs mal sieben ist zweiundvierzig.“). @param {string[]} l */
-const anzeige = (l) => l.map((t, i) => (i > 0 && !/[.?!]$/.test(l[i - 1]) ? t.charAt(0).toLowerCase() + t.slice(1) : t.charAt(0).toUpperCase() + t.slice(1))).join(" ");
+/** Die Stücke als Text zum Lesen (logik.js: Nomen behalten den Großbuchstaben). @param {string[]} l */
+const anzeige = (l) => anzeigeText(TEXTE, l);
 /** @param {string[]} l */
 async function spricheFolge(l) {
   let ergebnis = "still";
@@ -174,9 +174,9 @@ const erzaehler = {
   daneben: (/** @type {number} */ n, /** @type {number} */ staebe, /** @type {number} */ rest) =>
     (TEXTE ? sagtTeile(danebenTeile(TEXTE, n, staebe, rest), { verwerfbar: true }) : Promise.resolve("still")),
   /** Hilfe 1: die Probe als Satz. */
-  probe: (/** @type {number} */ a, /** @type {number} */ n) => (TEXTE ? sagtTeile(hilfeTeile(TEXTE, a, n), { zeigen: true }) : Promise.resolve("still")),
+  probe: (/** @type {number} */ a, /** @type {number} */ n) => (TEXTE ? sagtTeile(hilfeTeile(TEXTE, a, n)) : Promise.resolve("still")),
   /** Hilfe 2: wo die Schere wartet. */
-  schere: (/** @type {number} */ c) => (TEXTE ? sagtTeile([TEXTE.wort.schere, TEXTE.zahlEnde[c]], { zeigen: true }) : Promise.resolve("still")),
+  schere: (/** @type {number} */ c) => (TEXTE ? sagtTeile([TEXTE.wort.schere, TEXTE.zahlEnde[c]]) : Promise.resolve("still")),
   /** Wechsel der Stufe (staebe-weg, staebe-hin, tuch-hin, tuch-weg). @param {string} art */
   wechsel: (art) => sagt(TEXTE?.wechsel?.[art]),
   gehtNicht: () => blase.sage("Das Spiel geht gerade nicht."),
@@ -198,7 +198,6 @@ const einleitung = {
   tippe: (/** @type {any} */ o) => spricht(() => blase.sage("Tipp auf die leuchtende Perle.", o)),
   zuLang: (/** @type {any} */ o) => spricht(() => blase.sage("Ist sie zu lang, bleiben Perlen übrig.", o)),
   nochmal: (/** @type {any} */ o) => spricht(() => blase.sage("Dann probierst du es einfach noch einmal.", o)),
-  lernen: (/** @type {any} */ o) => spricht(() => blase.sage("So lernst du das Einmaleins.", o)),
   los: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt geht es los.", o)),
 };
 
@@ -458,10 +457,10 @@ function zeichneMarkise(W) {
 function layout() {
   const W = Math.min(innerWidth / remPx(), 192);
   const links = 36;
-  const rechts = 46;
+  const rechts = 52;
   const matB = Math.min(W - links - rechts, 90);
   const matL = links + (W - links - rechts - matB) / 2;
-  Object.assign(L, { W, matB, matL, tafelL: W - 45, tierR: W - 9, timoX: matL - 14.5 });
+  Object.assign(L, { W, matB, matL, tafelL: W - 49, tierR: W - 17, timoX: matL - 14.5 });
   const neu = masse(matB, L.matH);
   const geaendert = Math.abs(neu.schritt - M.schritt) > 0.01 || Math.abs(neu.breite - M.breite) > 0.01;
   M = neu;
@@ -518,27 +517,32 @@ const perleAbs = (p) => {
   return { x: L.matL + o.x, y: L.matT + o.y };
 };
 
-/** Pfad des Schnurstücks i und, an der Wende, die Lage des Knotens (rem auf der Matte). @param {number} i */
+/**
+ * Pfad des Schnurstücks i und, am Zeilenende, die Lage des Knotens (rem auf der Matte). Jede Zeile läuft von links nach
+ * rechts; am Zeilenende geht der Faden über den Knoten rechts im Spalt zwischen den Zeilen schräg zurück und kommt von links
+ * an den Anfang der nächsten Zeile.
+ * @param {number} i
+ */
 function schnurStueck(i) {
-  const zeile = M.zeile;
   if (i === 0) {
     const o = perleOrt(1, M);
-    const x0 = -4.2;
-    return { d: `M${x0} ${o.y} H${o.x}`, knoten: null };
+    return { d: `M-4.2 ${o.y} H${o.x}`, knoten: null };
   }
   if (i >= PERLEN) {
     const o = perleOrt(PERLEN, M);
-    const dir = o.nachRechts ? 1 : -1;
-    const xe = o.x + dir * 3.4;
+    const xe = o.x + 3.4;
     return { d: `M${o.x} ${o.y} H${xe}`, knoten: { x: xe, y: o.y } };
   }
   const a = perleOrt(i, M);
   const b = perleOrt(i + 1, M);
   if (i % 10 !== 0) return { d: `M${a.x} ${a.y} H${b.x}`, knoten: null };
-  const dir = a.nachRechts ? 1 : -1;
-  const cx = a.x + (dir * M.wende * 0.95) / 0.75;
-  const apex = (a.x + b.x + 6 * cx) / 8;
-  return { d: `M${a.x} ${a.y} C${cx} ${a.y} ${cx} ${a.y + zeile} ${b.x} ${b.y}`, knoten: { x: apex, y: a.y + zeile / 2 } };
+  const xr = a.x + M.d / 2 + 1.8; // der Knoten rechts hinter der letzten Perle
+  const xl = b.x - M.d / 2 - 1.8; // der Faden kommt links vor der ersten Perle an
+  const lane = (a.y + b.y) / 2;
+  return {
+    d: `M${a.x} ${a.y} C${xr} ${a.y} ${xr} ${lane - 0.4} ${xr - 1} ${lane - 0.1} L${xl + 1} ${lane + 0.1} C${xl} ${lane + 0.4} ${xl} ${b.y} ${b.x} ${b.y}`,
+    knoten: { x: xr - 0.4, y: lane - 0.3 },
+  };
 }
 
 /** @param {string} tag @param {string} [klasse] @param {HTMLElement} [eltern] */
@@ -735,7 +739,6 @@ function halsOrt(id) {
 async function kommtTier(w, id) {
   const hinaus = px(L.W - L.tierR + 60);
   if (tierId) {
-    fl(w, halskette, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 });
     const weg = [{ transform: "translateX(0px)" }, { transform: `translateX(${hinaus}px)` }];
     await Promise.all([
       fl(w, tierEl, weg, { duration: 360, easing: "ease-in" }),
@@ -743,6 +746,7 @@ async function kommtTier(w, id) {
     ]);
   }
   tierId = id;
+  loeseHalskette();
   tierKoerper.innerHTML = ZOOTIERE[id].svg;
   tierKoerper.style.transform = "";
   platziereTier();
@@ -759,6 +763,7 @@ async function kommtTier(w, id) {
 /** Das Tier steht sofort da (ohne Gang). @param {string} id */
 function stelleTier(id) {
   tierId = id;
+  loeseHalskette();
   tierKoerper.innerHTML = ZOOTIERE[id].svg;
   tierKoerper.style.transform = "";
   tierEl.style.transform = tierSchatten.style.transform = "";
@@ -836,38 +841,126 @@ function stabPerle(s, j, n) {
   return { x: m.links + e.x + geo.perlen[j] * m.ds, y: m.oben + e.y + m.H / 2 };
 }
 
-// --- Kette um den Hals -------------------------------------------------------------------------------------------
+// --- Kette um den Hals: das abgeschnittene Stück selbst -----------------------------------------------------------
+// Die Stäbe in der Farbe der Reihe (und lose Perlen) bilden ein Bündel; es entsteht bei Timo, wandert an den Hals des
+// Tiers und hängt dort an einer Schnur. Das Bündel ist die Halskette, es gibt keine zweite Darstellung des Ergebnisses.
+const BUENDEL_SPALT = 0.5; // zwischen zwei Spalten, in Perlendurchmessern
+const BUENDEL_ZEILE = 0.35; // zwischen zwei Stäben untereinander, in Perlendurchmessern
+
+/** Die Schnur um den Hals: halbe Breite und Höhe der Ellipse (rem). @param {string} id */
+function ringMasse(id) {
+  const rx = ZOOTIERE[id].halsBreite * 0.6 + 0.8;
+  return { rx, ry: rx * 0.5 };
+}
+
 /**
- * Die Halskette als Bild, Mitte bei (0, 0) in rem. richtig: geschlossener Ring mit Schloss; zuLang: weit und lose;
- * zuKurz: offener Ring mit gestrichelter Lücke.
- * @param {"richtig" | "zuLang" | "zuKurz"} art @param {string} id @param {number} n
+ * Maße des Bündels aus g Stäben zu je n Perlen und r losen Perlen: so groß wie möglich (höchstens 2 rem je Perle), bis
+ * zu vier Stäbe nebeneinander, es hängt unter der Schnur und reicht nicht unter den Boden. `top` ist der Abstand der
+ * Oberkante von der Mitte des Halses. @param {number} g @param {number} r @param {number} n @param {string} id @param {number} tief
  */
-function bauHalskette(art, id, n) {
+function buendelMasse(g, r, n, id, tief) {
   const t = ZOOTIERE[id];
-  const col = LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (n)] ?? "#D9A520";
-  const rx0 = t.halsBreite * 0.6 + 0.8;
-  const rx = art === "zuLang" ? rx0 * 1.9 : rx0;
-  const ry = art === "zuLang" ? rx * 0.95 : rx0 * 0.5;
-  const anz = art === "zuLang" ? 20 : 14;
-  /** @type {string[]} */
-  const teile = [];
+  const { ry } = ringMasse(id);
+  const halsY = BODEN - t.hoehe + t.hals[1];
+  const top = ry + 0.3;
+  const stuecke = g + (r ? 1 : 0);
+  const lu = stabLaenge(n);
+  const maxH = Math.max(3.5, Math.min(24, BODEN + 5 - halsY - top - tief));
+  let best = { c: 1, ds: 0, rows: 1, wu: lu, hu: STAB_HOEHE };
+  for (let c = 1; c <= Math.min(4, Math.max(1, stuecke)); c++) {
+    const rows = Math.ceil(Math.max(1, stuecke) / c);
+    const wu = c * lu + (c - 1) * BUENDEL_SPALT;
+    const hu = rows * STAB_HOEHE + (rows - 1) * BUENDEL_ZEILE;
+    const ds = Math.min(2, 22 / wu, maxH / hu);
+    if (ds > best.ds + 1e-6) best = { c, ds, rows, wu, hu };
+  }
+  const ds = best.ds;
+  return {
+    ds, top, g, r, n,
+    c: best.c,
+    w: best.wu * ds,
+    h: best.hu * ds,
+    H: STAB_HOEHE * ds,
+    /** Links und oben von Stück s im Bündel (rem im Bündel). @param {number} s */
+    ecke: (/** @type {number} */ s) => ({
+      x: (s % best.c) * (lu + BUENDEL_SPALT) * ds,
+      y: Math.floor(s / best.c) * (STAB_HOEHE + BUENDEL_ZEILE) * ds,
+    }),
+  };
+}
+/** @typedef {ReturnType<typeof buendelMasse>} Buendel */
+
+/**
+ * Mitte von Perle i des abgeschnittenen Stücks im Bündel, wenn dessen Schnur-Mitte bei `o` liegt (rem im Feld).
+ * @param {Buendel} m @param {{ x: number, y: number }} o @param {number} i 1 … p
+ */
+function buendelPerle(m, o, i) {
+  const st = Math.floor((i - 1) / m.n);
+  const lose = st >= m.g;
+  const j = lose ? i - 1 - m.g * m.n : (i - 1) % m.n;
+  const geo = /** @type {NonNullable<ReturnType<typeof perlenstab>>} */ (perlenstab(lose ? m.r : m.n));
+  const e = m.ecke(st);
+  return { x: o.x - m.w / 2 + e.x + geo.perlen[j] * m.ds, y: o.y + m.top + e.y + m.H / 2 };
+}
+
+/** @type {HTMLElement | null} */
+let buendelEl = null;
+/** Baut die Schnur (leer an Stäben) auf; die Schnur blendet beim Hinüberreichen ein. @param {"richtig" | "zuLang" | "zuKurz"} art @param {string} id @param {Buendel} m */
+function bauHalskette(art, id, m) {
+  const { rx: rx0, ry: ry0 } = ringMasse(id);
+  const rx = art === "zuLang" ? rx0 * 1.6 : rx0;
+  const ry = art === "zuLang" ? ry0 * 1.6 : ry0;
   const luecke = art === "zuKurz" ? [-0.35 * Math.PI, -0.05 * Math.PI] : null;
-  for (let i = 0; i < anz; i++) {
-    const wi = (i / anz) * 2 * Math.PI + Math.PI / 2;
-    const wn = ((wi + Math.PI) % (2 * Math.PI)) - Math.PI;
-    if (luecke && wn > luecke[0] && wn < luecke[1]) continue;
-    teile.push(`<circle cx="${(Math.cos(wi) * rx).toFixed(2)}" cy="${(Math.sin(wi) * ry).toFixed(2)}" r="0.7" fill="${col}" stroke="#3B2A6B" stroke-width="0.28"/>`);
-  }
-  const schnur = `<ellipse cx="0" cy="0" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="none" stroke="#8A6A3B" stroke-width="0.35"/>`;
-  let extra = "";
+  const punkt = (/** @type {number} */ aw) => `${(Math.cos(aw) * rx).toFixed(2)} ${(Math.sin(aw) * ry).toFixed(2)}`;
+  let schnur;
   if (luecke) {
-    const punkt = (/** @type {number} */ aw) => `${(Math.cos(aw) * rx).toFixed(2)} ${(Math.sin(aw) * ry).toFixed(2)}`;
-    extra = `<path d="M${punkt(luecke[0])} L${punkt(luecke[1])}" stroke="#3B2A6B" stroke-width="0.4" stroke-dasharray="0.7 0.7" fill="none"/>`;
+    // Offene Schnur: dort, wo das Schloss sein müsste, steht gestrichelt die Lücke eines Stabs.
+    schnur = `<path d="M${punkt(luecke[1])} A${rx.toFixed(2)} ${ry.toFixed(2)} 0 1 1 ${punkt(luecke[0])}" fill="none" stroke="#8A6A3B" stroke-width="0.5" stroke-linecap="round"/>`
+      + `<path d="M${punkt(luecke[0])} L${punkt(luecke[1])}" stroke="#3B2A6B" stroke-width="0.4" stroke-dasharray="0.7 0.7" fill="none"/>`;
   } else {
-    extra = `<g transform="translate(0 ${ry.toFixed(2)})"><rect x="-0.9" y="-0.7" width="1.8" height="1.4" rx="0.4" fill="#E3BC82" stroke="#3B2A6B" stroke-width="0.3"/><circle cx="0" cy="0" r="0.28" fill="#3B2A6B"/></g>`;
+    schnur = `<ellipse cx="0" cy="0" rx="${rx.toFixed(2)}" ry="${ry.toFixed(2)}" fill="none" stroke="#8A6A3B" stroke-width="0.5"/>`
+      + `<g transform="translate(0 ${ry.toFixed(2)})"><rect x="-1.1" y="-0.9" width="2.2" height="1.8" rx="0.5" fill="#E3BC82" stroke="#3B2A6B" stroke-width="0.32"/><circle cx="0" cy="0" r="0.32" fill="#3B2A6B"/></g>`;
   }
-  halskette.innerHTML = `<svg viewBox="-15 -10 30 20" aria-hidden="true"><g>${schnur}${teile.join("")}${extra}</g></svg>`;
-  halskette.style.cssText = "position:absolute;left:-15rem;top:-10rem;width:30rem;height:20rem;opacity:0";
+  halskette.innerHTML = `<div class="hs" style="opacity:0"><svg viewBox="-15 -10 30 20" aria-hidden="true">${schnur}</svg></div><div class="buendel"></div>`;
+  halskette.style.cssText = "position:absolute;left:-15rem;top:-10rem;width:30rem;height:20rem;opacity:1;z-index:5";
+  buendelEl = /** @type {HTMLElement} */ (halskette.querySelector(".buendel"));
+  buendelEl.style.cssText = `left:${(15 - m.w / 2).toFixed(2)}rem;top:${(10 + m.top).toFixed(2)}rem;width:${m.w.toFixed(2)}rem;height:${m.h.toFixed(2)}rem`;
+  ebene.append(halskette);
+}
+/** Stab s des Bündels (Farbe der Reihe) erscheint. @param {Buendel} m @param {number} s */
+function legeBuendelStab(m, s) {
+  const e = m.ecke(s);
+  const st = neu("ls-perlenstab", "stab");
+  st.setAttribute("wert", String(m.n));
+  buendelEl?.append(st);
+  st.style.cssText = `left:${e.x.toFixed(2)}rem;top:${e.y.toFixed(2)}rem;height:${m.H.toFixed(2)}rem`;
+  return st;
+}
+/** Die losen goldenen Perlen (zu lang) erscheinen im Bündel. @param {Buendel} m */
+function legeBuendelLose(m) {
+  const geo = /** @type {NonNullable<ReturnType<typeof perlenstab>>} */ (perlenstab(m.r));
+  const e = m.ecke(m.g);
+  for (let j = 0; j < m.r; j++) {
+    const le = neu("div", "lose", buendelEl ?? undefined);
+    const d = m.ds * 0.92;
+    le.style.cssText = `left:${(e.x + geo.perlen[j] * m.ds - d / 2).toFixed(2)}rem;top:${(e.y + m.H / 2 - d / 2).toFixed(2)}rem;width:${d.toFixed(2)}rem;height:${d.toFixed(2)}rem`;
+  }
+}
+/** Die Halskette hängt am Hals des Tiers und geht mit seinen Bewegungen mit. @param {string} id @param {number} [tiefer] */
+function haengeAnTier(id, tiefer = 0) {
+  const t = ZOOTIERE[id];
+  halskette.style.transform = "none";
+  halskette.style.left = `${(t.hals[0] - 15).toFixed(2)}rem`;
+  halskette.style.top = `${(t.hals[1] + tiefer - 10).toFixed(2)}rem`;
+  tierKoerper.append(halskette);
+}
+/** Die Halskette ist weg (vor dem Wechsel des Tiers, nach dem Rücklauf). */
+function loeseHalskette() {
+  halskette.getAnimations().forEach((x) => x.cancel());
+  halskette.replaceChildren();
+  halskette.style.cssText = "position:absolute;left:-15rem;top:-10rem;width:30rem;height:20rem;opacity:0;z-index:5";
+  buendelEl = null;
+  ebene.append(halskette);
 }
 
 /** Freude des Tiers nach einer richtigen Kette (Idee §7). @param {Lauf} w @param {string} art */
@@ -880,14 +973,14 @@ function freudeTier(w, art) {
       { transform: "translateY(0)", offset: 0.5 },
       { transform: "translateY(-0.9rem) rotate(2deg)", offset: 0.75 },
       { transform: "none" },
-    ], { duration: 650, easing: "ease-in-out" });
+    ], { duration: 560, easing: "ease-in-out" });
   }
   if (art === "drehen") {
     return fl(w, tierKoerper, [
       { transform: "scaleX(1)" },
       { transform: "scaleX(0.04) translateY(-1rem)", offset: 0.4 },
       { transform: "scaleX(1)" },
-    ], { duration: 560, easing: "ease-in-out" });
+    ], { duration: 500, easing: "ease-in-out" });
   }
   return fl(w, tierKoerper, [
     { transform: "none" },
@@ -896,7 +989,7 @@ function freudeTier(w, art) {
     { transform: "translateY(-3rem)", offset: 0.7 },
     { transform: "translateY(0) scaleY(0.94)", offset: 0.88 },
     { transform: "none" },
-  ], { duration: 860, easing: "ease-in-out" });
+  ], { duration: 720, easing: "ease-in-out" });
 }
 
 /** Wie lange die Kette bei einem Schnitt, der nicht passt, am Tier hängt, bevor sie zurückläuft. */
@@ -913,18 +1006,18 @@ const SCHERE = `<svg viewBox="0 0 120 120"><g stroke="#3B2A6B" stroke-width="3.5
   <circle cx="60" cy="64" r="4" fill="#8A5F33"/></g></svg>`;
 
 /**
- * Die Wirkung eines Schnitts hinter Perle p bei a · n (Idee §4): Schnipp, das Stück springt hoch und rastet zu Stäben
- * zusammen (je Stab ein Klick), Timo legt die Kette um (Schloss, Freude) oder – wenn es nicht passt – bleiben Perlen
- * übrig bzw. fehlt ein Stab, die Kette rutscht oder erreicht sich nicht, und die Perlen laufen zurück. Am Ende ist die
- * Kette wieder ganz. @param {Lauf} w @param {{ a: number, n: number, p: number, stufe: string, freude?: boolean }} o
+ * Die Wirkung eines Schnitts hinter Perle p bei a · n (Idee §4): Schnipp, das Stück springt hoch und rastet bei Timo zu
+ * einem Bündel aus Stäben zusammen (je Stab ein Klick); Timo reicht es dem Tier hinüber, es hängt am Hals: Das Stück ist die
+ * Halskette. Passt es, schnappt das Schloss, das Tier freut sich. Sonst bleiben Perlen übrig bzw. fehlt ein Stab, die Kette
+ * rutscht oder erreicht sich nicht, und die Perlen laufen zurück. Am Ende ist die Kette wieder ganz.
+ * @param {Lauf} w @param {{ a: number, n: number, p: number, freude?: boolean }} o
  */
-async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
+async function wirkungSchnitt(w, { a, n, p, freude = true }) {
   const s = schnitt(p, a, n);
   const g = s.staebe;
   const r = s.rest;
   const richtig = s.art === "richtig";
   const id = tierId ?? tierFuer(s.c);
-  const material = stufe === "material";
   const col = LERNFARBE.perle[/** @type {keyof typeof LERNFARBE.perle} */ (n)] ?? "#D9A520";
   const gold = LERNFARBE.perle[10];
   const rem = remPx();
@@ -944,12 +1037,11 @@ async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
   const blitz = neu("div", "blitz", keteEl ?? undefined);
   blitz.style.left = `${ort.x}rem`;
   blitz.style.top = `${ort.y}rem`;
-  const spiegel = ort.nachRechts ? "" : " scaleX(-1)";
   fl(w, schere, [
-    { opacity: 0, transform: `translateY(-2rem) rotate(-14deg)${spiegel}` },
-    { opacity: 1, transform: `translateY(0) rotate(0deg)${spiegel}`, offset: 0.35 },
-    { opacity: 1, transform: `translateY(0) rotate(0deg)${spiegel}`, offset: 0.75 },
-    { opacity: 0, transform: `translateY(-1rem) rotate(6deg)${spiegel}` },
+    { opacity: 0, transform: "translateY(-2rem) rotate(-14deg)" },
+    { opacity: 1, transform: "translateY(0) rotate(0deg)", offset: 0.35 },
+    { opacity: 1, transform: "translateY(0) rotate(0deg)", offset: 0.75 },
+    { opacity: 0, transform: "translateY(-1rem) rotate(6deg)" },
   ], { duration: 460, easing: "ease-out" }).then(() => schere.remove());
   plane(w, 150, () => {
     schere.querySelector(".zu")?.setAttribute("style", "opacity:1");
@@ -959,29 +1051,32 @@ async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
   for (let i = 0; i < p; i++) schnuere[i].style.opacity = "0";
   for (let i = 1; i <= p; i++) perlen[i].classList.remove("verhuellt"); // unter dem Tuch hebt sich das Stück hervor
 
-  // Stapel: Platz für alle Stäbe (und die losen Perlen)
-  const reihen = Math.max(material ? a : 0, g + (r ? 1 : 0), 1);
-  if (!material || stapelN !== n || stapelReihen !== reihen) stapelBauen(reihen, n, material ? Math.min(a, reihen) : 0);
-  const klick = klickZeiten(g);
-  const LAND0 = 720;
+  // Das Bündel entsteht über Timo, er hält es hoch.
+  const tief = s.art === "zuLang" ? ZOOTIERE[id].hoehe * 0.2 : 0;
+  const m = buendelMasse(g, r, n, id, tief);
+  const start = { x: L.timoX + 1.5, y: 62 - m.h - m.top };
+  bauHalskette(s.art, id, m);
+  halskette.style.transform = `translate(${px(start.x)}px, ${px(start.y)}px)`;
+  timoHaltung("tragen", 160);
+  const klick = klickZeiten(g, 800);
+  const LAND0 = 480;
   const land = klick.map((t) => LAND0 + t);
   const ende = (g ? land[g - 1] : LAND0) + (r ? 140 : 0);
-  if (!material) fl(w, stapelEl, [{ opacity: 0, transform: "scaleY(0.6)" }, { opacity: 1, transform: "none" }], { duration: 260, delay: 380 }).then(() => stapelEl.classList.add("da"));
 
-  // 1 · Springen und Zusammenrasten: Perle i fliegt an ihren Platz im Stab und wird farbig
-  const sk = stapelMasse(stapelReihen, n).ds / M.d;
+  // 1 · Springen und Zusammenrasten: Perle i fliegt an ihren Platz im Bündel und wird farbig
+  const sk = m.ds / M.d;
   for (let i = 1; i <= p; i++) {
     const st = Math.floor((i - 1) / n);
     const j = (i - 1) % n;
     const von = perleAbs(i);
-    const ziel = stabPerle(st, j, n);
+    const ziel = buendelPerle(m, start, i);
     const dx = (ziel.x - von.x) * rem;
     const dy = (ziel.y - von.y) * rem;
     const lose = st >= g;
     const landen = lose ? ende + 60 : land[st];
-    const t1 = 60 + (i / p) * 200 + 240; // oben angekommen
-    const t2 = Math.max(landen - 460 + j * 9, t1 + 20); // Abflug
-    const t3 = t2 + 220; // Scheitel des Bogens
+    const t1 = 60 + (i / p) * 160 + 160; // oben angekommen
+    const t2 = Math.max(landen - 380 + j * 9, t1 + 20); // Abflug
+    const t3 = t2 + 200; // Scheitel des Bogens
     const dauer = Math.max(landen + 20, t3 + 100);
     const hoch = `translate(0px, ${(-2.6 * rem).toFixed(1)}px)`;
     const off = (/** @type {number} */ t) => Math.min(1, t / dauer);
@@ -998,37 +1093,41 @@ async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
   for (let st = 0; st < g; st++) {
     plane(w, land[st], () => {
       klang.klick(st + 1);
-      stapelEl.querySelector(`.geist[data-reihe="${st}"]`)?.remove();
-      const stab = legeStab(st, n, false);
+      const stab = legeBuendelStab(m, st);
       fl(w, stab, [{ transform: "scale(1.08)" }, { transform: "none" }], { duration: 140 });
       for (let j = 0; j < n; j++) perlen[st * n + j + 1].style.opacity = "0";
     });
   }
-  if (r) plane(w, ende + 60, () => klang.klick(1));
-  await warte(w, ende + 80);
+  if (r) {
+    plane(w, ende + 60, () => {
+      klang.klick(1);
+      legeBuendelLose(m);
+      for (let k = 1; k <= r; k++) perlen[g * n + k].style.opacity = "0";
+    });
+  }
+  await warte(w, ende + 40);
 
-  // 2 · Timo legt die Kette um
+  // 2 · Timo reicht das Bündel hinüber, es hängt am Hals
   const hals = halsOrt(id);
   if (verwendetWitz === "guertel") hals.y += ZOOTIERE[id].hoehe * 0.2;
-  bauHalskette(s.art, id, n);
-  const start = { x: L.timoX + 5, y: BODEN - 26 };
   const wohin = `translate(${px(hals.x)}px, ${px(hals.y)}px)`;
-  const mitte = `translate(${px((start.x + hals.x) / 2)}px, ${px(Math.min(start.y, hals.y) - 9)}px) scale(0.95)`;
-  timoHaltung("tragen", 160);
+  const mitte = `translate(${px((start.x + hals.x) / 2)}px, ${px(Math.min(start.y, hals.y) - 9)}px)`;
+  const schnurEl = /** @type {HTMLElement} */ (halskette.querySelector(".hs"));
+  fl(w, schnurEl, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 120 });
+  if (richtig) klang.kurbel();
+  const nach = richtig ? fuelleNach(w, p) : Promise.resolve();
   await fl(w, halskette, [
-    { opacity: 0, transform: `translate(${px(start.x)}px, ${px(start.y)}px) scale(0.5)` },
-    { opacity: 1, transform: mitte, offset: 0.55 },
-    { opacity: 1, transform: `${wohin} scale(1)` },
-  ], { duration: 520, easing: "ease-in-out" });
+    { transform: `translate(${px(start.x)}px, ${px(start.y)}px)` },
+    { transform: mitte, offset: 0.5 },
+    { transform: wohin },
+  ], { duration: 360, easing: "ease-in-out" });
+  haengeAnTier(id, verwendetWitz === "guertel" ? ZOOTIERE[id].hoehe * 0.2 : 0);
 
   if (richtig) {
     zeigeTafel(a, n, s.c);
     klang.schnapp();
-    fl(w, halskette, [{ transform: `${wohin} scale(1.16)` }, { transform: `${wohin} scale(1)` }], { duration: 200, easing: "ease-out" });
+    fl(w, halskette, [{ transform: "scale(1.12)" }, { transform: "scale(1)" }], { duration: 200, easing: "ease-out" });
     timoHaltung("freuen-klein", 220);
-    // Timo kurbelt, die Kette läuft wieder voll nach, das Tier freut sich
-    klang.kurbel();
-    const nach = fuelleNach(w, p);
     /** @type {Promise<any>} */
     let freu = Promise.resolve();
     if (freude) {
@@ -1050,8 +1149,7 @@ async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
   // Passt nicht: die Kette rutscht (zu lang) oder erreicht sich nicht (zu kurz), das Tier schaut hin
   if (s.art === "zuLang") {
     klang.boing();
-    const tief = ZOOTIERE[id].hoehe * 0.2;
-    fl(w, halskette, [{ transform: `${wohin} scale(1)` }, { transform: `translate(${px(hals.x)}px, ${px(hals.y + tief)}px) scale(1.04, 0.94)`, offset: 0.7 }, { transform: `translate(${px(hals.x)}px, ${px(hals.y + tief * 0.85)}px) scale(1)` }], { duration: 520, easing: "ease-in" });
+    fl(w, halskette, [{ transform: "none" }, { transform: `translateY(${(tief * 1.1).toFixed(2)}rem) scale(1.04, 0.94)`, offset: 0.7 }, { transform: `translateY(${tief.toFixed(2)}rem)` }], { duration: 520, easing: "ease-in" });
     await fl(w, tierKoerper, [{ transform: "none" }, { transform: "rotate(5deg) translateY(0.6rem)" }], { duration: 400, easing: "ease-out" });
   } else {
     await fl(w, tierKoerper, [{ transform: "none" }, { transform: "rotate(-6deg) translateY(0.3rem)" }], { duration: 400, easing: "ease-out" });
@@ -1062,38 +1160,40 @@ async function wirkungSchnitt(w, { a, n, p, stufe, freude = true }) {
   timoHaltung("stehen", 200);
   klang.rieseln();
   fl(w, tierKoerper, [{ transform: "none" }], { duration: 300 });
-  fl(w, halskette, [{ opacity: 1 }, { opacity: 0 }], { duration: 260 });
-  stapelEl.querySelectorAll(".stab").forEach((e) => fl(w, /** @type {HTMLElement} */ (e), [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }));
-  await fuelleZurueck(w, { a, n, p, material, gold, col });
+  const ursprung = { x: hals.x, y: hals.y + tief };
+  await fuelleZurueck(w, { p, m, o: ursprung, gold, col });
 }
 
-/** Perlen laufen vom Stapel in die Kette zurück (der Schnitt passte nicht). @param {Lauf} w @param {{ a: number, n: number, p: number, material: boolean, gold: string, col: string }} o */
-async function fuelleZurueck(w, { a, n, p, material, gold, col }) {
+/**
+ * Perlen laufen vom Bündel am Hals des Tiers in die Kette zurück (der Schnitt passte nicht); das Bündel blendet aus.
+ * @param {Lauf} w @param {{ p: number, m: Buendel, o: { x: number, y: number }, gold: string, col: string }} o
+ */
+async function fuelleZurueck(w, { p, m, o, gold, col }) {
   const rem = remPx();
-  const sk = stapelMasse(stapelReihen, n).ds / M.d;
-  const g = Math.floor(p / n);
+  const sk = m.ds / M.d;
+  const g = m.g;
   /** @type {Promise<void>[]} */
   const alle = [];
+  // Die Flugperlen erscheinen an den Plätzen der Bündelperlen; das Bündel verschwindet unter ihnen.
   for (let i = 1; i <= p; i++) {
-    const st = Math.floor((i - 1) / n);
-    const ziel = stabPerle(st, (i - 1) % n, n);
+    const ziel = buendelPerle(m, o, i);
     const von = perleAbs(i);
     const dx = (ziel.x - von.x) * rem;
     const dy = (ziel.y - von.y) * rem;
+    const st = Math.floor((i - 1) / m.n);
+    perlen[i].style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sk.toFixed(3)})`;
+    perlen[i].style.opacity = "1";
+    perlen[i].style.backgroundColor = st < g ? col : gold;
     alle.push(fl(w, perlen[i], [
       { transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sk.toFixed(3)})`, opacity: 1, backgroundColor: st < g ? col : gold },
       { transform: `translate(${(dx * 0.5).toFixed(1)}px, ${(dy * 0.5 - 4 * rem).toFixed(1)}px) scale(${(0.5 + sk * 0.5).toFixed(3)})`, opacity: 1, backgroundColor: gold, offset: 0.5 },
       { transform: "none", opacity: 1, backgroundColor: gold },
     ], { duration: 520, delay: (i / p) * 380, easing: "cubic-bezier(0.4, 0, 0.3, 1)" }));
   }
+  loeseHalskette();
   await Promise.all(alle);
   ruheKette();
   stelleVerhuellt(bildStufe === "kopf");
-  if (material) stapelBauen(a, n, a);
-  else {
-    stapelEl.classList.remove("da");
-    stapelEl.replaceChildren();
-  }
   await warte(w, 100);
 }
 
@@ -1221,10 +1321,10 @@ function tippRing(p) {
 /** Platz einer Perle von links (0 bis 9) und ihre Zeile. @param {number} p */
 const platzVon = (p) => {
   const o = perleOrt(p, M);
-  return { zeile: o.zeile, k: o.nachRechts ? o.i : 9 - o.i };
+  return { zeile: o.zeile, k: o.i };
 };
 /** Perle in Zeile z auf Platz k von links. @param {number} z @param {number} k */
-const perleBei = (z, k) => z * 10 + (z % 2 === 0 ? k : 9 - k) + 1;
+const perleBei = (z, k) => z * 10 + k + 1;
 document.addEventListener("keydown", (e) => {
   if (!perleHandler || e.ctrlKey || e.metaKey || e.altKey) return;
   const pfeil = { ArrowRight: [0, 1], ArrowLeft: [0, -1], ArrowDown: [1, 0], ArrowUp: [-1, 0] }[/** @type {"ArrowRight"} */ (e.key)];
@@ -1289,7 +1389,7 @@ function stelleAufgabe(aufgabe, melde) {
         ohneMarkierung();
         // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Schnitt); die Wirkung läuft in der Zeit der Folge.
         w.wirkung = true;
-        wirkungFertig = w.ende = wirkungSchnitt(w, { a, n, p, stufe });
+        wirkungFertig = w.ende = wirkungSchnitt(w, { a, n, p });
         if (versuche > 0 || hilfeGezeigt) erzaehler.gleichung(a, n);
         melde.geloest(aufgabe.ziel.key);
         return;
@@ -1298,7 +1398,7 @@ function stelleAufgabe(aufgabe, melde) {
       versucht.add(p);
       melde.passtNicht();
       w.wirkung = true;
-      w.ende = wirkungSchnitt(w, { a, n, p, stufe });
+      w.ende = wirkungSchnitt(w, { a, n, p });
       erzaehler.daneben(n, s.staebe, s.rest);
     } finally {
       beschaeftigt = false;
@@ -1460,6 +1560,7 @@ function einfuehrung(n, r) {
       stapelBauen(0, n, 0);
       stapelEl.classList.remove("da");
       tierId = null;
+      loeseHalskette();
       tierKoerper.innerHTML = "";
       // Die Geschichte: Timo, der Stand, die Tiere.
       await satz(e.stand);
@@ -1471,7 +1572,7 @@ function einfuehrung(n, r) {
       // Timo macht vor: Schnipp, Stäbe, Kette um den Hals.
       w = await beginne();
       stand.phase = "einfuehrung";
-      const lauf = wirkungSchnitt(w, { a: 2, n, p: 2 * n, stufe: "material", freude: false });
+      const lauf = wirkungSchnitt(w, { a: 2, n, p: 2 * n, freude: false });
       w.ende = lauf;
       await Promise.all([satz((o) => e.schneidet(n, o)), lauf]);
       await satz((o) => e.passt(2, n, o));
@@ -1495,13 +1596,12 @@ function einfuehrung(n, r) {
       await E.kind({ art: "tippen", von: `#perle-${ziel}` }, getippt);
       void sagt;
       w = await beginne();
-      const lauf2 = wirkungSchnitt(w, { a: 3, n, p: ziel, stufe: "material", freude: false });
+      const lauf2 = wirkungSchnitt(w, { a: 3, n, p: ziel, freude: false });
       w.ende = lauf2;
       await Promise.all([satz((o) => e.passt(3, n, o)), lauf2]);
       // Was bei einer anderen Zahl passiert, wie man korrigiert, was man lernt.
       await satz(e.zuLang);
       await satz(e.nochmal);
-      await satz(e.lernen);
       await satz(e.los);
     } finally {
       perleHandler = null;

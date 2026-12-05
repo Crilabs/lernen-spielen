@@ -6,7 +6,7 @@
 <title>Kettenhüpfer</title>
 <!-- M37 Kettenhüpfer (Idee docs/spiele/mathe/m37-kettenhuepfer.md, „Ketten für den Zoo“). Das Spielbild ist Timos Perlenstand am
      Zooeingang an einem Sommermorgen über den ganzen Bildschirm: Holztresen unter einer gestreiften Markise, darauf als helles
-     Leinentuch die Matte mit der goldenen Perlenkette (100 Perlen in Zehnern hin und her gelegt, an jeder Wende ein Knoten).
+     Leinentuch die Matte mit der goldenen Perlenkette (100 Perlen in Zehnern, jede Zeile von links nach rechts, am Zeilenende ein Knoten).
      Rechts hängt die Tafel mit der Bestellung, darunter steht das Tier. Das Kind tippt auf die Kette, die Schere schnippt dort.
      Leiste, Blase, Hilfe und Pause an ihren festen Plätzen. Alle Maße in rem (1 rem = Bildhöhe/108); die Plätze setzt spiel.js. -->
 <link rel="stylesheet" href="../../rahmen/seite.css">
@@ -72,6 +72,11 @@
   .tier-schatten { height: 2.2rem; border-radius: 50%; background: rgba(43, 38, 34, 0.2); filter: blur(0.3rem); }
   .halskette { width: 18rem; height: 12rem; margin: 0; will-change: transform, opacity; opacity: 0; }
   .halskette svg { width: 100%; height: 100%; overflow: visible; display: block; }
+  .halskette .hs { position: absolute; inset: 0; will-change: opacity; }
+  /* Bündel: das abgeschnittene Stück als Stäbe in der Farbe der Reihe (und lose goldene Perlen), keine eigene Karte. */
+  .buendel { position: absolute; }
+  .buendel > ls-perlenstab { position: absolute; will-change: transform; }
+  .buendel > .lose { position: absolute; border-radius: 50%; background: var(--gold); border: 0.25rem solid var(--ls-tinte); box-sizing: border-box; }
 
   /* Timo. */
   .timo { width: 43.4rem; height: 38rem; will-change: transform; }
@@ -150,7 +155,6 @@
     <div class="tafel leer" id="tafel"><span id="t-a"></span><span class="gl">·</span><span id="t-b"></span></div>
     <div class="tier-schatten" id="tier-schatten"></div>
     <div class="tier" id="tier"><div class="koerper" id="tier-koerper"></div></div>
-    <div class="halskette" id="halskette"></div>
     <div class="schatten" id="schatten"></div>
     <div class="timo" id="timo"><div class="koerper" id="timo-koerper"></div></div>
   </div>
@@ -166,7 +170,7 @@
     <ls-blase id="blase" ohne-text></ls-blase>
   </main>
 </div>
-<div class="ebene" id="ebene"></div>
+<div class="ebene" id="ebene"><div class="halskette" id="halskette"></div></div>
 
 <ls-hilfe id="hilfe"></ls-hilfe>
 <ls-pause id="pause"><div class="sachmoment" id="sachmoment"></div></ls-pause>
