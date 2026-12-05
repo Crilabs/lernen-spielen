@@ -261,5 +261,181 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 26869150,
   "cache_schreiben": 1140157
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 15631,
+  "einheit": "tokens",
+  "menge": 1482905,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 1339415,
+  "cache_schreiben": 127829
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 838,
+  "einheit": "tokens",
+  "menge": 194266,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 90448,
+  "cache_schreiben": 102972
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 1009,
+  "einheit": "tokens",
+  "menge": 194375,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 90192,
+  "cache_schreiben": 103166
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefstand",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 911,
+  "einheit": "tokens",
+  "menge": 194246,
+  "notiz": "Spielbau pruefstand",
+  "cache_lesen": 90230,
+  "cache_schreiben": 103097
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 68,
+  "ausgabe": 22670,
+  "einheit": "tokens",
+  "menge": 3274536,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 2914803,
+  "cache_schreiben": 336995
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "idee",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 13518,
+  "einheit": "tokens",
+  "menge": 937807,
+  "notiz": "Spielbau idee",
+  "cache_lesen": 816983,
+  "cache_schreiben": 107284
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 38,
+  "ausgabe": 12291,
+  "einheit": "tokens",
+  "menge": 1915409,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 1771475,
+  "cache_schreiben": 131605
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 116,
+  "ausgabe": 135013,
+  "einheit": "tokens",
+  "menge": 13466375,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 11824569,
+  "cache_schreiben": 1506677
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 40,
+  "ausgabe": 7795,
+  "einheit": "tokens",
+  "menge": 1509918,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 1273144,
+  "cache_schreiben": 228939
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 5858,
+  "einheit": "tokens",
+  "menge": 541238,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 375143,
+  "cache_schreiben": 160223
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 562,
+  "notiz": "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 4726,
+  "ausgabe": 1372,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spielbild.webp",
+  "usage": {
+   "input_tokens": 4726,
+   "input_tokens_details": {
+    "image_tokens": 4320,
+    "text_tokens": 406
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6098
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "geparkt",
+  "posten": "status",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "keine",
+  "menge": 0,
+  "notiz": "Freigabe nötig: Christians Vorgabe streicht in S18 jede Figur, §1 verlangt ein Kind der Runde als Held. Gilt für S18 die Ausnahme, dass die eigene Tinte des Kindes der Held ist?"
  }
 ]

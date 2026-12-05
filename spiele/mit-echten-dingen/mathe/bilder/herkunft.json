@@ -1178,5 +1178,45 @@
   },
   "ki": true,
   "geprueft": "Sichtprüfung beim Erzeugen (foto.mjs)"
+ },
+ "minus-bis-10-gemischt.webp": {
+  "datum": "2026-12-05",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9): the everyday things used in a short game that a child and an adult play together at home or outside. The things are the subject, not the people.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the things, gentle background blur. A real, lived-in but tidy home (kitchen table, floor, hallway, stairs) or a calm street or park, matching the scene.\nShow the material ready to play with, as in a calm moment just before or during the game: large, clearly recognisable, close to the camera, few objects. Do NOT arrange things in countable rows or groups and do NOT show an exact number of anything; quantities are loose and natural (a small stack, a bowl, a basket, a handful). Small items (food, buttons, pasta, socks, pegs, cards) are still gathered together in one bowl, basket or loose heap, NOT yet distributed onto plates, places or rows; plates, cups or similar stand empty or stacked.\nPeople: at most a hand, a forearm or a foot at the edge of the picture, cropped, never a face, never a whole person. Skin tones natural and varied. No stereotyped clothing.\nEverything must be factually correct and safe: real everyday objects, correct anatomy of hands (five fingers), no knives, no stove, no fire, no small parts in a child's mouth, nothing dangerous.\nNo text, no letters, no numbers or digits anywhere (also not on dice faces in focus, clocks, books, packaging), no logos, no brands, no watermarks.\nSquare format (1:1), the things clearly visible and centred, nothing important at the edges, uncluttered composition.\n\nScene: A short game called „Stifte verleihen“ (German instructions below), played at a table at home.\nPhotograph the things this game is played with, ready to play, as described here (quantities intentionally left open):\nMaterial: ein Mäppchen, bis zu einige Stifte\nWhat happens: Zählt die Stifte ins Mäppchen, zum Beispiel weitere Macht es zu. Eine Person leiht sich einige aus, auch keinen. Das Mäppchen bleibt zu. Die andere sagt, wie viele noch drin sind: … Macht auf, legt die Stifte in Fünferreihen und seht nach. Dann wechselt ihr.\nImportant: Keine einzeln abzählbaren Stifte: das Mäppchen ist geschlossen im Mittelpunkt, daneben höchstens ein lockeres Bündel Buntstifte in einem Becher oder halb hinter dem Mäppchen, so dass man ihre Anzahl nicht erkennen kann.",
+  "usage": {
+   "input_tokens": 561,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 561
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2317
+  },
+  "ki": true,
+  "geprueft": "Sichtprüfung beim Erzeugen (foto.mjs)"
+ },
+ "blitzrechnen-bis-20.webp": {
+  "datum": "2026-12-05",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9): the everyday things used in a short game that a child and an adult play together at home or outside. The things are the subject, not the people.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the things, gentle background blur. A real, lived-in but tidy home (kitchen table, floor, hallway, stairs) or a calm street or park, matching the scene.\nShow the material ready to play with, as in a calm moment just before or during the game: large, clearly recognisable, close to the camera, few objects. Do NOT arrange things in countable rows or groups and do NOT show an exact number of anything; quantities are loose and natural (a small stack, a bowl, a basket, a handful). Small items (food, buttons, pasta, socks, pegs, cards) are still gathered together in one bowl, basket or loose heap, NOT yet distributed onto plates, places or rows; plates, cups or similar stand empty or stacked.\nPeople: at most a hand, a forearm or a foot at the edge of the picture, cropped, never a face, never a whole person. Skin tones natural and varied. No stereotyped clothing.\nEverything must be factually correct and safe: real everyday objects, correct anatomy of hands (five fingers), no knives, no stove, no fire, no small parts in a child's mouth, nothing dangerous.\nNo text, no letters, no numbers or digits anywhere (also not on dice faces in focus, clocks, books, packaging), no logos, no brands, no watermarks.\nSquare format (1:1), the things clearly visible and centred, nothing important at the edges, uncluttered composition.\n\nScene: A short game called „Punktestand mit Karten“ (German instructions below), played at a table at home.\nPhotograph the things this game is played with, ready to play, as described here (quantities intentionally left open):\nMaterial: ein Kartenspiel wie Rommé, Papier, einen Stift\nWhat happens: Nehmt die Karten bis einige heraus und mischt sie. Die Karte mit A zählt einige. Jede Person hat zu Beginn einige Punkte. Zieht abwechselnd eine Karte. Rot heißt plus, Schwarz minus. Sagt Aufgabe und Ergebnis: … Schreibt den neuen Stand auf. Seid ihr verschieden, rechnet zusammen nach. Wisst ihr es nicht, hilft eine bekannte Aufgabe: … Über einige oder unter einige? Karte unter den Stapel. Bei genau einige endet die Runde.\nImportant: Alle Spielkarten liegen verdeckt, nur das blaue Rückenmuster ist zu sehen: ein Stapel und höchstens eine einzelne verdeckte Karte daneben. Keine Bildkarten, keine sichtbaren Symbole oder Werte. Daneben Papier und Bleistift.",
+  "usage": {
+   "input_tokens": 593,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 593
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2349
+  },
+  "ki": true,
+  "geprueft": "Sichtprüfung beim Erzeugen (foto.mjs)"
  }
 }
