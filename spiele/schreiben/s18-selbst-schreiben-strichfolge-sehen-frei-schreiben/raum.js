@@ -1,90 +1,53 @@
-// Der Schulhof (S18): hinten eine Backsteinmauer mit einem Holzzaun davor, links ein Baum mit Licht, vorn graues Pflaster mit
-// einem halben Hüpfkästchen am Rand. Reine Welt, keine Bedeutung (C3); Farben aus der Farbwelt (grundsaetze-bilder.md §6.2),
-// Licht von links. Das Hof-Schild, das Buchstabenhaus und die Figuren liegen als HTML darüber (index.html).
+// Das Schreibpult (S18): ein Holztisch in warmem Licht von links, quer liegende Bretter mit Maserung und Fugen, links ein Lichtstreifen,
+// rechts unten ein Tintenfass. Reine Welt, keine Bedeutung (C3); Farben aus der Farbwelt (grundsaetze-bilder.md §6.2).
+// Das Blatt, das Heft und das Stifteglas liegen als HTML darüber (index.html); das Blatt ist das Hellste.
 //
-// Maße wie bei m08-stellentafel/raum.js: viewBox 2600 × 1080 und `slice`, 1 rem (Bildhöhe / 108) = 10 Einheiten. Die Mauerkante
-// liegt bei HORIZONT (= 41 rem); das Buchstabenhaus beginnt darunter.
+// Maße wie bei m08-stellentafel/raum.js: viewBox 2600 × 1080 und `slice`, 1 rem (Bildhöhe / 108) = 10 Einheiten.
 import { dunkler, flach, form, heller, naht, ton, zeichner, zusammen } from "../../start/zeichnen.js";
 
-/** Mauerkante in Einheiten (= 41 rem). */
-export const HORIZONT = 410;
 const B = 2600;
 const H = 1080;
-const MAUER = "#E8B79A";
-const PFLASTER = "#D9D3CC";
 const HOLZ = "#C9A06E";
-const LAUB = "#7DC28A";
-const STAMM = "#B98E5E";
-const SONNE = "#F2C14E";
+const TINTE_BLAU = "#2B3FA0";
+const GLAS = "#8FB8C9";
 
 /** @param {number} n */
 const r = (n) => Math.round(n);
 
-/** Mauer: Backsteine in Reihen, jede zweite Reihe versetzt; ein Streifen Licht links. */
-function mauer() {
-  const fugen = [];
-  for (let y = 0, i = 0; y < HORIZONT; y += 40, i++) {
-    fugen.push(naht(`M0 ${y} L${B} ${y}`, MAUER, 2.2, 0.18));
-    for (let x = (i % 2) * 40; x < B; x += 80) fugen.push(naht(`M${x} ${y} L${x} ${y + 40}`, MAUER, 2.2, 0.18));
+/** Tischplatte: Bretter quer, jedes Brett eine Spur anders; Fugen, Maserung, ein Lichtstreifen von links. */
+function tisch() {
+  const bretter = [];
+  const hoehe = 150;
+  for (let i = 0, y = 0; y < H; i++, y += hoehe) {
+    const farbe = i % 2 ? heller(HOLZ, 0.03) : dunkler(HOLZ, 0.03);
+    bretter.push(flach(`rect x="0" y="${y}" width="${B}" height="${hoehe}"`, farbe, false));
+    bretter.push(naht(`M0 ${y} L${B} ${y}`, HOLZ, 3, 0.35));
+    // Maserung: lange, leicht gewellte Linien, je Brett anders
+    for (let k = 0; k < 4; k++) {
+      const yy = y + 24 + k * 32 + ((i * 17 + k * 11) % 14);
+      const x0 = ((i * 331 + k * 197) % 700) - 100;
+      bretter.push(naht(`M${x0} ${yy} C${x0 + 500} ${yy - 8} ${x0 + 900} ${yy + 10} ${x0 + 1500 + k * 120} ${yy}`, farbe, 2, 0.16));
+    }
+    // Stoßfuge, versetzt
+    const sx = r(((i * 613) % 1800) + 380);
+    bretter.push(naht(`M${sx} ${y} L${sx} ${y + hoehe}`, HOLZ, 3, 0.35));
   }
+  return zusammen(...bretter, ton(`M0 0 L900 0 L640 ${H} L0 ${H} Z`, heller(HOLZ, 0.1)), ton(`M${B - 500} 0 L${B} 0 L${B} ${H} L${B - 760} ${H} Z`, dunkler(HOLZ, 0.07)));
+}
+
+/** Das Tintenfass rechts unten: ein dickes Glas mit blauer Tinte, ein Korken liegt daneben. */
+function tintenfass(x = 2030, y = 800) {
   return zusammen(
-    flach(`rect x="0" y="0" width="${B}" height="${HORIZONT}"`, MAUER, false),
-    ton(`M0 0 L760 0 L560 ${HORIZONT} L0 ${HORIZONT} Z`, heller(MAUER, 0.1)),
-    ...fugen,
-    ton(`M0 0 L${B} 0 L${B} 160 L0 160 Z`, dunkler(MAUER, 0.06)),
+    form(`path d="M${x - 70} ${y + 140} Q${x - 80} ${y + 40} ${x - 40} ${y} L${x + 40} ${y} Q${x + 80} ${y + 40} ${x + 70} ${y + 140} Z"`, GLAS, [x - 40, y + 30], { tiefe: 0.8, glanz: true }),
+    flach(`path d="M${x - 62} ${y + 140} Q${x - 70} ${y + 70} ${x - 40} ${y + 50} L${x + 40} ${y + 50} Q${x + 70} ${y + 70} ${x + 62} ${y + 140} Z"`, TINTE_BLAU, false),
+    form(`rect x="${x - 38}" y="${y - 30}" width="76" height="34" rx="6"`, "#B98E5E", [x - 30, y - 20], { tiefe: 0.8 }),
+    ton(`M${x - 50} ${y + 66} Q${x - 52} ${y + 100} ${x - 46} ${y + 124}`, "rgba(255,255,255,0.35)"),
   );
 }
 
-/** Holzzaun vor der Mauer: Latten mit Spitze, zwei Querbalken. Die Mitte bleibt frei für das Schild (HTML). */
-function zaun() {
-  const teile = [];
-  for (let x = -20; x < B + 40; x += 76) {
-    teile.push(form(`path d="M${x} 232 L${x + 62} 232 L${x + 62} ${HORIZONT + 4} L${x} ${HORIZONT + 4} Z"`, HOLZ, [x + 10, 250], { tiefe: 0.7 }));
-    teile.push(form(`path d="M${x} 232 L${x + 31} 200 L${x + 62} 232 Z"`, HOLZ, [x + 22, 224], { tiefe: 0.7 }));
-  }
-  teile.push(flach(`rect x="-10" y="292" width="${B + 20}" height="16"`, dunkler(HOLZ, 0.08), false));
-  teile.push(flach(`rect x="-10" y="352" width="${B + 20}" height="16"`, dunkler(HOLZ, 0.08), false));
-  return zusammen(...teile);
-}
-
-/** Baum links: Stamm und drei Laubwolken mit Licht (die obere Hälfte verschwindet hinter der Kopfleiste). */
-function baum(x = 560) {
-  return zusammen(
-    form(`path d="M${x - 26} ${HORIZONT + 6} L${x - 16} 280 L${x + 16} 280 L${x + 26} ${HORIZONT + 6} Z"`, STAMM, [x - 12, 300], { tiefe: 0.8 }),
-    form(`circle cx="${x}" cy="196" r="104"`, LAUB, [x - 44, 150], { tiefe: 0.7 }),
-    form(`circle cx="${x - 88}" cy="250" r="74"`, heller(LAUB, 0.05), [x - 120, 222], { tiefe: 0.7 }),
-    form(`circle cx="${x + 92}" cy="248" r="78"`, dunkler(LAUB, 0.08), [x + 66, 218], { tiefe: 0.7 }),
-  );
-}
-
-/** Pflaster: Fugen laufen leicht auf einen Fluchtpunkt zu, Querfugen werden nach vorn weiter. */
-function boden() {
-  const fx = B / 2;
-  const fy = -2200;
-  const fugen = [];
-  const t0 = (HORIZONT - fy) / (H - fy);
-  for (let x = -1500; x <= B + 1500; x += 240) fugen.push(naht(`M${r(fx + (x - fx) * t0)} ${HORIZONT} L${x} ${H}`, PFLASTER, 2.4, 0.14));
-  for (let i = 0, y = HORIZONT + 50; y < H; i++) {
-    fugen.push(naht(`M0 ${r(y)} L${B} ${r(y)}`, PFLASTER, 2.4, 0.14));
-    y += 50 + i * 22;
-  }
-  return zusammen(flach(`rect x="0" y="${HORIZONT}" width="${B}" height="${H - HORIZONT}"`, heller(PFLASTER, 0.05), false), ...fugen);
-}
-
-/** Ein halbes Hüpfkästchen am rechten Rand, mit Kreide gemalt. */
-function huepfkaestchen() {
-  const x = 2330;
-  const y = 880;
-  const k = (/** @type {number} */ dy, /** @type {number} */ w) => `rect x="${x + (170 - w) / 2}" y="${y + dy}" width="${w}" height="${w * 0.62}" rx="6"`;
-  const strich = (/** @type {string} */ geo) => `<${geo} fill="none" stroke="#FFFCF7" stroke-width="6" stroke-linejoin="round" opacity="0.85"/>`;
-  return { svg: strich(k(0, 170)) + strich(k(-100, 170)) + strich(k(-200, 170)) + strich(k(-260, 170)), kontur: "" };
-}
-
-/** Der ganze Hof als SVG (aria-hidden). */
+/** Der ganze Tisch als SVG (aria-hidden). */
 export function raumSvg() {
-  const zz = zeichner("s18hof", 4.5);
-  const sonne = zz.guss(flach(`circle cx="2230" cy="-10" r="150"`, SONNE, false));
-  const sockel = zz.guss(flach(`rect x="-10" y="${HORIZONT - 2}" width="${B + 20}" height="22"`, "#B9AFA5"));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B} ${H}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">`
-    + zz.guss(mauer()) + sonne + zz.guss(zaun()) + zz.guss(baum()) + sockel + zz.guss(boden()) + huepfkaestchen().svg + `</svg>`;
+  const zz = zeichner("s18pult", 4.5);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${B} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">`
+    + zz.guss(tisch()) + zz.guss(tintenfass()) + `</svg>`;
 }

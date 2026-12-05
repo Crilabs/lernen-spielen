@@ -1,13 +1,13 @@
-// S18 Selbst schreiben (Idee: docs/spiele/schreiben/s18-selbst-schreiben-strichfolge-sehen-frei-schreiben.md, Karte „Kreidebahn“).
-// Auf dem Schulhof ist ein Buchstabenhaus mit Kreide aufs Pflaster gemalt. Lena legt vor: Ihr Roller malt mit einem Kreidestück die
-// Spur (gepunktet, mit großem Startpunkt). Das Kind zieht den Schwung, den Buchstaben oder die Ziffer mit dem Stift in die Zeile.
-// Ela fährt genau diese Linie ab, in der Reihenfolge und Richtung, wie sie gezogen wurde; das Zeichen fliegt an das Hof-Schild.
-// Stimmt es nicht, fährt Lena ihre Vorlage zugleich darauf, und man sieht, wo es anders losgeht (Gegenverkehr, anderer Bogen).
+// S18 Selbst schreiben (Idee: docs/spiele/schreiben/s18-selbst-schreiben-strichfolge-sehen-frei-schreiben.md, Karte „Kreidebahn“, Neubau 2026-12-05).
+// Ein ruhiges Schreibpult: Das Kind fährt die graue Ideallinie mit Stift oder Finger nach. Gezählt wird in dieser Reihenfolge:
+// Ansatz (am Startpunkt), Richtung, Folge, Nähe zur Ideallinie, Größe. Die Tinte fließt nur, wo richtig angesetzt wird; nach dem
+// Zeichen bekommt die eigene Linie Abschnitt für Abschnitt eine Farbe nach ihrem Abstand zur Ideallinie. Gelungenes trocknet und
+// wandert als eigene Handschrift in „Mein Heft“. Keine Figur, kein Punktestand: Die Tinte und das Heft zeigen alles.
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
-//   AUFGABE    Blatt, Ela und Lena, Linie des Kindes, Wirkungen (richtig, daneben), Hilfe-Stufen
-//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): Lena fährt i vor, das Kind schreibt es
+//   AUFGABE    Blatt, Linie des Kindes, Nähe, Heft, Hilfe-Stufen, Wechsel
+//   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): ein i nachfahren, die Farbe der Nähe sehen, das i kommt ins Heft
 //   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde
 //
 // Vorschau-Parameter wie in der Vorlage (?pause, ?hinweis, ?eltern, ?einfuehrung, ?thema=, ?pruefen, ?stufe=).
@@ -18,20 +18,19 @@ import "../../rahmen/hilfe.js";
 import "../../rahmen/pause.js";
 import "../../rahmen/knopf.js";
 import "../../rahmen/buchstabenhaus.js";
-import * as Runde from "../../runde/runde.js";
+import "../../objekte/objekt.js";
 import { meldePruefSchnittstelle, testbetrieb, fuehreAus as standardZug } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
-import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
+import { sperreTouch, protokoll, esc, lade, speichere } from "../../lernspiel.js";
 import { sprich } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { aufgabenVon } from "../../aufgabenarten.js";
-import { zeichenMit } from "../../woerter/schriftzeichen.js";
-import { TIPP, saeubere } from "../../schrift/erkennen.js";
+import { gleichmaessig } from "../../schrift/erkennen.js";
 import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
 import {
-  BREITE, HOEHE, mitLineatur, alsReihe, fehlend, vorlageImBlatt, startVon, satzZu, fahrplan, ortZu, begegnung, fahrtZeit, aufKind,
-  pruefZug, pruefZuege, erkenne, bereit, laenge,
+  BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
+  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, bereit, laenge, saeubere,
 } from "./logik.js";
 
 sperreTouch();
@@ -41,15 +40,17 @@ const leiste = $("leiste");
 const blase = $("blase");
 const hilfe = $("hilfe");
 const pause = $("pause");
-const flaeche = /** @type {HTMLElement} */ (document.querySelector(".spielflaeche"));
+const blatt = $("blatt");
 const feld = $("feld");
 const zeile = $("zeile");
 const haus = $("haus");
-const spurLena = $("spur-lena");
-const spurFest = $("spur-fest");
+const idealEl = $("ideal");
+const duennEl = $("duenn");
+const hinweiseEl = $("hinweise");
 const spurKind = $("spur-kind");
-const startEl = $("startpunkt");
-const plaetze = $("plaetze");
+const heftEl = $("heft");
+const heftSeite = $("heft-seite");
+const glas = $("glas");
 const fluege = $("fluege");
 const NS = "http://www.w3.org/2000/svg";
 
@@ -65,7 +66,7 @@ const ARTEN = [{ art: "schreiben", stufen: ["material", "vorstellung", "kopf"] }
 
 /** Nach der Wirkung noch so lange, dann kommt die nächste Aufgabe (Tippen überspringt). */
 const NACH_WIRKUNG_MS = 80;
-/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Idee §1: etwa 2,5 s, höchstens 3 s). */
+/** Längstens so lange wartet die Folge auf das Ende der Wirkung (Idee §1: etwa 2,5 s, höchstens 3 s; mit Umblättern etwas mehr). */
 const FOLGE_MAX_MS = 4200;
 
 /** Nur Vorschau: Aufgaben, falls die Lernsteuerung nichts liefert. */
@@ -84,69 +85,64 @@ const sagenText = (text, o) => (text ? blase.sage(text, o) : Promise.resolve("st
 const erzaehler = {
   /** Der Laut oder Name des Zeichens. @param {any} daten @param {boolean} sprechen */
   aufgabe: (daten, sprechen) => sagenText(TEXTE?.aufgabe?.[daten.zeichen], { sprechen }),
-  /** Was Lena sieht, wenn die Spur des Kindes anders ist (Idee §4). @param {"andersherum" | "bogen" | "oben" | "stab" | "anders"} art */
-  daneben: (art) => (art === "andersherum" ? blase.sage("Lena fährt andersherum.")
-    : art === "bogen" ? blase.sage("Lenas Bogen liegt auf der anderen Seite.")
-      : art === "oben" ? blase.sage("Lena fängt oben an.")
-        : art === "stab" ? blase.sage("Lena fährt zuerst den Stab.")
-          : blase.sage("Lenas Spur sieht anders aus.")),
-  nochmal: () => blase.sage("Versuch es noch einmal."),
-  /** Das Kind hat zu früh abgehoben: Lena malt die fehlenden Striche (Christian, 2026-12-02; feste Sätze, nichts zusammengesetzt). @param {number} n */
-  fehlt: (n) => (n === 1 ? blase.sage("Lena malt noch einen.", { zeigen: true }) : blase.sage("Lena malt noch zwei.", { zeigen: true })),
-  /** Hilfe 1: eine Probe, nicht die Lösung. */
-  zeigtStart: () => blase.sage("Lena zeigt, wo es losgeht.", { zeigen: true }),
-  /** Hilfe 2: die Lösung, das Kind führt aus. */
-  fahrtLangsam: () => blase.sage("Lena fährt langsam vor.", { zeigen: true }),
-  /** Die Stufe wechselt (Regeln §8: Lena fegt ihre Spur weg). @param {"tipp" | "laut"} w */
-  wechsel: (w) => (w === "tipp" ? blase.sage("Jetzt fährt Lena nur auf Tipp vor.", { zeigen: true }) : blase.sage("Jetzt hörst du nur den Laut.", { zeigen: true })),
+  hierFaengt: (/** @type {any} */ o) => blase.sage("Hier fängt es an.", o),
+  hierWeiter: (/** @type {any} */ o) => blase.sage("Hier geht es weiter.", o),
+  andersherum: (/** @type {any} */ o) => blase.sage("Andersherum.", o),
+  erstStrich: (/** @type {any} */ o) => blase.sage("Erst der lange Strich.", o),
+  erstBogen: (/** @type {any} */ o) => blase.sage("Erst der Bogen.", o),
+  nochmal: (/** @type {any} */ o) => blase.sage("Versuch es noch einmal.", o),
+  soGeht: (/** @type {any} */ o) => blase.sage("So geht es. Jetzt du.", o),
+  ohneSpur: (/** @type {any} */ o) => blase.sage("Jetzt ohne graue Spur.", o),
+  nurWort: (/** @type {any} */ o) => blase.sage("Jetzt hörst du nur das Wort.", o),
   gehtNicht: () => blase.sage("Das Spiel geht gerade nicht."),
 };
 
 /** Die Sätze der Einführung (docs/spielbau.md §8): in Ruhe, als kleine Geschichte, am Beispiel i. */
 const einleitung = {
-  hof: (/** @type {any} */ o) => blase.sage("Ela und Lena fahren Roller auf dem Hof.", o),
-  spur: (/** @type {any} */ o) => blase.sage("Lenas Roller malt eine Kreidespur.", o),
-  oben: (/** @type {any} */ o) => blase.sage("Lena fängt oben an.", o),
-  punkt: (/** @type {any} */ o) => blase.sage("Sie setzt ab und macht den Punkt.", o),
-  ela: (/** @type {any} */ o) => blase.sage("Ela fährt nur, was du malst.", o),
-  stift: (/** @type {any} */ o) => blase.sage("Setz den Stift auf den großen Punkt.", o),
-  zieh: (/** @type {any} */ o) => blase.sage("Zieh die Linie wie Lena.", o),
-  schild: (/** @type {any} */ o) => blase.sage("Das i kommt an das Schild.", o),
-  mitfahren: (/** @type {any} */ o) => blase.sage("Ist deine Spur anders, fährt Lena mit.", o),
+  blatt: (/** @type {any} */ o) => blase.sage("Auf dem Tisch liegt ein Blatt.", o),
+  grau: (/** @type {any} */ o) => blase.sage("Darauf steht ein graues i.", o),
+  punkt: (/** @type {any} */ o) => blase.sage("Am Punkt Nummer eins fängt es an.", o),
+  pfeil: (/** @type {any} */ o) => blase.sage("Der Pfeil zeigt, wohin der Strich geht.", o),
+  setz: (/** @type {any} */ o) => blase.sage("Setz den Stift auf den Punkt.", o),
+  fahr: (/** @type {any} */ o) => blase.sage("Fahr den Strich nach unten nach.", o),
+  tupfen: (/** @type {any} */ o) => blase.sage("Jetzt noch der Punkt.", o),
+  nah: (/** @type {any} */ o) => blase.sage("Wo deine Linie nah ist, ist sie dunkelblau.", o),
+  weit: (/** @type {any} */ o) => blase.sage("Wo sie danebengeht, wird sie gestrichelt.", o),
+  heft: (/** @type {any} */ o) => blase.sage("Das i trocknet und kommt in dein Heft.", o),
+  woanders: (/** @type {any} */ o) => blase.sage("Fängst du woanders an, kommt keine Tinte.", o),
   nochmal: (/** @type {any} */ o) => blase.sage("Dann probierst du es einfach noch einmal.", o),
-  lernen: (/** @type {any} */ o) => blase.sage("So lernst du, wo ein i anfängt.", o),
   los: (/** @type {any} */ o) => blase.sage("Jetzt geht es los.", o),
 };
 
 /** Elternansicht (?eltern): beschreibend, von Stärken aus, kein Vergleich (3.3). @param {HTMLElement} feldEltern */
 function fuelleEltern(feldEltern) {
-  feldEltern.innerHTML = `<p>Auf dem Schulhof ist ein Buchstabenhaus mit Kreide aufs Pflaster gemalt: oben das Dach, in der Mitte das
-    Erdgeschoss, unten der Keller. Ihr Kind schreibt mit dem Stift einen Schwung, einen Buchstaben oder eine Ziffer hinein. Ela
-    fährt genau diese Linie mit dem Roller ab, in der Reihenfolge und Richtung, in der sie gezogen wurde, und das Zeichen kommt an
-    das Hof-Schild. Lena legt vor: Ihr Roller malt die Strichfolge als gepunktete Spur mit einem großen Startpunkt.</p>
-    <p>Geprüft werden Startpunkt, Richtung, Reihenfolge und grobe Form, nicht Schönheit, Strichdicke oder Tempo. Ist die Spur anders,
-    fährt Lena ihre Vorlage zugleich auf Elas Spur: Beim o rechtsherum kommen sich die beiden entgegen, beim gespiegelten d
-    liegt der Bogen auf der anderen Seite. Zuerst liegt Lenas Spur zum Nachspuren da, später fährt sie nur noch auf Tipp vor, und
-    zuletzt hört Ihr Kind nur den Laut. Mit Stift und Papier schreiben bleibt die Einladung zum Mitmachen.</p>
+  feldEltern.innerHTML = `<p>Auf einem Schreibpult liegt ein Blatt mit dem Buchstabenhaus: oben das Dach, in der Mitte das Erdgeschoss,
+    unten der Keller. Ihr Kind fährt mit Stift oder Finger eine graue Ideallinie nach: einen Schwung, einen Buchstaben oder eine Ziffer.
+    Der grüne Startpunkt mit der Nummer und der Pfeil zeigen, wo es anfängt und wohin der Strich geht.</p>
+    <p>Geprüft wird in dieser Reihenfolge: Ansatz (am Startpunkt), Strichrichtung, Strichfolge, Nähe zur Ideallinie und Größe. Schönheit,
+    Druck und Tempo zählen nicht. Setzt Ihr Kind woanders an, kommt keine Tinte; läuft ein Strich andersherum, bleibt er blass. Nach dem
+    Zeichen bekommt die eigene Linie Abschnitt für Abschnitt eine Farbe nach ihrem Abstand zur Ideallinie: dunkelblau nah, hellblau etwas
+    daneben, orange und gestrichelt weit daneben. Gelungene Zeichen trocknen und füllen „Mein Heft“.</p>
+    <p>Zuerst liegt die ganze Ideallinie da, später nur noch die Startpunkte, zuletzt hört Ihr Kind nur das Zeichen und schreibt frei. Die
+    Schrift wird mit dem Können kleiner und genauer. Mit Stift und Papier schreiben bleibt die Einladung zum Mitmachen.</p>
     <p>Welche Zeichen dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
 }
 
 /**
- * Pause (K1, K8): die Einladung zum Mitmachen mit Kreide, Sand und Stift (Idee §6).
+ * Pause (K1, K8): die Einladung zum Mitmachen mit Stift und Papier (Idee §6).
  * @param {HTMLElement} karte @param {boolean} ton
  */
 function fuelleSachmoment(karte, ton) {
   karte.replaceChildren();
   const bilder = document.createElement("div");
   bilder.className = "zettel";
-  const kreide = `<svg viewBox="0 0 60 120"><rect x="16" y="10" width="28" height="100" rx="8" fill="#FFFCF7" stroke="#3B2A6B" stroke-width="5"/><rect x="16" y="78" width="28" height="32" rx="8" fill="#E8E3F0" stroke="#3B2A6B" stroke-width="5"/></svg>`;
-  const sand = `<svg viewBox="0 0 140 120"><path d="M6 100 Q70 70 134 100 L134 112 L6 112 Z" fill="#F2C14E" stroke="#3B2A6B" stroke-width="5" stroke-linejoin="round"/><path d="M36 88 C50 70 70 108 84 84 C92 72 104 82 108 90" fill="none" stroke="#3B2A6B" stroke-width="6" stroke-linecap="round"/></svg>`;
+  const papier = `<svg viewBox="0 0 120 140"><rect x="10" y="8" width="100" height="124" rx="6" fill="#FFFBF0" stroke="#3B2A6B" stroke-width="5"/><path d="M28 50 L92 50 M28 80 L92 80 M28 110 L70 110" stroke="#C9C2D9" stroke-width="5" stroke-linecap="round"/></svg>`;
   const stift = `<svg viewBox="0 0 60 140"><path d="M30 130 L18 100 L18 14 Q18 8 24 8 L36 8 Q42 8 42 14 L42 100 Z" fill="#F26B5B" stroke="#3B2A6B" stroke-width="5" stroke-linejoin="round"/><path d="M18 100 L42 100" stroke="#3B2A6B" stroke-width="5"/></svg>`;
-  bilder.innerHTML = kreide + sand + stift;
+  bilder.innerHTML = papier + stift;
   const satz = document.createElement("p");
-  satz.textContent = "Probier es mit Kreide, Sand oder Stift.";
+  satz.textContent = "Probier es mit Stift auf Papier.";
   karte.append(bilder, satz);
-  if (ton) sprich("Probier es mit Kreide, Sand oder Stift.");
+  if (ton) sprich("Probier es mit Stift auf Papier.");
 }
 
 // --- Klänge (Web Audio, leise; Ton aus gilt) ---------------------------------------------------------
@@ -178,7 +174,7 @@ function ton(hz, { dauer = 0.13, typ = "triangle", laut = 0.07, gleiten = 0, spa
     // ohne Web Audio: still
   }
 }
-/** Gefiltertes Rauschen: Kreide auf Stein. @param {number} dauer s @param {number} hz Mitte des Filters @param {number} laut @param {number} [spaeter] */
+/** Gefiltertes Rauschen: Papier. @param {number} dauer s @param {number} hz Mitte des Filters @param {number} laut @param {number} [spaeter] */
 function rauschen(dauer, hz, laut, spaeter = 0) {
   if (!leiste.ton) return;
   try {
@@ -205,19 +201,57 @@ function rauschen(dauer, hz, laut, spaeter = 0) {
     // ohne Web Audio: still
   }
 }
+/** Das Kratzen der Feder: ein Rauschen, dessen Lautstärke und Höhe dem Tempo des Stifts folgen. @returns {{ tempo: (v: number) => void, ende: () => void } | null} */
+function kratzen() {
+  if (!leiste.ton) return null;
+  try {
+    const a = kontext();
+    const n = a.sampleRate;
+    const puffer = a.createBuffer(1, n, a.sampleRate);
+    const d = puffer.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.sin(i / 70));
+    const quelle = a.createBufferSource();
+    quelle.buffer = puffer;
+    quelle.loop = true;
+    const filter = a.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.value = 2400;
+    filter.Q.value = 0.8;
+    const g = a.createGain();
+    g.gain.value = 0.0001;
+    quelle.connect(filter).connect(g).connect(a.destination);
+    quelle.start();
+    return {
+      /** @param {number} v Einheiten je Sekunde */
+      tempo(v) {
+        const t = a.currentTime;
+        g.gain.setTargetAtTime(Math.min(0.05, 0.004 + v * 0.00012), t, 0.03);
+        filter.frequency.setTargetAtTime(1900 + Math.min(2200, v * 6), t, 0.05);
+      },
+      ende() {
+        g.gain.setTargetAtTime(0.0001, a.currentTime, 0.03);
+        setTimeout(() => { try { quelle.stop(); } catch { /* schon gestoppt */ } }, 200);
+      },
+    };
+  } catch {
+    return null;
+  }
+}
 const klang = {
-  /** Kreide-Rattern, Höhe nach Tempo (schnelle Linie: höher). @param {number} ms @param {number} [tempo] */
-  rattern: (ms, tempo = 1) => rauschen(ms / 1000, 2300 + 900 * Math.min(2, tempo), 0.05),
-  /** Weiches Bremsen an einer Spitze. */
-  bremsen: () => rauschen(0.12, 1500, 0.035),
-  /** Klingel am Roller: zwei helle Töne. */
-  klingel: () => { ton(1976, { dauer: 0.16, typ: "sine", laut: 0.05 }); ton(2349, { dauer: 0.2, typ: "sine", laut: 0.05, spaeter: 0.12 }); },
-  /** Das Zeichen rastet am Schild ein: weiches Plopp mit Überschwingen. */
-  plopp: () => { ton(740, { dauer: 0.1, typ: "sine", laut: 0.1, gleiten: 0.55 }); ton(1100, { dauer: 0.06, typ: "sine", laut: 0.03, spaeter: 0.04 }); },
-  /** Die Landung. */
+  /** Ein Punkt: weiches Tupfen. */
+  tupf: () => ton(310, { dauer: 0.09, typ: "sine", laut: 0.08, gleiten: 0.7 }),
+  /** Der Startpunkt pulsiert: ein leiser Ton. */
+  puls: () => ton(660, { dauer: 0.12, typ: "sine", laut: 0.04 }),
+  /** Die nasse Tinte glänzt: ein heller Glanzton. */
+  glanz: () => { ton(1568, { dauer: 0.22, typ: "sine", laut: 0.04 }); ton(2093, { dauer: 0.26, typ: "sine", laut: 0.03, spaeter: 0.07 }); },
+  /** Das Zeichen landet im Heft. */
   landen: () => ton(220, { dauer: 0.1, typ: "sine", laut: 0.07, gleiten: 0.6 }),
-  /** Beide bremsen und staunen. */
-  staunen: () => { ton(330, { dauer: 0.16, typ: "sine", laut: 0.05, gleiten: 1.4 }); ton(262, { dauer: 0.2, typ: "sine", laut: 0.04, spaeter: 0.12 }); },
+  /** Papierrascheln beim Umblättern. */
+  raschel: () => { rauschen(0.32, 3400, 0.04); rauschen(0.2, 2400, 0.03, 0.18); },
+  /** Ein Bläschen macht Plopp. */
+  plopp: () => { ton(740, { dauer: 0.1, typ: "sine", laut: 0.08, gleiten: 0.55 }); ton(1100, { dauer: 0.06, typ: "sine", laut: 0.03, spaeter: 0.04 }); },
+  /** Jeder Tipp bekommt eine Antwort. */
+  wackeln: () => rauschen(0.12, 1500, 0.035),
 };
 
 // =====================================================================================================
@@ -256,7 +290,7 @@ function mit(L) {
   });
   /**
    * Spielt eine Animation, setzt danach den Endzustand als Stil und räumt sie ab.
-   * @param {HTMLElement | SVGElement} el @param {Keyframe[]} frames @param {number} ms @param {Partial<CSSStyleDeclaration>} [ende]
+   * @param {HTMLElement | SVGElement} el @param {Keyframe[]} frames @param {number} ms @param {Record<string, string>} [ende]
    * @param {{ easing?: string, verzoegerung?: number }} [o]
    */
   const bewege = async (el, frames, ms, ende = {}, { easing = "ease-in-out", verzoegerung = 0 } = {}) => {
@@ -296,7 +330,7 @@ function beimTippen(fn) {
 /** @typedef {[number, number]} Punkt */
 
 // --- Das Blatt: Maße, Umrechnung zwischen Haus-Einheiten und Bildschirm ---------------------------------------
-/** Pixel je Haus-Einheit und Lage des Blatts. */
+/** Pixel je Haus-Einheit und Lage des Feldes. */
 function mass() {
   const r = feld.getBoundingClientRect();
   return { r, k: r.width / BREITE };
@@ -320,536 +354,433 @@ function svgEl(tag, attr) {
 }
 /** Der Pfad eines Strichs; ein Punkt (Tupfer) wird ein kurzer Strich, damit die runde Kappe ihn zeigt. @param {Punkt[]} p */
 const pfadD = (p) => (p.length === 1 ? `M${p[0][0].toFixed(1)} ${p[0][1].toFixed(1)} l0.01 0` : `M${p.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L")}`);
-const TINTE = "#3B2A6B";
-const SPUR = "#6B5C96";
+
+const TINTE = "#24399A";
+const TINTE_HELL = "#7C9CE8";
+const TINTE_WEIT = "#E8892B";
+const BLASS = "#B9B3C9";
+const KONTUR = "#3B2A6B";
+const START = "#2E8F5B";
+const SPUR_BREIT = "#D8D3E2";
+const SPUR_MITTE = "#9C93B5";
+const SPUR_DUENN = "#6B5C96";
+
+/** @param {SVGElement} p @param {Record<string, string | number>} extra */
+const stil = (p, extra) => { for (const [k, v] of Object.entries(extra)) p.setAttribute(k, String(v)); return p; };
+const LINIE = { fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
+
+// --- Größenleiter und Eichung ---------------------------------------------------------------------------------
+/** Pixel je Millimeter (Eichung im Elternbereich; ohne Eichung 96 dpi). */
+let pxProMm = PX_PRO_MM_STANDARD;
+/** @type {import("./logik.js").Leiter} */
+let leiter = leiterStart();
+/** @type {{ eintraege: any[], seiten: number }} */
+let heft = { eintraege: [], seiten: 0 };
+
+/** Setzt die Bandhöhe nach der Leiter; ein Wechsel ist sichtbar: die Lineatur wächst oder schrumpft in 0,6 s. @param {boolean} animiere */
+function wendeGroesse(animiere) {
+  const { mm, faktor } = sprosse(leiter);
+  B.faktor = faktor;
+  const vorher = feld.getBoundingClientRect().width;
+  document.documentElement.style.setProperty("--mm-band", `${mm * pxProMm}px`);
+  const nachher = feld.getBoundingClientRect().width;
+  if (animiere && vorher > 0 && Math.abs(nachher - vorher) > 2 && !wenigBewegung() && typeof blatt.animate === "function") {
+    blatt.animate([{ transform: `translateX(-50%) scale(${vorher / nachher})` }, { transform: "translateX(-50%) scale(1)" }], { duration: 600, easing: "ease-in-out" });
+  }
+}
+
+// --- Zustand der Aufgabe ----------------------------------------------------------------------------------------
+const B = {
+  nr: 0,
+  lage: /** @type {"leer" | "start" | "fertig"} */ ("leer"),
+  stufe: "material",
+  /** @type {any} */ daten: null,
+  /** @type {Punkt[][]} */ vor: [],
+  frei: false,
+  ausrichten: false,
+  faktor: 1,
+  /** Angenommene Striche des Kindes (Haus-Einheiten). @type {Punkt[][]} */ striche: [],
+  /** Der Strich, der gerade läuft. @type {null | { punkte: Punkt[], zeiger: number, klasse: "richtig" | "reihenfolge" | "daneben" | "frei" | "ignoriert", index: number, g: SVGElement | null, pfad: SVGElement | null, rand: SVGElement | null, kratz: ReturnType<typeof kratzen>, t: number }} */ offen: null,
+  ignoriereBis: 0,
+  /** Nach einem Fehlversuch gehören Striche, die gleich folgen (ein Zug mit mehreren Strichen), zu demselben Versuch. */
+  nachFehlBis: 0,
+  letzterEnde: 0,
+  imDaneben: false,
+  fehltUhr: 0,
+  /** @type {null | { pruefe: () => void, tastatur: () => void }} */ hand: null,
+  /** @type {string | null} */ letzteStufe: null,
+  schonung: false,
+  ansatzFehl: 0,
+  ansatzGesagt: false,
+  hilfe1: false,
+  hilfe2: false,
+  nachFehler: false,
+  freude: 0,
+  /** Die Wirkung einer Aufgabe: ein Zähler, damit eine abgebrochene nichts mehr hinlegt. */
+  wirk: 0,
+  /** @type {Element[]} */ ringAuf: [],
+  /** Einführung: hält die Wirkung nach dem Färben an, bis die Sätze dazu gesagt sind. @type {Promise<unknown>} */ demoHalt: Promise.resolve(),
+  demoFrei: () => {},
+};
+let wirkungFertig = /** @type {Promise<unknown>} */ (Promise.resolve());
 
 /** Das Buchstabenhaus (Lernzeichen <ls-buchstabenhaus>, D10); Schwünge zuerst frei auf heller Fläche. @param {boolean} lineatur */
 function zeichneHaus(lineatur) {
   haus.toggleAttribute("frei", !lineatur);
 }
 
-/** Der Startpunkt als großer Punkt (oder weg). @param {Punkt | null} p @param {boolean} [zeigen] */
-function setzeStart(p, zeigen = true) {
-  if (!p) {
-    startEl.classList.remove("da", "markiert");
-    return;
-  }
-  startEl.style.left = `${(p[0] / BREITE) * 100}%`;
-  startEl.style.top = `${(p[1] / HOEHE) * 100}%`;
-  startEl.classList.toggle("da", zeigen);
+// --- Ideallinie, Startpunkte, Pfeile -------------------------------------------------------------------------------
+/** Die graue, breite Spur (hell) mit einer feinen gestrichelten Mitte; ein Punkt wird ein grauer Tupfer. @param {Punkt[][]} vor */
+function legeIdeal(vor) {
+  idealEl.replaceChildren();
+  vor.forEach((s, i) => {
+    const g = svgEl("g", { "data-i": i });
+    if (s.length === 1) g.append(svgEl("circle", { cx: s[0][0], cy: s[0][1], r: 10, fill: SPUR_BREIT }));
+    else {
+      g.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: SPUR_BREIT, "stroke-width": 20 }));
+      g.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: SPUR_MITTE, "stroke-width": 1.8, "stroke-dasharray": "3 7" }));
+    }
+    idealEl.append(g);
+  });
 }
 
-// --- Ela und Lena auf ihren Rollern -------------------------------------------------------------------------------
-/** Anteil der Figurenhöhe, auf dem die Räder stehen (Unterkante der Räder, zubehoer/roller.js: 278 von 280). */
-const BODEN = 278 / 280;
-
-/** @param {"ela" | "lena"} name */
-function macheFigur(name) {
-  const el = /** @type {HTMLElement} */ ($(name));
-  const koerper = /** @type {HTMLElement} */ ($(`${name}-koerper`));
-  const schatten = /** @type {HTMLElement} */ ($(`${name}-schatten`));
-  koerper.innerHTML = Runde.zeichne(name, { haltung: "stehen", blick: "rechts", zubehoer: [name === "lena" ? "roller-kreide" : "roller"] });
-  const svg = /** @type {SVGSVGElement} */ (koerper.querySelector("svg"));
-  return { name, el, koerper, schatten, steuer: Runde.steuere(svg), x: 0, y: 0, blick: /** @type {1 | -1} */ (1), heim: { x: 0, y: 0 } };
-}
-const ela = macheFigur("ela");
-const lena = macheFigur("lena");
-/** @typedef {ReturnType<typeof macheFigur>} Figur */
-
-/** @param {Figur} f @param {number} x @param {number} y @param {number} hoch px @param {number} blick */
-function figurTransform(f, x, y, hoch, blick) {
-  const sf = flaeche.getBoundingClientRect();
-  const tx = x - f.el.offsetWidth / 2 - sf.left;
-  const ty = y - f.el.offsetHeight * BODEN - sf.top - hoch;
-  return `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(${blick}, 1)`;
-}
-/** @param {Figur} f @param {number} x @param {number} y @param {number} luft 0 … 1 */
-function schattenTransform(f, x, y, luft) {
-  const sf = flaeche.getBoundingClientRect();
-  const s = 1 - 0.4 * luft;
-  return `translate(${(x - f.schatten.offsetWidth / 2 - sf.left).toFixed(1)}px, ${(y - f.schatten.offsetHeight * 0.55 - sf.top).toFixed(1)}px) scale(${s.toFixed(3)}, ${s.toFixed(3)})`;
-}
-/** Die Figur steht bei (x, y), ohne Bewegung. @param {Figur} f @param {number} x @param {number} y @param {number} [blick] */
-function stelleFigur(f, x, y, blick = f.blick) {
-  f.x = x;
-  f.y = y;
-  f.blick = /** @type {1 | -1} */ (blick);
-  f.el.getAnimations().forEach((a) => a.cancel());
-  f.schatten.getAnimations().forEach((a) => a.cancel());
-  f.koerper.getAnimations().forEach((a) => a.cancel());
-  f.el.style.transform = figurTransform(f, x, y, 0, blick);
-  f.schatten.style.transform = schattenTransform(f, x, y, 0);
-}
-/** Ela links, Lena rechts neben dem Blatt, die Räder auf der Höhe der Grundlinie. */
-function figurenHeim() {
-  const { r, k } = mass();
-  const w = ela.el.offsetWidth;
-  ela.heim = { x: r.left - 0.42 * w, y: r.top + 232 * k };
-  lena.heim = { x: r.right + 0.42 * w, y: r.top + 200 * k };
-  stelleFigur(ela, ela.heim.x, ela.heim.y, 1);
-  stelleFigur(lena, lena.heim.x, lena.heim.y, -1);
+/** Grüner Startpunkt mit Nummer und Pfeil je Strich; der Sonnenring liegt dahinter. @param {Punkt[][]} vor */
+function legeHinweise(vor) {
+  hinweiseEl.replaceChildren();
+  vor.forEach((s, i) => {
+    const g = svgEl("g", { "data-i": i });
+    if (s.length > 1) {
+      const m = punktBei(s, 0.34);
+      const pfeil = svgEl("path", { d: "M-9 -8 L11 0 L-9 8 Z", fill: KONTUR, stroke: "#FFFBF0", "stroke-width": 2, "stroke-linejoin": "round", "data-pfeil": i });
+      pfeil.setAttribute("transform", `translate(${m.x.toFixed(1)} ${m.y.toFixed(1)}) rotate(${m.winkel.toFixed(1)})`);
+      g.append(pfeil);
+    }
+    const [x, y] = s[0];
+    const punkt = svgEl("g", { "data-start": i });
+    punkt.append(svgEl("circle", { cx: x, cy: y, r: 22, fill: "none", stroke: "#F2C14E", "stroke-width": 6, opacity: 0, "data-sonne": i }));
+    punkt.append(svgEl("circle", { cx: x, cy: y, r: 13, fill: START, stroke: "#FFFBF0", "stroke-width": 3 }));
+    const zahl = svgEl("text", { x, y: y + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: "#FFFFFF", "font-family": "Andika, Inter, sans-serif" });
+    zahl.textContent = String(i + 1);
+    punkt.append(zahl);
+    g.append(punkt);
+    hinweiseEl.append(g);
+  });
 }
 
-/** @typedef {{ x: number, y: number, t: number, hoch: number, blick: number }} Schlussel */
-/**
- * Fährt die Figur eine Folge von Orten ab (Bildschirm, hoch in px, t in ms). Räder drehen sich nicht, der Körper rattert leicht.
- * @param {Lauf} L @param {Figur} f @param {Schlussel[]} keys @param {{ rattern?: boolean }} [o]
- */
-async function fahreKeys(L, f, keys, { rattern = true } = {}) {
-  const ms = keys[keys.length - 1].t;
-  if (L.skip || wenigBewegung() || typeof f.el.animate !== "function" || ms <= 0) {
-    const e = keys[keys.length - 1];
-    stelleFigur(f, e.x, e.y, e.blick);
-    return;
-  }
-  const kf = keys.map((s) => ({ transform: figurTransform(f, s.x, s.y, s.hoch, s.blick), offset: Math.min(1, s.t / ms) }));
-  const sf = keys.map((s) => ({ transform: schattenTransform(f, s.x, s.y, Math.min(1, s.hoch / 60)), opacity: 1 - Math.min(0.45, s.hoch / 120), offset: Math.min(1, s.t / ms) }));
-  const aktiv = [
-    f.el.animate(kf, { duration: ms, fill: "forwards", easing: "linear" }),
-    f.schatten.animate(sf, { duration: ms, fill: "forwards", easing: "linear" }),
-  ];
-  for (const a of aktiv) L.anims.add(a);
-  const rattert = rattern
-    ? f.koerper.animate([{ transform: "translateY(0)" }, { transform: "translateY(-0.25rem)" }, { transform: "translateY(0)" }], { duration: 70, iterations: Infinity })
-    : null;
-  await aktiv[0].finished.catch(() => undefined);
-  rattert?.cancel();
-  for (const a of aktiv) L.anims.delete(a);
-  const e = keys[keys.length - 1];
-  stelleFigur(f, e.x, e.y, e.blick);
+/** Sichtbarkeit je Stufe: material Ideallinie und Startpunkte, vorstellung nur Startpunkte, kopf nichts (Hilfe zeigt es). */
+function sicht() {
+  const mat = B.stufe === "material" || B.hilfe2;
+  const hin = B.stufe !== "kopf" || B.hilfe1 || B.hilfe2;
+  return { ideal: mat ? 1 : 0, hinweise: hin ? 1 : 0 };
+}
+function wendeSicht() {
+  const s = sicht();
+  idealEl.style.opacity = String(s.ideal);
+  hinweiseEl.style.opacity = String(s.hinweise);
+  duennEl.replaceChildren();
 }
 
-/**
- * Ein Fahrplan in Haus-Einheiten wird zu Orten auf dem Bildschirm; vorn eine Anfahrt von (von) zum ersten Ort.
- * @param {import("./logik.js").Fahrplan} plan @param {{ von?: { x: number, y: number }, anfahrtMs?: number, bis?: number }} [o]
- * @returns {Schlussel[]}
- */
-function keysVon(plan, { von, anfahrtMs = 0, bis = Infinity } = {}) {
-  const { k } = mass();
-  /** @type {Schlussel[]} */
-  const keys = [];
-  if (von) {
-    const a = nachClient([plan.stellen[0].x, plan.stellen[0].y]);
-    keys.push({ x: von.x, y: von.y, t: 0, hoch: 0, blick: a.x >= von.x ? 1 : -1 });
-    keys.push({ x: a.x, y: a.y, t: anfahrtMs, hoch: 0, blick: a.x >= von.x ? 1 : -1 });
-  }
-  const letzte = Math.min(bis, plan.dauer);
-  for (const s of plan.stellen) {
-    if (s.t > letzte) break;
-    const c = nachClient([s.x, s.y]);
-    keys.push({ x: c.x, y: c.y, t: anfahrtMs + s.t, hoch: s.hoch * k, blick: s.blick });
-  }
-  if (bis < plan.dauer) {
-    const s = ortZu(plan, bis);
-    const c = nachClient([s.x, s.y]);
-    keys.push({ x: c.x, y: c.y, t: anfahrtMs + bis, hoch: s.hoch * k, blick: s.blick });
-  }
-  return keys;
+/** Auf kopf zeigt die Hilfe nur den Startpunkt des nächsten Strichs. @param {number} n */
+function zeigeNurHinweis(n) {
+  for (const g of hinweiseEl.children) /** @type {SVGElement} */ (g).style.opacity = !B.hilfe2 && B.stufe === "kopf" && Number(g.getAttribute("data-i")) !== n ? "0" : "1";
+}
+function alleHinweise() {
+  for (const g of hinweiseEl.children) /** @type {SVGElement} */ (g).style.opacity = "1";
 }
 
-/** Die Figur rollt (hüpft) geradlinig zu einem Ort. @param {Lauf} L @param {Figur} f @param {{ x: number, y: number }} ziel @param {number} ms @param {number} [hoch] px */
-function fahreZu(L, f, ziel, ms, hoch = 0) {
-  const blick = ziel.x >= f.x ? 1 : -1;
-  /** @type {Schlussel[]} */
-  const keys = [{ x: f.x, y: f.y, t: 0, hoch: 0, blick }];
-  if (hoch) keys.push({ x: (f.x + ziel.x) / 2, y: (f.y + ziel.y) / 2, t: ms / 2, hoch, blick });
-  keys.push({ x: ziel.x, y: ziel.y, t: ms, hoch: 0, blick });
-  return fahreKeys(L, f, keys, { rattern: !hoch });
+/** Der Startpunkt von Strich n pulsiert (zweimal), ein leiser Ton. @param {Lauf} L @param {number} n */
+async function pulsiere(L, n) {
+  const g = hinweiseEl.querySelector(`[data-start="${n}"]`);
+  if (!g) return;
+  const el = /** @type {SVGElement} */ (g);
+  el.style.transformBox = "fill-box";
+  el.style.transformOrigin = "50% 50%";
+  klang.puls();
+  const { bewege } = mit(L);
+  await bewege(el, [{ transform: "scale(1)" }, { transform: "scale(1.7)" }, { transform: "scale(1)" }, { transform: "scale(1.5)" }, { transform: "scale(1)" }], 900, { transform: "" });
 }
 
-/** @param {Figur} f @param {string} id @param {number} [ms] @param {Lauf} [L] */
-const haltung = (f, id, ms = 200, L = lauf) => { f.steuer.haltung(id, { ms: L.skip ? 0 : ms }); };
+/** Der Pfeil von Strich n läuft einmal an der Linie entlang (0,8 s). @param {Lauf} L @param {number} n @param {number} [ms] */
+async function laufePfeil(L, n, ms = 800) {
+  const s = B.vor[n];
+  if (!s || s.length < 2) return;
+  const lauf2 = svgEl("path", { d: "M-10 -9 L12 0 L-10 9 Z", fill: START, stroke: "#FFFBF0", "stroke-width": 2, "stroke-linejoin": "round" });
+  lauf2.style.transformOrigin = "0 0";
+  hinweiseEl.append(lauf2);
+  const p0 = punktBei(s, 0);
+  lauf2.setAttribute("transform", `translate(${p0.x} ${p0.y}) rotate(${p0.winkel})`);
+  const frames = Array.from({ length: 21 }, (_, i) => {
+    const p = punktBei(s, i / 20);
+    return { transform: `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) rotate(${p.winkel.toFixed(1)}deg)`, offset: i / 20 };
+  });
+  const { bewege } = mit(L);
+  await bewege(lauf2, frames, ms, {}, { easing: "linear" });
+  lauf2.remove();
+}
 
-// --- Das Spielbild: was gerade auf dem Blatt liegt -----------------------------------------------------------
-const B = {
-  /** leer, start (Aufgabe steht, das Kind schreibt), fertig (gelöst, Wirkung läuft oder steht) */
-  lage: "leer",
-  /** @type {any} */ daten: null,
-  stufe: "material",
-  /** Die Vorlage im Blatt (Lenas Spur). @type {Punkt[][]} */ vor: [],
-  frei: false,
-  /** Die Striche des Kindes in Haus-Einheiten. @type {Punkt[][]} */ striche: [],
-  /** Der Strich, der gerade gezogen wird. @type {{ punkte: Punkt[], pfad: SVGPathElement, zeiger: number } | null} */ offen: null,
-  t0: 0,
-  /** Wann der letzte Strich endete (ms, performance.now). */
-  letzterEnde: 0,
-  schreibMs: 0,
-  /** Zählt die Aufgaben (und Neustarts); veraltete Wirkungen legen nichts mehr hin. */
-  nr: 0,
-  /** Zählt die Wirkungen des Versuchs; beginnt das Kind neu zu schreiben, gilt die laufende nicht mehr. */
-  wirk: 0,
-  /** Die Wirkung „daneben“ läuft (Ela und Lena fahren, der Erzähler spricht). */
-  imDaneben: false,
-  /** Lena fährt gerade (die Spur entsteht). */
-  lenaFaehrt: false,
-  /** Die Stufe der letzten Aufgabe (für den Wechsel). @type {string | null} */ letzteStufe: null,
-  /** Ein Wechsel, den die nächste Aufgabe ansagt. @type {"tipp" | "laut" | null} */ wechsel: null,
-  /** Die erste Aufgabe auf vorstellung (Wechsel oder Rundenanfang): Lena fährt bei Schwüngen einmal die ganze Reihe vor. */ reiheZeigen: false,
-  /** Tippt das Kind eine Folge weg, schreibt der Tipp nicht gleich mit (ms-Zeitstempel). */ ignoriereBis: 0,
-  /** Wartet nach dem Abheben, bevor Lena die fehlenden Striche malt (Timer). @type {number} */ fehltUhr: 0,
-  /** Aufgabe, die gerade offen ist. @type {null | { pruefe: (erzwinge: boolean) => void, tastatur: () => void, lenaVor: () => void }} */ offeneHand: null,
-};
+// --- Jeder Tipp bekommt eine sichtbare Antwort -----------------------------------------------------------------------
+/** Die Stelle wackelt. @param {HTMLElement} el */
+function antwortWackel(el) {
+  el.classList.remove("wackelt");
+  void el.offsetWidth;
+  el.classList.add("wackelt");
+  klang.wackeln();
+  setTimeout(() => el.classList.remove("wackelt"), 450);
+}
+/** Ein kleiner Ring an der berührten Stelle (ein Tipp, der kein Strich ist). @param {Punkt} p */
+function tippRing(p) {
+  const ring = svgEl("circle", { cx: p[0], cy: p[1], r: 6, fill: "none", stroke: TINTE, "stroke-width": 3, opacity: 0.8 });
+  spurKind.append(ring);
+  const fertig = () => ring.remove();
+  if (typeof ring.animate === "function" && !wenigBewegung()) ring.animate([{ r: 6, opacity: 0.8 }, { r: 22, opacity: 0 }], { duration: 420, easing: "ease-out" }).finished.then(fertig, fertig);
+  else setTimeout(fertig, 300);
+}
 
-/** Die Wirkung der letzten Lösung (die Folge wartet darauf). @type {Promise<any>} */
-let wirkungFertig = Promise.resolve();
-let zaehlFreude = 0;
-let seitWitz = 0;
-let nachFehler = false;
+// --- Die Linie des Kindes: Tinte --------------------------------------------------------------------------------------
+/** Eine neue Tintenlinie (der Rand läuft leicht aus). @param {boolean} blass @returns {{ g: SVGElement, pfad: SVGElement, rand: SVGElement }} */
+function neueTinte(blass) {
+  const g = svgEl("g", {});
+  const rand = stil(svgEl("path", { d: "" }), { ...LINIE, stroke: TINTE, "stroke-width": 15, opacity: blass ? 0 : 0.18 });
+  const pfad = stil(svgEl("path", { d: "" }), { ...LINIE, stroke: blass ? BLASS : TINTE, "stroke-width": 9 });
+  g.append(rand, pfad);
+  spurKind.append(g);
+  return { g, pfad, rand };
+}
+/** @param {{ pfad: SVGElement | null, rand: SVGElement | null }} t @param {Punkt[]} punkte */
+function setzePfad(t, punkte) {
+  const d = pfadD(punkte);
+  t.pfad?.setAttribute("d", d);
+  t.rand?.setAttribute("d", d);
+}
 
-/** Die Spur des Kindes und Elas feste Linie wegräumen. */
 function raeumeKind() {
   spurKind.replaceChildren();
-  spurFest.replaceChildren();
+  duennEl.replaceChildren();
   B.striche = [];
   B.offen = null;
 }
-/** Lenas Spur wegräumen. */
-function raeumeSpur() {
-  spurLena.replaceChildren();
-}
 
-/**
- * Lenas Spur entsteht, wo ihr Roller fährt: Punkte (Tupfer größer), die nacheinander erscheinen.
- * @param {Lauf} L @param {import("./logik.js").Fahrplan} plan @param {{ versatzMs?: number, dicht?: boolean, bis?: number }} [o] bis: nur bis zu dieser Zeit (ms)
- */
-function zeichneSpur(L, plan, { versatzMs = 0, dicht = false, bis = Infinity } = {}) {
-  const abstand = dicht ? 4.5 : 14;
-  const r = dicht ? 3.4 : 3.8;
-  /** @type {{ x: number, y: number, t: number, gross: boolean }[]} */
-  const punkte = [];
-  plan.striche.forEach(({ von, bis }) => {
-    const s = plan.stellen;
-    if (von === bis) {
-      punkte.push({ x: s[von].x, y: s[von].y, t: s[von].t, gross: true });
-      return;
-    }
-    let rest = 0;
-    punkte.push({ x: s[von].x, y: s[von].y, t: s[von].t, gross: false });
-    for (let i = von + 1; i <= bis; i++) {
-      const a = s[i - 1];
-      const b = s[i];
-      const l = Math.hypot(b.x - a.x, b.y - a.y);
-      if (l === 0) continue;
-      let d = abstand - rest;
-      while (d <= l) {
-        const u = d / l;
-        punkte.push({ x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, t: a.t + (b.t - a.t) * u, gross: false });
-        d += abstand;
-      }
-      rest = l - (d - abstand);
-    }
-  });
-  for (const p of punkte.filter((q) => q.t <= bis)) {
-    const c = svgEl("circle", { cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: p.gross ? 7 : r, fill: SPUR, opacity: 1 });
-    spurLena.append(c);
-    if (!L.skip && !wenigBewegung() && typeof c.animate === "function") {
-      c.style.opacity = "0";
-      const a = c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 70, delay: versatzMs + p.t, fill: "forwards" });
-      L.anims.add(a);
-      a.finished.then(() => { c.style.opacity = ""; a.cancel(); L.anims.delete(a); }, () => undefined);
-    }
-  }
-}
-
-/** Lenas Spur liegt sofort da (ohne Fahrt), an der Stelle der Vorlage. @param {Punkt[][]} striche @param {boolean} [dicht] */
-function legeSpurHin(striche, dicht = false) {
-  raeumeSpur();
-  zeichneSpur({ skip: true, anims: new Set(), uhren: new Set() }, fahrplan(striche, { fahrtMs: 1500 }), { dicht });
-}
-
-/** Lenas Spur verweht (0,7 s). @param {Lauf} L */
-async function verwehSpur(L) {
+/** Ein Strich, der nicht zählt, verblasst und verschwindet (≈ 1,2 s). @param {Lauf} L @param {SVGElement | null} g */
+async function verblasse(L, g) {
+  if (!g) return;
   const { bewege } = mit(L);
-  await bewege(spurLena, [{ opacity: 1 }, { opacity: 0 }], 700, { opacity: "" });
-  raeumeSpur();
+  await bewege(g, [{ opacity: 1 }, { opacity: 0 }], 1100, { opacity: "0" }, { easing: "ease-in" });
+  g.remove();
 }
 
-/** Der Anfang eines Strichs bis zur Länge l. @param {Punkt[]} s @param {number} l @returns {Punkt[]} */
-function kuerze(s, l) {
-  if (s.length < 2) return s;
-  /** @type {Punkt[]} */
-  const aus = [s[0]];
-  let sum = 0;
-  for (let i = 1; i < s.length; i++) {
-    const d = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
-    if (sum + d >= l) {
-      const u = (l - sum) / d;
-      aus.push([s[i - 1][0] + (s[i][0] - s[i - 1][0]) * u, s[i - 1][1] + (s[i][1] - s[i - 1][1]) * u]);
-      return aus;
+/**
+ * Nähe: die eigene Linie Abschnitt für Abschnitt gefärbt, die Ideallinie dünn darunter (Idee §3). Mit `blass` (Richtung, Folge) bleibt die
+ * Linie grau-blass, ohne Nähe-Farben: das Urteil ist dort nicht „zu weit weg“.
+ * @param {Punkt[][]} striche @param {Punkt[][]} ideal @param {boolean} [blass] @returns {SVGElement}
+ */
+function faerbeSpur(striche, ideal, blass = false) {
+  spurKind.replaceChildren();
+  duennEl.replaceChildren();
+  for (const s of ideal) {
+    if (s.length === 1) duennEl.append(svgEl("circle", { cx: s[0][0], cy: s[0][1], r: 3, fill: SPUR_DUENN }));
+    else duennEl.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: SPUR_DUENN, "stroke-width": 2.4 }));
+  }
+  const gruppe = svgEl("g", {});
+  if (blass) {
+    for (const k of striche) {
+      if (k.length === 1) gruppe.append(svgEl("circle", { cx: k[0][0], cy: k[0][1], r: 4.5, fill: BLASS }));
+      else gruppe.append(stil(svgEl("path", { d: pfadD(k) }), { ...LINIE, stroke: BLASS, "stroke-width": 9 }));
     }
-    sum += d;
-    aus.push(s[i]);
+    spurKind.append(gruppe);
+    return gruppe;
   }
-  return aus;
+  const farbe = { nah: TINTE, mittel: TINTE_HELL, weit: TINTE_WEIT };
+  for (const laeufe of naeheLaeufe(striche, ideal, B.faktor)) {
+    for (const l of laeufe) {
+      if (l.klasse !== "weit") gruppe.append(stil(svgEl("path", { d: pfadD(l.punkte) }), { ...LINIE, stroke: farbe[l.klasse], "stroke-width": 15, opacity: 0.18 }));
+    }
+    for (const l of laeufe) {
+      const p = stil(svgEl("path", { d: pfadD(l.punkte) }), { ...LINIE, stroke: farbe[l.klasse], "stroke-width": 9 });
+      // Farbe nie allein (C1): weit daneben ist zusätzlich gestrichelt
+      if (l.klasse === "weit") { p.setAttribute("stroke-dasharray", "11 9"); p.setAttribute("stroke-linecap", "butt"); }
+      gruppe.append(p);
+    }
+  }
+  spurKind.append(gruppe);
+  return gruppe;
+}
+
+// --- Mein Heft: die gelungenen Zeichen in der Handschrift des Kindes ----------------------------------------------
+/** Ein Heft-Eintrag als kleines SVG; alle Zeichen im selben Maßstab (Grundlinie 200). @param {{ id: string, striche: Punkt[][] }} e */
+function heftZeichen(e) {
+  const breite = Math.max(40, ...e.striche.flat().map((p) => p[0])) + 12;
+  const svg = svgEl("svg", { viewBox: `-6 -6 ${breite} 222`, preserveAspectRatio: "xMidYMax meet", "aria-hidden": "true" });
+  const g = svgEl("g", {});
+  for (const s of e.striche) g.append(svgEl("path", { d: pfadD(/** @type {Punkt[]} */ (s)) }));
+  svg.append(g);
+  return svg;
+}
+/** Das Heft aus dem Zustand zeichnen: 24 Zellen, die ersten mit den Zeichen. */
+function zeichneHeft() {
+  heftSeite.replaceChildren();
+  for (let i = 0; i < HEFT_SEITE; i++) {
+    const z = document.createElement("div");
+    z.className = "zelle";
+    if (heft.eintraege[i]) z.append(heftZeichen(heft.eintraege[i]));
+    heftSeite.append(z);
+  }
+}
+
+/** Die Seite ist voll: sie blättert mit Rascheln um. @param {Lauf} L */
+async function blaettern(L) {
+  const { bewege, warte } = mit(L);
+  klang.raschel();
+  await bewege(heftSeite, [{ transform: "none", opacity: 1 }, { transform: "translateX(-9rem) rotate(-5deg)", opacity: 0 }], 420, { opacity: "0" }, { easing: "ease-in" });
+  heft = { eintraege: [], seiten: heft.seiten + 1 };
+  zeichneHeft();
+  await bewege(heftSeite, [{ transform: "translateX(5rem)", opacity: 0 }, { transform: "none", opacity: 1 }], 320, { opacity: "1" }, { easing: "ease-out" });
+  await warte(40);
 }
 
 /**
- * Lena fährt vor: ihr Roller malt die Spur der Vorlage; danach rollt sie zurück an ihren Platz.
- * @param {Lauf} L @param {{ langsam?: boolean, nurStart?: boolean, dicht?: boolean, striche?: Punkt[][] }} [o]
+ * Das gelungene Zeichen wandert in die nächste Lücke der Heftzeile (Idee §7, drei Varianten): gleiten, hüpfen, selten glitzern.
+ * @param {Lauf} L @param {SVGElement} gruppe @param {Punkt[][]} striche @param {number} nr @param {boolean} demo
  */
-async function lenaFaehrtVor(L, { langsam = false, nurStart = false, dicht = false, striche = B.vor } = {}) {
-  const nr = B.nr;
-  const { warte } = mit(L);
-  B.lenaFaehrt = true;
-  const teil = nurStart ? [kuerze(striche[0], 46)] : striche;
-  const plan = fahrplan(teil, { fahrtMs: nurStart ? 560 : langsam ? 2700 : 1500, eckenMs: langsam ? 240 : 0, bremseMs: langsam ? 260 : 120, huepfMs: 320 });
-  const anfahrt = 300;
-  zeichneSpur(L, plan, { versatzMs: anfahrt, dicht });
-  haltung(lena, "stehen", 0, L);
-  klang.rattern(plan.dauer + anfahrt, 0.7);
-  await fahreKeys(L, lena, keysVon(plan, { von: lena, anfahrtMs: anfahrt }));
-  if (nr !== B.nr) return;
-  await warte(nurStart ? 200 : 260);
-  await fahreZu(L, lena, lena.heim, 420);
-  B.lenaFaehrt = false;
-}
-
-// --- Flüge ----------------------------------------------------------------------------------------------------
-/** Das Hof-Schild hat sechs Plätze, leer mit gestrichelter Kante; die Zeichen der Runde kommen von links nach rechts. */
-function leereSchild() {
-  plaetze.replaceChildren(...Array.from({ length: 6 }, () => Object.assign(document.createElement("div"), { className: "platz" })));
-}
-leereSchild();
-
-/** Das Zeichen im Schild: die Striche des Kindes, in einem Kästchen so groß wie sie sind. @param {Punkt[][]} striche */
-function zeichenSvg(striche) {
+async function insHeft(L, gruppe, striche, nr, demo) {
+  const { bewege, warte } = mit(L);
   const alle = striche.flat();
-  const minX = Math.min(...alle.map((p) => p[0]));
-  const maxX = Math.max(...alle.map((p) => p[0]));
-  const minY = Math.min(...alle.map((p) => p[1]));
   const maxY = Math.max(...alle.map((p) => p[1]));
-  const rand = 14;
-  const w = Math.max(maxX - minX, 60) + rand * 2;
-  const h = Math.max(maxY - minY, 60) + rand * 2;
-  const x0 = (minX + maxX) / 2 - w / 2;
-  const y0 = (minY + maxY) / 2 - h / 2;
-  const svg = svgEl("svg", { viewBox: `${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`, preserveAspectRatio: "xMidYMid meet" });
-  for (const s of striche) svg.append(svgEl("path", { d: pfadD(s), fill: "none", stroke: TINTE, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  return { svg, w, h, x0, y0 };
+  // freie Schwünge: die Grundlinie ist ihre Unterkante
+  const verschoben = B.frei ? striche.map((s) => s.map(([x, y]) => /** @type {Punkt} */ ([x, y + 200 - maxY]))) : striche;
+  const eintrag = heftEintrag(B.daten.zeichen, verschoben);
+  if (heftVoll(heft)) await blaettern(L);
+  if (nr !== B.nr) return;
+  const index = heft.eintraege.length;
+  const zelle = /** @type {HTMLElement} */ (heftSeite.children[index]);
+  const bild = heftZeichen(eintrag);
+  bild.style.opacity = "0";
+  zelle.append(bild);
+  const ziel = /** @type {SVGGraphicsElement} */ (bild.querySelector("g")).getBoundingClientRect();
+  const quelle = gruppe.getBoundingClientRect();
+  const k = mass().k;
+  const s = Math.min(quelle.width > 3 ? ziel.width / quelle.width : Infinity, quelle.height > 3 ? ziel.height / quelle.height : Infinity);
+  const sk = Number.isFinite(s) ? s : 0.25;
+  const dx = (ziel.left + ziel.width / 2 - (quelle.left + quelle.width / 2)) / k;
+  const dy = (ziel.top + ziel.height / 2 - (quelle.top + quelle.height / 2)) / k;
+  gruppe.style.transformBox = "fill-box";
+  gruppe.style.transformOrigin = "50% 50%";
+  const variante = demo ? 0 : B.freude % 5 === 4 ? 2 : B.freude % 2;
+  B.freude++;
+  if (variante === 2) {
+    // Glitzern: ein heller Streifen läuft über das ganze Zeichen, bevor es wandert
+    const glitzer = svgEl("g", {});
+    for (const s2 of striche) glitzer.append(stil(svgEl("path", { d: pfadD(s2), pathLength: 1 }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 5, opacity: 0.9, "stroke-dasharray": "0.16 1.2" }));
+    gruppe.append(glitzer);
+    klang.glanz();
+    await Promise.all([...glitzer.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ strokeDashoffset: "0.16" }, { strokeDashoffset: "-1.1" }], 400, {}, { easing: "ease-in-out" })));
+    await warte(20);
+    glitzer.remove();
+  }
+  const weg = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(${sk.toFixed(3)})`;
+  const frames = variante === 1
+    ? [{ transform: "translate(0px, 0px) scale(1)", offset: 0 }, { transform: `translate(${(dx * 0.7).toFixed(2)}px, ${(dy * 0.7 - 24).toFixed(2)}px) scale(${(1 + (sk - 1) * 0.7).toFixed(3)})`, offset: 0.7 },
+      { transform: `translate(${dx.toFixed(2)}px, ${(dy - 12).toFixed(2)}px) scale(${(sk * 1.12).toFixed(3)})`, offset: 0.86 }, { transform: weg, offset: 1 }]
+    : [{ transform: "translate(0px, 0px) scale(1)" }, { transform: weg }];
+  await bewege(gruppe, frames, variante === 1 ? 700 : 600, { transform: weg }, { easing: variante === 1 ? "ease-in" : "cubic-bezier(.5,0,.3,1)" });
+  if (nr !== B.nr) { gruppe.remove(); bild.remove(); return; }
+  gruppe.remove();
+  bild.style.opacity = "1";
+  klang.landen();
+  if (typeof bild.animate === "function" && !L.skip) void bild.animate([{ transform: "scale(1.18)" }, { transform: "scale(1)" }], { duration: 180, easing: "ease-out" });
+  heft = heftMit({ eintraege: heft.eintraege.slice(0, index), seiten: heft.seiten }, eintrag);
+  if (!demo && !stand.vorschau) speichere("schreiben-heft", heft);
 }
 
-/**
- * Das Zeichen fliegt an das Hof-Schild und rastet mit Plopp ein (Idee §1); bleibendes Bild.
- * @param {Lauf} L @param {Punkt[][]} striche
- */
-async function fliegZumSchild(L, striche) {
-  // Ein Platz am Schild ist frei; ist es voll, rückt das älteste Zeichen heraus.
-  let platz = /** @type {HTMLElement | undefined} */ ([...plaetze.children].find((p) => !p.classList.contains("belegt")));
-  if (!platz) {
-    plaetze.firstElementChild?.remove();
-    platz = document.createElement("div");
-    platz.className = "platz";
-    plaetze.append(platz);
-  }
-  const z = zeichenSvg(striche);
-  const { r, k } = mass();
-  const sf = flaeche.getBoundingClientRect();
-  const quelle = { x: r.left + z.x0 * k - sf.left, y: r.top + z.y0 * k - sf.top, w: z.w * k, h: z.h * k };
-  const ziel = platz.getBoundingClientRect();
-  const s = Math.min((ziel.width * 0.86) / quelle.w, (ziel.height * 0.86) / quelle.h);
-  const zx = ziel.left - sf.left + ziel.width / 2 - (quelle.w * s) / 2;
-  const zy = ziel.top - sf.top + ziel.height / 2 - (quelle.h * s) / 2;
-  const einrasten = () => {
-    const fest = zeichenSvg(striche).svg;
-    platz.replaceChildren(fest);
-    platz.classList.add("belegt");
-  };
-  if (L.skip || wenigBewegung()) {
-    einrasten();
+/** Der Witz, höchstens jede sechste Wirkung und nie nach einem Fehlversuch: ein Bläschen aus dem Tintenfass macht Plopp, oder ein Stift im Glas kippt. @param {Lauf} L */
+async function witz(L) {
+  const { bewege, warte } = mit(L);
+  if (B.freude % 12 === 6) {
+    if (typeof glas.animate === "function" && !L.skip) {
+      klang.wackeln();
+      await bewege(glas, [{ transform: "rotate(0deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0deg)" }], 700, {}, { easing: "ease-in-out" });
+    }
     return;
   }
-  const flug = document.createElement("div");
-  flug.className = "flug";
-  Object.assign(flug.style, { left: "0", top: "0", width: `${quelle.w}px`, height: `${quelle.h}px`, transformOrigin: "0 0" });
-  flug.append(zeichenSvg(striche).svg);
-  fluege.append(flug);
-  spurKind.replaceChildren();
-  spurFest.replaceChildren();
-  const { bewege } = mit(L);
-  const hoch = -quelle.h * 0.5 - 30;
-  await bewege(flug, [
-    { transform: `translate(${quelle.x}px, ${quelle.y}px) scale(1)`, easing: "ease-out" },
-    { transform: `translate(${(quelle.x + zx) / 2}px, ${(quelle.y + zy) / 2 + hoch}px) scale(${((1 + s) / 2).toFixed(3)})`, offset: 0.5, easing: "ease-in" },
-    { transform: `translate(${zx}px, ${zy}px) scale(${s.toFixed(3)})` },
-  ], 480, {}, { easing: "linear" });
-  flug.remove();
-  einrasten();
+  const welt = $("welt").firstElementChild;
+  if (!welt) return;
+  const r = welt.getBoundingClientRect();
+  const s = Math.max(r.width / 2600, r.height / 1080);
+  const x = r.left + (r.width - 2600 * s) / 2 + 2030 * s;
+  const y = r.top + (r.height - 1080 * s) / 2 + 770 * s;
+  const fl = fluege.getBoundingClientRect();
+  const b = document.createElement("div");
+  b.className = "blaeschen";
+  b.style.left = `${x - fl.left - 20}px`;
+  b.style.top = `${y - fl.top}px`;
+  fluege.append(b);
+  await bewege(b, [{ transform: "translateY(0) scale(0.4)", opacity: 0.9 }, { transform: "translateY(-6rem) scale(1)", opacity: 0.9 }, { transform: "translateY(-8rem) scale(1.5)", opacity: 0 }], 900, {}, { easing: "ease-out" });
   klang.plopp();
-  if (!L.skip) await bewege(platz, [{ transform: "scale(1)" }, { transform: "scale(1.14)", offset: 0.4 }, { transform: "scale(1)" }], 200, {}, { easing: "ease-out" });
-}
-
-// --- Wirkung richtig: Ela fährt die Linie des Kindes ab ------------------------------------------------------------
-/** @param {string} zeichenId @param {number} zaehl */
-function freudeVon(zeichenId, zaehl) {
-  const z = zeichenMit(zeichenId);
-  const rund = !!z && (z.richtung === "andersherum" || z.id === "schwung-kreis-linksherum");
-  if (rund && zaehl % 4 === 3) return "kreiseln";
-  return zaehl % 2 ? "klingeln" : "abspringen";
+  b.remove();
+  await warte(0);
 }
 
 /**
- * Ela springt am Ende ab und landet gestaucht, klingelt oder kreiselt (zufällig, verschieden groß).
- * @param {Lauf} L @param {"abspringen" | "klingeln" | "kreiseln"} art
+ * Wirkung einer gelungenen Aufgabe (Idee §1, ≈ 2,5 s): sofort färbt sich die eigene Linie nach der Nähe, die Ideallinie liegt dünn darunter;
+ * das Zeichen glänzt kurz und wird matt; dann gleitet es in die nächste Lücke von „Mein Heft“.
+ * @param {Lauf} L @param {Punkt[][]} striche @param {number} nr @param {{ demo?: boolean, nachFaerbung?: () => Promise<unknown> }} [o]
  */
-async function elaEnde(L, art) {
-  const hoch = (art === "abspringen" ? 7 : 3.4) * mass().k * 10;
-  haltung(ela, "freuen-klein", 100, L);
-  if (L.skip || wenigBewegung()) return;
-  ela.el.getAnimations().forEach((a) => a.cancel());
-  const aktiv = [
-    ela.el.animate([
-      { transform: figurTransform(ela, ela.x, ela.y, 0, ela.blick), easing: "ease-out" },
-      { transform: figurTransform(ela, ela.x, ela.y, hoch, ela.blick), offset: 0.5, easing: "ease-in" },
-      { transform: figurTransform(ela, ela.x, ela.y, 0, ela.blick) },
-    ], { duration: 380, fill: "forwards" }),
-    ela.koerper.animate(art === "kreiseln"
-      ? [{ transform: "rotate(0deg) scale(1)" }, { transform: "rotate(360deg) scale(1)", offset: 0.62 }, { transform: "rotate(360deg) scale(1.1, 0.88)", offset: 0.88 }, { transform: "rotate(360deg) scale(1)" }]
-      : [{ transform: "scale(1.07, 0.92)" }, { transform: "scale(0.96, 1.06)", offset: 0.4 }, { transform: "scale(1.1, 0.86)", offset: 0.92 }, { transform: "scale(1)" }], { duration: art === "kreiseln" ? 520 : 380 }),
-  ];
-  for (const a of aktiv) L.anims.add(a);
-  if (art === "klingeln") klang.klingel();
-  await aktiv[0].finished.catch(() => undefined);
-  for (const a of aktiv) L.anims.delete(a);
-  klang.landen();
-  stelleFigur(ela, ela.x, ela.y, ela.blick);
-}
-
-/**
- * Ela fährt die Linie des Kindes ab (Idee §1): Tempo des Kindes auf etwa 1–1,6 s gestaucht, an jedem Strichende bremst sie, hebt
- * ab und setzt neu an; am Ende springt sie ab, die Linie wird fest, das Zeichen fliegt an das Schild.
- * @param {Lauf} L @param {Punkt[][]} striche @param {number} schreibMs @param {string} zeichenId @param {number} nr
- */
-async function wirkungRichtig(L, striche, schreibMs, zeichenId, nr) {
-  const plan = fahrplan(striche, { fahrtMs: fahrtZeit(schreibMs) });
-  const anfahrt = 200;
-  const tempo = Math.min(2, 1300 / Math.max(1, plan.dauer));
-  haltung(ela, "stehen", 0, L);
-  klang.rattern(plan.dauer + anfahrt, tempo);
-  // An jedem Strichende bremst sie weich.
-  for (const s of plan.striche.slice(0, -1)) setTimeout(() => { if (!L.skip) klang.bremsen(); }, anfahrt + plan.stellen[s.bis].t);
-  await fahreKeys(L, ela, keysVon(plan, { von: ela, anfahrtMs: anfahrt }));
+async function wirkungRichtig(L, striche, nr, { demo = false, nachFaerbung } = {}) {
+  const { bewege, warte } = mit(L);
+  const ideal = aufKind(B.vor, striche, B.frei, B.ausrichten);
+  const gruppe = faerbeSpur(striche, ideal);
+  idealEl.style.opacity = "0";
+  hinweiseEl.style.opacity = "0";
+  if (nachFaerbung) await nachFaerbung();
+  await warte(demo ? 200 : 450);
   if (nr !== B.nr) return;
-  const art = freudeVon(zeichenId, zaehlFreude++);
-  // Die Linie wird zu festem Kreidestrich (0,25 s).
-  const fest = svgEl("g", {});
-  for (const s of striche) fest.append(svgEl("path", { d: pfadD(s), fill: "none", stroke: TINTE, "stroke-width": 11, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-  for (const s of striche) fest.append(svgEl("path", { d: pfadD(s), fill: "none", stroke: "#FFFCF7", "stroke-width": 2.6, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0.35 }));
-  spurFest.append(fest);
-  void mit(L).bewege(fest, [{ opacity: 0 }, { opacity: 1 }], 220, { opacity: "" });
-  // Ela springt ab, und zugleich fliegt das Zeichen an das Schild (zusammen etwa 0,8 s).
-  const witz = nachFehler ? null : witzFuer(zeichenId);
-  const ende = elaEnde(L, art);
-  const flug = fliegZumSchild(L, striche);
-  if (witz) ela.steuer.bewegung(witz);
-  if (witz === "abklatschen") lena.steuer.bewegung("abklatschen");
-  await Promise.all([ende, flug]);
+  // trocknen: die nasse Tinte glänzt kurz, dann wird sie matt
+  const glanz = svgEl("g", {});
+  for (const s of striche) glanz.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 4, opacity: 0 }));
+  gruppe.append(glanz);
+  klang.glanz();
+  await Promise.all([...glanz.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], 400, {}, { easing: "ease-in-out" })));
+  glanz.remove();
+  await bewege(gruppe, [{ opacity: 1 }, { opacity: 0.9 }], 120, { opacity: "0.9" });
+  if (nr !== B.nr) return;
+  duennEl.replaceChildren();
+  await insHeft(L, gruppe, striche, nr, demo);
+  if (nr !== B.nr || demo) return;
+  if (!B.nachFehler && B.freude % 6 === 0) await witz(L);
 }
 
-/** Ab und zu ein kleiner Witz (höchstens jede fünfte Lösung, nie nach einem Versuch, der danebenging). @param {string} zeichenId */
-function witzFuer(zeichenId) {
-  seitWitz++;
-  if (seitWitz < 5) return null;
-  seitWitz = 0;
-  const z = zeichenMit(zeichenId);
-  if (z && (z.id === "l" || z.id === "d" || z.id === "schwung-senkrecht" || z.id === "ziffer-1")) return "fast-umfallen";
-  if (z && (z.richtung === "andersherum" || z.id === "schwung-girlande" || z.id === "schwung-arkade")) return "wackelpudding";
-  return "abklatschen";
-}
-
-// --- Wirkung daneben: Lena fährt ihre Vorlage zugleich auf Elas Spur --------------------------------------------------
-/**
- * Ela fährt die Spur des Kindes, Lena zugleich ihre Vorlage genau darauf. Kommen sie sich entgegen, bremsen beide und staunen.
- * Dann sagt der Erzähler, was anders ist; die Linie des Kindes verblasst, Lenas Spur und der Startpunkt bleiben.
- * @param {Lauf} L @param {Punkt[][]} kind @param {string} grund @param {string} zeichenId @param {number} nr
- */
-async function wirkungDaneben(L, kind, grund, zeichenId, nr) {
-  B.imDaneben = true;
-  try {
-    await wirkungDanebenAblauf(L, kind, grund, zeichenId, nr);
-  } finally {
-    B.imDaneben = false;
+/** Ein Strich, der gleich geschrieben wird: die Tinte „von unsichtbarer Hand“ (Hilfe 2, Tastatur). @param {Lauf} L @param {Punkt[][]} striche @param {number} gesamtMs */
+async function schreibeVor(L, striche, gesamtMs) {
+  const { bewege } = mit(L);
+  const lang = Math.max(1, striche.reduce((t, s) => t + laenge(s), 0));
+  for (const s of striche) {
+    if (s.length === 1) {
+      const punkt = stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: TINTE, "stroke-width": 9, opacity: 0.7 });
+      spurKind.append(punkt);
+      klang.tupf();
+      await mit(L).warte(120);
+      continue;
+    }
+    const p = stil(svgEl("path", { d: pfadD(s), pathLength: 1 }), { ...LINIE, stroke: TINTE, "stroke-width": 9, opacity: 0.7, "stroke-dasharray": 1, "stroke-dashoffset": 1 });
+    spurKind.append(p);
+    await bewege(p, [{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }], (gesamtMs * laenge(s)) / lang, { strokeDashoffset: "0" }, { easing: "ease-in-out" });
   }
 }
 
-/** @param {Lauf} L @param {Punkt[][]} kind @param {string} grund @param {string} zeichenId @param {number} nr */
-async function wirkungDanebenAblauf(L, kind, grund, zeichenId, nr) {
-  const { warte, bewege } = mit(L);
-  const w = ++B.wirk;
-  /** Gilt diese Wirkung noch? Beginnt das Kind neu zu schreiben oder kommt die nächste Aufgabe, legt sie nichts mehr hin. */
-  const gilt = () => nr === B.nr && w === B.wirk;
-  const lenaStriche = aufKind(B.vor, kind, B.frei);
-  const elaPlan = fahrplan(kind, { fahrtMs: 1500 });
-  const lenaPlan = fahrplan(lenaStriche, { fahrtMs: 1500 });
-  const treffen = begegnung(elaPlan, lenaPlan);
-  const bis = treffen === null ? undefined : Math.max(250, treffen);
-  const anfahrt = 280;
-  raeumeSpur();
-  zeichneSpur(L, lenaPlan, { versatzMs: anfahrt, bis });
-  haltung(ela, "stehen", 0, L);
-  haltung(lena, "stehen", 0, L);
-  klang.rattern((bis ?? Math.min(elaPlan.dauer, lenaPlan.dauer)) + anfahrt, 0.9);
-  await Promise.all([
-    fahreKeys(L, ela, keysVon(elaPlan, { von: ela, anfahrtMs: anfahrt, bis })),
-    fahreKeys(L, lena, keysVon(lenaPlan, { von: lena, anfahrtMs: anfahrt, bis })),
-  ]);
-  if (!gilt()) return;
-  // Beide bremsen und schauen sich verdutzt an (0,4 s).
-  klang.bremsen();
-  klang.staunen();
-  ela.steuer.haltung("staunen", { ms: L.skip ? 0 : 120 });
-  lena.steuer.haltung("staunen", { ms: L.skip ? 0 : 120 });
-  if (treffen !== null) {
-    const a = ortZu(elaPlan, bis ?? 0);
-    const b = ortZu(lenaPlan, bis ?? 0);
-    ela.blick = a.x <= b.x ? 1 : -1;
-    lena.blick = -ela.blick;
-    ela.el.style.transform = figurTransform(ela, ela.x, ela.y, 0, ela.blick);
-    lena.el.style.transform = figurTransform(lena, lena.x, lena.y, 0, lena.blick);
-  }
-  await warte(400);
-  if (!gilt()) return;
-  await erzaehler.daneben(satzZu(grund, zeichenId));
-  if (!gilt()) return;
-  // Die Linie des Kindes verblasst (0,4 s); Lenas Spur und der Startpunkt bleiben, das Schild auch.
-  await bewege(spurKind, [{ opacity: 1 }, { opacity: 0 }], 400, { opacity: "" });
-  spurKind.replaceChildren();
-  if (!gilt()) return;
-  await Promise.all([fahreZu(L, ela, ela.heim, 460), fahreZu(L, lena, lena.heim, 460)]);
-  haltung(ela, "stehen", 200, L);
-  haltung(lena, "stehen", 200, L);
-  ela.blick = 1;
-  lena.blick = -1;
-  stelleFigur(ela, ela.x, ela.y, 1);
-  stelleFigur(lena, lena.x, lena.y, -1);
-  // Auf material liegt Lenas Spur wieder an ihrer Stelle; sonst verweht sie nach dem Hinsehen.
-  if (B.stufe === "material") legeSpurHin(B.vor);
-  else {
-    await warte(900);
-    if (gilt()) await verwehSpur(L);
-  }
-  if (!gilt()) return;
-  await erzaehler.nochmal();
-}
-
-/** Beginnt das Kind während einer Wirkung neu zu schreiben, ist sie vorbei: alles steht wieder an seinem Platz. */
 function beendeWirkung() {
   B.wirk++;
   B.imDaneben = false;
   ueberspringeAlles();
-  spurKind.replaceChildren();
-  figurenHeim();
-  haltung(ela, "stehen", 0);
-  haltung(lena, "stehen", 0);
-  if (B.stufe !== "material") raeumeSpur();
-  B.lenaFaehrt = false;
+  raeumeKind();
+  wendeSicht();
+  if (B.hilfe1 && B.stufe === "kopf") zeigeNurHinweis(0);
 }
 
 // --- Die Aufgabe ---------------------------------------------------------------------------------------------------
 /**
- * Legt die Aufgabe auf den Hof und gibt die Handgriffe zurück.
+ * Legt die Aufgabe auf das Blatt und gibt die Handgriffe zurück.
  * @param {any} aufgabe
- * @param {{ passtNicht: () => void, geloest: (key: string) => void, hilfeAuf?: (stufe: number) => void }} melde
- * @param {{ demo?: boolean }} [opt] demo: Einführung (kein Satz, Lena fährt nicht von selbst vor)
+ * @param {{ passtNicht: () => void, geloest: (key: string) => void, hilfeAuf?: (stufe: number) => void, leuchte?: () => void }} melde
+ * @param {{ demo?: boolean }} [opt] demo: Einführung (kein Satz)
  */
 function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   const key = aufgabe?.ziel?.key;
@@ -859,151 +790,243 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   B.nr++;
   const nr = B.nr;
   const L0 = neuerLauf();
+  clearTimeout(B.fehltUhr);
   B.daten = daten;
   B.stufe = stufe;
   B.frei = daten.art === "schwung";
+  B.ausrichten = stufe === "kopf";
   B.vor = vorlageImBlatt(daten, stufe);
+  B.hilfe1 = false;
+  B.hilfe2 = false;
+  feld.classList.remove("markiert");
+  B.ansatzFehl = 0;
+  B.ansatzGesagt = false;
+  B.imDaneben = false;
   document.body.dataset.stufe = stufe;
+  wendeGroesse(true);
   raeumeKind();
-  raeumeSpur();
   zeichneHaus(mitLineatur(daten, stufe));
+  legeIdeal(B.vor);
+  legeHinweise(B.vor);
+  wendeSicht();
   fluege.replaceChildren();
-  startEl.classList.remove("markiert");
-  setzeStart(startVon(B.vor), stufe !== "kopf");
   B.lage = "start";
-  B.lenaFaehrt = false;
   zeile.classList.remove("sperre");
-  figurenHeim();
-  haltung(ela, "stehen", 0, L0);
-  haltung(lena, "stehen", 0, L0);
-  let loesungGezeigt = false;
-  let hilfe2 = false;
   const miss = () => nr === B.nr;
-  if (!demo) {
-    void erzaehler.aufgabe(daten, true);
-    // material und der erste Blick nach einem Wechsel: Lena legt vor (Idee §5)
-    const reihe = B.reiheZeigen && alsReihe(daten, stufe);
-    B.reiheZeigen = false;
-    if (stufe === "material" || B.wechsel || reihe) {
-      B.wechsel = null;
-      void lenaFaehrtVor(lauf, {}).then(() => { if (miss() && stufe !== "material") void verwehSpurSpaeter(reihe ? 2200 : 1200); });
-    }
-  }
-  /** vorstellung und kopf: die Spur verweht nach dem Hinsehen. */
-  async function verwehSpurSpaeter(wartMs = 1200) {
-    const L = lauf;
-    await mit(L).warte(wartMs);
-    if (miss() && B.lage === "start" && !hilfe2) await verwehSpur(L);
+  void L0;
+  if (!demo) void erzaehler.aufgabe(daten, true);
+
+  /** Die Sätze nacheinander (kein Satz wird abgeschnitten), ohne zu warten. @param {...("hierFaengt" | "hierWeiter" | "andersherum" | "erstStrich" | "erstBogen" | "nochmal")} keys */
+  const sagen = (...keys) => {
+    if (demo) return;
+    void (async () => { for (const k of keys) { if (!miss()) return; await erzaehler[k]({}); } })();
+  };
+
+  /** Alle Striche liegen: das ganze Zeichen prüfen (Nähe, Größe). */
+  function abschluss() {
+    const k = saeubere(B.striche, B.vor.filter((s) => s.length === 1).length).striche;
+    const u = erkenne(B.striche, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: B.ausrichten });
+    if (u.ok) return richtig(k);
+    if (u.grund === "spiegel" || u.grund === "richtung") return fehlschlag(u.grund, k, { ganz: true });
+    if (u.grund === "reihenfolge") return fehlschlag("reihenfolge", k, { ganz: true });
+    return fehlschlag("form", k, { ganz: true });
   }
 
-  /** Das Kind hat etwas gezogen: prüfen. erzwinge: Ela wurde angetippt (fährt auch bei zu wenig Linie). @param {boolean} erzwinge */
-  function pruefe(erzwinge) {
-    if (B.lage !== "start" || !miss()) return;
-    const k = saeubere(B.striche, B.vor.filter((s) => s.length === 1).length);
-    if (!k.striche.length) {
-      // Ela angetippt, aber nichts gezogen: sie wackelt (jeder Tipp bekommt eine Antwort), kein Versuch.
-      if (erzwinge) antwortWackel(ela.el);
-      return;
+  /** Ein Strich ist da (material, vorstellung): prüfen. */
+  function strichFertig() {
+    const o = B.offen;
+    if (!o) return;
+    const n = B.striche.length;
+    const soll = B.vor[n];
+    const l = laenge(o.punkte);
+    if (!soll || o.klasse === "ignoriert") return;
+    if (o.klasse === "daneben") return ansatzDaneben(n);
+    if (l < TIPP) {
+      // ein Tipp: nur ein Tupfer, wenn die Vorlage jetzt einen Punkt verlangt
+      if (o.klasse === "richtig" && soll.length === 1) return nimmAn([o.punkte[0]], o, n);
+      o.g?.remove();
+      if (o.klasse === "reihenfolge" && B.vor[o.index]?.length === 1) return fehlschlag("reihenfolge", [], { strich: o, n });
+      return tippRing(o.punkte[0]);
     }
-    if (!erzwinge && !bereit(B.striche, B.vor)) {
-      // Hat das Kind neu angesetzt (zu viele Striche), zählt der letzte Anlauf.
-      const letzte = B.striche.slice(-B.vor.length);
-      if (B.striche.length > B.vor.length && bereit(letzte, B.vor) && erkenne(letzte, B.vor, { frei: B.frei }).ok) richtig(saeubere(letzte, B.vor.filter((s) => s.length === 1).length).striche);
-      else planeFehlend();
-      return;
-    }
-    const urteil = erkenne(B.striche, B.vor, { frei: B.frei });
-    if (urteil.ok) return richtig(k.striche);
-    // Hat das Kind neu angesetzt, zählt der letzte Anlauf, wenn er stimmt.
-    const letzte = B.striche.slice(-B.vor.length);
-    if (B.striche.length > B.vor.length && erkenne(letzte, B.vor, { frei: B.frei }).ok) return richtig(saeubere(letzte, B.vor.filter((s) => s.length === 1).length).striche);
-    daneben(k.striche, urteil.grund ?? "form");
+    if (o.klasse === "reihenfolge") return fehlschlag("reihenfolge", [], { strich: o, n });
+    if (soll.length === 1) return nimmAn([o.punkte[0]], o, n);
+    const u = strichUrteil(o.punkte, soll);
+    if (u === "ok") return nimmAn(o.punkte, o, n);
+    if (u === "kurz") return strichKurz(o, n);
+    fehlschlag(u === "richtung" ? "richtung" : "form", [], { strich: o, n });
   }
 
-  /** Nie Stille nach einem zu kurzen Versuch: bleibt das Kind nach dem Abheben etwa 1,5 s ruhig, malt Lena die fehlenden Striche. */
-  function planeFehlend() {
-    clearTimeout(B.fehltUhr);
-    B.fehltUhr = window.setTimeout(lenaMaltRest, 1500);
+  /** @param {Punkt[]} punkte @param {NonNullable<typeof B.offen>} o @param {number} n */
+  function nimmAn(punkte, o, n) {
+    if (punkte.length === 1) {
+      setzePfad(o, punkte);
+      klang.tupf();
+    }
+    B.striche.push(punkte);
+    if (B.striche.length >= B.vor.length) return abschluss();
+    void n;
+    planeFehlt();
   }
-  function lenaMaltRest() {
-    if (B.lage !== "start" || !miss() || B.offen || B.lenaFaehrt || B.imDaneben) return;
-    const f = fehlend(B.striche, B.vor, B.frei);
-    if (!f) return;
-    // Auf kopf ist Vorzeigen sonst nur Hilfe: Lenas Vorfahrt zählt dort wie Hilfe Stufe 1 (nie gekonnt ohne Hilfe).
-    if (B.stufe === "kopf") melde.hilfeAuf?.(1);
+
+  /** Richtiger Weg, aber zu früh abgesetzt (kein Fehlversuch): der Strich verblasst, der Startpunkt pulsiert. @param {NonNullable<typeof B.offen>} o @param {number} n */
+  function strichKurz(o, n) {
     const L = neuerLauf();
-    raeumeSpur();
-    void erzaehler.fehlt(f.anzahl);
-    void lenaFaehrtVor(L, { striche: f.striche }).then(() => { if (miss() && B.stufe !== "material" && !hilfe2) void verwehSpurSpaeter(); });
+    void verblasse(L, o.g);
+    void pulsiere(L, n);
+    void laufePfeil(L, n);
+    sagen("hierWeiter");
+  }
+
+  /** Ansatz falsch: keine Tinte, der Startpunkt pulsiert (kein Fehlversuch); nach zwei Mal leuchtet die Hilfe. @param {number} n */
+  function ansatzDaneben(n) {
+    B.ansatzFehl++;
+    B.nachFehlBis = performance.now() + 350;
+    const L = neuerLauf();
+    void pulsiere(L, n);
+    if (!B.ansatzGesagt) { B.ansatzGesagt = true; sagen("hierFaengt"); }
+    if (B.ansatzFehl === 2) melde.leuchte?.();
+  }
+
+  /** Nie Stille nach einem zu kurzen Versuch: ruht das Kind nach dem Abheben etwa 1,2 s, zeigt der Startpunkt des fehlenden Strichs, wo es weitergeht. */
+  function planeFehlt() {
+    clearTimeout(B.fehltUhr);
+    B.fehltUhr = window.setTimeout(zeigeWeiter, 1200);
+  }
+  function zeigeWeiter() {
+    if (B.lage !== "start" || !miss() || B.offen || B.imDaneben) return;
+    const n = B.striche.length;
+    if (!n || n >= B.vor.length) return;
+    // Auf kopf ist Vorzeigen sonst nur Hilfe: es zählt wie Hilfe Stufe 1 (nie gekonnt ohne Hilfe).
+    // Auf kopf nur Vorzeigen, keine Hilfe: sie zählt erst, wenn das Kind sie antippt oder nach dem 2. Fehlversuch (G6).
+    if (B.stufe === "kopf") { zeigeNurHinweis(n); hinweiseEl.style.opacity = "1"; }
+    const L = neuerLauf();
+    void pulsiere(L, n);
+    void laufePfeil(L, n);
+    sagen("hierWeiter");
+  }
+
+  /** Das Kind schreibt frei (kopf): jeder Strich zählt, bis es genug ist (80 % der Länge, jeder Punkt ein Tupfer). */
+  function kopfFertig() {
+    const o = B.offen;
+    if (!o || o.klasse === "ignoriert") return;
+    const punkte = B.vor.filter((s) => s.length === 1).length;
+    const l = laenge(o.punkte);
+    if (l < TIPP) {
+      o.g?.remove();
+      if (punkte > 0 && B.striche.length > 0) { B.striche.push([o.punkte[0]]); const t = neueTinte(false); setzePfad(t, [o.punkte[0]]); klang.tupf(); } else { tippRing(o.punkte[0]); return; }
+    } else B.striche.push(o.punkte);
+    if (bereit(B.striche, B.vor)) {
+      const u = erkenne(B.striche, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true });
+      const k = saeubere(B.striche, punkte).striche;
+      if (u.ok) return richtig(k);
+      // hat das Kind neu angesetzt, zählt der letzte Anlauf, wenn er stimmt
+      const letzte = B.striche.slice(-B.vor.length);
+      if (B.striche.length > B.vor.length && erkenne(letzte, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true }).ok) return richtig(saeubere(letzte, punkte).striche);
+      return fehlschlag(u.grund === "spiegel" || u.grund === "richtung" ? u.grund : u.grund === "reihenfolge" ? "reihenfolge" : "form", k, { ganz: true });
+    }
+    planeFehltKopf();
+  }
+  /** kopf: ruht das Kind, zeigt der Startpunkt des fehlenden Strichs, wo es weitergeht (zählt nicht als Hilfe). */
+  function planeFehltKopf() {
+    clearTimeout(B.fehltUhr);
+    B.fehltUhr = window.setTimeout(() => {
+      if (B.lage !== "start" || !miss() || B.offen || B.imDaneben) return;
+      const n = Math.min(B.striche.length, B.vor.length - 1);
+      zeigeNurHinweis(n);
+      hinweiseEl.style.opacity = "1";
+      const L = neuerLauf();
+      void pulsiere(L, n);
+      void laufePfeil(L, n);
+      sagen("hierWeiter");
+    }, 1500);
   }
 
   /** @param {Punkt[][]} striche */
   function richtig(striche) {
     B.lage = "fertig";
+    clearTimeout(B.fehltUhr);
     zeile.classList.add("sperre");
-    setzeStart(null);
-    raeumeSpur(); // Lenas Spur hat ihren Dienst getan; Ela fährt Elas Linie
     const L = neuerLauf();
     const mine = B.nr;
-    wirkungFertig = wirkungRichtig(L, striche, B.schreibMs, daten.zeichen, mine).then(() => {
-      if (mine === B.nr) { figurenHeim(); haltung(ela, "stehen", 200); }
-    });
-    nachFehler = false;
+    B.wirk++;
+    wirkungFertig = wirkungRichtig(L, striche, mine, { demo, nachFaerbung: demo ? () => B.demoHalt : undefined });
+    B.nachFehler = false;
     melde.geloest(key);
   }
 
-  /** @param {Punkt[][]} striche @param {string} grund */
-  function daneben(striche, grund) {
-    B.lage = "start"; // das Kind darf gleich weiterschreiben (ein Tipp überspringt die Wirkung)
-    nachFehler = true;
+  /**
+   * Fehlversuch: Richtung oder Folge falsch (der Strich bleibt blass, der richtige Pfeil läuft, die angenommenen Striche bleiben) oder die
+   * Nähe zu weit weg (die ganze Linie zeigt es in Farbe und verblasst).
+   * @param {"richtung" | "spiegel" | "reihenfolge" | "form"} grund @param {Punkt[][]} kind
+   * @param {{ ganz?: boolean, strich?: NonNullable<typeof B.offen>, n?: number }} o
+   */
+  function fehlschlag(grund, kind, { ganz = false, strich, n = 0 } = {}) {
+    B.nachFehler = true;
+    B.nachFehlBis = performance.now() + 350;
     melde.passtNicht();
     const L = neuerLauf();
     const mine = B.nr;
-    const kind = striche.map((s) => s.map((p) => /** @type {Punkt} */ ([...p])));
-    B.striche = [];
-    void wirkungDaneben(L, kind, grund, daten.zeichen, mine).then(() => {
-      if (mine === B.nr) startEl.classList.toggle("da", B.stufe !== "kopf" || hilfe2 || loesungGezeigt);
-    });
+    const wirk = ++B.wirk;
+    const gelebt = () => mine === B.nr && wirk === B.wirk;
+    const satz = satzZu(grund, daten.zeichen);
+    if (ganz) {
+      // die ganze Linie in Farbe (Nähe), die Ideallinie dünn darunter; sie trocknet nicht, sie verblasst nach 1,5 s
+      const ideal = aufKind(B.vor, kind, B.frei, B.ausrichten);
+      // Richtung oder Folge falsch: keine Nähe-Farben; die Linie ist blass, der richtige Pfeil läuft einmal an der Ideallinie entlang
+      const nurForm = grund === "form";
+      const gruppe = faerbeSpur(kind, ideal, !nurForm);
+      idealEl.style.opacity = "0";
+      hinweiseEl.style.opacity = nurForm ? "0" : "1";
+      B.striche = [];
+      B.imDaneben = true;
+      if (!nurForm) B.vor.forEach((_, i) => void laufePfeil(L, i));
+      sagen(...(satz === "nochmal" ? /** @type {const} */ (["nochmal"]) : /** @type {const} */ ([satz, "nochmal"])));
+      void (async () => {
+        await mit(L).warte(1500);
+        if (!gelebt()) return;
+        await verblasse(L, gruppe);
+        if (!gelebt()) return;
+        B.imDaneben = false;
+        duennEl.replaceChildren();
+        wendeSicht();
+        if (B.hilfe1 && B.stufe === "kopf") zeigeNurHinweis(0);
+      })();
+      return;
+    }
+    // ein einzelner Strich: er bleibt grau-blass, der richtige Pfeil läuft einmal an der Linie entlang
+    if (strich?.pfad) { strich.pfad.setAttribute("stroke", BLASS); strich.rand?.setAttribute("opacity", "0"); }
+    void verblasse(L, strich?.g ?? null);
+    void laufePfeil(L, n);
+    sagen(...(satz === "nochmal" ? /** @type {const} */ (["nochmal"]) : /** @type {const} */ ([satz, "nochmal"])));
   }
 
-  /** Enter oder Leertaste auf dem Blatt (Tastatur): Lena fährt vor, Ela fährt Lenas Spur; zählt nie als gekonnt. */
+  /** Enter oder Leertaste auf dem Blatt (Tastatur): die Ideallinie schreibt sich selbst, das Kind fährt nicht; zählt nie als gekonnt. */
   function tastatur() {
     if (B.lage !== "start" || !miss()) return;
     melde.hilfeAuf?.(2);
-    hilfe2 = true;
+    B.hilfe2 = true;
     B.lage = "fertig";
     zeile.classList.add("sperre");
-    setzeStart(null);
-    raeumeSpur();
+    clearTimeout(B.fehltUhr);
+    raeumeKind();
+    wendeSicht();
     const L = neuerLauf();
     const mine = B.nr;
     const striche = B.vor.map((s) => s.map((p) => /** @type {Punkt} */ ([...p])));
-    for (const s of striche) spurKind.append(svgEl("path", { d: pfadD(s), fill: "none", stroke: TINTE, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" }));
-    wirkungFertig = wirkungRichtig(L, striche, 1800, daten.zeichen, mine).then(() => {
-      if (mine === B.nr) { figurenHeim(); haltung(ela, "stehen", 200); }
-    });
+    wirkungFertig = (async () => {
+      await schreibeVor(L, striche, 1600);
+      if (mine !== B.nr) return;
+      await wirkungRichtig(L, striche, mine, { demo });
+    })();
     melde.geloest(key);
   }
 
-  /** Tipp auf Lena: noch einmal vorfahren (kein Lernzug); auf kopf gibt es kein Vorzeigen. */
-  function lenaVor() {
-    if (B.lage !== "start" || !miss()) return;
-    if (B.stufe === "kopf" && !hilfe2) {
-      antwortWackel(lena.el);
-      return;
-    }
-    if (B.lenaFaehrt) return;
-    const L = neuerLauf();
-    raeumeSpur();
-    setzeStart(startVon(B.vor), true);
-    void lenaFaehrtVor(L, {}).then(() => { if (miss() && B.stufe !== "material" && !hilfe2) void verwehSpurSpaeter(); });
-  }
-
   /** Das Zeichen, das alle Prüfzüge ausführt (Testbetrieb). */
-  const zuege = () => (B.lage === "fertig" ? [] : pruefZuege(B.vor, B.frei).filter((z) => z.wie === "richtig" || !z.ok).map((z) => ({ art: "schreiben", von: "#startpunkt", wie: z.wie })));
-  const richtigerZug = () => (B.lage === "fertig" ? null : { art: "schreiben", von: "#startpunkt", wie: "richtig" });
+  const zuege = () => (B.lage === "fertig" ? [] : pruefZuege(B.vor).map((wie) => ({ art: "schreiben", von: "#feld", wie })));
+  const richtigerZug = () => (B.lage === "fertig" ? null : { art: "schreiben", von: "#feld", wie: "richtig" });
 
-  B.offeneHand = { pruefe, tastatur, lenaVor };
+  B.hand = { pruefe: stufe === "kopf" ? kopfFertig : strichFertig, tastatur };
+  void planeFehlt;
   return {
     zuege,
     richtigerZug,
@@ -1011,45 +1034,49 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     hilfe(s) {
       if (B.lage === "fertig" || !miss()) return;
       const L = neuerLauf();
-      raeumeSpur();
-      setzeStart(startVon(B.vor), true);
+      B.imDaneben = false;
+      const n = Math.min(B.striche.length, B.vor.length - 1);
       if (s === 1) {
-        // Probe: Lena zeigt nur, wo es losgeht (ein kurzes Stück in die erste Richtung, 0,8 s).
-        startEl.classList.remove("markiert");
-        void erzaehler.zeigtStart();
-        void lenaFaehrtVor(L, { nurStart: true });
+        // Probe: der Startpunkt des nächsten Strichs leuchtet im Sonnenring, der Pfeil läuft (nicht die Lösung)
+        B.hilfe1 = true;
+        wendeSicht();
+        zeigeNurHinweis(n);
+        hinweiseEl.style.opacity = "1";
+        hinweiseEl.querySelector(`[data-sonne="${n}"]`)?.setAttribute("opacity", "1");
+        sagen("hierFaengt");
+        void pulsiere(L, n);
+        void laufePfeil(L, n);
         return;
       }
-      // Lösung: Lena fährt das ganze Zeichen langsam vor, die Spur bleibt durchgezogen, der Startpunkt im Sonnenring; das Kind schreibt selbst.
-      loesungGezeigt = true;
-      hilfe2 = true;
-      startEl.classList.add("markiert");
-      void erzaehler.fahrtLangsam();
-      void lenaFaehrtVor(L, { langsam: true, dicht: true });
+      // Lösung: die Ideallinie schreibt sich langsam vor (Tinte von unsichtbarer Hand), das Kind fährt nach
+      B.hilfe1 = true;
+      B.hilfe2 = true;
+      feld.classList.add("markiert"); // der Sonnenring: hier schreibt das Kind nach
+      raeumeKind();
+      wendeSicht();
+      alleHinweise();
+      hinweiseEl.querySelector(`[data-sonne="0"]`)?.setAttribute("opacity", "1");
+      void (async () => {
+        await erzaehler.soGeht({ zeigen: true });
+        if (!miss()) return;
+        await schreibeVor(L, B.vor, 2500);
+        if (!miss()) return;
+        spurKind.replaceChildren();
+      })();
     },
     abbau() {
       clearTimeout(B.fehltUhr);
       B.nr++;
       B.lage = "leer";
-      B.offeneHand = null;
-      startEl.classList.remove("markiert");
+      B.hand = null;
+      B.offen = null;
     },
   };
 }
 
-/** Jeder Tipp bekommt eine sichtbare Antwort: die Stelle wackelt. @param {HTMLElement} el */
-function antwortWackel(el) {
-  el.classList.remove("wackelt");
-  void el.offsetWidth;
-  el.classList.add("wackelt");
-  klang.bremsen();
-  setTimeout(() => el.classList.remove("wackelt"), 450);
-}
-
 // --- Die Linie des Kindes: der Stift auf dem Blatt (spiele/schrift/stift.js) ----------------------------------------
 // Standard schreibt auch der Finger; mit „Stift aktiv“ (Schaltfläche, schaltet sich beim ersten Stiftsignal ein) zählen
-// nur Stift und Maus, eine aufliegende Hand nicht (spiele/schrift/stift.js). Ela und Lena sind eigene Elemente und
-// gehen mit dem Finger. Während ein Strich läuft, zählt nur sein Zeiger (B.offen, pointerId).
+// nur Stift und Maus, eine aufliegende Hand nicht (spiele/schrift/stift.js). Während ein Strich läuft, zählt nur sein Zeiger.
 /** @param {PointerEvent} e */
 function strichBeginnt(e) {
   if (!zaehltAlsStift(e) || e.button > 0 || B.offen) return;
@@ -1058,16 +1085,22 @@ function strichBeginnt(e) {
   if (B.imDaneben) beendeWirkung();
   else if (lauf.anims.size) ueberspringeAlles();
   // Wer nach einer langen Pause wiederkommt, fängt frisch an: die angefangene Linie verschwindet.
-  if (B.striche.length && performance.now() - B.letzterEnde > 8000) {
-    spurKind.replaceChildren();
-    B.striche = [];
-  }
+  if (B.striche.length && performance.now() - B.letzterEnde > 12000) raeumeKind();
   clearTimeout(B.fehltUhr);
   const p = vonClient(e.clientX, e.clientY);
-  const pfad = svgEl("path", { d: pfadD([p]), fill: "none", stroke: TINTE, "stroke-width": 9, "stroke-linecap": "round", "stroke-linejoin": "round" });
-  spurKind.append(pfad);
-  B.offen = { punkte: [p], pfad, zeiger: e.pointerId };
-  if (!B.t0 || !B.striche.length) B.t0 = performance.now();
+  const n = B.striche.length;
+  const kopf = B.stufe === "kopf";
+  const klasse = performance.now() < B.nachFehlBis ? "ignoriert" : kopf ? "frei" : ansatz(p, B.vor, n, B.faktor);
+  const o = /** @type {NonNullable<typeof B.offen>} */ ({ punkte: [p], zeiger: e.pointerId, klasse, index: n, g: null, pfad: null, rand: null, kratz: null, t: performance.now() });
+  if (klasse !== "daneben" && klasse !== "ignoriert") {
+    // Ansatz stimmt (oder frei): die Tinte fließt; ein Strich zur falschen Zeit bleibt blass
+    const t = neueTinte(klasse === "reihenfolge");
+    Object.assign(o, t);
+    setzePfad(o, [p]);
+    o.kratz = kratzen();
+    if (klasse === "reihenfolge") for (let i = n + 1; i < B.vor.length; i++) if (Math.hypot(p[0] - B.vor[i][0][0], p[1] - B.vor[i][0][1]) <= 50) { o.index = i; break; }
+  }
+  B.offen = o;
   try { zeile.setPointerCapture(e.pointerId); } catch { /* der Prüfstand sendet Ereignisse ohne echten Zeiger */ }
 }
 /** @param {PointerEvent} e */
@@ -1076,28 +1109,25 @@ function strichLaeuft(e) {
   if (!o || e.pointerId !== o.zeiger) return;
   const p = vonClient(e.clientX, e.clientY);
   const l = o.punkte[o.punkte.length - 1];
-  if (Math.hypot(p[0] - l[0], p[1] - l[1]) < 1.2) return;
+  const d = Math.hypot(p[0] - l[0], p[1] - l[1]);
+  if (d < 1.2) return;
+  const jetzt = performance.now();
+  o.kratz?.tempo((d / Math.max(8, jetzt - o.t)) * 1000);
+  o.t = jetzt;
   o.punkte.push(p);
-  o.pfad.setAttribute("d", pfadD(o.punkte));
+  if (o.pfad) setzePfad(o, o.punkte);
 }
 /** @param {PointerEvent} e */
 function strichEndet(e) {
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   strichLaeuft(e);
-  B.offen = null;
+  o.kratz?.ende();
   B.letzterEnde = performance.now();
-  B.schreibMs = performance.now() - B.t0;
-  const l = laenge(o.punkte);
-  const wirdTupfer = l < TIPP && B.vor.some((s) => s.length === 1) && B.striche.length > 0;
-  if (l < TIPP && !wirdTupfer) {
-    // Nur getippt: kein Strich (Idee §1). Der Tipp bekommt trotzdem eine Antwort: ein kleiner Punkt, der verschwindet.
-    o.pfad.remove();
-    return;
-  }
-  B.striche.push(o.punkte);
-  if (l < TIPP) o.pfad.setAttribute("d", pfadD([[o.punkte[0][0], o.punkte[0][1]]]));
-  B.offeneHand?.pruefe(false);
+  if (o.punkte.length === 1 || laenge(o.punkte) < TIPP) o.pfad && setzePfad(o, [o.punkte[0]]);
+  // nichts angenommen: B.offen wird vom Prüfer gelesen und danach freigegeben
+  B.hand?.pruefe();
+  B.offen = null;
 }
 stiftFeld(zeile);
 const stiftPlatz = stiftKnopf();
@@ -1108,11 +1138,9 @@ zeile.addEventListener("pointercancel", strichEndet);
 zeile.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
-    B.offeneHand?.tastatur();
+    B.hand?.tastatur();
   }
 });
-ela.el.addEventListener("click", () => B.offeneHand?.pruefe(true));
-lena.el.addEventListener("click", () => B.offeneHand?.lenaVor());
 
 // --- Prüfstand: Striche wie ein Stift ziehen -------------------------------------------------------------------------
 const warteMs = (/** @type {number} */ ms) => new Promise((ok) => setTimeout(ok, ms));
@@ -1152,8 +1180,8 @@ function dichter(striche) {
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// Eine kleine Geschichte am Beispiel i: Lena fährt vor und malt die Spur, das Kind setzt den Stift auf den Startpunkt und schreibt
-// selbst, Ela fährt, das i kommt an das Schild. Nicht gebucht.
+// Eine kleine Geschichte am Beispiel i: Das Kind sieht das graue i, den Punkt mit der Eins und den Pfeil, fährt nach, sieht die Farbe
+// der Nähe, und das i kommt in sein Heft. Nicht gebucht, das Heft bleibt, wie es war.
 
 /** Die Einführung: Sätze, Hilfe und Zug für den Prüfstand (rahmen/einfuehrung-lauf.js). */
 const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null) };
@@ -1161,13 +1189,17 @@ const E = einfuehrungsLauf({ ton: () => leiste.ton, text: () => blase.text, stan
 // Ohne Ton kürzt nur ein Tipp des Kindes die Lesezeit ab, nie die Einstellung (spielbau.md §8). Hilfe, Pause und Leiste nicht.
 E.verbindeTippen(document, { ausser: [hilfe, pause, leiste, stiftPlatz] });
 
-/** Sonnenring auf Dingen der Einführung (Spur, Startpunkt). @type {Element[]} */
-let ringAuf = [];
-/** @param {(Element | null | undefined)[]} els */
+/** Sonnenring auf Dingen der Einführung (Blatt, Spur, Heft). @param {(Element | null | undefined)[]} els */
 function ring(els) {
-  for (const el of ringAuf) el.classList.remove("markiert");
-  ringAuf = /** @type {Element[]} */ (els.filter(Boolean));
-  for (const el of ringAuf) el.classList.add("markiert");
+  for (const el of B.ringAuf) { el.classList.remove("ring-sonne"); el.removeAttribute("data-ring"); }
+  B.ringAuf = /** @type {Element[]} */ (els.filter(Boolean));
+  for (const el of B.ringAuf) {
+    if (el instanceof SVGElement) { /** @type {SVGElement} */ (el).style.filter = "drop-shadow(0 0 6px #F2C14E) drop-shadow(0 0 3px #F2C14E)"; el.setAttribute("data-ring", "1"); } else el.classList.add("ring-sonne");
+  }
+}
+function ringWeg() {
+  for (const el of B.ringAuf) { if (el instanceof SVGElement) /** @type {SVGElement} */ (el).style.filter = ""; el.classList.remove("ring-sonne"); }
+  B.ringAuf = [];
 }
 
 /** Die Einführung im echten Spielbild. Mit `r` gilt sie danach als gesehen, und die Rundenzeit beginnt. @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r] */
@@ -1177,58 +1209,82 @@ function einfuehrung(r) {
   const aufgabe = { ziel: { key: "schreiben:i", daten: datenAus("schreiben:i") }, stufe: "material" };
   /** @type {ReturnType<typeof stelleAufgabe> | null} */
   let demo = null;
+  const gemerkt = { eintraege: [...heft.eintraege], seiten: heft.seiten };
   return E.spiele(async () => {
     try {
       neuerLauf();
       B.letzteStufe = null;
-      B.wechsel = null;
-      leereSchild();
-      demo = stelleAufgabe(aufgabe, { passtNicht() {}, geloest() {} }, { demo: true });
-      // Lena zeigt es: ihre Spur, der große Punkt; die Hilfe sagt den Satz noch einmal.
-      await satz(e.hof);
-      ring([feld]);
-      const fahrt = lenaFaehrtVor(neuerLauf(), { langsam: true });
-      await satz(e.spur);
-      await satz(e.oben);
-      await satz(e.punkt);
-      await fahrt;
-      ring([]);
-      await satz(e.ela);
-      // Jetzt du: Stift auf den Startpunkt, dann die Linie ziehen.
-      demo.abbau();
       /** @type {() => void} */
       let getan = () => {};
+      let ersterStrich = () => {};
       const geschrieben = new Promise((ok) => { getan = () => ok(undefined); });
-      const du = stelleAufgabe(aufgabe, { passtNicht() {}, geloest: () => getan() }, { demo: true });
+      const erster = new Promise((ok) => { ersterStrich = () => ok(undefined); });
+      // Das Blatt, die graue Spur, der Punkt mit der Eins, der Pfeil.
+      B.demoHalt = new Promise((ok) => { B.demoFrei = () => ok(undefined); });
+      const meldeDemo = { passtNicht() {}, geloest: () => getan() };
+      const du = stelleAufgabe(aufgabe, meldeDemo, { demo: true });
       demo = du;
-      ring([startEl]);
-      const zug = { art: "schreiben", von: "#startpunkt", wie: "richtig" };
-      E.hilfe(() => satz(e.stift).then(() => satz(e.zieh)), { bis: geschrieben });
+      ring([blatt]);
+      await satz(e.blatt);
+      ring([idealEl]);
+      await satz(e.grau);
+      ring([hinweiseEl.querySelector('[data-start="0"]')]);
+      await satz(e.punkt);
+      ring([hinweiseEl.querySelector("[data-pfeil]")]);
+      await satz(e.pfeil);
+      ringWeg();
+      // Jetzt du: Stift auf den Punkt, den Strich nachfahren, dann der Punkt.
+      ring([hinweiseEl.querySelector('[data-start="0"]')]);
+      const zug = { art: "schreiben", von: "#feld", wie: "richtig" };
+      const beobachter = new MutationObserver(() => { if (spurKind.children.length) ersterStrich(); });
+      beobachter.observe(spurKind, { childList: true });
+      E.hilfe(() => satz(e.setz).then(() => satz(e.fahr)), { bis: geschrieben });
       const kind = E.kind(zug, geschrieben);
-      await satz(e.stift);
-      await satz(e.zieh);
+      await satz(e.setz);
+      await satz(e.fahr);
+      await Promise.race([erster.then(() => satz(e.tupfen)), geschrieben]);
       await kind;
-      ring([]);
-      du.abbau();
-      await wirkungFertig;
-      await satz(e.schild);
-      await satz(e.mitfahren);
+      beobachter.disconnect();
+      ringWeg();
+      // Die Farbe der Nähe: nach dem Strich wird die eigene Linie gefärbt; zuerst steht sie, dann trocknet das i und wandert ins Heft.
+      await wirkungFertigDemo(aufgabe, satz, e);
+      await satz(e.woanders);
       await satz(e.nochmal);
-      await satz(e.lernen);
       await satz(e.los);
     } finally {
       ueberspringeAlles();
-      ring([]);
+      ringWeg();
       demo?.abbau();
       raeumeKind();
-      raeumeSpur();
-      leereSchild();
-      setzeStart(null);
+      idealEl.replaceChildren();
+      hinweiseEl.replaceChildren();
       B.lage = "leer";
       B.letzteStufe = null;
-      figurenHeim();
+      heft = gemerkt;
+      zeichneHeft();
     }
   }, r);
+}
+
+/** Nach dem i des Kindes: die Wirkung läuft schon (Färben, Glanz); die Sätze zur Farbe und zum Heft. @param {any} aufgabe @param {(sag: any) => Promise<unknown>} satz @param {typeof einleitung} e */
+async function wirkungFertigDemo(aufgabe, satz, e) {
+  void aufgabe;
+  // Zuerst die Färbung zeigen: das Zeichen steht ein, zwei Sätze lang da (Ring auf der Linie), dann trocknet es.
+  const gruppe = spurKind.lastElementChild;
+  ring([gruppe]);
+  await satz(e.nah);
+  // Ein Beispiel für „daneben“: ein kurzes orange-gestricheltes Stück daneben.
+  const beispiel = stil(svgEl("path", { d: "M150 125 L150 190" }), { ...LINIE, stroke: TINTE_WEIT, "stroke-width": 9, "stroke-dasharray": "11 9", "stroke-linecap": "butt" });
+  spurKind.append(beispiel);
+  ring([beispiel]);
+  await satz(e.weit);
+  beispiel.remove();
+  ringWeg();
+  B.demoFrei();
+  ring([heftEl]);
+  await satz(e.heft);
+  ringWeg();
+  await wirkungFertig.catch(() => undefined);
 }
 
 // =====================================================================================================
@@ -1264,7 +1320,7 @@ meldePruefSchnittstelle({
   zuege: () => (stand.phase === "aufgabe" ? offeneAufgabe?.zuege() ?? [] : stand.phase === "pause" ? [WEITER] : stand.phase === "einfuehrung" ? [einfuehrungsZug()].filter(Boolean) : []),
   richtigerZug: () => (stand.phase === "aufgabe" ? offeneAufgabe?.richtigerZug() ?? null : stand.phase === "pause" ? WEITER : stand.phase === "einfuehrung" ? einfuehrungsZug() : null),
   orte: ORTE,
-  /** Die eigene Art „schreiben“: Striche wie ein Stift ziehen (richtig, rückwärts, gespiegelt); sonst wie die Vorgabe. @param {any} zug */
+  /** Die eigene Art „schreiben“: Striche wie ein Stift ziehen (richtig, gegenlauf, reihenfolge); sonst wie die Vorgabe. @param {any} zug */
   async fuehreAus(zug) {
     if (zug.art !== "schreiben") return standardZug(zug);
     await schreibeStriche(dichter(pruefZug(B.vor, zug.wie ?? "richtig")));
@@ -1294,7 +1350,9 @@ function spieleAufgabe(aufgabe) {
         stand.versuche = versuche;
         if (versuche === 2 && stufe === 0) hilfe.leuchte();
       },
-      /** Die Tastatur lässt Ela Lenas Spur fahren: Hilfe Stufe 2, zählt nie als gekonnt. @param {number} s */
+      /** Die Hilfe leuchtet (Ansatz zweimal daneben). */
+      leuchte() { if (stufe === 0) hilfe.leuchte(); },
+      /** Vorzeigen oder die Tastatur: zählt wie Hilfe, nie gekonnt ohne Hilfe. @param {number} s */
       hilfeAuf(s) {
         stufe = Math.max(stufe, s);
         stand.hilfeStufe = stufe;
@@ -1330,27 +1388,23 @@ function spieleAufgabe(aufgabe) {
   });
 }
 
-// --- Wechsel der Stufe oder des Themas: Lena fegt ihre Spur weg (Regeln §8: kein Wechsel ohne Bild) -----------------
+// --- Wechsel der Stufe oder des Themas: eine kurze Szene (Regeln §8: kein Wechsel ohne Bild) -------------------------
 /**
- * Vor jeder Aufgabe: wechselt die Stufe, fegt Lena ihre Spur mit dem Fuß weg (≤ 0,6 s) und der Erzähler sagt den Wechsel; die
- * erste Aufgabe danach beginnt mit einer kleinen Vorführung (Lena fährt einmal, das Kind schreibt).
- * Kommt mitten in der Runde ein neues Thema (die Lernsteuerung bietet `neuesThema` an, wenn ein Thema mit einer einzigen
- * Aufgabe gekonnt ist), ist das ebenfalls eine eigene Szene: Lena fegt das Blatt leer, die Themenzeile wechselt.
- * @param {{ stufe?: string, neuesThema?: { id: string, name: string } }} aufgabe
+ * Vor jeder Aufgabe: wechselt die Stufe, zieht sich die graue Spur in die Startpunkte zurück (≤ 0,6 s) bzw. verblassen die Punkte, und der
+ * Erzähler sagt den Wechsel; die erste Aufgabe danach schreibt das Kind ohne Zählung für die Größenleiter (Mini-Einführung).
+ * Kommt mitten in der Runde ein neues Thema (die Lernsteuerung bietet `neuesThema` an), gleitet das Blatt zur Seite und ein neues herein.
+ * @param {{ stufe?: string, neuesThema?: { id: string, name: string }, ziel?: any }} aufgabe
  */
 async function bereiteAufgabe(aufgabe) {
   const stufe = aufgabe.stufe ?? "material";
   const vorher = B.letzteStufe;
   B.letzteStufe = stufe;
-  // Auf vorstellung zeigt Lena die ganze Reihe einmal, auch wenn die Runde dort beginnt (Christian, 2026-12-02: Es war
-  // nicht erkennbar, dass drei Striche nebeneinander verlangt sind).
-  if (stufe === "vorstellung" && vorher !== stufe) B.reiheZeigen = true;
+  B.schonung = false;
   const neuesThema = aufgabe.neuesThema ?? null;
   if (!neuesThema && (!vorher || vorher === stufe)) return;
-  const wechsel = neuesThema ? null : stufe === "vorstellung" ? "tipp" : stufe === "kopf" ? "laut" : null;
   stand.phase = "folge";
   const L = neuerLauf();
-  const { bewege } = mit(L);
+  const { bewege, warte } = mit(L);
   /** @type {() => void} */
   let getippt = () => {};
   const tipp = new Promise((ok) => { getippt = () => ok(undefined); });
@@ -1359,19 +1413,37 @@ async function bereiteAufgabe(aufgabe) {
     getippt();
   });
   try {
-    if (wechsel || neuesThema) {
-      // Lena rollt über die Spur und fegt sie weg (bei einem neuen Thema auch das Blatt des Kindes).
-      void bewege(spurLena, [{ opacity: 1 }, { opacity: 0 }], 600, { opacity: "" });
-      if (neuesThema) void bewege(spurKind, [{ opacity: 1 }, { opacity: 0 }], 600, { opacity: "" });
-      await fahreZu(L, lena, { x: ela.heim.x + (lena.heim.x - ela.heim.x) * 0.5, y: lena.heim.y }, 340);
-      await fahreZu(L, lena, lena.heim, 280);
-      raeumeSpur();
-      if (neuesThema) {
-        raeumeKind();
-        leiste.setAttribute("thema", neuesThema.name);
+    if (neuesThema) {
+      // Das Blatt gleitet zur Seite, ein neues herein.
+      await bewege(blatt, [{ transform: "translateX(-50%)" }, { transform: "translateX(-190%)" }], 420, { transform: "translateX(190%)" }, { easing: "ease-in" });
+      raeumeKind();
+      idealEl.replaceChildren();
+      hinweiseEl.replaceChildren();
+      leiste.setAttribute("thema", neuesThema.name);
+      await bewege(blatt, [{ transform: "translateX(190%)" }, { transform: "translateX(-50%)" }], 420, { transform: "translateX(-50%)" }, { easing: "ease-out" });
+      blatt.style.transform = "";
+      B.schonung = true;
+    } else if (vorher) {
+      // Die Hilfe der alten Stufe liegt noch da und zieht sich zurück (oder kommt wieder).
+      const daten = aufgabe.ziel?.daten;
+      B.schonung = true;
+      if (daten) {
+        const neu = vorlageImBlatt(daten, stufe);
+        zeichneHaus(mitLineatur(daten, stufe));
+        legeIdeal(neu);
+        legeHinweise(neu);
+        const alt = { ideal: vorher === "material" ? 1 : 0, hinweise: vorher !== "kopf" ? 1 : 0 };
+        const neuSicht = { ideal: stufe === "material" ? 1 : 0, hinweise: stufe !== "kopf" ? 1 : 0 };
+        idealEl.style.opacity = String(alt.ideal);
+        hinweiseEl.style.opacity = String(alt.hinweise);
+        await warte(300);
+        await Promise.all([
+          bewege(idealEl, [{ opacity: alt.ideal }, { opacity: neuSicht.ideal }], 600, { opacity: String(neuSicht.ideal) }),
+          bewege(hinweiseEl, [{ opacity: alt.hinweise }, { opacity: neuSicht.hinweise }], 600, { opacity: String(neuSicht.hinweise) }),
+        ]);
       }
-      if (wechsel) await Promise.race([erzaehler.wechsel(wechsel).catch(() => undefined), tipp, new Promise((ok) => setTimeout(ok, 4000))]); // nie länger als 4 s in der Folge hängen
-      B.wechsel = wechsel;
+      const sag = stufe === "vorstellung" ? erzaehler.ohneSpur : stufe === "kopf" ? erzaehler.nurWort : null;
+      if (sag) await Promise.race([sag({ zeigen: true }).catch(() => undefined), tipp, new Promise((ok) => setTimeout(ok, 4000))]); // nie länger als 4 s in der Folge hängen
     }
   } finally {
     abmelden();
@@ -1421,16 +1493,31 @@ async function zeigePause({ hinweis = null, zeit = { schluss: false, satz: null 
   stand.phase = "laden";
 }
 
-// --- Elternansicht (?eltern): beschreibend, kein Vergleich -----------------------------------------
+// --- Elternansicht (?eltern): beschreibend, kein Vergleich; dazu „Bildschirm messen“ ---------------------------------
 async function elternansicht() {
   const e = document.createElement("section");
   e.className = "eltern auswahl";
   const eintrag = (await ladeCtx().catch(() => null))?.spiele.spiele.find((/** @type {any} */ s) => s.id === SPIEL_ID);
   const beschreibung = typeof eintrag?.beschreibung === "string" ? eintrag.beschreibung.trim() : "";
+  const kartePx = Math.round(85.6 * pxProMm);
   e.innerHTML = `<h1>${esc(leiste.getAttribute("titel"))}</h1>${beschreibung ? `<p class="beschreibung">${esc(beschreibung)}</p>` : ""}<div class="eigenes"></div>
+    <div class="eichung"><h2>Bildschirm messen</h2>
+      <p>Damit die Schrift so groß ist, wie sie auf Papier wäre: Eine Bankkarte (85,6 mm breit) flach an den Bildschirm legen und das Feld mit dem Regler genauso breit machen.</p>
+      <div class="karte" id="eich-karte" style="width:${kartePx}px"></div>
+      <input type="range" id="eich-regler" min="150" max="800" value="${kartePx}" aria-label="Breite der Bankkarte">
+      <p><button type="button" id="eich-ok">Speichern</button> <span id="eich-ergebnis"></span></p></div>
     <p><a href="../../eltern.html">Themen im Elternbereich</a> · <a href="${esc(location.pathname.split("/").pop())}">Zum Spiel</a></p>`;
   fuelleEltern(/** @type {HTMLElement} */ (e.querySelector(".eigenes")));
   document.body.append(e);
+  const regler = /** @type {HTMLInputElement} */ (e.querySelector("#eich-regler"));
+  const karte = /** @type {HTMLElement} */ (e.querySelector("#eich-karte"));
+  regler.addEventListener("input", () => { karte.style.width = `${regler.value}px`; });
+  e.querySelector("#eich-ok")?.addEventListener("click", () => {
+    pxProMm = Number(regler.value) / 85.6;
+    speichere("schreiben-eichung", { pxProMm });
+    const ergebnis = e.querySelector("#eich-ergebnis");
+    if (ergebnis) ergebnis.textContent = "Gespeichert.";
+  });
 }
 
 // --- Runde: Lernsteuerung oder (nur Vorschau) die festen Aufgaben ----------------------------------
@@ -1484,6 +1571,13 @@ $("anleitung")?.addEventListener("click", async () => {
   stand.phase = "aufgabe";
 });
 
+/** Die Größenleiter nach einer Aufgabe: Aufstieg bei 8 von 10 ohne Hilfe, Rückfall bei 3 Fehlversuchen; je Kind gespeichert. @param {{ hilfe: number, versuche: number }} e */
+function leiterWeiter(e) {
+  const { leiter: neu } = nachAufgabe(leiter, { hilfe: e.hilfe, fehlversuche: e.versuche, schonung: B.schonung });
+  leiter = neu;
+  if (!stand.vorschau) speichere("schreiben-leiter", leiter);
+}
+
 /** @param {boolean} vorschau */
 async function spieleRunde(vorschau) {
   /** @type {any} */
@@ -1520,6 +1614,7 @@ async function spieleRunde(vorschau) {
     const e = await spieleAufgabe(aufgabe);
     const ergebnis = { key: e.key, ok: e.versuche === 0, hilfe: e.hilfe, ms: e.ms };
     r.melde(e.key, ergebnis);
+    leiterWeiter({ hilfe: e.hilfe, versuche: e.versuche });
     document.dispatchEvent(new CustomEvent("ls-ergebnis", { detail: ergebnis })); // für die Browser-Prüfung
     await warteFolge();
     aufgabe = naechste();
@@ -1531,19 +1626,25 @@ async function spieleRunde(vorschau) {
   await zeigePause({ hinweis: hinweisSpiel, zeit: vorschau ? undefined : await amRundenende(), echteDinge: r.echteDinge });
   B.lage = "leer";
   B.letzteStufe = null;
-  leereSchild();
   raeumeKind();
-  raeumeSpur();
   return spieleRunde(vorschau);
 }
 
 // --- Start ---------------------------------------------------------------------------------------
 async function start() {
   await leiste.bereit(); // Ton-Einstellung geladen
+  const [eichung, gespeicherteLeiter, gespeichertesHeft] = await Promise.all([
+    lade("schreiben-eichung", { pxProMm: 0 }).catch(() => ({ pxProMm: 0 })),
+    lade("schreiben-leiter", leiterStart()).catch(() => leiterStart()),
+    lade("schreiben-heft", { eintraege: [], seiten: 0 }).catch(() => ({ eintraege: [], seiten: 0 })),
+  ]);
+  if (eichung.pxProMm > 1) pxProMm = eichung.pxProMm;
+  leiter = { stufe: Number(gespeicherteLeiter.stufe) || 0, ergebnisse: Array.isArray(gespeicherteLeiter.ergebnisse) ? gespeicherteLeiter.ergebnisse : [] };
+  heft = { eintraege: Array.isArray(gespeichertesHeft.eintraege) ? gespeichertesHeft.eintraege.slice(0, HEFT_SEITE) : [], seiten: Number(gespeichertesHeft.seiten) || 0 };
   if (params.has("eltern")) return elternansicht();
   zeichneHaus(true);
-  figurenHeim();
-  window.addEventListener("resize", () => { if (!B.lenaFaehrt && lauf.anims.size === 0) figurenHeim(); });
+  zeichneHeft();
+  wendeGroesse(false);
   const c = await ladeCtx().catch(() => null);
   const nichtEingetragen = c !== null && !eingetragen(c);
   if (nichtEingetragen) protokoll(`${SPIEL_ID}: nicht in spiele.json – Vorschau, schreibt nicht`);

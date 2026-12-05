@@ -144,7 +144,7 @@ async function main() {
     // Daneben: zufällige Züge (feste Saat) wie ein ratendes Kind, bis ein Fehlversuch zählt. Der Zeitpunkt ist der
     // letzte Zug davor; die Aufnahme läuft ohnehin, also fehlt kein Bild.
     let saat = 4711;
-    const zufall = (n) => ((saat = (saat * 1103515245 + 12345) % 2147483648), Math.floor(saat / 65536) % n);
+    const zufall = (n) => ((saat = (saat * 1103515245 + 12345) % 2147483648), Math.floor(saat / 65536) % n); // hohe Bits: die niedrigen sind bei dieser Rechnung (Gleitkomma) immer 0
     let tDaneben = 0;
     for (let i = 0; i < 80 && !tDaneben; i++) {
       z = await zustand();

@@ -231,13 +231,14 @@ test("saetzeAusTexten: Zeichenketten rekursiv, ohne Schlüssel, Zahlen und hinwe
   assert.deepEqual(saetzeAusTexten(daten), ["Satz eins.", "Satz zwei.", "Satz drei."]);
 });
 
-test("sammle findet die Sätze aus texte.json von M37 (Kette, Gleichung, Ort der Zahl)", () => {
+test("sammle findet die Stücke aus texte.json von M37 (Zahlwörter, Reihen, Wörter)", () => {
   const { eintraege } = sammle(WURZEL);
   const q = "mathe/m37-kettenhuepfer/texte.json";
   const aus = eintraege.filter((x) => x.quellen.includes(q));
-  assert.ok(aus.length >= 90, `mindestens die 90 Gleichungen, gefunden ${aus.length}`);
-  assert.ok(aus.some((x) => x.text === "6 mal 7 ist 42."));
-  assert.ok(aus.some((x) => x.text === "Die 48 liegt dort drüben."));
+  assert.ok(aus.length >= 90, `Zahlwörter und Reihen, gefunden ${aus.length}`);
+  assert.ok(aus.some((x) => x.text === "Achtundvierzig."));
+  assert.ok(aus.some((x) => x.text === "mal"));
+  assert.ok(aus.some((x) => x.text === "Siebener?"));
 });
 
 test("sammle: Seiten der Geschichten (sprich, sonst text)", () => {
