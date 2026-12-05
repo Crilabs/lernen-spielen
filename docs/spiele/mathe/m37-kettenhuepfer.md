@@ -43,8 +43,7 @@ Katalog M37 · Mathe · `spiele/mathe/m37-kettenhuepfer/` · Kl. 2 · Vorgabe: K
 - `spiele/spiele.json`, Eintrag `kettenhuepfer`: titel „Kettenhüpfer“, thema „Einmaleins“, kategorie „mathe“, symbol `mathe/m37-kettenhuepfer/symbol.svg` (neu: Timos Kopf, Kopfform der Figur des Spiels wie Christian 2026-11-14), datei `mathe/m37-kettenhuepfer/index.html`, text „Kette abschneiden, Timo legt sie den Zootieren um.“, beschreibung „Ein Tier bestellt eine Halskette als Malaufgabe, etwa 6 · 7. Das Kind schneidet die goldene Perlenkette, die nur Zehnerknoten hat, hinter der richtigen Perle ab. Das Stück rastet zu Stäbchen der Reihe zusammen; bleiben Perlen übrig oder fehlt ein Stab, sieht man es an der Kette.“, arten `[{ "art": "mal", "reihen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }]`, regal `null`.
 - Aufgabenart vorhanden: `mal` (daten `{ a, b: n, c }`); die Antwort ist die Nummer der Perle vor dem Schnitt. Teilen („Das Zebra will 42 Perlen“, Schnitt auf der Siebenerkette) braucht später eine Art `geteilt`.
 ## 9. Bausteine
-- vorhanden: `spiele/rahmen/` leiste, blase (`ohne-text`), hilfe, pause, knopf, `einfuehrung-lauf.js`, `pruefen.js`; `spiele/lernsteuerung.js`; Lernsteuerungs- und Prüfteile des RAHMEN aus dem alten `spiel.js`; `logik.js` (`hilfeVon` bleibt, `kandidaten` wird zu Perlen, `naechsteTaste`/`tastenZu`/`tippe` entfallen).
-- vorhanden: `<ls-perlenstab>` für die Stäbe der Reihe (Tafel, Kette am Hals); Timo aus `spiele/runde/`.
+- vorhanden: `spiele/rahmen/` leiste, blase (`ohne-text`), hilfe, pause, knopf, `einfuehrung-lauf.js`, `pruefen.js`; `spiele/lernsteuerung.js`; Lernsteuerungs- und Prüfteile des RAHMEN aus dem alten `spiel.js`; `logik.js` (`hilfeVon` bleibt, `kandidaten` wird zu Perlen, `naechsteTaste`/`tastenZu`/`tippe` entfallen). Dazu `<ls-perlenstab>` für die Stäbe der Reihe (Tafel, Kette am Hals) und Timo aus `spiele/runde/`.
 - neu im Spielordner: Goldkette (Schlangenlinie, Perlen- und Fünfermarken-Geometrie wie `perlen-geometrie.js`, Knoten, Schnitt, Zusammenrasten, Zurücklaufen, Tuch), Stand-Szene, vier Tiere (Silhouette im Stil der Runde), Klänge, Einführung, `symbol.svg`.
 - Kein neues Lernzeichen: Goldene Perlen sind Einer und zehn davon ein Zehner wie in `<ls-goldmaterial>` und `<ls-perlenstab wert="10">`; die Stäbe der Reihe sind `<ls-perlenstab>`.
 ## 10. Gestrichen
@@ -53,11 +52,9 @@ Katalog M37 · Mathe · `spiele/mathe/m37-kettenhuepfer/` · Kl. 2 · Vorgabe: K
 - Vorratskorb, Packungen, Einkaufskorb als Symbol: Sachwelt und Figur des alten Eintrags (§6).
 - Parade aller Tiere am Rundenende: zweite Szene ohne Lerninhalt (§7); das letzte Tier mit Kette bleibt das Schlussbild.
 - Teilen und Teiler (Stab zerbricht, Perlen spritzen): brauchen eine eigene Aufgabenart, später auf derselben Kette.
-- Mehr als ein wartendes Tier: eines genügt für „Schlange“ (§2, wenige Figuren).
 ## 11. Abweichungen von der Vorgabe
 - Wischen → Tippen auf Perle/Lücke, die Schere schnippt dort (Zusatz Christian, `bedienung.md` §5).
 - Zu lang: Timo knipst den Rest nicht ab, zu kurz: er knotet keinen Stab an – das wäre die Lösung für das Kind (G5, G6); stattdessen läuft die Kette zurück, und das Kind schneidet neu.
 - „Die Giraffe schnappt nach Luft“ → das Schloss geht nicht zu, die Giraffe neigt den Kopf (G9: keine Enge am Hals).
 - „Weiße Siebenerstäbe“ verallgemeinert: die Stäbe haben die Montessori-Farbe der Reihe (§4).
 - Zehnerkette bekommt die Lücke nach der fünften Perle (Zehnerstange nach Montessori); unter dem Tuch (kopf) nur die Knoten.
-- Parade am Rundenende gestrichen (§7, siehe oben).
