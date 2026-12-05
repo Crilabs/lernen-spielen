@@ -328,5 +328,44 @@
   "notiz": "Spielbau Steuerung",
   "cache_lesen": 918841,
   "cache_schreiben": 89192
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 32,
+  "ausgabe": 12075,
+  "einheit": "tokens",
+  "menge": 1334837,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 1216666,
+  "cache_schreiben": 106064
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 60,
+  "ausgabe": 19006,
+  "einheit": "tokens",
+  "menge": 2835611,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 2701440,
+  "cache_schreiben": 115105
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 10,
+  "ausgabe": 1333,
+  "einheit": "tokens",
+  "menge": 458383,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 453691,
+  "cache_schreiben": 3349
  }
 ]
