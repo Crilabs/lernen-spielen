@@ -8,7 +8,7 @@
     { "id": "sprechen", "name": "Sprechen und Zuhören", "symbol": "symbole/sprechen.svg", "farbe": "#F08A4B", "schatten": "#C2652A", "tint": "#FFE9DB" }
   ],
   "spiele": [
-    { "id": "kettenhuepfer", "titel": "Kettenhüpfer", "thema": "Einmaleins", "kategorie": "mathe",
+    { "id": "kettenhuepfer", "probe": true, "titel": "Kettenhüpfer", "thema": "Einmaleins", "kategorie": "mathe",
       "symbol": "mathe/m37-kettenhuepfer/symbol.svg", "bild": "mathe/m37-kettenhuepfer/spielbild.webp", "datei": "mathe/m37-kettenhuepfer/index.html",
       "text": "Kette abschneiden, Timo legt sie den Zootieren um.",
       "beschreibung": "Ein Tier am Zoo bestellt eine Halskette als Malaufgabe, etwa 6 · 7. Das Kind schneidet die goldene Perlenkette, die nur Zehnerknoten hat, hinter der richtigen Perle ab. Das Stück rastet zu Stäbchen der Reihe zusammen; bleiben Perlen übrig oder fehlt ein Stab, sieht man es an der Kette.",
