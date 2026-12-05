@@ -661,7 +661,7 @@ async function insHeft(L, gruppe, striche, nr, demo) {
     for (const s2 of striche) glitzer.append(stil(svgEl("path", { d: pfadD(s2), pathLength: 1 }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 5, opacity: 0.9, "stroke-dasharray": "0.16 1.2" }));
     gruppe.append(glitzer);
     klang.glanz();
-    await Promise.all([...glitzer.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ strokeDashoffset: "0.16" }, { strokeDashoffset: "-1.1" }], 520, {}, { easing: "ease-in-out" })));
+    await Promise.all([...glitzer.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ strokeDashoffset: "0.16" }, { strokeDashoffset: "-1.1" }], 400, {}, { easing: "ease-in-out" })));
     await warte(20);
     glitzer.remove();
   }
@@ -670,7 +670,7 @@ async function insHeft(L, gruppe, striche, nr, demo) {
     ? [{ transform: "translate(0px, 0px) scale(1)", offset: 0 }, { transform: `translate(${(dx * 0.7).toFixed(2)}px, ${(dy * 0.7 - 24).toFixed(2)}px) scale(${(1 + (sk - 1) * 0.7).toFixed(3)})`, offset: 0.7 },
       { transform: `translate(${dx.toFixed(2)}px, ${(dy - 12).toFixed(2)}px) scale(${(sk * 1.12).toFixed(3)})`, offset: 0.86 }, { transform: weg, offset: 1 }]
     : [{ transform: "translate(0px, 0px) scale(1)" }, { transform: weg }];
-  await bewege(gruppe, frames, variante === 1 ? 900 : 800, { transform: weg }, { easing: variante === 1 ? "ease-in" : "cubic-bezier(.5,0,.3,1)" });
+  await bewege(gruppe, frames, variante === 1 ? 700 : 600, { transform: weg }, { easing: variante === 1 ? "ease-in" : "cubic-bezier(.5,0,.3,1)" });
   if (nr !== B.nr) { gruppe.remove(); bild.remove(); return; }
   gruppe.remove();
   bild.style.opacity = "1";
@@ -720,14 +720,14 @@ async function wirkungRichtig(L, striche, nr, { demo = false, nachFaerbung } = {
   idealEl.style.opacity = "0";
   hinweiseEl.style.opacity = "0";
   if (nachFaerbung) await nachFaerbung();
-  await warte(demo ? 200 : 900);
+  await warte(demo ? 200 : 450);
   if (nr !== B.nr) return;
   // trocknen: die nasse Tinte glänzt kurz, dann wird sie matt
   const glanz = svgEl("g", {});
   for (const s of striche) glanz.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 4, opacity: 0 }));
   gruppe.append(glanz);
   klang.glanz();
-  await Promise.all([...glanz.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], 520, {}, { easing: "ease-in-out" })));
+  await Promise.all([...glanz.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], 400, {}, { easing: "ease-in-out" })));
   glanz.remove();
   await bewege(gruppe, [{ opacity: 1 }, { opacity: 0.9 }], 120, { opacity: "0.9" });
   if (nr !== B.nr) return;
