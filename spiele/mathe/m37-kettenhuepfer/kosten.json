@@ -953,5 +953,42 @@
    },
    "total_tokens": 6196
   }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 2511,
+  "einheit": "tokens",
+  "menge": 797598,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 789618,
+  "cache_schreiben": 5451
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 4824,
+  "ausgabe": 1372,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spielbild.webp",
+  "usage": {
+   "input_tokens": 4824,
+   "input_tokens_details": {
+    "image_tokens": 4320,
+    "text_tokens": 504
+   },
+   "output_tokens": 1372,
+   "output_tokens_details": {
+    "image_tokens": 1372,
+    "text_tokens": 0
+   },
+   "total_tokens": 6196
+  }
  }
 ]
