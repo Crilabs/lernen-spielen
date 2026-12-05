@@ -608,6 +608,13 @@ function baueKette() {
   ringEl.style.width = ringEl.style.height = `${d * 1.16}rem`;
   kursorEl = neu("div", "ring", keteEl);
   kursorEl.style.width = kursorEl.style.height = `${d * 1.16}rem`;
+  keteEl.addEventListener("focusin", (e) => {
+    const t = /** @type {HTMLElement | null} */ ((/** @type {Element} */ (e.target)).closest?.(".treffer"));
+    if (!t || !perleHandler) return;
+    kursorBei = Number(t.dataset.p);
+    legeRing(kursorEl, kursorBei);
+    kursorEl?.classList.add("cursor");
+  });
   keteEl.addEventListener("pointerdown", (e) => {
     const t = /** @type {HTMLElement | null} */ ((/** @type {Element} */ (e.target)).closest?.(".treffer"));
     if (!t) return;
@@ -1190,6 +1197,16 @@ let aktuelleReihe = 2;
 let perleHandler = null;
 const beiPerle = (/** @type {number} */ p) => perleHandler?.(p);
 
+/** Tab erreicht nur diese Perlen (die anderen wählen die Pfeiltasten); WebKit braucht dafür tabindex. @param {number[]} liste */
+function tabStopps(liste) {
+  for (let p = 1; p <= PERLEN; p++) {
+    const h = treffer[p];
+    if (!h) continue;
+    if (liste.includes(p)) h.tabIndex = 0;
+    else h.removeAttribute("tabindex");
+  }
+}
+
 /** Sichtbare Antwort auf jeden Tipp (G12): ein Ring um die getippte Perle. @param {number} p */
 function tippRing(p) {
   if (!keteEl || wenigBewegung()) return;
@@ -1251,6 +1268,7 @@ function stelleAufgabe(aufgabe, melde) {
     zeigeTafel(a, n);
     erzaehler.aufgabe(a, n);
     kursorBei = 0;
+    tabStopps(kandidaten(a, n));
   };
   zeige();
   // Das nächste Tier kommt an den Tresen (die Aufgabe steht schon da; Tippen kürzt ab).
@@ -1267,6 +1285,7 @@ function stelleAufgabe(aufgabe, melde) {
       if (s.art === "richtig") {
         fertig = true;
         perleHandler = null;
+        tabStopps([]);
         ohneMarkierung();
         // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Schnitt); die Wirkung läuft in der Zeit der Folge.
         w.wirkung = true;
@@ -1298,6 +1317,7 @@ function stelleAufgabe(aufgabe, melde) {
 
   aufraeumen = () => {
     perleHandler = null;
+    tabStopps([]);
     ohneMarkierung();
     legeRing(kursorEl, null);
   };
@@ -1320,6 +1340,7 @@ function stelleAufgabe(aufgabe, melde) {
       zeige();
       stelleTier(tier);
       perleHandler = fertig ? null : handler;
+      if (!fertig) tabStopps(kandidaten(a, n));
       if (hilfeGezeigt || loesungGezeigt) await this.hilfe(loesungGezeigt ? 2 : 1);
     },
     /** @param {1 | 2} hilfeStufe */
@@ -1409,9 +1430,11 @@ function kindTippt(p) {
   return new Promise((ok) => {
     legeRing(ringEl, p);
     treffer[p]?.classList.add("markiert");
+    tabStopps([p]);
     perleHandler = (/** @type {number} */ q) => {
       if (q !== p) return tippRing(q);
       perleHandler = null;
+      tabStopps([]);
       legeRing(ringEl, null);
       treffer[p]?.classList.remove("markiert");
       ok(undefined);
@@ -1482,6 +1505,7 @@ function einfuehrung(n, r) {
       await satz(e.los);
     } finally {
       perleHandler = null;
+      tabStopps([]);
       einfuehrungLaeuft = false;
       legeRing(ringEl, null);
       legeRingKnoten(null);
