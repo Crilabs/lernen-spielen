@@ -618,6 +618,24 @@
    "datei": "mathe/mengen-5.md",
    "foto": "mathe/bilder/mengen-5.webp"
   },
+  "minus-bis-10-gemischt": {
+   "fach": "mathe",
+   "name": "Minus bis 10 gemischt",
+   "titel": "Wie viele Stifte sind noch im Mäppchen?",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Stifte verleihen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Sockenbälle suchen"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/minus-bis-10-gemischt.md",
+   "foto": "mathe/bilder/minus-bis-10-gemischt.webp"
+  },
   "minus-zehner": {
    "fach": "mathe",
    "name": "Minus mit ganzen Zehnern",
