@@ -1,14 +1,14 @@
-// M20 Streifenbrett (Idee: docs/spiele/mathe/m20-streifenbrett.md). Auf dem Holzschild steht eine Plus- oder Minusaufgabe bis 20,
-// das Kind tippt das Ergebnis und bestätigt mit dem Haken. Dann legen sich die Perlenstäbe der Aufgabe als Steg aufs Wasser, und
-// Kofi rennt so viele Perlen weit, wie das Kind getippt hat. Stimmt die Zahl, endet der Steg genau dort: der Nebel reißt auf, Kofi
-// springt auf die Insel. Sonst bremst er mitten auf dem Steg oder an seiner Kante, und ein hohles Schild zeigt, wo die getippte
-// Zahl liegt. Bei Minus gehen die letzten Perlen unter. Das Material kommt erst nach der Antwort: auf der Stufe material liegt es
-// schon da, auf vorstellung unter Tüchern, auf kopf ist nur Wasser.
+// M20 Streifenbrett (Idee: docs/spiele/mathe/m20-streifenbrett.md, „Timo versteckt sich“). Am Gartentor steht auf dem Täfelchen eine
+// Plus- oder Minusaufgabe bis 20. Timo steckt hinter einem der 20 Büsche der Hecke, und das Kind tippt den Busch, hinter dem er
+// steckt: der Ort ist das Ergebnis (das Tor ist die Null). Stimmt der Busch, raschelt er, Timo schießt heraus, und seine Radspur
+// rollt auf dem Kiesweg vom Tor bis vor den Busch (a helle, b dunkle Abschnitte; bei Minus c helle vor und b dunkle zurück).
+// Sonst schaut ein Tier aus dem Busch, ein Pflock zeigt, welche Zahl dort liegt, und Timo bleibt versteckt. Die Büsche tragen keine
+// Zahlen, nur die Laternen nach 5, 10 und 15 (Stufe material mit schwachen Lücken, vorstellung nur Laternen, kopf nur Hecke).
 //
 // Aufbau wie die Spielvorlage (spiele/vorlage/spiel.js, dort die Schritte zum eigenen Spiel):
 //   SPIELWELT  Kennung, Aufgabenarten, Sätze des Erzählers, Klänge
-//   TEICH      Maße, Steg, Kofi, Wirkungen (richtig, daneben, Rückweg)
-//   AUFGABE    eine Aufgabe darstellen, prüfen (der Steg urteilt), Hilfe-Stufen
+//   GARTEN     Maße, Hecke, Timo, Spur, Wirkungen (richtig, daneben), Stufenwechsel, Rundenende
+//   AUFGABE    eine Aufgabe darstellen, prüfen (der Busch urteilt), Hilfe-Stufen
 //   EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8): Kofi macht vor, dann tippt das Kind
 //   RAHMEN     aus der Vorlage; die Lernsteuerung bestimmt die Länge der Runde
 //
@@ -20,21 +20,21 @@ import "../../rahmen/hilfe.js";
 import "../../rahmen/pause.js";
 import "../../rahmen/gekonnt.js";
 import "../../rahmen/knopf.js";
-import "../../rahmen/tastatur.js";
-import "../../rahmen/perlenstab.js";
 import * as Runde from "../../runde/runde.js";
-import { paketAus, paketKniff } from "../../aufgabenarten.js";
-import { meldePruefSchnittstelle, selektor, testbetrieb } from "../../rahmen/pruefen.js";
+import { paketAus } from "../../aufgabenarten.js";
+import { meldePruefSchnittstelle, testbetrieb } from "../../rahmen/pruefen.js";
 import { einfuehrungsLauf } from "../../rahmen/einfuehrung-lauf.js";
 import { sperreTouch, protokoll, esc } from "../../lernspiel.js";
 import { sprich } from "../../kern/stimme.js";
 import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
-import { SCHRITT } from "../../rahmen/perlen-geometrie.js";
 import {
-  tippe, bereit, naechsteTaste, kandidaten, tastenZu, stegVon, platzX, laufPerlen, laufMs, pfahlX, tonHoehe, naechsteFreude, witz,
-  aufgabeTeile, gleichungTeile, hilfeTeile, hilfeVon, staebe, PLAETZE,
+  kandidaten, spurVon, abschnittMs, tonHoehe, stufeBild, naechsteFreude, naechstesTier, witz, ortVon,
+  aufgabeTeile, gleichungTeile, hierTeile, hilfeTeile, hilfeVon, PLAETZE, LATERNEN,
 } from "./logik.js";
+import {
+  W, X0, HECKE_OBEN, HECKE_UNTEN, WEG_OBEN, WEG_UNTEN, ortX, randX, baueHecke, pfostenSvg, laterneSvg, spurAbschnitt, pflock, baendelSvg, handSvg, tierSvg, blattSvg,
+} from "./garten.js";
 
 sperreTouch();
 
@@ -44,19 +44,18 @@ const blase = $("blase");
 const hilfe = $("hilfe");
 const pause = $("pause");
 const gekonntEl = $("gekonnt");
-const tastatur = $("tastatur");
-const fertigKnopf = $("fertig");
-const stegEl = $("steg");
+const hecke = $("hecke");
+const tafelEl = $("tafel");
 const kofiEl = $("kofi");
 const kofiKoerper = $("kofi-koerper");
-const schattenEl = $("schatten");
-const schildEl = $("schild");
-const eingabeEl = $("eingabe");
-const inselEl = $("insel");
-const reiherEl = $("reiher");
-const nebelEl = $("nebel");
-const pfaehleEl = $("pfaehle");
-const figurenEl = $("figuren");
+const rolleEl = $("timo-rolle");
+const rolleKoerper = $("timo-rolle-koerper");
+const goldEl = $("gold");
+const hintenEl = $("hinten");
+const tiereEl = $("tiere");
+const spurenEl = $("spuren");
+const pfloeckeEl = $("pfloecke");
+const laternenEl = $("laternen");
 
 // =====================================================================================================
 // SPIELWELT
@@ -151,21 +150,23 @@ blase.shadowRoot?.addEventListener("click", (/** @type {Event} */ e) => {
 
 /** Der Erzähler (docs/stimme.md): beschreibt, was zu sehen ist, nie ein Urteil (grundsaetze.md 3.2). */
 const erzaehler = {
-  /** Die Aufgabe zum Anhören („Sechs plus drei.“); nur auf Wunsch gesprochen, der Text steht für „Noch mal hören“ bereit. */
-  aufgabe: (/** @type {any} */ d) => {
-    if (!TEXTE) return;
-    const l = aufgabeTeile(TEXTE, d);
-    blase.sage(anzeige(l), { sprechen: false });
-    letzteFolge = l;
+  /** Die Aufgabe zum Anhören („Acht plus fünf.“); fällt weg, wenn das Kind vorher tippt. */
+  aufgabe: (/** @type {any} */ d) => (TEXTE ? sagtTeile(aufgabeTeile(TEXTE, d), { verwerfbar: true }) : Promise.resolve("still")),
+  /** Hilfe 2 oder die Einführung: die Gleichung. */
+  gleichung: (/** @type {any} */ d, /** @type {{ zeigen?: boolean }} */ o = {}) => (TEXTE ? sagtTeile(gleichungTeile(TEXTE, d), o) : Promise.resolve("still")),
+  /** Daneben: wo die getippte Zahl liegt, dann der klare Auftrag; beides fällt nach einem Tipp weg. */
+  daneben: (/** @type {number} */ x) => {
+    const hier = TEXTE ? sagtTeile(hierTeile(TEXTE, x), { verwerfbar: true }) : Promise.resolve("still");
+    return hier.then(() => spricht(() => { letzteFolge = null; return blase.sage("Versuch es noch einmal."); }, true));
   },
-  /** Nach Fehlversuch oder Hilfe gelöst: die Gleichung. */
-  gleichung: (/** @type {any} */ d) => (TEXTE ? sagtTeile(gleichungTeile(TEXTE, d), { verwerfbar: true }) : Promise.resolve("still")),
-  /** Nach einem Fehlversuch ein klarer Auftrag; fällt nach einem Tipp weg. */
-  nochmal: () => spricht(() => { letzteFolge = null; return blase.sage("Versuch es noch einmal."); }, true),
   /** Hilfe 1: die Probe als Satz. */
   probe: (/** @type {any} */ d) => (TEXTE ? sagtTeile(hilfeTeile(TEXTE, d), { zeigen: true }) : Promise.resolve("still")),
-  /** Hilfe 2: wo die Insel liegt. */
-  insel: (/** @type {number} */ e) => sagt(TEXTE?.insel?.[e], { zeigen: true }),
+  /** Anfang einer Runde nach der Pause. */
+  rundenanfang: (/** @type {any} */ o) => spricht(() => blase.sage("Timo versteckt sich.", o)),
+  /** Rundenende: Timo fährt alle Spuren ab. */
+  rundenende: () => spricht(() => { letzteFolge = null; return blase.sage("Timo fährt alle Spuren ab."); }),
+  /** Stufenwechsel (ein Satz, wo die Laternen verschwinden). */
+  wechsel: () => (TEXTE ? sagt(TEXTE.wechsel["laternen-ab"]) : Promise.resolve("still")),
   gehtNicht: () => blase.sage("Das Spiel geht gerade nicht."),
 };
 
@@ -174,28 +175,31 @@ const erzaehler = {
  * blase.sage (für `npm run audio`); jeder Schritt wartet, bis der Satz zu Ende ist.
  */
 const einleitung = {
-  insel: (/** @type {any} */ o) => spricht(() => blase.sage("Kofi will zur Insel im Nebel.", o)),
-  schild: (/** @type {any} */ o) => spricht(() => blase.sage("Auf dem Schild steht vier plus zwei.", o)),
-  tippt: (/** @type {any} */ o) => spricht(() => blase.sage("Kofi tippt die Sechs.", o)),
-  haken: (/** @type {any} */ o) => spricht(() => blase.sage("Dann tippt er auf den Haken.", o)),
-  perlen: (/** @type {any} */ o) => spricht(() => blase.sage("Die Perlen legen sich aufs Wasser.", o)),
-  rennt: (/** @type {any} */ o) => spricht(() => blase.sage("Kofi rennt sechs Perlen weit und springt.", o)),
-  dujetzt: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt du: fünf plus eins.", o)),
-  bremst: (/** @type {any} */ o) => spricht(() => blase.sage("Bei einer anderen Zahl bremst Kofi.", o)),
+  timo: (/** @type {any} */ o) => spricht(() => blase.sage("Timo spielt Verstecken in der Hecke.", o)),
+  kofi: (/** @type {any} */ o) => spricht(() => blase.sage("Kofi sucht ihn.", o)),
+  tafel: (/** @type {any} */ o) => spricht(() => blase.sage("Am Tor steht die Aufgabe.", o)),
+  drei: (/** @type {any} */ o) => spricht(() => blase.sage("Drei plus zwei.", o)),
+  laterne: (/** @type {any} */ o) => spricht(() => blase.sage("Nach fünf Büschen steht eine Laterne.", o)),
+  tippt: (/** @type {any} */ o) => spricht(() => blase.sage("Kofi tippt auf den Busch an der Laterne.", o)),
+  da: (/** @type {any} */ o) => spricht(() => blase.sage("Da ist Timo!", o)),
+  spur: (/** @type {any} */ o) => spricht(() => blase.sage("Die Spur zeigt drei und zwei.", o)),
+  jetzt: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt suchst du.", o)),
+  vier: (/** @type {any} */ o) => spricht(() => blase.sage("Vier plus zwei.", o)),
+  tipp: (/** @type {any} */ o) => spricht(() => blase.sage("Tipp auf den Busch.", o)),
+  tiere: (/** @type {any} */ o) => spricht(() => blase.sage("Hinter anderen Büschen wohnen Tiere.", o)),
   nochmal: (/** @type {any} */ o) => spricht(() => blase.sage("Dann probierst du es einfach noch einmal.", o)),
-  pfeil: (/** @type {any} */ o) => spricht(() => blase.sage("Der Pfeilknopf löscht eine Ziffer.", o)),
-  lernen: (/** @type {any} */ o) => spricht(() => blase.sage("So rechnest du bald ohne Zählen.", o)),
+  lernen: (/** @type {any} */ o) => spricht(() => blase.sage("So lernst du rechnen bis zwanzig.", o)),
   los: (/** @type {any} */ o) => spricht(() => blase.sage("Jetzt geht es los.", o)),
 };
 
 /** Elternansicht (?eltern): beschreibend, von Stärken aus, kein Vergleich (3.3). @param {HTMLElement} feld */
 function fuelleEltern(feld) {
-  feld.innerHTML = `<p>Ihr Kind sieht eine Plus- oder Minusaufgabe bis 20 und tippt das Ergebnis aus dem Gedächtnis. Danach legen sich
-    zwei Perlenstäbe als Steg aufs Wasser, und Kofi rennt so viele Perlen weit, wie Ihr Kind getippt hat. Stimmt die Zahl, endet der Steg
-    genau dort, und Kofi springt auf die Insel. Sonst bremst er mitten auf dem Steg oder an seiner Kante, und man sieht, wo die getippte
-    Zahl wirklich liegt. Bei Minus gehen die letzten Perlen unter.</p>
-    <p>Die Perlen liegen erst nach dem Tippen auf dem Wasser (in der leichtesten Fassung schon davor, in der mittleren unter Tüchern); wer
-    sie abzählen müsste, ist langsam. Welche Aufgaben dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
+  feld.innerHTML = `<p>Timo versteckt sich in einer langen Gartenhecke aus 20 Büschen. Ihr Kind sieht am Tor eine Plus- oder Minusaufgabe bis 20
+    und tippt den Busch, hinter dem Timo steckt: Das Ergebnis ist der Ort. Die Büsche tragen keine Zahlen, nur nach jedem fünften steht eine
+    Laterne. Stimmt der Busch, springt Timo heraus, und seine Radspur auf dem Kiesweg zeigt, wie die Aufgabe dorthin führt: helle und
+    dunkle Abschnitte bis vor den Busch. Sonst schaut ein Tier aus dem Busch, und ein Pflock zeigt, welche Zahl dort liegt.</p>
+    <p>Wer den Ort kennt, findet ihn mit einem Blick (zweite Laterne und noch drei); Busch für Busch zu zählen dauert, Raten weckt nur Tiere.
+    Welche Aufgaben dran sind und was Ihr Kind schon kann, steht bei den Themen im Elternbereich.</p>`;
 }
 
 /**
@@ -271,38 +275,42 @@ function rauschen(dauer, typ, hz, laut, spaeter = 0) {
     // still
   }
 }
+
 const klang = {
-  /** Ein Stab klappt aufs Wasser: hohles Holz. */
-  tock: () => { ton(240, { dauer: 0.09, typ: "sine", laut: 0.11, gleiten: 0.5 }); rauschen(0.04, "bandpass", 900, 0.05); },
-  /** Eine Perle beim Laufen, je eine Stufe höher; an der fünften ein Doppelton. @param {number} i */
-  perle: (i) => {
+  /** Der Busch raschelt: Blätter. */
+  rascheln: () => { rauschen(0.2, "bandpass", 2600, 0.05); rauschen(0.14, "highpass", 3200, 0.03, 0.09); },
+  /** Timo kichert: drei schnelle Töne nach oben. */
+  kichern: () => { for (let k = 0; k < 4; k++) ton(620 + (k % 2) * 160 + k * 30, { dauer: 0.07, typ: "triangle", laut: 0.05, spaeter: k * 0.085 }); },
+  /** Ein Abschnitt der Spur, je einer eine Stufe höher; nach dem fünften ein kleiner Klick. @param {number} i @param {boolean} absatz */
+  spur: (i, absatz) => {
     ton(tonHoehe(i), { dauer: 0.08, typ: "triangle", laut: 0.05 });
-    if (i % 5 === 0) ton(tonHoehe(i) * 1.5, { dauer: 0.09, typ: "sine", laut: 0.04, spaeter: 0.03 });
+    if (absatz) ton(1500, { dauer: 0.035, typ: "square", laut: 0.025, spaeter: 0.04 });
   },
-  /** Landung auf der Insel: weiches Holz-Plopp. */
+  /** Das Täfelchen klappt hin: hohles Holz. */
+  tock: () => { ton(240, { dauer: 0.09, typ: "sine", laut: 0.11, gleiten: 0.5 }); rauschen(0.04, "bandpass", 900, 0.05); },
+  /** Ein Pflock wird gesteckt. */
+  pflock: () => { ton(180, { dauer: 0.1, typ: "sine", laut: 0.09, gleiten: 0.6 }); rauschen(0.05, "lowpass", 700, 0.05); },
+  /** Ein Bändel wird gebunden. */
+  baendel: () => { ton(1040, { dauer: 0.1, typ: "sine", laut: 0.04 }); ton(1560, { dauer: 0.12, typ: "sine", laut: 0.03, spaeter: 0.06 }); },
+  quak: () => { ton(150, { dauer: 0.12, typ: "square", laut: 0.04, gleiten: 1.5 }); ton(130, { dauer: 0.14, typ: "square", laut: 0.04, gleiten: 1.4, spaeter: 0.15 }); },
+  zwitschern: () => { for (let k = 0; k < 3; k++) ton(1900 + k * 220, { dauer: 0.06, typ: "sine", laut: 0.035, gleiten: 1.25, spaeter: k * 0.08 }); rauschen(0.4, "bandpass", 1800, 0.03, 0.2); },
+  gaehnen: () => ton(520, { dauer: 0.5, typ: "sine", laut: 0.04, gleiten: 1.6 }),
+  /** Die Hecke wackelt: ein weiches Rauschen. */
+  welle: () => rauschen(0.6, "bandpass", 1500, 0.03),
   plopp: () => { ton(300, { dauer: 0.12, typ: "sine", laut: 0.1, gleiten: 0.55 }); rauschen(0.06, "lowpass", 600, 0.05); },
-  fluegel: () => rauschen(0.5, "bandpass", 1800, 0.04),
-  schurren: () => rauschen(0.22, "lowpass", 700, 0.07),
-  tropf: () => ton(980, { dauer: 0.07, typ: "sine", laut: 0.05, gleiten: 0.6 }),
-  glug: () => ton(220, { dauer: 0.22, typ: "sine", laut: 0.06, gleiten: 0.5 }),
-  tuch: () => rauschen(0.12, "highpass", 1200, 0.04),
-  boing: () => ton(196, { dauer: 0.38, typ: "sine", laut: 0.06, gleiten: 1.5 }),
+  laterne: () => ton(880, { dauer: 0.1, typ: "sine", laut: 0.04, gleiten: 0.8 }),
 };
 
+
 // =====================================================================================================
-// TEICH
+// GARTEN
 // =====================================================================================================
 
 const wenigBewegung = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const remPx = () => parseFloat(getComputedStyle(document.documentElement).fontSize) || 10;
+/** translate3d in rem. @param {number} x @param {number} [y] @param {string} [extra] */
+const T = (x, y = 0, extra = "") => `translate3d(${(x * remPx()).toFixed(1)}px, ${(y * remPx()).toFixed(1)}px, 0)${extra ? ` ${extra}` : ""}`;
 
-/** Beginn der ersten Perle (rem, wie --x0 in index.html), Durchmesser einer Perle (--d), Höhe der Stäbe, Oberkante der Stäbe. */
-const X0 = 24;
-const D = 4.2;
-const STAB_H = D * 1.4;
-const STEG_Y = 70;
-/** Hier steht Kofi am Ufer (Mitte, rem). */
-const UFER_X = 9;
 /** Laufende Wirkungen und Wartezeiten; Tippen und die nächste Aufgabe springen ans Ende. @type {(() => void)[]} */
 let laufend = [];
 function ueberspringeAlles() {
@@ -312,6 +320,7 @@ function ueberspringeAlles() {
     for (const f of l) f();
   }
   kofi.halt();
+  rolle.halt();
 }
 
 /** Wartet ms oder bis zum Überspringen. @param {number} ms */
@@ -323,6 +332,12 @@ const warte = (ms) => new Promise((ok) => {
   const uhr = setTimeout(fertig, ms);
   laufend.push(fertig);
 });
+
+/** Ruft fn nach ms auf, außer beim Überspringen (dann ist das Ende ohnehin gesetzt). @param {() => void} fn @param {number} ms */
+function spaeter(fn, ms) {
+  const uhr = setTimeout(fn, ms);
+  laufend.push(() => clearTimeout(uhr));
+}
 
 /**
  * Eine Web-Animation, die beim Überspringen ans Ende springt (die Endlage bleibt stehen, fill forwards).
@@ -375,6 +390,7 @@ const KUERZT = new Set(["Enter", " ", "Escape"]);
 function beimTippen(fn) {
   const hoer = (/** @type {Event} */ e) => {
     if (e instanceof KeyboardEvent && !KUERZT.has(e.key)) return;
+    if (e.type === "pointerdown") sperreBis = performance.now() + 350;
     fn();
   };
   document.addEventListener("pointerdown", hoer, true);
@@ -385,520 +401,441 @@ function beimTippen(fn) {
   };
 }
 
-// --- Pfähle am Brett (fest, ohne Ziffern: bei 5, 10, 15, 20; höher bei 10 und 20) --------------------------------
-for (let k = 1; k <= 4; k++) {
-  const p = document.createElement("div");
-  p.className = "pfahl";
-  p.dataset.k = String(k);
-  const hoch = k % 2 === 0 ? 8 : 5;
-  p.style.left = `${X0 + pfahlX(k) * D - 0.75}rem`;
-  p.style.top = `${STEG_Y + STAB_H - hoch - 3}rem`;
-  p.style.height = `${hoch + 3}rem`;
-  pfaehleEl.append(p);
-}
-
-// --- Kofi ----------------------------------------------------------------------------------------------------
-kofiKoerper.innerHTML = Runde.zeichne("kofi", { haltung: "stehen", ansicht: "profil", blick: "rechts" });
-const kofi = Runde.steuere(kofiKoerper.querySelector("svg"), { tempo: 0.28 });
-/** Wo Kofi steht (Mitte, rem), ob er nach links schaut. */
-let kofiX = UFER_X;
-/** Zähler der Läufe: ein neuer Lauf beendet das Beinewerfen des alten. */
-let laufNr = 0;
-const T = (/** @type {number} */ x, /** @type {number} */ y = 0, /** @type {string} */ extra = "") => `translate3d(${(x * remPx()).toFixed(1)}px, ${(y * remPx()).toFixed(1)}px, 0)${extra ? ` ${extra}` : ""}`;
-
-/** Stellt Kofi ohne Bewegung hin. @param {number} x @param {boolean} [links] */
-function stelleKofi(x, links = false) {
-  kofiEl.getAnimations().forEach((a) => a.cancel());
-  kofiEl.style.transform = T(x);
-  schattenEl.style.transform = T(x);
-  kofiKoerper.style.transform = links ? "scaleX(-1)" : "";
-  kofiX = x;
-}
-addEventListener("resize", () => stelleKofi(kofiX));
-
-/** Kofi setzt schnelle Schritte, solange der Lauf dauert (die Bewegung selbst trägt die Hülle). @param {number} nr @param {number} ms */
-async function setzeSchritte(nr, ms) {
-  const bis = performance.now() + ms - 100;
-  while (nr === laufNr && performance.now() < bis) await kofi.bewegung("gehen");
-}
-
-/**
- * Kofi rennt von seiner Stelle nach x (rem), n Perlen weit: je Perle ein Ton, an der fünften ein Doppelton.
- * @param {number} nach @param {number} perlen Anzahl Perlen auf dem Weg (für die Töne) @param {number} ms
- */
-async function renne(nach, perlen, ms) {
-  const von = kofiX;
-  if (Math.abs(nach - von) < 0.05) return;
-  const nr = ++laufNr;
-  kofiKoerper.style.transform = nach < von ? "scaleX(-1)" : "";
-  kofiX = nach;
-  if (wenigBewegung()) {
-    stelleKofi(nach, nach < von);
-    return;
-  }
-  setzeSchritte(nr, ms);
-  // Die Töne: eine Perle alle (ms - Anlauf) / perlen.
-  const anlauf = Math.min(220, ms * 0.25);
-  const takt = perlen > 0 ? (ms - anlauf) / perlen : 0;
-  /** @type {ReturnType<typeof setTimeout>[]} */
-  const uhren = [];
-  for (let i = 1; i <= perlen; i++) uhren.push(setTimeout(() => klang.perle(i), anlauf + (i - 1) * takt));
-  laufend.push(() => uhren.forEach(clearTimeout));
-  schattenEl.animate([{ transform: T(von) }, { transform: T(nach) }], { duration: ms, easing: "cubic-bezier(0.35, 0, 0.7, 1)", fill: "forwards" }).finished
-    .then(() => { schattenEl.style.transform = T(nach); }, () => undefined);
-  await gleite(kofiEl, [{ transform: T(von) }, { transform: T(nach) }], ms, "cubic-bezier(0.35, 0, 0.7, 1)");
-  laufNr++;
-}
-
-// --- Der Steg ------------------------------------------------------------------------------------------------
-/** Was gerade auf dem Teich liegt. @type {{ d: any, steg: ReturnType<typeof stegVon>, stufe: string, aufgedeckt: boolean, sinker: HTMLElement | null, inselX: number } | null} */
-let szene = null;
-/** Stäbe als Elemente (für das Aufdecken); jeder gehört zur Gruppe 0 (erster Stab bzw. Stab c) oder 1 (zweiter Stab). @type {{ el: HTMLElement, gruppe: number, x: number, wert: number }[]} */
-let staebeEl = [];
-/** Das Tuch bei Minus. @type {HTMLElement | null} */
-let deckelEl = null;
-/** Schilder und Boje, die zur Wirkung gehören. @type {HTMLElement[]} */
-let schilder = [];
-
-/** X-Lage (rem im Feld) von Platz i. @param {number} i */
-const platzRem = (i) => X0 + platzX(szene?.steg ?? { perlen: [] }, i) * D;
-/** Kante rechts hinter der letzten Perle des Ergebnisses (rem im Feld): hier beginnt die Insel. @param {ReturnType<typeof stegVon>} steg */
-const inselRem = (steg) => X0 + (steg.ergebnis > 0 ? platzX(steg, steg.ergebnis) + SCHRITT / 2 : 0) * D + 0.5;
-
-/** Räumt Steg, Tuch, Sinker und Schilder weg (sofort). */
-function leereTeich() {
-  stegEl.getAnimations().forEach((a) => a.cancel());
-  stegEl.replaceChildren();
-  stegEl.style.transform = "";
-  stegEl.style.clipPath = "";
-  stegEl.style.opacity = "";
-  szene?.sinker?.remove();
-  for (const s of schilder) {
-    s.getAnimations().forEach((a) => a.cancel());
-    s.remove();
-  }
-  schilder = [];
-  staebeEl = [];
-  deckelEl = null;
-  document.querySelectorAll(".markiert-pfahl").forEach((e) => e.classList.remove("markiert-pfahl"));
-  szene = null;
-}
-
-/** Baut die Stäbe und bei Minus das Tuch in den Steg. @param {HTMLElement} ziel @param {ReturnType<typeof stegVon>} steg @param {any} d @param {{ verdeckt: boolean, deckel: boolean }} o */
-function baueStaebe(ziel, steg, d, { verdeckt, deckel }) {
-  const plus = d.op === "plus";
-  const nA = plus ? staebe(d.a).length : staebe(d.c).length;
-  /** @type {typeof staebeEl} */
-  const neu = [];
-  steg.staebe.forEach((s, i) => {
-    const el = document.createElement("ls-perlenstab");
-    el.setAttribute("wert", String(s.wert));
-    el.setAttribute("aria-label", `Perlenstab ${s.wert}`);
-    if (verdeckt) el.setAttribute("verdeckt", "");
-    el.style.left = `${s.x * D}rem`;
-    ziel.append(el);
-    neu.push({ el, gruppe: i < nA ? 0 : 1, x: s.x, wert: s.wert });
-  });
-  /** @type {HTMLElement | null} */
-  let tuch = null;
-  if (deckel && steg.tuch) {
-    tuch = document.createElement("div");
-    tuch.className = "deckel";
-    tuch.style.left = `${steg.tuch.von * D}rem`;
-    tuch.style.width = `${(steg.tuch.bis - steg.tuch.von) * D}rem`;
-    ziel.append(tuch);
-  }
-  return { neu, tuch };
-}
-
-/**
- * Legt den Teich für eine Aufgabe in den Zustand vor der Antwort: material die Stäbe (bei Minus mit Tuch), vorstellung die Stäbe
- * unter Tüchern, kopf nichts. Kofi steht am Ufer, der Nebel liegt, die Insel ist nicht zu sehen.
- * @param {any} d @param {string} stufe @param {{ ausrollen?: boolean }} [o]
- */
-async function legeTeich(d, stufe, { ausrollen = true } = {}) {
-  leereTeich();
-  const steg = stegVon(d);
-  szene = { d, steg, stufe, aufgedeckt: false, sinker: null, inselX: inselRem(steg) };
-  inselEl.style.left = `${szene.inselX}rem`;
-  inselEl.style.visibility = "hidden";
-  reiherEl.getAnimations().forEach((a) => a.cancel());
-  reiherEl.style.transform = "";
-  reiherEl.style.opacity = "";
-  nebelEl.getAnimations().forEach((a) => a.cancel());
-  nebelEl.style.opacity = "1";
-  if (stufe === "kopf") return;
-  const { neu, tuch } = baueStaebe(stegEl, steg, d, { verdeckt: stufe === "vorstellung", deckel: stufe === "material" });
-  staebeEl = neu;
-  deckelEl = tuch;
-  if (ausrollen && !wenigBewegung()) {
-    klang.tock();
-    await anim(stegEl, [{ transform: "scaleX(0.02)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "ease-out" });
-    stegEl.getAnimations().forEach((a) => a.cancel());
-  }
-}
-
-/**
- * Das Material kommt zum Vorschein (nach dem Haken): kopf klappen die Stäbe nacheinander aufs Wasser (je 0,25 s, tock), vorstellung
- * fliegen die Tücher weg, material liegt es schon. Bei Minus legt sich dann das Tuch über die letzten Perlen, und sie sinken.
- * @param {{ sinken?: boolean }} [o]
- */
-async function deckeAuf({ sinken = true } = {}) {
-  const s = szene;
-  if (!s) return;
-  const { d, steg, stufe } = s;
-  if (s.aufgedeckt) {
-    // Schon aufgedeckt (Probe der Hilfe): bei Minus fehlt noch das Untergehen.
-    if (sinken && steg.tuch) await sinkeTuch();
-    return;
-  }
-  s.aufgedeckt = true;
-  if (stufe === "kopf") {
-    const { neu } = baueStaebe(stegEl, steg, d, { verdeckt: false, deckel: false });
-    staebeEl = neu;
-    const gruppen = [...new Set(neu.map((n) => n.gruppe))];
-    await Promise.all(gruppen.map(async (g, gi) => {
-      const teile = neu.filter((n) => n.gruppe === g);
-      for (const t of teile) t.el.style.opacity = "0";
-      await warte(100 + gi * 250);
-      klang.tock();
-      await Promise.all(teile.map((t) => anim(t.el, [
-        { transform: `translateY(${(-5).toFixed(1)}rem) rotate(-10deg)`, opacity: 0 },
-        { transform: "translateY(0.6rem)", opacity: 1, offset: 0.7 },
-        { transform: "none", opacity: 1 },
-      ], { duration: 260, easing: "ease-in" }).then(() => { t.el.style.opacity = ""; t.el.getAnimations().forEach((a) => a.cancel()); })));
-    }));
-  } else if (stufe === "vorstellung") {
-    klang.tuch();
-    await Promise.all(staebeEl.map((t) => {
-      const geist = /** @type {HTMLElement} */ (t.el.cloneNode(true));
-      geist.style.zIndex = "2";
-      stegEl.append(geist);
-      t.el.removeAttribute("verdeckt");
-      return anim(geist, [{ transform: "none", opacity: 1 }, { transform: "translateY(-7rem) rotate(-8deg)", opacity: 0 }], { duration: 320, easing: "ease-in" })
-        .then(() => geist.remove());
-    }));
-  }
-  if (sinken && steg.tuch) await sinkeTuch();
-}
-
-/** Bei Minus: das Tuch legt sich über die letzten b Perlen, sie sinken unter Wasser (bleiben gedämpft sichtbar). */
-async function sinkeTuch() {
-  const s = szene;
-  if (!s?.steg.tuch || s.sinker) return;
-  const { steg } = s;
-  const von = steg.tuch.von * D;
-  if (!deckelEl) {
-    const { tuch } = baueStaebe(document.createElement("div"), steg, s.d, { verdeckt: false, deckel: true });
-    deckelEl = tuch;
-    if (tuch) {
-      stegEl.append(tuch);
-      await anim(tuch, [{ transform: "translateY(-5rem)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-in" });
-      tuch.getAnimations().forEach((a) => a.cancel());
-    }
-  }
-  // Der Teil ab dem Tuch wird eine eigene Schicht: der Steg behält nur die Perlen davor.
-  const sinker = /** @type {HTMLElement} */ (stegEl.cloneNode(true));
-  sinker.removeAttribute("id");
-  sinker.classList.add("sinkt");
-  sinker.style.clipPath = `inset(-3rem 0 -3rem ${von}rem)`;
-  stegEl.style.clipPath = `inset(-3rem calc(120rem - ${von}rem) -3rem 0)`;
-  stegEl.after(sinker);
-  s.sinker = sinker;
-  klang.glug();
-  await anim(sinker, [{ transform: "none", opacity: 1 }, { transform: "translateY(7.5rem)", opacity: 0.4 }], { duration: 440, easing: "ease-in" });
-}
-
-/** Der Steg rollt zum Ufer zurück (scaleX von rechts nach links). @param {number} [ms] */
-async function rolleZurueck(ms = 280) {
-  const s = szene;
-  if (!s) return;
-  const teile = [stegEl, ...(s.sinker ? [s.sinker] : [])];
-  if (stegEl.childElementCount || s.sinker) await Promise.all(teile.map((t) => anim(t, [{ transform: "none", opacity: 1 }, { transform: "scaleX(0.02)", opacity: 0 }], { duration: ms, easing: "ease-in" })));
-}
-
-// --- Schilder, Insel, Nebel -----------------------------------------------------------------------------------
-
-/**
- * Ein Schild mit einer Zahl im Feld der Figuren. @param {number} zahl @param {number} x Mitte (rem) @param {number} unten Unterkante der Tafel (rem)
- * @param {{ hohl?: boolean, boje?: boolean, markiert?: boolean }} [o]
- */
-function zahlSchild(zahl, x, unten, { hohl = false, boje = false, markiert = false } = {}) {
-  const s = document.createElement("div");
-  s.className = `zahlschild${hohl ? " hohl" : ""}${boje ? " boje" : ""}${markiert ? " markiert" : ""}`;
-  s.textContent = String(zahl);
-  s.style.left = `${x}rem`;
-  s.style.top = `${unten - 9}rem`;
-  figurenEl.append(s);
-  schilder.push(s);
-  return s;
-}
-
-/** Das Schild mit dem Ergebnis rastet auf der Insel ein (kleines Überschwingen). @param {number} e @param {number} x */
-async function zielSchild(e, x) {
-  const s = zahlSchild(e, x, STEG_Y - 0.6);
-  klang.plopp();
-  await anim(s, [{ transform: "scale(0.2)", opacity: 0 }, { transform: "scale(1.14)", opacity: 1, offset: 0.6 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "ease-out" });
-}
-
-/** Die Boje schaukelt im Wasser (läuft, bis sie weggeräumt wird). @param {HTMLElement} s */
-function schaukle(s) {
-  if (wenigBewegung() || typeof s.animate !== "function") return;
-  s.animate([{ transform: "translateY(-0.4rem) rotate(-3.5deg)" }, { transform: "translateY(0.5rem) rotate(3.5deg)" }], { duration: 1500, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
-}
-
-/** Der Nebel reißt auf (der Teich dahinter, die Insel, wird sichtbar). @param {number} [ms] */
-async function reisseNebelAuf(ms = 520) {
-  inselEl.style.visibility = "visible";
-  const von = Number(getComputedStyle(nebelEl).opacity);
-  await anim(nebelEl, [{ opacity: Number.isFinite(von) ? von : 1 }, { opacity: 0 }], { duration: ms, easing: "ease-out" });
-}
-
-/** Der Reiher flattert auf und fliegt davon. */
-async function reiherFliegt() {
-  klang.fluegel();
-  await anim(reiherEl, [
-    { transform: "none", opacity: 1 },
-    { transform: "translate(1rem, -4rem) rotate(-8deg)", opacity: 1, offset: 0.3 },
-    { transform: "translate(14rem, -22rem) rotate(-14deg) scale(0.8)", opacity: 0 },
-  ], { duration: 1100, easing: "ease-in" });
-}
-
-// --- Wirkungen -------------------------------------------------------------------------------------------------
-
-/** Wie Kofi nach der Landung freut (nie zweimal gleich) und ob ein Witz dazukommt. */
-let vorigeFreude = /** @type {string | null} */ (null);
+/** Wie sich Timo zuletzt gefreut hat, welches Tier zuletzt kam, wie viele Lösungen seit dem letzten Witz. */
+let letzteFreude = /** @type {string | null} */ (null);
+let letztesTier = /** @type {string | null} */ (null);
 let seitWitz = 0;
-/** Die Wirkung der letzten Lösung (die Folge wartet darauf). @type {Promise<any>} */
+
+// --- Figuren: Kofi (nur Einführung) und Timo auf dem Weg (Stufenwechsel, Rundenende) -----------------------------
+/**
+ * Eine Figur im Profil auf dem Weg: wird hingestellt, läuft von x nach x (rem) und setzt dabei Schritte.
+ * @param {HTMLElement} el @param {HTMLElement} koerper @param {string} kind @param {number} fussY wo die Füße stehen (rem) @param {number} hoehe Feldhöhe (rem)
+ */
+function wegFigur(el, koerper, kind, fussY, hoehe) {
+  koerper.innerHTML = Runde.zeichne(kind, { haltung: "stehen", ansicht: "profil", blick: "rechts" });
+  const st = Runde.steuere(/** @type {any} */ (koerper.querySelector("svg")), { tempo: 0.28 });
+  const oben = fussY - 0.907 * hoehe;
+  let x = 0;
+  let nr = 0;
+  return {
+    st,
+    get x() { return x; },
+    /** @param {boolean} v */
+    zeige(v) { el.style.visibility = v ? "visible" : "hidden"; },
+    /** Stellt die Figur ohne Bewegung hin. @param {number} nx @param {boolean} [links] */
+    stelle(nx, links = false) {
+      el.getAnimations().forEach((a) => a.cancel());
+      el.style.transform = T(nx, oben);
+      koerper.style.transform = links ? "scaleX(-1)" : "";
+      x = nx;
+    },
+    halt() {
+      nr++;
+      st.halt();
+    },
+    /** Läuft von der Stelle nach nx in ms, mit schnellen Schritten. @param {number} nx @param {number} ms */
+    async lauf(nx, ms) {
+      const von = x;
+      if (Math.abs(nx - von) < 0.05) return;
+      const n = ++nr;
+      koerper.style.transform = nx < von ? "scaleX(-1)" : "";
+      x = nx;
+      if (wenigBewegung() || ms <= 0) {
+        el.style.transform = T(nx, oben);
+        return;
+      }
+      const bis = performance.now() + ms - 100;
+      (async () => { while (n === nr && performance.now() < bis) await st.bewegung("gehen"); })();
+      await gleite(el, [{ transform: T(von, oben) }, { transform: T(nx, oben) }], ms, "cubic-bezier(0.35, 0, 0.7, 1)");
+      nr++;
+    },
+  };
+}
+const kofi = wegFigur(kofiEl, kofiKoerper, "kofi", 105, 30);
+const rolle = wegFigur(rolleEl, rolleKoerper, "timo", 91.5, 27);
+addEventListener("resize", () => { kofi.stelle(kofi.x); rolle.stelle(rolle.x); });
+
+// --- Die Hecke ----------------------------------------------------------------------------------------------------
+/** Die Büsche als Knöpfe: Ort 0 ist das Tor, 1 bis 20 die Büsche. */
+const buschEl = baueHecke(hecke);
+$("pfosten").append(pfostenSvg());
+/** Die drei Laternen nach 5, 10 und 15. @type {HTMLElement[]} */
+const laternen = LATERNEN.map((n) => {
+  const l = document.createElement("div");
+  l.className = "laterne";
+  l.style.left = `${randX(n) - 4}rem`;
+  l.append(laterneSvg());
+  laternenEl.append(l);
+  return l;
+});
+
+/** Zeigt die Hecke so, wie die Lernstufe es sagt (ohne Übergang; den Wechsel zeigt `wechsleStufe`). @param {string} stufe */
+function zeigeStufeBild(stufe) {
+  const b = stufeBild(stufe);
+  hecke.classList.toggle("luecken", b.luecken);
+  laternen.forEach((l) => l.classList.toggle("weg-damit", !b.laternen));
+}
+
+/** Ein Busch raschelt (Tipp). @param {HTMLElement} busch @param {number} [stark] */
+function rascheln(busch, stark = 1) {
+  klang.rascheln();
+  const laub = busch.querySelector(".laub");
+  if (!laub || wenigBewegung()) return Promise.resolve();
+  return anim(laub, [
+    { rotate: "0deg", translate: "0 0" },
+    { rotate: `${-2.6 * stark}deg`, translate: `0 ${-0.5 * stark}rem` },
+    { rotate: `${2.2 * stark}deg`, translate: "0 0" },
+    { rotate: `${-1.2 * stark}deg` },
+    { rotate: "0deg", translate: "0 0" },
+  ], { duration: 380, fill: "none", easing: "ease-in-out" });
+}
+/** Eine Welle läuft die ganze Hecke entlang, vom Tor bis zum Ende (verrät kein Versteck). */
+function wackle() {
+  if (wenigBewegung()) return Promise.resolve();
+  klang.welle();
+  const laeufe = buschEl.map((b, i) => anim(/** @type {Element} */ (b.querySelector(".laub")), [
+    { rotate: "0deg", translate: "0 0" }, { rotate: "-1.4deg", translate: "0 -0.4rem" }, { rotate: "1.1deg", translate: "0 0" }, { rotate: "0deg" },
+  ], { duration: 420, delay: i * 22, fill: "none", easing: "ease-in-out" }));
+  return Promise.all(laeufe);
+}
+
+// --- Das Täfelchen ----------------------------------------------------------------------------------------------
+/** Das Täfelchen am Tor zeigt die Aufgabe. @param {any} d */
+function zeigeTafel(d) {
+  $("op-a").textContent = String(d.op === "plus" ? d.a : d.c);
+  $("op-zeichen").textContent = d.op === "plus" ? "+" : "−";
+  $("op-b").textContent = String(d.b);
+  tafelEl.hidden = false;
+  klang.tock();
+  void anim(tafelEl, [{ transform: "scale(0.86)", opacity: 0.4 }, { transform: "scale(1.04)", opacity: 1 }, { transform: "scale(1)", opacity: 1 }], { duration: 260, easing: "ease-out" });
+}
+
+// --- Timo hinter der Hecke ------------------------------------------------------------------------------------
+const timoHEl = document.createElement("div");
+timoHEl.className = "timo-hinten";
+const timoHKoerper = document.createElement("div");
+timoHKoerper.className = "koerper";
+timoHEl.append(timoHKoerper);
+hintenEl.append(timoHEl);
+timoHKoerper.innerHTML = Runde.zeichne("timo", { haltung: "stehen", ansicht: "dreiviertel", blick: "rechts" });
+const timoH = Runde.steuere(/** @type {any} */ (timoHKoerper.querySelector("svg")), { tempo: 0.7 });
+/** Timos Feldhöhe (rem, wie in index.html), die Füße stehen an der Hecke unten; dy: höher (negativ) oder tiefer hinter der Hecke. */
+const HT = 40;
+const timoTop = (/** @type {number} */ dy) => HECKE_UNTEN + dy - 0.907 * HT;
+const HOCH_DY = -15;
+const VERSTECKT_DY = 15;
+/** Wo Timo gerade hinter der Hecke steht (Mitte, rem) und wie hoch. */
+let timoHX = ortX(1);
+let timoHDy = VERSTECKT_DY;
+
+/** Timo schießt aus dem Busch: er fährt hoch, die Freude hat drei Varianten. @param {number} ort @param {string} art */
+async function timoHerauf(ort, art) {
+  timoHX = ortX(ort);
+  timoHDy = HOCH_DY;
+  timoH.haltung("stehen", { ms: 1 }).catch(() => undefined);
+  timoHEl.style.transform = T(timoHX, timoTop(VERSTECKT_DY));
+  timoHEl.style.visibility = "visible";
+  klang.kichern();
+  if (art === "augen") timoH.bewegung("kuckuck").catch(() => undefined);
+  else if (art === "blaetter") {
+    timoH.bewegung("kichern").catch(() => undefined);
+    void blaetterFallen(timoHX);
+  } else timoH.bewegung("welle").catch(() => undefined);
+  await gleite(timoHEl, [
+    { transform: T(timoHX, timoTop(VERSTECKT_DY)) },
+    { transform: T(timoHX, timoTop(HOCH_DY - 3.5)), offset: 0.62 },
+    { transform: T(timoHX, timoTop(HOCH_DY)) },
+  ], 520, "cubic-bezier(0.2, 0.8, 0.3, 1)");
+}
+
+/** Timo saust zurück hinter die Hecke (im Witz etwas zu schwungvoll). @param {boolean} [schwungvoll] */
+async function timoWeg(schwungvoll = false) {
+  if (timoHEl.style.visibility !== "visible") return;
+  const von = timoHDy;
+  timoHDy = VERSTECKT_DY;
+  await gleite(timoHEl, [
+    { transform: T(timoHX, timoTop(von)) },
+    ...(schwungvoll ? [{ transform: T(timoHX, timoTop(von - 2)), offset: 0.2 }] : []),
+    { transform: T(timoHX, timoTop(VERSTECKT_DY)) },
+  ], schwungvoll ? 200 : 260, "ease-in");
+  timoHEl.style.visibility = "hidden";
+}
+
+/** Blätter fallen aus Timos Haar (selten). @param {number} x */
+async function blaetterFallen(x) {
+  if (wenigBewegung()) return;
+  const feld = $("figuren");
+  for (let k = 0; k < 6; k++) {
+    const b = document.createElement("div");
+    b.className = "tropfen-blatt";
+    b.append(blattSvg());
+    b.style.transform = T(x + (k - 2.5) * 2.2, 22);
+    feld.append(b);
+    const lauf = b.animate([
+      { transform: T(x + (k - 2.5) * 2.2, 22, "rotate(0deg)"), opacity: 0 },
+      { opacity: 1, offset: 0.15 },
+      { transform: T(x + (k - 2.5) * 3.4 + (k % 2 ? 2 : -2), 40, `rotate(${k % 2 ? 200 : -200}deg)`), opacity: 0 },
+    ], { duration: 1100 + k * 90, delay: k * 60, easing: "ease-in", fill: "forwards" });
+    lauf.finished.then(() => b.remove(), () => b.remove());
+  }
+}
+
+// --- Die Hand (Hilfe 2) und die Tiere (daneben) ---------------------------------------------------------------
+/** Eine Hand winkt über dem Busch. @param {number} ort */
+function zeigeHand(ort) {
+  hintenEl.querySelectorAll(".hand").forEach((h) => h.remove());
+  const h = document.createElement("div");
+  h.className = "hand";
+  h.append(handSvg());
+  h.style.left = `${ortX(ort)}rem`;
+  h.style.top = `${HECKE_OBEN - 11}rem`;
+  hintenEl.append(h);
+}
+
+/**
+ * Ein Tier schaut aus dem Busch: Frosch (quakt), Amsel (fliegt schimpfend auf), Katze (gähnt). Kurz und leise (0,8 s).
+ * @param {number} ort @param {string} art @param {{ weg: boolean }} abbruch
+ */
+async function zeigeTier(ort, art, abbruch) {
+  const t = document.createElement("div");
+  t.className = "tier";
+  t.dataset.art = art;
+  t.append(tierSvg(art));
+  t.style.left = `${ortX(ort)}rem`;
+  t.style.top = `${HECKE_OBEN - 7}rem`;
+  t.style.transform = T(0, 12);
+  tiereEl.append(t);
+  t.style.visibility = "visible";
+  if (abbruch.weg) return;
+  if (art === "frosch") klang.quak();
+  else if (art === "amsel") klang.zwitschern();
+  else klang.gaehnen();
+  await gleite(t, [{ transform: T(0, 12) }, { transform: T(0, -1.2), offset: 0.7 }, { transform: T(0, 0) }], 260, "cubic-bezier(0.2, 0.8, 0.3, 1)");
+  if (abbruch.weg) return;
+  if (art === "frosch") void anim(/** @type {Element} */ (t.querySelector(".kehle")), [{ transform: "scale(1)" }, { transform: "scale(1.5, 1.7)" }, { transform: "scale(1)" }], { duration: 260, fill: "none" });
+  await warte(art === "katze" ? 380 : 260);
+  if (abbruch.weg) return;
+  if (art === "amsel") {
+    await gleite(t, [{ transform: T(0, 0) }, { transform: T(7, -16, "rotate(-22deg)") }], 380, "ease-in");
+  } else {
+    await gleite(t, [{ transform: T(0, 0) }, { transform: T(0, 12) }], 220, "ease-in");
+  }
+  t.remove();
+}
+
+// --- Die Radspur -----------------------------------------------------------------------------------------------
+/** Die Abschnitte der Spur, die schon liegen (Index wie in spurVon). @type {HTMLElement[]} */
+let spurEl = [];
+
+/**
+ * Legt die ersten n Abschnitte der Spur (die schon liegenden bleiben), je einen mit steigendem Ton; nach jedem fünften ein
+ * Absatz. Gibt zurück, wenn der letzte liegt.
+ * @param {{ op: string, a: number, b: number, c: number }} d @param {number} n @param {number} [ms] Dauer je Abschnitt
+ */
+function legeSpur(d, n, ms) {
+  const l = spurVon(d).slice(0, n);
+  const neu = l.map((s, i) => ({ s, i })).filter(({ i }) => !spurEl[i]);
+  const dauer = ms ?? abschnittMs(neu.length);
+  /** @type {Promise<any>[]} */
+  const laeufe = [];
+  neu.forEach(({ s, i }, k) => {
+    const e = spurAbschnitt(s.busch, s.art, s.bahn);
+    e.style.transformOrigin = s.bahn ? "100% 50%" : "0 50%";
+    spurenEl.append(e);
+    spurEl[i] = e;
+    spaeter(() => klang.spur(k + 1, s.bahn === 0 && s.busch % 5 === 0), k * dauer);
+    laeufe.push(anim(e, [{ transform: "scaleX(0)", opacity: 0.4 }, { transform: "scaleX(1)", opacity: 1 }], { duration: Math.max(60, dauer * 1.5), delay: k * dauer, fill: "both", easing: "ease-out" }));
+  });
+  return Promise.all(laeufe);
+}
+
+// --- Bändel -----------------------------------------------------------------------------------------------------
+/** Die Bändel an den gefundenen Büschen (Ort → Element); bleiben bis zum Rundenende. @type {Map<number, HTMLElement>} */
+const baender = new Map();
+/** Ein Bändel am gefundenen Busch. @param {number} ort */
+function setzeBaendel(ort) {
+  let p = baender.get(ort);
+  if (!p) {
+    p = document.createElement("div");
+    p.className = "baendel-platz";
+    p.append(baendelSvg(baender.size));
+    buschEl[ort].append(p);
+    baender.set(ort, p);
+  }
+  klang.baendel();
+  return anim(p, [{ transform: "scale(0) rotate(-40deg)" }, { transform: "scale(1.3) rotate(8deg)", offset: 0.6 }, { transform: "scale(1) rotate(0deg)" }], { duration: 300, easing: "ease-out" });
+}
+function leereBaender() {
+  for (const p of baender.values()) p.remove();
+  baender.clear();
+}
+/** Ein Bändel flattert (Rundenende). @param {HTMLElement} p */
+function flattern(p) {
+  if (wenigBewegung()) return;
+  p.animate([{ rotate: "0deg" }, { rotate: "16deg" }, { rotate: "-14deg" }, { rotate: "10deg" }, { rotate: "-6deg" }, { rotate: "0deg" }], { duration: 800, easing: "ease-in-out" });
+}
+
+// --- Aufräumen zwischen den Aufgaben --------------------------------------------------------------------------
+/** Spur, Pflock, Tiere, Hand und Timo weg; die Büsche sind wieder gewöhnliche Büsche. */
+function raeumeSzene() {
+  spurenEl.replaceChildren();
+  spurEl = [];
+  pfloeckeEl.replaceChildren();
+  tiereEl.replaceChildren();
+  hintenEl.querySelectorAll(".hand").forEach((h) => h.remove());
+  timoHEl.style.visibility = "hidden";
+  timoHDy = VERSTECKT_DY;
+  buschEl.forEach((b) => b.classList.remove("markiert"));
+  laternen.forEach((l) => l.classList.remove("glimmt", "markiert-laterne"));
+  document.querySelectorAll(".tropfen-blatt").forEach((b) => b.remove());
+}
+
+
+// --- Wirkungen --------------------------------------------------------------------------------------------------
+/** Die Wirkung der letzten Lösung; die Folge wartet auf sie. @type {Promise<any>} */
 let wirkungFertig = Promise.resolve();
 
 /**
- * Der Sprung von der letzten Perle auf die Insel: im Bogen, die Landung leicht gestaucht, dann zurück.
- * @param {number} nach Mitte der Landung (rem)
- */
-async function springe(nach) {
-  const von = kofiX;
-  kofiX = nach;
-  klang.boing();
-  const mitte = (von + nach) / 2;
-  await Promise.all([
-    gleite(kofiEl, [
-      { transform: T(von), offset: 0, easing: "cubic-bezier(0.2, 0.7, 0.4, 1)" },
-      { transform: T(mitte, -5), offset: 0.5, easing: "cubic-bezier(0.6, 0, 0.9, 0.5)" },
-      { transform: T(nach, 0, "scale(1.1, 0.86)"), offset: 0.82, easing: "ease-out" },
-      { transform: T(nach), offset: 1 },
-    ], 440, "linear"),
-    anim(schattenEl, [{ transform: T(von) }, { transform: T(nach) }], { duration: 440, easing: "linear" }).then(() => { schattenEl.style.transform = T(nach); schattenEl.getAnimations().forEach((a) => a.cancel()); }),
-  ]);
-}
-
-/**
- * Die Wirkung einer richtigen Antwort (etwa 2,3 s): die Stäbe liegen, Kofi rennt so weit, wie das Ergebnis sagt, springt, der Nebel
- * reißt auf, er landet auf der Insel, das Schild mit der Zahl rastet ein, Freude.
- * @param {any} d @param {{ freude?: boolean, witzArt?: string | null }} [o]
+ * Richtig: der Busch raschelt (sofort), Timo schießt heraus und freut sich, die Radspur rollt vom Tor bis vor den Busch, ein
+ * Bändel bleibt, Timo saust hinter die Hecke, und die Welle läuft durch die ganze Hecke (etwa 2,6 s).
+ * @param {{ op: string, a: number, b: number, c: number }} d @param {{ freude?: boolean, witzArt?: string | null }} [o]
  */
 async function wirkungRichtig(d, { freude = true, witzArt = null } = {}) {
-  const s = szene;
-  if (!s) return;
-  const art = freude ? naechsteFreude(vorigeFreude) : null;
-  if (art) vorigeFreude = art;
-  const e = s.steg.ergebnis;
-  const aufdecken = deckeAuf();
-  await warte(200);
-  const ziel = e > 0 ? X0 + platzX(s.steg, e) * D : UFER_X;
-  const ms = e > 0 ? 220 + laufMs(e) : 0;
-  await renne(e > 0 ? ziel : UFER_X, e, ms);
-  await aufdecken;
-  if (!s.aufgedeckt) return;
-  const inselMitte = s.inselX + 6;
-  const nebel = reisseNebelAuf();
-  if (witzArt === "alles") await warte(120);
-  await springe(inselMitte);
-  await nebel;
-  zielSchild(e, s.inselX + 18);
-  if (witzArt === "tropfen") {
-    const tropfen = document.createElement("div");
-    tropfen.className = "tropfen";
-    tropfen.style.left = `${inselMitte + 1}rem`;
-    tropfen.style.top = `${STEG_Y - 31}rem`;
-    figurenEl.append(tropfen);
-    schilder.push(tropfen);
-    klang.tropf();
-    await anim(tropfen, [{ transform: "translateY(0)", opacity: 1 }, { transform: "translateY(11rem)", opacity: 1, offset: 0.8 }, { transform: "translateY(12rem)", opacity: 0 }], { duration: 460, easing: "ease-in" });
-    kofi.haltung("staunen", { ms: 200 });
-  }
-  if (art === "hocke") {
-    kofi.haltung("freuen-klein", { ms: 220 });
-  } else if (art === "reiher") {
-    kofi.haltung("staunen", { ms: 200 });
-    reiherFliegt();
-    await warte(500);
-  } else if (art === "gross") {
-    kofi.haltung("freuen-gross", { ms: 160 });
-    klang.plopp();
-    await gleite(kofiEl, [{ transform: T(kofiX) }, { transform: T(kofiX, -8, "rotate(180deg)"), offset: 0.5 }, { transform: T(kofiX, 0, "rotate(360deg)") }], 560, "ease-in-out");
-    stelleKofi(kofiX);
-  }
-  if (witzArt === "null") {
-    kofi.haltung("staunen", { ms: 200 });
-  }
-  await warte(art === "hocke" || !art ? 360 : 120);
+  const ort = ortVon(d);
+  const art = freude ? naechsteFreude(letzteFreude) : "hoch";
+  if (freude) letzteFreude = art;
+  void rascheln(buschEl[ort], 1.4);
+  const heraus = timoHerauf(ort, art);
+  await warte(220);
+  await Promise.all([heraus, legeSpur(d, Infinity)]);
+  void setzeBaendel(ort);
+  const welle = wackle();
+  await timoWeg(witzArt === "parkt");
+  await welle;
+  if (witzArt === "parkt") await rascheln(buschEl[Math.min(ort + 1, PLAETZE)], 1.8);
 }
 
 /**
- * Die Wirkung einer Zahl, die nicht passt: Kofi rennt trotzdem so viele Perlen, wie getippt wurde, höchstens bis ans Ende des
- * Stegs. Ist die Zahl kleiner, bremst er mitten auf dem Steg und schaut weiter in den Nebel; ist sie größer, bremst er knapp an der
- * Kante und rudert kurz. Ein hohles Schild zeigt, wo die getippte Zahl liegt; die Insel bleibt im Nebel.
- * @param {number} w die getippte Zahl @param {{ weg: boolean }} abbruch
+ * Daneben: der Busch raschelt, ein Tier schaut heraus, ein Pflock zeigt, welche Zahl dort liegt. Timo bleibt versteckt.
+ * @param {number} x @param {{ weg: boolean }} abbruch
  */
-async function wirkungDaneben(w, abbruch) {
-  const s = szene;
-  if (!s) return;
-  const aufdecken = deckeAuf();
-  await warte(200);
-  const e = s.steg.ergebnis;
-  const n = laufPerlen({ perlen: s.steg.perlen.slice(0, e) }, w);
-  const zielX = n > 0 ? X0 + platzX(s.steg, n) * D : UFER_X + 4;
-  const kleiner = w < e;
-  await renne(zielX, n, n > 0 ? 220 + laufMs(n) : 160);
-  await aufdecken;
-  if (abbruch.weg || szene !== s) return;
-  klang.schurren();
-  if (kleiner) {
-    // Kofi bremst mitten auf dem Steg und schaut nach vorn in den Nebel.
-    await gleite(kofiEl, [{ transform: T(kofiX) }, { transform: T(kofiX + 1.2) }], 200, "ease-out");
-    kofiX += 1.2;
-    schattenEl.style.transform = T(kofiX);
-    if (abbruch.weg) return;
-    const platz = Math.min(w, PLAETZE);
-    zahlSchild(w, X0 + (platzX(s.steg, platz) + 3.1) * D, STEG_Y - 0.4, { hohl: true });
-    kofi.haltung("staunen", { ms: 220 });
-    await warte(300);
-  } else {
-    // Kofi bremst knapp an der Kante und rudert kurz; die Boje liegt dort im Wasser, wo die Zahl liegt.
-    kofi.bewegung("fast-umfallen");
-    const platz = Math.min(w, PLAETZE + 1);
-    const boje = zahlSchild(w, X0 + platzX(s.steg, platz) * D, STEG_Y + STAB_H + 8.5, { hohl: true, boje: true });
-    klang.tropf();
-    await anim(boje, [{ transform: "translateY(-3rem)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "ease-out" });
-    boje.getAnimations().forEach((a) => a.cancel());
-    schaukle(boje);
-    await warte(260);
-  }
-  if (abbruch.weg) return;
-  erzaehler.nochmal();
+async function wirkungDaneben(x, abbruch) {
+  const art = naechstesTier(letztesTier);
+  letztesTier = art;
+  void rascheln(buschEl[x], 1);
+  const p = pflock(x);
+  pfloeckeEl.append(p);
+  klang.pflock();
+  void anim(p, [{ transform: "translateY(-5rem) scale(0.7)", opacity: 0 }, { transform: "translateY(0.6rem) scale(1.04)", opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], { duration: 240, easing: "ease-out" });
+  await zeigeTier(x, art, abbruch);
 }
 
-/** Kofi trabt zum Ufer zurück, der Steg rollt hinterher auf, die Schilder gehen, der Nebel kommt wieder (etwa 0,6 s). */
-async function rueckweg() {
-  const s = szene;
-  const bleibt = kofiX === UFER_X && !s;
-  if (bleibt) return;
-  const rolle = rolleZurueck(300);
-  const zurueck = kofiX > UFER_X + 0.5 && !wenigBewegung() ? renne(UFER_X, 0, 560) : Promise.resolve();
-  for (const sch of schilder) anim(sch, [{ opacity: 1 }, { opacity: 0 }], { duration: 240 });
-  if (nebelEl.style.opacity !== "1") anim(nebelEl, [{ opacity: Number(getComputedStyle(nebelEl).opacity) || 0 }, { opacity: 1 }], { duration: 420 });
-  await Promise.all([rolle, zurueck]);
-  leereTeich();
-  inselEl.style.visibility = "hidden";
-  nebelEl.getAnimations().forEach((a) => a.cancel());
-  nebelEl.style.opacity = "1";
-  stelleKofi(UFER_X);
-  kofi.haltung("stehen", { ms: 160 });
+// --- Stufenwechsel und Rundenende -----------------------------------------------------------------------------
+/** Die Fassung des Spielbilds, die zuletzt gezeigt wurde (material, vorstellung, kopf; null: noch keine). @type {string | null} */
+let bildStufe = null;
+
+/**
+ * Timo rollt den Weg entlang und nimmt die Laternen ab (oder stellt sie wieder auf); die Hecke wächst in die Lücken (oder
+ * lässt sie wieder). Kein Wechsel ohne Bild (Regeln §8).
+ * @param {string} von @param {string} nach
+ */
+async function wechsleStufe(von, nach) {
+  const a = stufeBild(von);
+  const b = stufeBild(nach);
+  if (a.laternen === b.laternen && a.luecken === b.luecken) return;
+  tafelEl.hidden = true;
+  const satz = a.laternen && !b.laternen ? erzaehler.wechsel() : Promise.resolve();
+  hecke.classList.toggle("luecken", b.luecken);
+  const ms = 2400;
+  rolle.stelle(-12);
+  rolle.zeige(true);
+  const lauf = rolle.lauf(204, ms);
+  laternen.forEach((l, k) => {
+    if (a.laternen === b.laternen) return;
+    const t = wenigBewegung() ? 0 : ((randX(LATERNEN[k]) + 12) / 216) * ms;
+    spaeter(() => { l.classList.toggle("weg-damit", !b.laternen); klang.laterne(); }, t);
+  });
+  await lauf;
+  zeigeStufeBild(nach);
+  rolle.zeige(false);
+  await satz;
 }
 
-/** Das Bild vor der Antwort kommt zurück (nach einem Fehlversuch, vor der nächsten Taste): Kofi am Ufer, der Steg wie vorher. */
-async function zurueckZurAufgabe() {
-  const s = szene;
-  if (!s) return;
-  const { d, stufe } = s;
+/** Rundenende: Timo rollt die ganze Hecke entlang über alle Bändel, die flattern; das Licht wird golden (etwa 3 s). */
+async function rundenende() {
+  stand.phase = "folge";
   ueberspringeAlles();
-  const zurueck = kofiX > UFER_X + 0.5 && !wenigBewegung() ? renne(UFER_X, 0, 380) : Promise.resolve();
-  for (const sch of schilder) sch.remove();
-  schilder = [];
-  await zurueck;
-  stelleKofi(UFER_X);
-  kofi.haltung("stehen", { ms: 140 });
-  await legeTeich(d, stufe, { ausrollen: false });
+  tafelEl.hidden = true;
+  raeumeSzene();
+  const satz = erzaehler.rundenende();
+  const abmelden = beimTippen(ueberspringeAlles);
+  const ms = 3000;
+  try {
+    rolle.stelle(-12);
+    rolle.zeige(true);
+    const gold = anim(goldEl, [{ opacity: 0 }, { opacity: 1 }], { duration: ms, easing: "ease-in-out" });
+    for (const [ort, p] of baender) spaeter(() => flattern(p), wenigBewegung() ? 0 : ((ortX(ort) + 12) / 216) * ms);
+    await rolle.lauf(204, ms);
+    await gold;
+    if (wenigBewegung()) goldEl.style.opacity = "1";
+  } finally {
+    abmelden();
+    rolle.zeige(false);
+  }
+  await satz;
 }
 
-// --- Stufenwechsel ------------------------------------------------------------------------------------------------
-
-/**
- * Wechselt die Lernstufe mitten im Spiel, sieht man es (Regeln §8): zu vorstellung legt Kofi Tücher über die Perlen, zu kopf zieht
- * dichterer Nebel auf, zu material nimmt er die Tücher weg. Ein Tipp kürzt ab. @param {string} von @param {string} nach @param {any} d
- */
-function wechsleStufe(von, nach, d) {
-  void von;
-  const satz = nach === "kopf" ? "nebel-dicht" : nach === "vorstellung" ? "tuecher-hin" : "tuecher-weg";
-  const abmelden = beimTippen(ueberspringeAlles);
-  return (async () => {
-    try {
-      // Der Wechsel beginnt in der alten Fassung: zu vorstellung sind die Stäbe noch zu sehen, sonst liegen sie unter Tüchern.
-      await legeTeich(d, nach === "vorstellung" ? "material" : "vorstellung", { ausrollen: true });
-      // Der Satz läuft neben der Szene (ohne Ton steht er als Blase da); die Szene wartet nicht auf ihn.
-      const sage = sagt(TEXTE?.wechsel?.[satz], { zeigen: !leiste.ton });
-      if (nach === "vorstellung") {
-        // Tücher fallen über die Stäbe.
-        await warte(240);
-        klang.tuch();
-        for (const t of staebeEl) {
-          t.el.setAttribute("verdeckt", "");
-          anim(t.el, [{ transform: "translateY(-5rem)", opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 300, easing: "ease-in" });
-        }
-        await warte(360);
-      } else if (nach === "material") {
-        await warte(240);
-        klang.tuch();
-        await Promise.all(staebeEl.map((t) => {
-          const geist = /** @type {HTMLElement} */ (t.el.cloneNode(true));
-          stegEl.append(geist);
-          t.el.removeAttribute("verdeckt");
-          return anim(geist, [{ transform: "none", opacity: 1 }, { transform: "translateY(-7rem) rotate(-8deg)", opacity: 0 }], { duration: 320, easing: "ease-in" }).then(() => geist.remove());
-        }));
-        await warte(300);
-      } else {
-        // kopf: der Nebel wird dichter, die Stäbe verschwinden darin.
-        await warte(200);
-        await anim(stegEl, [{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "ease-in" });
-      }
-      void sage;
-      await warte(500);
-      await rolleZurueck(220);
-    } finally {
-      abmelden();
-      ueberspringeAlles();
-      leereTeich();
-    }
-  })();
+/** Eine neue Runde beginnt: die Bändel und das goldene Licht sind weg. */
+function neueRunde() {
+  leereBaender();
+  goldEl.getAnimations().forEach((x) => x.cancel());
+  goldEl.style.opacity = "0";
 }
 
 // =====================================================================================================
 // AUFGABE
 // =====================================================================================================
 
-/** Das Schild am Ufer zeigt die Aufgabe. @param {any} d */
-function zeigeSchild(d) {
-  $("op-a").textContent = String(d.op === "plus" ? d.a : d.c);
-  $("op-zeichen").textContent = d.op === "plus" ? "+" : "−";
-  $("op-b").textContent = String(d.b);
-  setzeEingabe("");
-}
-/** Die getippten Ziffern in das Kästchen. @param {string} text */
-function setzeEingabe(text) {
-  const vorher = eingabeEl.textContent ?? "";
-  eingabeEl.replaceChildren();
-  [...text].forEach((z, i) => {
-    const el = document.createElement("span");
-    el.className = "z";
-    el.textContent = z;
-    if (i === text.length - 1 && text.length > vorher.length && !wenigBewegung()) el.classList.add("sinkt");
-    eingabeEl.append(el);
-  });
+/** Selektor des Busches (Ort 0 ist das Tor) für den Prüfstand. @param {number} o */
+const buschSel = (o) => `#hecke .busch[data-ort="${o}"]`;
+const zug = (/** @type {number} */ o) => ({ art: "tippen", von: buschSel(o) });
+
+/** Wer gerade einen Tipp auf einen Busch entgegennimmt (die Aufgabe oder die Einführung). @type {((ort: number) => void) | null} */
+let tippHandler = null;
+/** Bis dahin zählt ein Klick nicht: es ist derselbe Tipp, der gerade eine Folge übersprungen hat. */
+let sperreBis = 0;
+hecke.addEventListener("click", (/** @type {Event} */ ev) => {
+  const b = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (ev.target).closest?.(".busch") ?? null);
+  if (!b) return;
+  if (performance.now() < sperreBis) return;
+  const o = Number(b.dataset.ort);
+  // Jeder Tipp bekommt eine sichtbare Antwort: der Busch raschelt immer.
+  if (!tippHandler) {
+    void rascheln(b, 0.8);
+    return;
+  }
+  tippHandler(o);
+});
+
+/** Hilfe 1 (Probe): die Laternen glimmen, die helle Spur rollt bis zum bekannten Busch und hält. @param {any} d */
+async function zeigeProbe(d) {
+  const h = hilfeVon(d);
+  laternen.forEach((l) => { if (!l.classList.contains("weg-damit")) l.classList.add("glimmt"); });
+  klang.laterne();
+  if (h.bis > 0) {
+    await legeSpur(d, h.bis, 90);
+    spurEl[h.bis - 1]?.classList.add("markiert");
+  }
 }
 
-/** Ob Kofi und der Steg gerade ruhen (die Taste darf wirken). */
-let vorigeAufgabe = /** @type {any} */ (null);
+/** Hilfe 2 (Lösung): die dunklen Abschnitte folgen bis vor den Busch, dort winkt eine Hand; das Kind tippt ihn. @param {any} d @param {number} ort */
+async function zeigeLoesung(d, ort) {
+  spurEl.forEach((e) => e.classList.remove("markiert"));
+  laternen.forEach((l) => l.classList.remove("glimmt"));
+  buschEl[ort].classList.add("markiert");
+  zeigeHand(ort);
+  await legeSpur(d, Infinity, 70);
+}
 
 /**
  * @param {{ ziel: { key: string, thema?: string }, stufe?: string }} aufgabe
@@ -908,131 +845,91 @@ function stelleAufgabe(aufgabe, melde) {
   const ziel = paketAus(aufgabe.ziel.key);
   if (!ziel) throw new Error(`Streifenbrett: unbekannte Aufgabe ${aufgabe.ziel.key}`);
   ueberspringeAlles();
-  const d = { ...ziel, kniff: kniffVon(ziel) };
-  const stufe = aufgabe.stufe ?? "material";
-  const ergebnis = d.op === "plus" ? d.c : d.a;
-  vorigeAufgabe = d;
+  const d = { ...ziel };
+  const ort = ortVon(d);
 
-  let eingabe = "";
   let fertig = false;
   let loesungGezeigt = false;
   let hilfeGezeigt = false;
-  let versuche = 0;
-  /** Zahlen, die bei dieser Aufgabe schon getippt wurden und nicht passten (nur für die Züge des Prüfstands). */
+  /** Orte, die bei dieser Aufgabe schon getippt wurden und nicht passten (nur für die Züge des Prüfstands). */
   const versucht = new Set();
-  /** Das Bild eines Fehlversuchs oder der Probe; das nächste Tippen räumt es weg. @type {(() => void) | null} */
+  /** Das Bild eines Fehlversuchs (Tier, Pflock); der nächste Tipp räumt es weg. @type {(() => void) | null} */
   let fehlerBild = null;
 
-  zeigeSchild(d);
-  legeTeich(d, stufe);
-  erzaehler.aufgabe(d);
+  raeumeSzene();
+  zeigeTafel(d);
+  void wackle();
+  void erzaehler.aufgabe(d);
 
-  const naechste = (/** @type {string} */ e) => naechsteTaste(e, ergebnis);
-  const markiereNaechste = () => {
-    const t = naechste(eingabe);
-    tastatur.markiere(t === "fertig" ? null : t);
-    fertigKnopf.classList.toggle("markiert", t === "fertig");
-  };
-  const ohneMarkierung = () => {
-    tastatur.markiere(null);
-    fertigKnopf.classList.remove("markiert");
-  };
   const raeumeFehlerBild = () => {
     const f = fehlerBild;
     fehlerBild = null;
     f?.();
   };
-  /** Die Probe der Hilfe 1 (Schild, Ring, Tausch) wegräumen. */
+  /** Die Probe der Hilfe 1 (Spur, Laternen) wegräumen; die Lösung der Hilfe 2 bleibt. */
   const raeumeProbe = () => {
-    document.querySelectorAll(".markiert-pfahl").forEach((e) => e.classList.remove("markiert-pfahl"));
-    for (const s of schilder.filter((x) => x.classList.contains("markiert"))) {
-      s.remove();
-      schilder = schilder.filter((x) => x !== s);
-    }
+    if (loesungGezeigt) return;
+    spurenEl.replaceChildren();
+    spurEl = [];
+    laternen.forEach((l) => l.classList.remove("glimmt"));
   };
 
-  /** @param {string} taste */
-  const beiTaste = (taste) => {
+  /** @param {number} o */
+  const waehle = (o) => {
     if (fertig || E.laeuft) return;
-    // Die Eingabe des Fehlversuchs steht noch im Kästchen; die erste neue Taste beginnt von vorn.
-    const nachFehler = fehlerBild !== null;
     raeumeFehlerBild();
-    if (nachFehler) eingabe = "";
-    eingabe = tippe(eingabe, taste);
-    setzeEingabe(eingabe);
-    if (loesungGezeigt) markiereNaechste();
-  };
-
-  const pruefe = () => {
-    if (fertig || E.laeuft || !bereit(eingabe)) return;
-    const getippt = eingabe;
-    const zahl = Number(getippt);
-    eingabe = "";
     raeumeProbe();
-    if (zahl === ergebnis) {
+    if (o === ort) {
       fertig = true;
-      abmelden();
-      ohneMarkierung();
-      // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Haken); die Wirkung läuft in der Zeit der Folge.
+      tippHandler = null;
+      buschEl.forEach((b) => b.classList.remove("markiert"));
+      hintenEl.querySelectorAll(".hand").forEach((h) => h.remove());
+      // Gemeldet wird sofort (die Zeit der Aufgabe endet mit dem Tipp); die Wirkung läuft in der Zeit der Folge.
       melde.geloest(aufgabe.ziel.key);
       seitWitz++;
-      const w = witz(seitWitz, d);
+      const w = witz(seitWitz);
       if (w) seitWitz = 0;
       wirkungFertig = wirkungRichtig(d, { witzArt: w });
-      if (versuche > 0 || hilfeGezeigt) wirkungFertig.then(() => erzaehler.gleichung(d));
       return;
     }
-    // Passt nicht: der Steg zeigt, wo die getippte Zahl liegt (N7, nichts setzt zurück).
-    versuche++;
+    // Passt nicht: Tier und Pflock zeigen, wo die getippte Zahl liegt (N7, nichts setzt zurück).
     melde.passtNicht();
-    versucht.add(zahl);
-    ohneMarkierung();
+    versucht.add(o);
     const abbruch = { weg: false };
-    const lauf = wirkungDaneben(zahl, abbruch);
+    const lauf = wirkungDaneben(o, abbruch);
+    void erzaehler.daneben(o);
     fehlerBild = () => {
       abbruch.weg = true;
       ueberspringeAlles();
-      void lauf;
-      setzeEingabe("");
-      zurueckZurAufgabe();
+      pfloeckeEl.replaceChildren();
+      tiereEl.replaceChildren();
     };
-    // Die getippten Ziffern bleiben im Kästchen stehen; die Eingabe beginnt beim nächsten Tippen neu.
-    if (loesungGezeigt) lauf.then(markiereNaechste);
+    if (loesungGezeigt) void lauf.then(() => buschEl[ort].classList.add("markiert"));
   };
-
-  const tasteEreignis = (/** @type {any} */ e) => beiTaste(e.detail.zeichen);
-  const fertigEreignis = () => pruefe();
-  tastatur.addEventListener("taste", tasteEreignis);
-  fertigKnopf.addEventListener("click", fertigEreignis);
-  const abmelden = () => {
-    tastatur.removeEventListener("taste", tasteEreignis);
-    fertigKnopf.removeEventListener("click", fertigEreignis);
-  };
+  tippHandler = waehle;
   aufraeumen = () => {
-    abmelden();
+    tippHandler = null;
     fehlerBild = null;
-    ohneMarkierung();
+    buschEl.forEach((b) => b.classList.remove("markiert"));
   };
 
   return {
-    // Prüfstand: Tasten zu den Zahlen, die ein ratendes Kind hier am ehesten tippt (Ergebnis, Nachbarn, Rechenzeichen verwechselt);
-    // eine Zahl, die der Steg eben als „passt nicht“ gezeigt hat, tippt es nicht noch einmal.
+    // Prüfstand: Tippen auf die Büsche, die ein ratendes Kind hier am ehesten wählt (Ergebnis, Nachbarn, Rechenzeichen verwechselt);
+    // ein Busch, der eben als „passt nicht“ gezeigt wurde, wird nicht noch einmal getippt.
     zuege() {
       if (fertig) return [];
-      const start = fehlerBild ? "" : eingabe;
-      const ziele = kandidaten(d).filter((x) => !versucht.has(x));
-      return tastenZu(start, ziele).map(zug).filter(Boolean);
+      return kandidaten(d).filter((x) => !versucht.has(x)).map(zug);
     },
     richtigerZug() {
-      if (fertig) return null;
-      return zug(naechste(fehlerBild ? "" : eingabe));
+      return fertig ? null : zug(ort);
     },
     /** Nach der Einführung über „Anleitung“: die Aufgabe liegt wieder da, die Hilfe steht wieder. */
     async zeigeWieder() {
-      zeigeSchild(d);
-      await legeTeich(d, stufe);
-      eingabe = "";
-      if (hilfeGezeigt || loesungGezeigt) this.hilfe(loesungGezeigt ? 2 : 1);
+      raeumeSzene();
+      zeigeTafel(d);
+      void wackle();
+      if (loesungGezeigt) zeigeLoesung(d, ort);
+      else if (hilfeGezeigt) zeigeProbe(d);
     },
     /** @param {1 | 2} hilfeStufe */
     hilfe(hilfeStufe) {
@@ -1040,87 +937,17 @@ function stelleAufgabe(aufgabe, melde) {
       raeumeFehlerBild();
       hilfeGezeigt = true;
       if (hilfeStufe === 1) {
-        // Probe: das Material liegt, die bekannte Nachbaraufgabe leuchtet; das Kind rechnet selbst.
-        zeigeProbe(d);
+        void zeigeProbe(d);
         return erzaehler.probe(d);
       }
-      // Lösung: die Insel taucht auf, die nächste Taste im Sonnenring; das Kind tippt selbst (L12).
       loesungGezeigt = true;
-      zeigeInsel();
-      markiereNaechste();
-      return erzaehler.insel(ergebnis);
+      void zeigeLoesung(d, ort);
+      return erzaehler.gleichung(d, { zeigen: true });
     },
   };
 }
 
-/** Der Kniff einer Aufgabe (aufgabenarten.js, daten.kniff), für das Bild und den Satz der Hilfe. @param {{ thema: string, op: string, a: number, b: number, c: number }} p */
-const kniffVon = (p) => paketKniff(p.thema, p.op, p.a, p.b, p.c);
-
-/** Das Material der Aufgabe liegt vor der Antwort und die bekannte Nachbaraufgabe leuchtet (Hilfe Stufe 1). @param {any} d */
-async function zeigeProbe(d) {
-  const s = szene;
-  if (!s) return;
-  const h = hilfeVon(d);
-  // Das Material kommt zum Vorschein, ohne dass Kofi läuft (bei Minus bleibt das Tuch noch aus).
-  await deckeAuf({ sinken: false });
-  if (szene !== s) return;
-  if (h.marke !== null) {
-    const platz = Math.min(h.marke, PLAETZE);
-    zahlSchild(h.marke, X0 + platzX(s.steg, platz) * D, STEG_Y - 0.4, { markiert: true });
-  } else if (h.art === "fuenf") {
-    pfaehleEl.querySelector('.pfahl[data-k="1"]')?.classList.add("markiert-pfahl");
-  } else if (h.art === "tausch") {
-    await tauscheStaebe();
-  } else if (h.art === "alles" || h.art === "null") {
-    if (h.art === "alles") await sinkeTuch();
-    else staebeEl[0]?.el.classList.add("markiert");
-  }
-}
-
-/** Die Stäbe tauschen den Platz (Tauschaufgabe): der kleine springt hinter den großen. */
-async function tauscheStaebe() {
-  if (staebeEl.length < 2) return;
-  const aStaebe = staebeEl.filter((t) => t.gruppe === 0);
-  const bStaebe = staebeEl.filter((t) => t.gruppe === 1);
-  const neuOrdnung = [...bStaebe, ...aStaebe];
-  let x = 0;
-  /** @type {Promise<any>[]} */
-  const laeufe = [];
-  for (const t of neuOrdnung) {
-    const alt = t.x;
-    t.el.style.left = `${x * D}rem`;
-    const laenge = t.el.getBoundingClientRect().width / remPx() / D;
-    laeufe.push(anim(t.el, [{ transform: `translateX(${((alt - x) * D).toFixed(2)}rem)` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(0.3, 1.3, 0.5, 1)" })
-      .then(() => t.el.getAnimations().forEach((a) => a.cancel())));
-    t.x = x;
-    x += laenge + 0.3;
-  }
-  klang.tock();
-  await Promise.all(laeufe);
-}
-
-/** Hilfe Stufe 2: die Insel taucht aus dem Nebel auf, der Steg reicht sichtbar bis zu ihr (Zählt nicht als gekonnt). */
-async function zeigeInsel() {
-  const s = szene;
-  if (!s) return;
-  await deckeAuf({ sinken: true });
-  if (szene !== s) return;
-  inselEl.style.visibility = "visible";
-  await anim(nebelEl, [{ opacity: 1 }, { opacity: 0.12 }], { duration: 500, easing: "ease-out" });
-}
-
-/** Selektor einer Taste („fertig“ ist der Knopf daneben). @param {string} t */
-function tastenOrt(t) {
-  if (t === "fertig") return "#fertig";
-  const knopf = [...tastatur.shadowRoot.querySelectorAll("button[data-z]")].find((k) => k.dataset.z === t);
-  return knopf ? selektor(knopf) : null;
-}
-const zug = (/** @type {string} */ t) => {
-  const von = tastenOrt(t);
-  return von ? { art: "tippen", von } : null;
-};
-
-/** Räumt die Bedienung der letzten Aufgabe ab (Kofi und der Teich bleiben stehen, wo sie sind). @type {() => void} */
+/** Räumt die Bedienung der letzten Aufgabe ab (Hecke und Spur bleiben stehen, wie sie sind). @type {() => void} */
 let aufraeumen = () => {};
 function raeumeAuf() {
   ueberspringeAlles();
@@ -1128,20 +955,20 @@ function raeumeAuf() {
   aufraeumen = () => {};
 }
 
-/** Die Fassung des Spielbilds, die zuletzt gezeigt wurde (material, vorstellung, kopf; null: noch keine). @type {string | null} */
-let bildStufe = null;
 /**
- * Vor einer Aufgabe: Kofi trabt zum Ufer zurück und der Steg rollt auf (Rückweg). Wechselt die Fassung (Stufe), geschieht es
- * sichtbar in einer kurzen Szene (Regeln §8), erst danach erscheint die Aufgabe. Ein Tipp irgendwo kürzt ab.
- * @param {string} stufe @param {any} d die kommende Aufgabe (für die Szene des Wechsels)
+ * Vor einer Aufgabe: die Spur der letzten verschwindet; wechselt die Fassung (Stufe), geschieht es sichtbar in einer kurzen Szene
+ * (Regeln §8), erst danach erscheint die Aufgabe. Ein Tipp irgendwo kürzt ab.
+ * @param {string} stufe
  */
-async function bereiteBild(stufe, d) {
+async function bereiteBild(stufe) {
   stand.phase = "folge";
   ueberspringeAlles();
   const abmelden = beimTippen(ueberspringeAlles);
   try {
-    await rueckweg();
-    if (bildStufe !== null && bildStufe !== stufe && d) await wechsleStufe(bildStufe, stufe, d);
+    if (spurEl.length) await anim(spurenEl, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "none" });
+    raeumeSzene();
+    if (bildStufe === null) zeigeStufeBild(stufe);
+    else if (bildStufe !== stufe) await wechsleStufe(bildStufe, stufe);
   } finally {
     abmelden();
   }
@@ -1151,112 +978,110 @@ async function bereiteBild(stufe, d) {
 // =====================================================================================================
 // EINFÜHRUNG im echten Spielbild (docs/spielbau.md §8, Idee §6)
 // =====================================================================================================
-// In Ruhe, als kleine Geschichte: Kofi will zur Insel im Nebel. Er macht vor (4 + 2: Kofi tippt die 6 und den Haken, der Steg legt sich,
-// er rennt sechs Perlen weit und springt), dann tippt das Kind selbst (5 + 1). Danach: was bei einer anderen Zahl passiert, wie
-// man korrigiert, was man lernt. Weiter geht es bei den Tasten nur mit dem Tipp des Kindes, nie nach einer Zeit. Die Hilfe sagt
-// den Schritt noch einmal. Nicht gebucht.
+// In Ruhe, als kleine Geschichte: Timo spielt Verstecken, Kofi sucht ihn. Kofi macht vor (3 + 2: er tippt den Busch an der
+// ersten Laterne, Timo springt heraus, die Spur zeigt drei und zwei), dann sucht das Kind selbst (4 + 2). Danach: die Tiere, was bei
+// einer anderen Zahl passiert, was man lernt. Immer im Aussehen der Stufe material (die Laternen sind Teil der Geschichte);
+// weiter geht es bei den Büschen nur mit dem Tipp des Kindes, nie nach einer Zeit. Die Hilfe sagt den Schritt noch einmal.
+// Nicht gebucht.
 
-/** Das Kind tippt die Folge von Tasten, je eine im Sonnenring; andere Tasten tun nichts. Jede Taste ist ein Zug der Einführung. @param {string[]} folge */
-async function kindTippt(folge) {
-  let eingabe = "";
-  try {
-    for (const t of folge) {
-      tastatur.markiere(t === "fertig" ? null : t);
-      fertigKnopf.classList.toggle("markiert", t === "fertig");
-      await E.kind(zug(t), eineTaste(t));
-      if (t !== "fertig") {
-        eingabe = tippe(eingabe, t);
-        setzeEingabe(eingabe);
-      }
-    }
-  } finally {
-    tastatur.markiere(null);
-    fertigKnopf.classList.remove("markiert");
-  }
-}
-
-/** Wartet, bis das Kind die Taste t tippt (oder den Haken, wenn t „fertig“ ist). @param {string} t */
-function eineTaste(t) {
-  return new Promise((ok) => {
-    const getippt = (/** @type {string} */ z) => {
-      if (z !== t) return;
-      tastatur.removeEventListener("taste", taste);
-      fertigKnopf.removeEventListener("click", fertig);
-      ok(undefined);
+/** Das Kind tippt den Busch `ort` (im Sonnenring); jeder andere raschelt nur. Der Tipp ist ein Zug der Einführung. @param {number} ort */
+function kindTippt(ort) {
+  buschEl[ort].classList.add("markiert");
+  const getippt = new Promise((ok) => {
+    tippHandler = (o) => {
+      if (o === ort) ok(undefined);
+      else void rascheln(buschEl[o], 0.8);
     };
-    const taste = (/** @type {any} */ e) => getippt(e.detail.zeichen);
-    const fertig = () => getippt("fertig");
-    tastatur.addEventListener("taste", taste);
-    fertigKnopf.addEventListener("click", fertig);
+  });
+  return E.kind(zug(ort), getippt).finally(() => {
+    tippHandler = null;
+    buschEl[ort].classList.remove("markiert");
   });
 }
 
 /** Die Aufgabe als Daten für die Einführung. @param {number} a @param {number} b */
-const plusDaten = (a, b) => ({ op: "plus", a, b, c: a + b, kniff: "gemischt" });
+const plusDaten = (a, b) => ({ op: "plus", a, b, c: a + b });
+/** Hier steht Kofi, wenn die Einführung beginnt (unten auf dem Rasen, rechts vom Täfelchen), rem. */
+const KOFI_START = 70;
 
 /**
- * Spielt die Einführung in der Fassung der ersten Aufgabe (rahmen/einfuehrung-lauf.js: Sätze, Lesezeit ohne Ton, Hilfe,
- * Prüfstand). Mit `r` gilt sie danach als gesehen, und die Rundenzeit beginnt.
- * @param {string} [stufe] @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r]
+ * Spielt die Einführung (rahmen/einfuehrung-lauf.js: Sätze, Lesezeit ohne Ton, Hilfe, Prüfstand). Mit `r` gilt sie danach
+ * als gesehen, und die Rundenzeit beginnt.
+ * @param {{ einfuehrungGesehen(): void, beginneZeit(): void }} [r]
  */
-function einfuehrung(stufe = "material", r) {
+function einfuehrung(r) {
   const e = einleitung;
   const satz = E.satz;
   return E.spiele(async () => {
     try {
       ueberspringeAlles();
-      await rueckweg();
-      bildStufe = stufe;
-      // Die Geschichte: Kofi will zur Insel.
-      const vier = plusDaten(4, 2);
-      zeigeSchild(vier);
-      await legeTeich(vier, stufe);
-      await satz(e.insel);
-      schildEl.classList.add("markiert");
-      await satz(e.schild);
-      schildEl.classList.remove("markiert");
-      // Kofi macht vor: tippt die Sechs und den Haken.
-      tastatur.markiere("6");
-      setzeEingabe("6");
+      raeumeSzene();
+      leereBaender();
+      tippHandler = null;
+      zeigeStufeBild("material");
+      bildStufe = "material";
+      kofi.stelle(KOFI_START);
+      kofi.zeige(true);
+      await satz(e.timo);
+      await satz(e.kofi);
+      // Am Tor steht die Aufgabe.
+      const drei = plusDaten(3, 2);
+      zeigeTafel(drei);
+      void wackle();
+      tafelEl.classList.add("markiert");
+      await satz(e.tafel);
+      await satz(e.drei);
+      tafelEl.classList.remove("markiert");
+      // Nach fünf Büschen steht eine Laterne.
+      laternen[0].classList.add("markiert-laterne");
+      await satz(e.laterne);
+      laternen[0].classList.remove("markiert-laterne");
+      // Kofi geht zum Busch an der Laterne und tippt ihn: Timo springt heraus, die Spur zeigt drei und zwei.
+      const hin = kofi.lauf(ortX(5), 1100);
       await satz(e.tippt);
-      tastatur.markiere(null);
-      fertigKnopf.classList.add("markiert");
-      await satz(e.haken);
-      fertigKnopf.classList.remove("markiert");
-      const lauf = wirkungRichtig(vier, { freude: false });
-      await satz(e.perlen);
-      await satz(e.rennt);
-      await lauf;
-      // Jetzt das Kind: fünf plus eins.
-      await rueckweg();
-      const fuenf = plusDaten(5, 1);
-      zeigeSchild(fuenf);
-      await legeTeich(fuenf, stufe);
-      const sechs = kindTippt(["6"]);
+      await hin;
+      await kofi.st.haltung("zeigen", { ms: 220 }).catch(() => undefined);
+      buschEl[5].classList.add("markiert");
+      await warte(350);
+      buschEl[5].classList.remove("markiert");
+      const fund = wirkungRichtig(drei, { freude: false });
+      await satz(e.da);
+      await satz(e.spur);
+      await fund;
+      await kofi.st.haltung("stehen", { ms: 160 }).catch(() => undefined);
+      await kofi.lauf(210, 1100);
+      kofi.zeige(false);
+      // Jetzt das Kind: vier plus zwei.
+      raeumeSzene();
+      const vier = plusDaten(4, 2);
+      zeigeTafel(vier);
+      void wackle();
+      await satz(e.jetzt);
+      await satz(e.vier);
+      const tipp = kindTippt(6);
       // Die Hilfe gilt schon während der Sätze des Schritts, bis das Kind getippt hat.
-      E.hilfe(() => satz(e.dujetzt), { bis: sechs });
-      await satz(e.dujetzt);
-      await sechs;
-      const haken = kindTippt(["fertig"]);
-      E.hilfe(() => satz(e.dujetzt), { bis: haken });
-      await haken;
-      await wirkungRichtig(fuenf, { freude: false });
-      // Was bei einer anderen Zahl passiert, wie man korrigiert, was man lernt.
-      await satz(e.bremst);
+      E.hilfe(() => satz(e.tipp), { bis: tipp });
+      await satz(e.tipp);
+      await tipp;
+      await wirkungRichtig(vier, { freude: false });
+      // Hinter anderen Büschen wohnen Tiere; dann probiert man es noch einmal.
+      raeumeSzene();
+      const tier = wirkungDaneben(9, { weg: false });
+      await satz(e.tiere);
+      await tier;
+      raeumeSzene();
       await satz(e.nochmal);
-      tastatur.markiere("loeschen");
-      await satz(e.pfeil);
-      tastatur.markiere(null);
       await satz(e.lernen);
       // Übergang zur ersten Aufgabe.
       await satz(e.los);
     } finally {
       ueberspringeAlles();
-      tastatur.markiere(null);
-      fertigKnopf.classList.remove("markiert");
-      schildEl.classList.remove("markiert");
-      await rueckweg();
-      setzeEingabe("");
+      tippHandler = null;
+      raeumeSzene();
+      leereBaender();
+      kofi.zeige(false);
+      tafelEl.classList.remove("markiert");
+      tafelEl.hidden = true;
     }
   }, r);
 }
@@ -1465,9 +1290,10 @@ let letztesThema = /** @type {string | null} */ (null);
 // „Anleitung“: die Einführung im Spielbild jederzeit wieder (während einer Aufgabe); danach steht die Aufgabe wieder da.
 $("anleitung")?.addEventListener("click", async () => {
   if (stand.phase !== "aufgabe" || E.laeuft) return;
-  const merke = { aufgabe: offeneAufgabe, stufe: bildStufe ?? "material" };
-  await einfuehrung(stand.lernstufe === "kopf" ? "kopf" : "material");
-  bildStufe = stand.lernstufe ?? merke.stufe;
+  const merke = { aufgabe: offeneAufgabe, stufe: stand.lernstufe ?? bildStufe ?? "material" };
+  await einfuehrung();
+  // Die Einführung spielt im Aussehen von material; danach zeigt eine kurze Szene den Weg zurück zur Stufe der Aufgabe.
+  await bereiteBild(merke.stufe);
   await merke.aufgabe?.zeigeWieder();
   stand.phase = "aufgabe";
 });
@@ -1495,28 +1321,30 @@ async function spieleRunde(vorschau) {
     r = vorschauRunde();
     aufgabe = naechste();
   }
+  neueRunde();
+  let gespielt = false;
   leiste.setAttribute("thema", r.thema);
-  const stufeJetzt = aufgabe?.stufe === "kopf" ? "kopf" : "material";
 
   // Das Spiel beginnt mit der Einführung im echten Spielbild (bei jedem Start; in der Vorschau nur mit ?einfuehrung).
   if (!einfuehrungGespielt && aufgabe && (!vorschau || params.has("einfuehrung"))) {
     einfuehrungGespielt = true;
-    await einfuehrung(stufeJetzt, r);
+    await einfuehrung(r);
   } else if (aufgabe) {
     // Später: hat sich das Thema geändert, sagt die Stimme es (ein Satz).
     if (r.themaId && letztesThema && r.themaId !== letztesThema && r.sprich) await E.satz((o) => spricht(() => blase.sage(r.sprich, o)));
+    else if (einfuehrungGespielt) await E.satz(erzaehler.rundenanfang);
   }
   if (r.themaId) letztesThema = r.themaId;
   $("anleitung")?.removeAttribute("hidden");
 
   while (aufgabe) {
     raeumeAuf();
-    const p = paketAus(aufgabe.ziel.key);
-    if (p) {
+    if (paketAus(aufgabe.ziel.key)) {
       leiste.setAttribute("thema", themaName(aufgabe.ziel.thema) ?? r.thema);
-      await bereiteBild(aufgabe.stufe ?? "material", { ...p, kniff: kniffVon(p) });
+      await bereiteBild(aufgabe.stufe ?? "material");
     }
     const e = await spieleAufgabe(aufgabe);
+    gespielt = true;
     const ergebnis = { key: e.key, ok: e.versuche === 0, hilfe: e.hilfe, ms: e.ms };
     r.melde(e.key, ergebnis);
     document.dispatchEvent(new CustomEvent("ls-ergebnis", { detail: ergebnis })); // für die Browser-Prüfung
@@ -1528,6 +1356,7 @@ async function spieleRunde(vorschau) {
   // Die Wirkung der letzten Lösung läuft zu Ende, dann spricht die Pause erst, wenn der letzte Satz zu Ende ist (kein Satz
   // wird abgeschnitten); steht die Stimme länger still als ein Satz dauert, geht es weiter.
   await wirkungFertig.catch(() => undefined);
+  if (gespielt) await rundenende();
   await Promise.race([sprechSchlange, new Promise((ok) => setTimeout(ok, SATZ_WARTE_MS))]);
   const { gekonnt } = await r.ende();
   const zeit = vorschau ? undefined : await amRundenende();
@@ -1551,7 +1380,7 @@ async function start() {
   stand.vorschau = vorschau;
   if (!(await starteSpielzeit({ zaehlen: !vorschau }))) return;
   await new Promise((ok) => requestAnimationFrame(() => ok(undefined)));
-  stelleKofi(UFER_X);
+  zeigeStufeBild("material");
   // ?gekonnt: der Bildschirm „Gekonnt“ mit einem Beispielthema (Vorschau)
   if (params.has("gekonnt")) await zeigeGekonnt({ name: "Plus und Minus bis 10", sprich: "Plus gemischt" });
   if (params.has("pause") || params.has("hinweis")) await zeigePause();
