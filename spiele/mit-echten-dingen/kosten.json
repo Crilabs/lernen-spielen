@@ -9550,5 +9550,593 @@
   "thema": [
    "blitzrechnen-bis-20"
   ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 563,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zahlen-mit-null-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 563,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 563
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2319
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 596,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zahlen-mit-null-bis-100.png",
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ],
+  "usage": {
+   "input_tokens": 596,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 596
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2352
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 566,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "null-platzhalter-bis-1000.png",
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 566,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 566
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2322
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 581,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "darstellungen-bis-1000.png",
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 581,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 581
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2337
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 578,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegen-nach-stellen.png",
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 578,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 578
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2334
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 622,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "null-platzhalter-bis-1000.png",
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 622,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 622
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2378
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 588,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "zerlegen-nach-stellen.png",
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 588,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 588
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2344
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 619,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "null-platzhalter-bis-1000.png",
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ],
+  "usage": {
+   "input_tokens": 619,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 619
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2375
+  }
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 58,
+  "ausgabe": 19703,
+  "einheit": "tokens",
+  "menge": 2962725,
+  "notiz": "zahlen-mit-null-bis-100, Recherche+Schreiben",
+  "cache_lesen": 2814076,
+  "cache_schreiben": 128888,
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 10083,
+  "einheit": "tokens",
+  "menge": 606967,
+  "notiz": "zahlen-mit-null-bis-100, Prüfung R1",
+  "cache_lesen": 506028,
+  "cache_schreiben": 90840,
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 10,
+  "ausgabe": 7646,
+  "einheit": "tokens",
+  "menge": 397488,
+  "notiz": "zahlen-mit-null-bis-100, Prüfung R2",
+  "cache_lesen": 302002,
+  "cache_schreiben": 87830,
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 4,
+  "ausgabe": 1728,
+  "einheit": "tokens",
+  "menge": 80864,
+  "notiz": "zahlen-mit-null-bis-100, Prüfung R2 (Quelle)",
+  "cache_lesen": 6650,
+  "cache_schreiben": 72482,
+  "themen": 1,
+  "thema": [
+   "zahlen-mit-null-bis-100"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 56,
+  "ausgabe": 19301,
+  "einheit": "tokens",
+  "menge": 2775339,
+  "notiz": "null-platzhalter-bis-1000, Recherche+Schreiben",
+  "cache_lesen": 2636390,
+  "cache_schreiben": 119592,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 18,
+  "ausgabe": 11694,
+  "einheit": "tokens",
+  "menge": 742804,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R1",
+  "cache_lesen": 635528,
+  "cache_schreiben": 95564,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 6,
+  "ausgabe": 1876,
+  "einheit": "tokens",
+  "menge": 124972,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R1 (Quelle)",
+  "cache_lesen": 50842,
+  "cache_schreiben": 72248,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 8949,
+  "einheit": "tokens",
+  "menge": 688513,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R2",
+  "cache_lesen": 587203,
+  "cache_schreiben": 92345,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 4,
+  "ausgabe": 2040,
+  "einheit": "tokens",
+  "menge": 80252,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R2 (Quelle)",
+  "cache_lesen": 6777,
+  "cache_schreiben": 71431,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 10,
+  "ausgabe": 8089,
+  "einheit": "tokens",
+  "menge": 386600,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R3",
+  "cache_lesen": 289770,
+  "cache_schreiben": 88731,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 4,
+  "ausgabe": 2000,
+  "einheit": "tokens",
+  "menge": 80325,
+  "notiz": "null-platzhalter-bis-1000, Prüfung R3 (Quelle)",
+  "cache_lesen": 6645,
+  "cache_schreiben": 71676,
+  "themen": 1,
+  "thema": [
+   "null-platzhalter-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 66,
+  "ausgabe": 22959,
+  "einheit": "tokens",
+  "menge": 3445715,
+  "notiz": "darstellungen-bis-1000, Recherche+Schreiben",
+  "cache_lesen": 3292109,
+  "cache_schreiben": 130581,
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 12682,
+  "einheit": "tokens",
+  "menge": 694076,
+  "notiz": "darstellungen-bis-1000, Prüfung R1",
+  "cache_lesen": 583777,
+  "cache_schreiben": 97601,
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 8,
+  "ausgabe": 4476,
+  "einheit": "tokens",
+  "menge": 289455,
+  "notiz": "darstellungen-bis-1000, Prüfung R1 (Quelle)",
+  "cache_lesen": 169292,
+  "cache_schreiben": 115679,
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 28,
+  "ausgabe": 11056,
+  "einheit": "tokens",
+  "menge": 1129089,
+  "notiz": "darstellungen-bis-1000, Prüfung R2",
+  "cache_lesen": 1024083,
+  "cache_schreiben": 93922,
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 20,
+  "ausgabe": 10709,
+  "einheit": "tokens",
+  "menge": 745750,
+  "notiz": "darstellungen-bis-1000, Prüfung R3",
+  "cache_lesen": 639170,
+  "cache_schreiben": 95851,
+  "themen": 1,
+  "thema": [
+   "darstellungen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 48,
+  "ausgabe": 22593,
+  "einheit": "tokens",
+  "menge": 2336228,
+  "notiz": "zerlegen-nach-stellen, Recherche+Schreiben",
+  "cache_lesen": 2193733,
+  "cache_schreiben": 119854,
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 12384,
+  "einheit": "tokens",
+  "menge": 597350,
+  "notiz": "zerlegen-nach-stellen, Prüfung R1",
+  "cache_lesen": 507961,
+  "cache_schreiben": 76989,
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-haiku-5-5",
+  "eingabe": 4,
+  "ausgabe": 1986,
+  "einheit": "tokens",
+  "menge": 79455,
+  "notiz": "zerlegen-nach-stellen, Prüfung R1 (Quelle)",
+  "cache_lesen": 6745,
+  "cache_schreiben": 70720,
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 12229,
+  "einheit": "tokens",
+  "menge": 1220376,
+  "notiz": "zerlegen-nach-stellen, Prüfung R2",
+  "cache_lesen": 1111343,
+  "cache_schreiben": 96774,
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ]
+ },
+ {
+  "datum": "2026-12-05",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 8889,
+  "einheit": "tokens",
+  "menge": 485357,
+  "notiz": "zerlegen-nach-stellen, Prüfung R3",
+  "cache_lesen": 385872,
+  "cache_schreiben": 90582,
+  "themen": 2,
+  "thema": [
+   "zerlegen-zehner-einer",
+   "zerlegen-bis-1000"
+  ]
  }
 ]

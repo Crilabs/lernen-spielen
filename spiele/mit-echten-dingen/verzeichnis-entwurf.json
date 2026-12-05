@@ -90,6 +90,24 @@
    "datei": "schreiben/au-schreiben.md",
    "foto": "schreiben/bilder/au-schreiben.webp"
   },
+  "darstellungen-bis-1000": {
+   "fach": "mathe",
+   "name": "Zahlen bis 1000 darstellen",
+   "titel": "Eine Zahl in Münzen, Ziffern und Worten",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Kleingeld für die Spardose zählen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Münzen im Zimmer suchen"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/darstellungen-bis-1000.md",
+   "foto": "mathe/bilder/darstellungen-bis-1000.webp"
+  },
   "der-die-das": {
    "fach": "grammatik",
    "name": "der, die, das",
@@ -747,6 +765,23 @@
    "entwurf": false,
    "datei": "schreiben/nomen-gross-artikelprobe.md",
    "foto": "schreiben/bilder/nomen-gross-artikelprobe.webp"
+  },
+  "null-platzhalter-bis-1000": {
+   "fach": "mathe",
+   "name": "Die Null als Platzhalter",
+   "titel": "Wenn eine Stelle leer ist",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Kleingeld zählen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Kopf, Bauch, Knie"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/null-platzhalter-bis-1000.md"
   },
   "personalpronomen": {
    "fach": "grammatik",
@@ -1448,6 +1483,24 @@
    "datei": "mathe/zahlen-bis-20-schreiben.md",
    "foto": "mathe/bilder/zahlen-bis-20-schreiben.webp"
   },
+  "zahlen-mit-null-bis-100": {
+   "fach": "mathe",
+   "name": "Zahlen mit Null",
+   "titel": "Vier oder vierzig?",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Was hat das gekostet?"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Der Platz der Einer"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/zahlen-mit-null-bis-100.md",
+   "foto": "mathe/bilder/zahlen-mit-null-bis-100.webp"
+  },
   "zahlwort-ziffern-bis-100": {
    "fach": "mathe",
    "name": "Zahlen bis 100 hören und schreiben",
@@ -1779,6 +1832,42 @@
    "entwurf": false,
    "datei": "mathe/zerlegen.md",
    "foto": "mathe/bilder/zerlegen.webp"
+  },
+  "zerlegen-bis-1000": {
+   "fach": "mathe",
+   "name": "Zerlegen bis 1000",
+   "titel": "Ein Betrag, nach Stellen gelegt",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Kleingeld passend hinlegen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Zettel einsammeln"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/zerlegen-nach-stellen.md",
+   "foto": "mathe/bilder/zerlegen-nach-stellen.webp"
+  },
+  "zerlegen-zehner-einer": {
+   "fach": "mathe",
+   "name": "In Zehner und Einer zerlegen",
+   "titel": "Ein Betrag, nach Stellen gelegt",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Kleingeld passend hinlegen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Zettel einsammeln"
+    }
+   ],
+   "entwurf": false,
+   "datei": "mathe/zerlegen-nach-stellen.md",
+   "foto": "mathe/bilder/zerlegen-nach-stellen.webp"
   },
   "ziffern-lesen-bis-10": {
    "fach": "mathe",
