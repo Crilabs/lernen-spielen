@@ -1,58 +1,60 @@
-# M20 Streifenbrett – Spielidee „Der Nebelsteg“ (2026-11-22)
-
-Katalog M20 · Mathe · `spiele/mathe/m20-streifenbrett/` · Kl. 1 · Vorgabe: Karte 1 „Der Nebelsteg“ (Christian). **(Annahme)** = korrigierbar.
+# M20 Streifenbrett – Timo versteckt sich (Idee, neu 2026-12-05)
 ## 1. Spielkern
-- **Held:** Kofi (rennt, springt). Er will im Morgennebel über den Teich zur Insel; er rennt über einen Steg aus zwei Perlenstäben und springt am Ende ab.
-- **Handlung:** das Ergebnis tippen, dann der Knopf mit dem Haken. Nur diese eine (Löschen mit dem Pfeilknopf, weil 10 und mehr zweistellig sind).
-- **Wirkung (sofort, ≤ 2,8 s):** Die beiden Perlenstäbe der Aufgabe klappen nacheinander aufs Wasser (je 0,25 s, „tock“). Kofi rennt **so viele Perlen weit, wie das Kind getippt hat** (0,09 s je Perle, jede Perle ein Ton höher, nach der fünften ein Doppelton) und springt ab. Stimmt die Zahl, endet der Steg genau dort: der Nebel reißt auf, Kofi landet auf der Insel. Bleibendes Bild: Steg, Kofi auf der Insel, darüber das Schild „9“. Tippen überspringt.
-- **Takt:** sicheres Kind ≈ 2 s tippen + ≤ 2,8 s Wirkung + 0,6 s Rückweg (der Steg rollt zum Ufer zurück, Kofi trabt mit) → unter 6 s.
-- Ein Kind sieht Kofi am Ufer, „6 + 3 = ▢“ und den Nebel und weiß sofort, dass es die Zahl tippen soll, bis zu der Kofi rennen muss.
-- **Lernweg:** Umweg wäre, Perlen oder Finger abzuzählen. Ab vorstellung liegt nichts Zählbares auf dem Wasser, die Perlen kommen erst nach dem Tipp; wer zählt, ist langsam (Lernsteuerung: `tempo`, mühsam gelöst zählt nicht). Der kurze Weg ist das Wissen: Pakete (+0/+1, +2/+3, +5, Tausch) machen dieselben Ergebnisse immer wieder abrufbar.
+- **Held:** Timo (im Rollstuhl) spielt Verstecken in einer langen Gartenhecke aus 20 Büschen, in Fünfergruppen. Er steckt hinter einem Busch, nur die Hecke zittert kurz beim Einparken.
+- **Handlung:** Das Kind tippt den Busch, hinter dem Timo steckt (bei 8 + 5 den 13.; bei Ergebnis 0 das Gartentor am Anfang). Ein Tipp, keine Tastatur.
+- **Wirkung (≈ 2,7 s):** Busch raschelt (sofort), Timo schießt mit hochgerissenen Armen und Kichern heraus (0,5 s). Auf dem Kiesweg vor der Hecke rollt seine Radspur vom Tor bis vor den Busch: 8 helle Abschnitte, dann 5 dunkle, je Busch ein Abschnitt mit steigendem Ton, kleiner Absatz nach jedem fünften (1,4 s). Dann saust Timo hinter die Hecke; ein Wackeln läuft die **ganze** Hecke entlang bis ans Ende (verrät kein Versteck, 0,8 s). Bleibendes Bild: die Spur bis vor den Busch, ein Bändel am gefundenen Busch.
+- **Minus (15 − 2):** helle Spur 15 Abschnitte vor, darunter 2 dunkle zurück; Timo hat sich zurückgeschlichen.
+- **Takt:** Aufgabe hören/sehen 1,5 s, finden 2–3 s, Wirkung 2,7 s → unter 8 s.
+- Ein Kind sieht die Hecke mit dem Täfelchen „8 + 5“ am Tor und weiß sofort, dass es Timo suchen soll.
+- **Lernweg:** Die Büsche tragen keine Zahlen, nur Laternen nach 5, 10, 15. Umweg ohne Lerngedanken: Busch für Busch abzählen oder raten. Abzählen von 13 Büschen ist länger als „zweite Laterne und noch drei“, Raten weckt nur Tiere und kostet Versuche. Wer 13 weiß, findet den Ort mit einem Blick; die Spur zeigt danach, wie die Aufgabe dorthin führt (Streifenbrett als Weg).
 ## 2. Woher die Schwierigkeit kommt
-- Aus dem Stoff: Pakete von +0/+1 bis gemischt und bis 20, Minus nach Plus, und von Stufe zu Stufe weniger Perlen vor dem Tipp.
-## 3. Bühne (ganzer Bildschirm)
-- Ein Teich am frühen Morgen: links das Ufer mit Schilf und einer kleinen Holzplattform, auf der Kofi steht; nach rechts liegt das Wasser als helle, ruhige Bahn (die Matte) mit 20 Plätzen, leicht perspektivisch, hinten Nebel und ein Reiher im Schilf. Kleine Pfähle ohne Ziffern bei 5, 10, 15 (höher bei 10 und 20).
-- Am Ufer ein Holzschild mit „6 + 3 = ▢“ (Eingabe im Kästchen). Rechts unten das Ziffernbrett (`<ls-tastatur>`, Haken, Pfeil). Kofi steht vor der Bahn auf der Plattform, nie auf den Perlen, solange er wartet. Leiste, Blase, Hilfe, Pause an ihren Plätzen.
-## 4. Eine Aufgabe, Sekunde für Sekunde (6 + 3; Minus 9 − 4)
-- **0 s:** Schild „6 + 3 = ▢“, Kofi wippt am Ufer. Kein Satz (Vorlesen nur über Noch-mal-hören: „6 plus 3.“).
-- **Richtig (9, Haken):** 0,1 s Stab 6 klappt auf Platz 1–6, 0,35 s Stab 3 auf 7–9; Kofi rennt ab 0,2 s hinterher, 1,9 s Absprung an Perle 9, der Nebel reißt auf, 2,3 s Landung auf der Insel (gestaucht, dann zurück), das Schild „9“ rastet ein, Freude bis 2,8 s. Kein Satz.
-- **Minus (9 − 4):** Stab 9 klappt auf, Stab 4 legt sich dunkel über die letzten vier Perlen, die vier sinken unter Wasser (bleiben gedämpft sichtbar); der Steg trägt noch 5. Sonst gleich.
-- **Daneben, zu klein (8):** Kofi rennt 8 Perlen und bremst mitten auf dem Steg; an seiner Perle steht ein hohles Schild „8“; er schaut nach vorn, wo der Steg weiter in den Nebel führt.
-- **Daneben, zu groß (10):** Kofi rennt bis ans Ende des Stegs (9), bremst knapp an der Kante, rudert kurz (0,3 s, ruhig); das hohle Schild „10“ schaukelt als Boje dort im Wasser, wo 10 liegt. Die Insel bleibt in beiden Fällen im Nebel. Satz: „Versuch es noch einmal.“ Steg rollt zurück, Aufgabe bleibt.
-- **Hilfe 1 (nach dem 2. Versuch, Probe):** Bild je Kniff, Satz nach Muster §6: das Schild der bekannten Nachbaraufgabe steht mit Sonnenring an seiner Perle (6 + 2 = 8), bei +5 leuchtet der Fünferpfahl, bei Tausch tauschen die Stäbe den Platz. Das Kind rechnet selbst.
-- **Hilfe 2 (Lösung, das Kind führt aus):** Der Nebel lichtet sich, die Insel taucht hinter Perle 9 auf (die Bohle aus der Vorgabe: der Steg reicht sichtbar bis zu ihr); Sonnenring auf der Taste 9, dann auf dem Haken. Kofi rennt und hüpft hinüber. Zählt nicht als gekonnt.
+Aus dem Stoff: größere Ergebnisse, Minus, gemischte Päckchen; dazu weniger Gliederung der Hecke (Stufen).
+## 3. Bühne
+- Garten am späten Nachmittag: hinten Rasen und ein Apfelbaum im Gegenlicht, quer davor die Hecke, leicht perspektivisch. Links das Gartentor (0) mit einem kleinen Schiefertäfelchen für die Aufgabe, rechts am Ende (20) ein Holzpfosten.
+- Lernfeld = der helle Kiesweg vor der Hecke (das Hellste im Bild) mit der Spur; Hecke und Weg sind das Streifenbrett. Keine Matte, keine Sachwelt.
+- Timo ist unsichtbar hinter seinem Busch, beim Fund steht er **hinter** der Hecke, über ihr; die Spur bleibt frei.
+- Tippziele: ganze Buschsäule (Hecke + Wegstück darunter), mindestens 3 rem breit; die Hecke nimmt die ganze Breite.
+## 4. Eine Aufgabe, Sekunde für Sekunde
+- 0 s: Wackeln läuft durch die Hecke, Täfelchen zeigt „8 + 5“, Erzähler: „8 + 5.“ Stille.
+- Richtig (13. Busch): Wirkung wie oben; nach 2,7 s nächstes Täfelchen. Ein Tipp überspringt.
+- Daneben (12. Busch): Aus dem Busch schaut kurz ein Tier (Frosch quakt, Amsel flattert auf, Katze gähnt; 0,8 s, leise). Unter dem Busch steckt ein Pflock mit „12“: Hier ist 12. Timo bleibt versteckt. „Versuch es noch einmal.“ Nichts wird zurückgesetzt.
+- Nach dem 2. Versuch leuchtet Hilfe.
+- Hilfe 1 (Probe): die helle Spur rollt bis 8 und hält dort, die Laternen glimmen; das Kind rechnet den Rest. „Bis hier sind es 8. Und noch 5?“
+- Hilfe 2 (Lösung, das Kind führt aus): die dunklen 5 Abschnitte folgen bis vor den 13. Busch, dort winkt eine Hand über der Hecke; das Kind tippt ihn. „8 + 5 = 13.“ Zählt nicht als gekonnt.
 ## 5. Stufen
-- **material:** Die beiden Stäbe liegen schon vor dem Tipp auf dem Wasser, jede Perle zu sehen; Kofi rennt nach dem Tipp. **vorstellung:** die Stäbe liegen verdeckt (`verdeckt`: Tuch mit Fünfermarke, Perlen nicht zählbar); nach dem Tipp fliegt das Tuch weg. **kopf:** nur Wasser und Nebel; die Stäbe klappen erst nach dem Tipp auf (Bedeutung danach).
-- **Wechsel sichtbar (§8):** Wechselt die Stufe, zeigt eine Szene von 1,5 s den Wechsel: Kofi legt die Tücher auf / zieht sie ab, bzw. der Nebel zieht dichter / lichter. Dazu höchstens ein Satz.
-## 6. Alle Sätze wörtlich (Erzähler, dritte Person; keine sichtbare Blase, `<ls-blase ohne-text>`)
-- Rundenanfang: kein Satz. Aufgabe (Vorlesen auf Wunsch): „{a} plus {b}.“ · „{c} minus {b}.“ Richtig: kein Satz; nach Fehlversuch oder Hilfe: „{a} + {b} = {c}.“ · „{c} − {b} = {a}.“
-- Daneben: „Versuch es noch einmal.“ (das Bild zeigt den Rest)
-- Hilfe 1: null „Es kommt nichts dazu.“ / „Es geht nichts weg.“ · nachbar „{a} und noch eine Perle.“ / „{c} und eine Perle weniger.“ · zwei-drei, gemischt „{a} + {k} = {p}. Und noch {r}?“ / „{c} − {k} = {p}. Und noch {r} weg?“ · fuenf „Eine volle Fünf und noch {r}.“ · tausch „Erst die {g}, dann die {k}.“ · alles „Alle Perlen gehen unter.“
-- Hilfe 2: „Die Insel liegt bei {e}.“ · Stufenwechsel: „Kofi legt Tücher über die Perlen.“ · „Jetzt liegt dichter Nebel.“ · „Kofi nimmt die Tücher weg.“
-- **Einführung im echten Spielbild** (bei jedem Start, Knopf „Anleitung“; Kofi macht vor, dann das Kind; `einfuehrung-lauf.js`): (1) „Kofi will zur Insel im Nebel.“ (2) „Auf dem Schild steht 4 plus 2.“ (Ring aufs Schild) (3) „Kofi tippt die 6.“ (4) „Dann tippt er auf den Haken.“ (Ring) (5) „Die Perlen legen sich aufs Wasser.“ (6) „Kofi rennt sechs Perlen weit und springt.“ (7) „Jetzt du: 5 plus 1.“ (Ring auf 6, dann Haken; das Kind tippt) (8) „Bei einer anderen Zahl bremst Kofi.“ (9) „Dann probierst du es einfach noch einmal.“ (10) „Der Pfeilknopf löscht eine Ziffer.“ (Ring) (11) „So rechnest du bald ohne Zählen.“ (12) „Jetzt geht es los.“ Eine neue Sache: Kofi rennt so weit wie die getippte Zahl.
-- Pause (Mach mit): „Stellt euch beim Gehen Aufgaben, wie Kofi.“ · Feste Texte zusammen ≈ 900 Zeichen.
+- **material:** Laternen nach 5, 10, 15, schwache Lücken zwischen den Fünfergruppen; nach dem Fund die Spur hell/dunkel.
+- **vorstellung:** nur Laternen, keine Lücken; Spur nach dem Fund.
+- **kopf:** keine Laternen, nur Hecke mit Tor und Pfosten; Spur erst nach dem Fund (Bedeutung danach).
+- Wechsel als Szene: Timo rollt mit einer Leiter vorbei und nimmt die Laternen ab (bzw. die Hecke wächst in die Lücken).
+## 6. Alle Sätze wörtlich (Kl. 1, ≤ 8 Wörter)
+- Aufgabe: „{a} + {b}.“ / „{c} − {b}.“ · Richtig: keiner (bei Hilfe 2: „{a} + {b} = {c}.“)
+- Daneben: „Hier ist {x}.“ dann „Versuch es noch einmal.“
+- Hilfe 1 Plus: „Bis hier sind es {a}. Und noch {b}?“ · Minus: „Bis hier sind es {c}. Und {b} zurück?“
+- Hilfe 2 Minus: „{c} − {b} = {a}.“ · Rundenanfang: „Timo versteckt sich.“ · Stufenwechsel: „Timo nimmt die Laternen ab.“
+- Einführung: „Timo spielt Verstecken in der Hecke.“ – „Kofi sucht ihn.“ – „Am Tor steht die Aufgabe.“ (Ring aufs Täfelchen) – „3 + 2.“ – „Nach fünf Büschen steht eine Laterne.“ (Ring) – „Kofi tippt auf den Busch an der Laterne.“ – (Wirkung) „Da ist Timo! Die Spur zeigt 3 und 2.“ – „Jetzt suchst du. 4 + 2.“ (Ring auf Busch 6) – „Tipp auf den Busch.“ – „Hinter anderen Büschen wohnen Tiere.“ – „Dann probierst du es einfach noch einmal.“ – „So lernst du rechnen bis 20.“ – „Jetzt geht es los.“
+- Rundenende: „Timo fährt alle Spuren ab.“
 ## 7. Freude
-- Landung, zufällig, nie zweimal gleich, verschieden groß: Hocke und Arme hoch (`freuen-klein`) · der Reiher flattert auf, Kofi schaut ihm nach · großer Sprung mit Drehung (`freuen-gross`, etwa jede vierte).
-- Klänge (Web Audio, leise): „tock“ beim Aufklappen, Laufen als steigende Pentatonik je Perle (Doppelton an 5, 10, 15), weiches Holz-Plopp bei der Landung, Flügelrauschen; daneben ein leises Schurren beim Bremsen.
-- Witz ab und zu (höchstens jede fünfte, nie daneben): bei {c} − {c} sinken alle Perlen, die Insel taucht direkt vor dem Ufer auf, Kofi macht einen winzigen Hüpfer; bei + 0 schaut Kofi nach dem zweiten Stab, der nicht kommt; ein Tropfen fällt aus dem Nebel auf seine Nase.
+- Fund-Varianten: (a) Timo schießt hoch und kichert; (b) er hält sich die Augen zu, linst durch die Finger; (c) selten: er hat Blätter im Haar und schüttelt sie ab.
+- Klänge: Rascheln, Kichern (Web Audio, weich), Spur je Abschnitt ein Ton höher, Absatz nach fünf mit kleinem Klick; Tiere leise (Quak, Zwitschern, Miau-Gähnen).
+- Witz ab und zu: Timo parkt beim Wegsausen zu schwungvoll, ein Busch wackelt nach. Rundenende: Timo rollt die ganze Hecke entlang über alle Bändel, die Bändel flattern, Licht wird golden, Ruhe.
 ## 8. Daten
-- `spiele/spiele.json`, Eintrag `streifenbrett` neu: titel „Streifenbrett“, thema „Plus und Minus bis 20“, kategorie „mathe“, symbol `mathe/m20-streifenbrett/symbol.svg` (zwei Perlenstäbe auf Wasser), datei `mathe/m20-streifenbrett/index.html`, text „Ergebnis tippen, Kofi rennt über den Perlensteg zur Insel.“, beschreibung „Das Kind tippt das Ergebnis einer Plus- oder Minusaufgabe bis 20. Zwei Perlenstäbe legen sich als Steg aufs Wasser, und Kofi rennt so weit, wie die Zahl sagt. Stimmt sie, landet er auf der Insel; sonst zeigt der Steg, wo er wirklich endet.“, arten `[{ "art": "paket", "max": 20, "stufen": ["material", "vorstellung", "kopf"] }]`, regal `null`.
-- **Aufgabenart neu `paket`** (`rechnen` passt nicht: sein Pool hat kein + 0, kein a = b, keine Reihenfolge a > b und ordnet nach Ergebniszahl). Schlüssel `paket:<thema>:6+0` / `paket:<thema>:9-4` (das Thema im Schlüssel wie bei `schreibschrift`, denn 5 + 2 steht in mehreren Paketen); daten `{ op, a, b, c, raum, kniff }` wie `rechnen` (Minus: c − b = a) plus `kniff` (null, nachbar, zwei-drei, fuenf, tausch, alles, gemischt) für Hilfe 1. Spezifikation `{ art: "paket", thema }`; Pools: plus-0-und-1 a + 0, a + 1 (0 + a, 1 + a seltener) · plus-2-und-3 a + 2, a + 3 · plus-mit-5 5 + b, a + 5 · tauschaufgaben-bis-10 k + g mit k ≤ 3 < g · plus-/minus-bis-10-gemischt alle mit c ≤ 10 · minus-0-1-alles-weg c − 0, c − 1, c − c · blitzrechnen-bis-20 alle bis 20 ohne die Pakete +0/−0. `ZIEL_MS.paket` 6000 (Annahme). In `spiele/lernplan.json` je Thema `aufgaben: { art: "paket", thema: <id> }`; `darstellbar` braucht nichts Neues (`max`). Tests in `tests/aufgabenarten.test.mjs`.
+- `spiele/spiele.json`: id `streifenbrett`, titel „Streifenbrett“, thema „Plus und Minus bis 20“, kategorie `mathe`, symbol `mathe/m20-streifenbrett/symbol.svg` (neu: Hecke mit Laterne und Spur hell/dunkel), datei `mathe/m20-streifenbrett/index.html`, text „Timo versteckt sich in der Hecke. Wo steckt er?“, beschreibung „Timo versteckt sich hinter einem von 20 Büschen und zeigt eine Plus- oder Minusaufgabe. Das Kind tippt auf den Busch des Ergebnisses. Seine Radspur zeigt danach die Aufgabe: helle und dunkle Abschnitte bis vor den Busch.“, arten `[{art:"paket", max:20, stufen:[material,vorstellung,kopf]}]`, regal null.
+- Aufgabenart vorhanden: `paket` (op, a, b, c, kniff); Antwort ist der Ort c (0–20), bleibt eine Zahl für die Lernsteuerung.
 ## 9. Bausteine
-- vorhanden: `spiele/rahmen/` leiste, blase (`ohne-text`), hilfe, pause, tastatur (`markiere`), knopf, `einfuehrung-lauf.js`, `pruefen.js`; `spiele/lernsteuerung.js`; Vorlage `spiele/vorlage/`.
-- vorhanden: `<ls-perlenstab>` (waagrecht, `verdeckt`) und die goldene Zehnerstange (`wert="10"`) für Zahlen über 10 – kein neues Lernzeichen.
-- vorhanden: Kofi aus `spiele/runde/` (`gehen`, `huepfen`, `freuen-klein`, `freuen-gross`, `staunen`); neu im Spielordner: Rennen (schnelle Schritte auf den Perlen), Bremsen mit Rudern, Absprung im Bogen.
-- neu im Spielordner: Szene Teich (Ufer, Schilf, Nebel als Schichten mit `opacity`, Pfähle, Insel, Reiher), Schild und Boje, Klänge, Einführung im Spielbild.
-- neu: Aufgabenart `paket` in `spiele/aufgabenarten.js` (siehe §8).
+- Rahmen vorhanden: `spiele/rahmen/` (leiste, blase ohne-text, hilfe, pause, gekonnt), `spiele/rahmen/einfuehrung-lauf.js`, `spiele/rahmen/pruefen.js`, Lernsteuerung wie bisher in `spiele/mathe/m20-streifenbrett/logik.js` (übernehmen).
+- Figuren vorhanden: `spiele/runde/` Timo, Kofi (nur Einführung).
+- Neu im Spielordner: Garten/Hecke/Tor/Laternen (`garten.js`), Radspur, Tiere (Frosch, Amsel, Katze), Pflock mit Zahl.
+- Kein neues Lernzeichen: die Spur ist spieleigen (hell/dunkel wie Bilder-§12), kein Perlenstab, keine Tastatur.
 ## 10. Gestrichen
-- Neues Lernzeichen „Streifenbrett“ (hell/dunkel statt rot/blau): die Perlenstäbe sind schon das Montessori-Material (§4); Minus zeigt das Untergehen der Perlen, kein eigenes Zeichen nötig.
-- „material: Streifen legen, dann tippen“: wäre eine zweite Handlung (§1); die Stäbe liegen von selbst.
-- Lena, die sich über einen zu langen Streifen wundert: Zweitfigur ohne Satz im Spielkern.
-- Ziffern 1–20 am Brett: man könnte das Ergebnis ablesen statt wissen.
-- Steg und Inseln bleiben liegen (Weg füllt den Teich): ein bleibender Steg mit Zahlen verrät spätere Aufgaben; Fortschritt zeigt die Pause.
-- Abenteuer, Sachgrund, Sachwelt rund um den Teich (§6).
+- Ergebnis tippen mit Tastatur, Kofi auf dem Steg: Christian „langweilig“; der Ort ist die Antwort.
+- Streifen legen vor dem Tippen (material): zweite Handlung (§1); die Spur kommt danach.
+- Perlenstäbe als Steg: die Spur hell/dunkel trägt dieselbe Zerlegung ohne zweites Material.
+- Lena, die sich wundert: zweite Figur ohne Satz im Spielkern.
+- Mach-mit-Angebot im Spiel: Sache des Rahmens, nicht des Kerns.
+- Viele Spuren gleichzeitig auf dem Weg: wird Wimmelbild; stattdessen bleibt die letzte Spur, und jeder Fund hinterlässt ein Bändel.
 ## 11. Abweichungen von der Vorgabe
-- Kofi rennt so weit wie die getippte Zahl, der Steg zeigt die Aufgabe (statt: der Steg ist so lang wie die Zahl): so zeigt die Sache, wo die getippte Zahl wirklich liegt (§1, Fehlerkontrolle).
-- Daneben bleibt die Insel im Nebel, keine Bohle schiebt sich nach: das wäre die Lösung schon beim ersten Fehlversuch (G6); der Moment kommt in Hilfe 2.
-- Statt „6 hell, 3 dunkel“ zwei Perlenstäbe in ihren Farben, dunkel nur das Abdecken bei Minus (§4 Perlen nach Montessori).
-- Der Steg bleibt nicht liegen, er rollt zum Ufer zurück (Kofi beginnt jede Aufgabe am Ufer; ein liegender Steg wäre ablesbar).
+- Fußspur → Radspur: Timo fährt Rollstuhl (`docs/figuren.md`).
+- Timo ruft das Rätsel nicht und sagt nicht „Buh!“: Figuren sprechen nicht (G10); Aufgabe auf dem Täfelchen, Erzähler liest; „Buh“ wird Kichern und hochgerissene Arme (G9, kein Schreck).
+- Daneben zeigt nicht sofort Spur und winkende Hand: das wäre die Lösung vor der Hilfe-Leiter (G5, G6); sofort zeigt ein Pflock, wo die getippte Zahl liegt, Spur und Hand kommen in Hilfe 1 und 2.
+- Wackeln läuft durch die ganze Hecke statt nur hinter Timo: sonst verrät es das Versteck (Raten statt Rechnen, §1).
+- Hecke voller Spuren am Rundenende → Bändel an jedem Fundbusch, Timo fährt sie ab (§4 kein Wimmelbild).
