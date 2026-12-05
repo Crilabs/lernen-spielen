@@ -129,12 +129,13 @@ export function hebenStift(a, antwort) {
 }
 
 /**
- * Welcher Wechsel steht an? null = keiner. vorstellung: nur der Satz sagt, wer; kopf: das Kind schreibt; material: die
- * Gemeinten heben wieder den Stift.
+ * Welcher Wechsel steht an? null = keiner. Ein Wechselsatz kommt nur, wenn sich die Handlung des Kindes sofort sichtbar
+ * ändert: die Plättchen weichen der Tastatur (kopf) oder die Tastatur den Plättchen (material, vorstellung). Von material
+ * auf vorstellung und zurück zieht das Kind weiter ein Plättchen; nur die Szene ändert sich, dazu fällt kein Satz.
  * @param {string | null} vorher @param {string} jetzt
  */
 export function bildWechsel(vorher, jetzt) {
-  if (!vorher || vorher === jetzt) return null;
+  if (!vorher || (vorher === "kopf") === (jetzt === "kopf")) return null;
   return ["material", "vorstellung", "kopf"].includes(jetzt) ? jetzt : null;
 }
 
