@@ -16,14 +16,13 @@ Katalog S18 · Schreiben · `spiele/schreiben/s18-selbst-schreiben-strichfolge-s
 - **„Mein Heft“:** ein schmales, aufgeschlagenes Heft am linken Rand, schräg, Zeilen mit den gelungenen Zeichen; es verdeckt nie die Lineatur. Leiste, Blase (`ohne-text`), Hilfe, Pause, Stift-Schaltfläche an festen Plätzen.
 ## 4. Eine Aufgabe, Sekunde für Sekunde (druck-klein-a-d, Zeichen d, material)
 - **0 s:** Erzähler „d.“ Auf dem Blatt die breite hellgraue Ideallinie, Startpunkt „1“ (grün, mit Ring) oben rechts am Bogen, Pfeil linksherum; Startpunkt „2“ oben am Stab mit Pfeil nach unten.
-- **Richtig:** Das Kind setzt an „1“ an, zieht den Bogen, dann den Stab von oben. Tinte fließt, Kratzen; Nähe-Farben, Trocknen, ab ins Heft (§1). Kein Satz.
+- **Richtig** (gelungen = Ansatz, Richtung, Folge stimmen, Nähe in der Toleranz der aktuellen Genauigkeit): Das Kind setzt an „1“ an, zieht den Bogen, dann den Stab von oben. Tinte fließt, Kratzen; Nähe-Farben, Trocknen, ab ins Heft (§1). Kein Satz.
 - **Ansatz daneben** (Stift setzt außerhalb des Startradius auf): Es kommt keine Tinte, der Startpunkt pulsiert einmal. „Hier fängt es an.“ (nur beim ersten Mal je Aufgabe). Kein Fehlversuch.
 - **Richtung oder Folge daneben** (Bogen rechtsherum, Stab zuerst): Der Strich bleibt grau-blass, der richtige Pfeil läuft einmal an der Linie entlang (0,8 s). „Andersherum.“ bzw. „Erst der Bogen.“ Dann „Versuch es noch einmal.“ Der blasse Strich verblasst ganz; die gelungenen Striche bleiben. Zählt als Fehlversuch.
 - **Nähe daneben** (Start, Richtung, Folge stimmen, Linie zu weit weg): Die Nähe-Farben zeigen es – weit daneben orange und gestrichelt; das Zeichen trocknet nicht, es verblasst nach 1,5 s. „Versuch es noch einmal.“ Zählt als Fehlversuch.
 - **Zu kurz** (Christian, 2026-12-02: nie Stille): Fehlt ein Strich oder ist einer zu kurz, pulsiert nach 1 s der Startpunkt des fehlenden Strichs, sein Pfeil läuft. „Hier geht es weiter.“
 - **Hilfe Stufe 1** (nach dem 2. Fehlversuch, Probe): der Startpunkt leuchtet im Sonnenring, der Pfeil des ersten Strichs läuft. „Hier fängt es an.“
 - **Hilfe Stufe 2** (Lösung, Kind führt aus): Die Ideallinie wird langsam mit Tinte vorgeschrieben (unsichtbare Hand, ≈ 2,5 s), dann fährt das Kind nach. „So geht es. Jetzt du.“ Zählt nicht als gekonnt.
-- **Gelungen** = Ansatz, Richtung, Folge stimmen und die Nähe liegt in der Toleranz der aktuellen Genauigkeit.
 ## 5. Stufen
 - **material:** volle Ideallinie, Startpunkte, Nummern, Pfeile. **vorstellung:** nur Startpunkte und Pfeile; die Ideallinie erscheint erst nach dem Schreiben zum Vergleich. **kopf:** nur das gesprochene Zeichen bzw. Wort (Schreibschrift: zusätzlich klein in Druckschrift oben am Blatt), frei schreiben, danach Vergleich.
 - **Wechsel als Bild (§8):** Stufe: die graue Spur zieht sich in die Startpunkte zurück (0,6 s) bzw. die Punkte verblassen. Thema: das Blatt wird zur Seite geschoben, ein neues gleitet herein. Größe: die Lineatur wächst oder schrumpft in 0,6 s. Beim ersten Mal auf einer neuen Stufe schreibt das Kind ein Zeichen ohne Fehlversuch-Zählung (Mini-Einführung).
@@ -52,7 +51,6 @@ Katalog S18 · Schreiben · `spiele/schreiben/s18-selbst-schreiben-strichfolge-s
 - Vorzeigen durch Kinder der Runde (Katalog): die Ideallinie und Hilfe 2 („unsichtbare Hand“) zeigen die Bewegung.
 - Schild am Kaufladen, Laden öffnet (Katalog-Wirkung): Sachwelt; das Heft ist das bleibende Bild.
 - Punkte, Sterne, Zähler, Seitenzahl im Heft: G2; das volle Heft zeigt den Fortschritt.
-- Vergleich gegen die gespiegelte Vorlage als eigener Satz: Richtung und Pfeil zeigen es schon.
 - Druck-Großbuchstaben: Quellenlage erst prüfen (Vorgabe Nr. 6), nicht raten.
 - stifthaltung: ohne Kamera nicht prüfbar; nur Mach mit.
 - Schönheit, Druck, Tempo als Kriterium: Vorgabe Nr. 3.
