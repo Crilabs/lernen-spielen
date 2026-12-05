@@ -1011,6 +1011,11 @@
    "hand": true,
    "gehoert": true
   },
+  "Am Tor steht die Aufgabe.": {
+   "datei": "livia/0ba2de1938d5.mp3",
+   "h": "53eb01d0fa",
+   "gehoert": false
+  },
   "Am Verb fehlt das Ende.": {
    "datei": "livia/df042c69ab0f.mp3",
    "h": "ec8337b48c",
@@ -1701,6 +1706,11 @@
    "h": "e545f52c3d",
    "gehoert": false
   },
+  "Bis hier sind es": {
+   "datei": "livia/9c053cd44fc9.mp3",
+   "h": "5d9aed6c36",
+   "gehoert": false
+  },
   "Bis zum Hunderter ergänzen": {
    "datei": "florian/e4acac033b8e.mp3",
    "h": "c41b45fe02",
@@ -1874,6 +1884,11 @@
   "Da bringt eine Forscherin eine Kiste. Selin darf einen Knochen hochheben. Er ist schwer wie ein Stein. In Millionen Jahren ist er zu Stein geworden.": {
    "datei": "florian/3ed2fd882fcc.mp3",
    "h": "e07f726f0f",
+   "gehoert": false
+  },
+  "Da ist Timo!": {
+   "datei": "livia/e31d19e68db9.mp3",
+   "h": "4d83a5d939",
    "gehoert": false
   },
   "Da riecht Lotta den Duft der Tänzerin. Unter ihr liegt eine Wiese voller Löwenzahn. In der Mitte der Blüten leuchtet für Lotta ein Fleck. Menschen können seine Farbe nicht sehen.": {
@@ -4811,6 +4826,11 @@
    "h": "5de5daed24",
    "gehoert": false
   },
+  "Die Spur zeigt drei und zwei.": {
+   "datei": "livia/180af7a22eb7.mp3",
+   "h": "c2b66fff6c",
+   "gehoert": false
+  },
   "Die Straße": {
    "datei": "florian/025ba0acb513.mp3",
    "h": "d9cbbd3192",
@@ -5189,6 +5209,11 @@
   "Drei Perlen.": {
    "datei": "florian/5e364f74bc52.mp3",
    "h": "2ed8c57593",
+   "gehoert": false
+  },
+  "Drei plus zwei.": {
+   "datei": "livia/8bd49daec345.mp3",
+   "h": "699e153868",
    "gehoert": false
   },
   "Drei und zehn.": {
@@ -7611,6 +7636,11 @@
    "h": "23f1358352",
    "gehoert": false
   },
+  "Hier ist": {
+   "datei": "livia/1091172f7a89.mp3",
+   "h": "ef1fda4a15",
+   "gehoert": false
+  },
   "Hier ist die Spur unterbrochen.": {
    "datei": "livia/633e3ec23c8a.mp3",
    "h": "1b458765b1",
@@ -7814,6 +7844,11 @@
   "Hingehen und ihn streicheln": {
    "datei": "livia/8a69c0b88c72.mp3",
    "h": "9f18aa0197",
+   "gehoert": false
+  },
+  "Hinter anderen Büschen wohnen Tiere.": {
+   "datei": "livia/528b386ca882.mp3",
+   "h": "7ca3cc6af8",
    "gehoert": false
   },
   "Hinter dem Gartenzaun blüht ein Feld voller Mohn. Die Blüten leuchten knallrot in der Sonne. Dazwischen stehen blaue Kornblumen. Für Noa ist das Rot die stärkste Farbe auf der ganzen Wiese. Aber sehen Bienen die Farben genauso wie wir? Bienenaugen sind ja ganz anders gebaut als unsere. Lotta fliegt über das Feld und sucht Blüten. Was glaubst du: Sieht Lotta, dass der Mohn rot ist?": {
@@ -9456,6 +9491,11 @@
    "h": "38eb224ff6",
    "gehoert": false
   },
+  "Jetzt suchst du.": {
+   "datei": "livia/ffc1f7d3545f.mp3",
+   "h": "1725b176d2",
+   "gehoert": false
+  },
   "Jetzt teilst du den Stab. Wie viele Perlen hat jeder Teil?": {
    "datei": "florian/a9a01176f725.mp3",
    "h": "2eb29f2850",
@@ -9919,6 +9959,16 @@
   "Kofi springt über den kleinen Bach.": {
    "datei": "florian/d0067abd1974.mp3",
    "h": "4e94bf57a7",
+   "gehoert": false
+  },
+  "Kofi sucht ihn.": {
+   "datei": "livia/c5c244d3bd7f.mp3",
+   "h": "6ebd789c05",
+   "gehoert": false
+  },
+  "Kofi tippt auf den Busch an der Laterne.": {
+   "datei": "livia/ce249f7b2b9e.mp3",
+   "h": "332c12a988",
    "gehoert": false
   },
   "Kofi tippt auf die dritte Perle.": {
@@ -11375,6 +11425,11 @@
    "datei": "livia/48c8424fadf2.mp3",
    "hand": true,
    "gehoert": true
+  },
+  "Nach fünf Büschen steht eine Laterne.": {
+   "datei": "livia/39593019bc64.mp3",
+   "h": "49bc63f33a",
+   "gehoert": false
   },
   "Nach ungefähr zwei Wochen gehen bei den Welpen langsam die Augen auf. Auch die Ohren öffnen sich. Jetzt sehen und hören sie ihre Welt zum ersten Mal. Schon vorher haben sie angefangen, sich auf wackeligen Beinen vorwärtszuschieben. Bald krabbeln sie durch die ganze Wurfkiste. Sie stolpern übereinander, plumpsen hin und rappeln sich wieder auf. Jeden Tag werden ihre Beine ein bisschen sicherer. Ihre Mutter bleibt immer in der Nähe.": {
    "datei": "livia/c7e01f61f8e9.mp3",
@@ -14041,6 +14096,11 @@
    "h": "c3dc844f11",
    "gehoert": false
   },
+  "So lernst du rechnen bis zwanzig.": {
+   "datei": "livia/091d033fa6bc.mp3",
+   "h": "8506298c8a",
+   "gehoert": false
+  },
   "So lernst du Zehner und Einer.": {
    "datei": "florian/be87191f98d0.mp3",
    "h": "2ec84f0404",
@@ -14531,6 +14591,11 @@
    "h": "c00bdd4a2f",
    "gehoert": false
   },
+  "Timo fährt alle Spuren ab.": {
+   "datei": "livia/df9801de3527.mp3",
+   "h": "be77b4fd49",
+   "gehoert": false
+  },
   "Timo freut sich mit dir.": {
    "datei": "florian/f4d6c9d18b6f.mp3",
    "h": "fa51b20cfb",
@@ -14591,6 +14656,11 @@
    "h": "01d3da5a93",
    "gehoert": false
   },
+  "Timo nimmt die Laternen ab.": {
+   "datei": "livia/a6197f26f378.mp3",
+   "h": "597745fe18",
+   "gehoert": false
+  },
   "Timo nimmt die Perlen weg.": {
    "datei": "florian/69e073f9eae7.mp3",
    "h": "dd17ff4449",
@@ -14614,6 +14684,11 @@
   "Timo räumt heute das Perlenmaterial ein.": {
    "datei": "florian/aee5e972d66d.mp3",
    "h": "9945484edb",
+   "gehoert": false
+  },
+  "Timo spielt Verstecken in der Hecke.": {
+   "datei": "livia/9c0c5bae0f42.mp3",
+   "h": "4ee03cda6a",
    "gehoert": false
   },
   "Timo steht bei der Post.": {
@@ -15121,9 +15196,19 @@
    "h": "ffb350a249",
    "gehoert": false
   },
+  "Timo versteckt sich.": {
+   "datei": "livia/76dee9b07e16.mp3",
+   "h": "8547b3da3f",
+   "gehoert": false
+  },
   "Timo wiegt das Mehl ab.": {
    "datei": "florian/a7dcab9f739a.mp3",
    "h": "58333965ea",
+   "gehoert": false
+  },
+  "Tipp auf den Busch.": {
+   "datei": "livia/16171afa915e.mp3",
+   "h": "1971a81d42",
    "gehoert": false
   },
   "Tippe die Drei.": {
@@ -15369,6 +15454,11 @@
   "Unbekanntes Wort klären": {
    "datei": "florian/7d302cc686fd.mp3",
    "h": "5323be64f9",
+   "gehoert": false
+  },
+  "Und": {
+   "datei": "livia/83abf20bda36.mp3",
+   "h": "02c9dd8d0c",
    "gehoert": false
   },
   "Und dann geschah etwas Schönes. Die Buckelwale kamen zurück. Vor der Küste von Ostaustralien gab es nach dem Walfang nur noch sehr wenige. Heute schwimmen dort wieder ungefähr 25.000 Buckelwale. Forschende sagen: Sie haben sich fast ganz erholt. Jedes Jahr stehen nun viele Menschen an der Küste und schauen aufs Meer. Sie sehen den Blas aufsteigen und Flossen aufs Wasser klatschen. Manche zählen die Wale, die vorbeiziehen. Mira ist eine von ihnen. Wenn man Tiere in Ruhe lässt und schützt, können sie sich erholen.": {
@@ -15739,6 +15829,11 @@
   "Vier Plättchen, zwei Paare.": {
    "datei": "livia/811285792a1f.mp3",
    "h": "b6917d48c0",
+   "gehoert": false
+  },
+  "Vier plus zwei.": {
+   "datei": "livia/74a72014b6a2.mp3",
+   "h": "8aa2c67d90",
    "gehoert": false
   },
   "Vier und zehn.": {
@@ -17874,6 +17969,11 @@
   "Zurück": {
    "datei": "florian/4080624342b2.mp3",
    "h": "59090c3343",
+   "gehoert": false
+  },
+  "zurück?": {
+   "datei": "livia/744b6e4297d8.mp3",
+   "h": "d8f863cde9",
    "gehoert": false
   },
   "Zusammen mit den ersten Dinosauriern": {
