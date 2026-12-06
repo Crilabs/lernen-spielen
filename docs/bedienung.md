@@ -130,18 +130,36 @@ Die Werte stehen nur in `grundsaetze-bilder.md` 6.2 (Anschauung: `docs/farbwelt.
 
 - Im Spiel gibt es **Tippen** und **Ziehen**, in Schreibspielen dazu den **Freihand-Strich**.
 - **Freihand-Strich mit Aufzeichnung** (Christian 2026-11-22, mit S18 und S20): Das Kind schreibt im Schreibfeld;
-  aufgezeichnet werden Punkte, Reihenfolge und Absetzen. **Standard: Im Schreibfeld schreibt auch der Finger**
-  (geändert 2026-12-02: ein Eingabestift meldet sich manchmal wie ein Finger, `pointerType` „touch“). Die Schaltfläche
-  **Stift aktiv** (Nebenknopf mit Stiftsymbol, unten links, spiegelbildlich zur Hilfe, 11 rem, verdeckt das Schreibfeld
-  nicht) schaltet sich beim ersten Stiftsignal (`pointerType` „pen“) von selbst ein; dann zählen Finger und eine
-  aufliegende Hand im Schreibfeld nicht mehr, und ein Finger allein zeigt dort kurz einen kleinen Stift, ohne Satz.
-  Tippen (auch mit dem Finger) auf die Schaltfläche schaltet sie aus, dann schreibt der Finger wieder; ein Sonnenring
-  zeigt, dass sie an ist. Der Zustand gilt je Seite, nicht am Gerät. Während ein Strich läuft, zählt nur der Zeiger, der
-  ihn begonnen hat. Umgesetzt in `spiele/schrift/stift.js` (`stiftFeld()`, `stiftKnopf()`, `zaehltAlsStift()`; die Maus
-  zählt wie ein Stift, für Computer und Prüfstand). Alles außerhalb des Schreibfelds (Leiste, Hilfe, Pause, Beenden,
-  Figuren wie Ela und Lena) geht weiter
-  mit dem Finger. Der Freihand-Strich hat keine Tipp-Alternative, denn Schreiben ist die Lernhandlung; mit der Tastatur
-  fährt die Vorlage, und das zählt nie als gekonnt.
+  aufgezeichnet werden Punkte, Reihenfolge und Absetzen. **Im Schreibfeld schreiben Stift, Maus und Finger.**
+  - **Die Hand schreibt nie (geändert 2026-12-06, immer, auch mit „Stift aktiv“ aus):** Unterschieden wird nach der
+    Auflagefläche. Ein Touch mit großer Fläche (`Math.max(width, height)` > 28 CSS-Pixel: Handballen, aufliegende
+    Hand) schreibt nie und beendet, stört oder bewertet keinen laufenden Strich; ein Kontakt, der beginnt, während
+    schon ein großer aufliegt, wird nicht abgewiesen. Ein kleiner Touch ist der Stift (Eingabestifte melden sich oft
+    als `pointerType` „touch“). Meldet das Gerät keine Fläche (`width` und `height` ≤ 1), zählt der Touch, sonst wäre
+    der Stift ausgesperrt. `pen` und `mouse` zählen immer.
+  - **Stift aktiv:** Die Schaltfläche (Nebenknopf mit Stiftsymbol, unten links, spiegelbildlich zur Hilfe, 11 rem,
+    verdeckt das Schreibfeld nicht) schaltet sich beim ersten Stiftsignal von selbst ein: `pointerType` „pen“ oder ein
+    kleiner Touch mit veränderlichem Druck (`pressure` ungleich 0 und 0,5; aktive Stifte liefern Druck). Tippen (auch
+    mit dem Finger) schaltet sie aus; ein Sonnenring zeigt, dass sie an ist. Im Stift-Modus zählt nur der Zeiger, der
+    den laufenden Strich begonnen hat. Der Zustand gilt je Seite, nicht am Gerät.
+  - **Ein Strich endet nur mit dem `pointerup` seines eigenen Zeigers.** `pointercancel` (das System bricht den Kontakt
+    ab, etwa bei aufliegender Hand) und fremde Kontakte bewerten nie: der Strich bleibt stehen, und setzt der Stift
+    innerhalb von 1 s nahe am Ende wieder auf (45 Haus-Einheiten), geht derselbe Strich weiter. Bewertet wird erst, wenn
+    das ganze Zeichen geschrieben ist (alle Striche der Vorlage gezogen) und der Stift 0,8 s oben bleibt; vorher kommt nie
+    „Versuch es noch einmal“, nie ein Fehlversuch. Mitten im Strich gibt es nur beim falschen Ansatz eine Rückmeldung
+    (die Tinte fließt nicht). `touch-action: none` und `user-select: none` gelten am ganzen Blatt (S18: `.blatt`) und am
+    Schreibfeld (`stiftFeld()`), damit das System keine Geste startet.
+  - **Diagnose:** Die ersten 8 Kontakte je Seite im Schreibfeld gehen ins Protokoll (`pointerType`, `width`, `height`,
+    `pressure`, Stift-Modus, gezählt ja/nein).
+  - **Zeigen – Nachfahren – Selbst (S18, 2026-12-06):** Jede Aufgabe läuft in drei gleichen Schritten, oben am Blatt
+    zeigen drei Symbole (Auge, Finger auf Linie, Stift auf leerer Zeile) den aktuellen Schritt. Zuerst schreibt eine
+    unsichtbare Hand das ganze Zeichen vor (das Kind schreibt dabei nie), dann fährt das Kind es nach (nur material) und
+    schreibt es zuletzt selbst in die leere Zeile, das Vorbild klein am linken Rand; auf kopf ist das Vorbild beim
+    Schreiben verdeckt und wird danach aufgedeckt.
+  Umgesetzt in `spiele/schrift/stift.js` (`stiftFeld()`, `stiftKnopf()`, `zaehltAlsStift()`, `istGrosserKontakt()`).
+  Alles außerhalb des Schreibfelds (Leiste, Hilfe, Pause, Beenden, Figuren wie Ela und Lena) geht weiter mit dem
+  Finger. Der Freihand-Strich hat keine Tipp-Alternative, denn Schreiben ist die Lernhandlung; mit der Tastatur fährt
+  die Vorlage, und das zählt nie als gekonnt.
 - **Jedes Ziehen hat eine Tipp-Alternative:** erst das Teil antippen (es hebt sich sichtbar an), dann
   das Ziel. Ein zweites Antippen des Teils legt es zurück.
 - Nicht verwendet werden Doppeltipp, Wischen, langes Drücken, Zwei-Finger-Gesten. Langes Drücken gibt es

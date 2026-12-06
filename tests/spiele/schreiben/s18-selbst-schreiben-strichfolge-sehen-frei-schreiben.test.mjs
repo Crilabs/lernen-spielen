@@ -286,3 +286,31 @@ test("alle Vorlagen liegen im Blatt (auf allen drei Stufen)", () => {
     for (const [px, py] of L.vorlageImBlatt(daten(z.id), st).flat()) assert.ok(px >= 0 && px <= L.BREITE && py >= 0 && py <= L.HOEHE, `${z.id} ${st}`);
   }
 });
+
+// Rückmeldung 2026-12-06, Punkt 4: bewertet wird erst, wenn das ganze Zeichen geschrieben ist.
+test("ganzGeschrieben: kein Zeichen ist nach einem Teil der Striche fertig, auch nicht die 7 (erster Strich über 80 % der Länge)", () => {
+  for (const z of ZEICHEN) for (const st of ["material", "kopf"]) {
+    const v = L.vorlageImBlatt(daten(z.id), st);
+    for (let k = 1; k < v.length; k++) assert.equal(L.ganzGeschrieben(v.slice(0, k), v), false, `${z.id} ${st}: ${k} von ${v.length} Strichen`);
+    assert.equal(L.ganzGeschrieben(v, v), true, `${z.id} ${st}: alle Striche`);
+  }
+  // der Fall, der sich bestätigt hat: bereit() allein sagt bei der 7 nach dem ersten Strich schon ja
+  const v7 = L.vorlageImBlatt(daten("ziffer-7"), "kopf");
+  assert.equal(L.bereit(v7.slice(0, 1), v7), true);
+  assert.equal(L.ganzGeschrieben(v7.slice(0, 1), v7), false);
+});
+
+test("ganzGeschrieben: wer viel zu viel schreibt, ist auch fertig (sonst bliebe es ohne Antwort)", () => {
+  const v = L.vorlageImBlatt(daten("ziffer-7"), "kopf");
+  const wirr = [[[100, 100], [500, 100], [100, 200], [500, 200], [100, 100], [500, 250]]];
+  assert.equal(L.ganzGeschrieben(wirr, v), true);
+});
+
+test("setztWeiter: ein abgebrochener Strich geht weiter, wenn der Stift innerhalb von 1 s nahe am Ende aufsetzt", () => {
+  assert.equal(L.ABSCHLUSS_MS, 800);
+  assert.equal(L.WEITER_MS, 1000);
+  assert.equal(L.setztWeiter([200, 150], [210, 160], 400), true);
+  assert.equal(L.setztWeiter([200, 150], [200, 150 + L.WEITER_RADIUS], 1000), true, "an der Grenze");
+  assert.equal(L.setztWeiter([200, 150], [210, 160], 1001), false, "zu spät");
+  assert.equal(L.setztWeiter([200, 150], [300, 150], 300), false, "zu weit weg");
+});

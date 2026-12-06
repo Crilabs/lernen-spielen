@@ -5,7 +5,7 @@
 // Dazu die Größenleiter (Bandhöhe in Millimetern und Genauigkeit wachsen mit dem Können) und das Heft des Kindes.
 
 import { strichePunkte, zeichenMit } from "../../woerter/schriftzeichen.js";
-import { gespiegelt, laenge, erkenne, bereit, saeubere, gleichmaessig, TOLERANZ, TIPP } from "../../schrift/erkennen.js";
+import { gespiegelt, laenge, erkenne, bereit, saeubere, gleichmaessig, tinte, MAX_ANTEIL, TOLERANZ, TIPP } from "../../schrift/erkennen.js";
 
 export { erkenne, bereit, gespiegelt, laenge, saeubere, TIPP };
 
@@ -80,6 +80,28 @@ export function punktBei(s, t) {
   }
   return { x: s[0][0], y: s[0][1], winkel: 0 };
 }
+
+// --- Wann wird bewertet? (Christian, 2026-12-06: „Während ich noch fahre, bricht er ständig ab“) ----------------------------------
+
+/** Der Stift bleibt so lange oben, dann wird das ganze Zeichen bewertet (nicht eher; setzt er vorher wieder auf, geht es weiter). */
+export const ABSCHLUSS_MS = 800;
+/** Ein abgebrochener Strich (pointercancel) geht weiter, wenn der Stift innerhalb dieser Zeit wieder aufsetzt … */
+export const WEITER_MS = 1000;
+/** … und zwar nahe seinem Ende (Haus-Einheiten). */
+export const WEITER_RADIUS = 45;
+
+/**
+ * Ist das ganze Zeichen geschrieben (alle Striche der Vorlage gezogen und genug Tinte)? Erst dann beginnt die Wartezeit vor dem Urteil.
+ * Wer viel zu viel geschrieben hat, ist auch „fertig“ (sonst bliebe es ohne Antwort). Der erste Strich einer 7 reicht nie.
+ * @param {Punkt[][]} striche @param {Punkt[][]} vorlage
+ */
+export const ganzGeschrieben = (striche, vorlage) => bereit(striche, vorlage) && (striche.length >= vorlage.length || tinte(striche) > MAX_ANTEIL * tinte(vorlage));
+
+/**
+ * Geht der abgebrochene Strich weiter? Der Stift setzt innerhalb von WEITER_MS nahe am letzten Punkt wieder auf.
+ * @param {Punkt} ende letzter Punkt des abgebrochenen Strichs @param {Punkt} neu Auflagepunkt @param {number} vergangenMs seit dem Abbruch
+ */
+export const setztWeiter = (ende, neu, vergangenMs) => vergangenMs <= WEITER_MS && Math.hypot(neu[0] - ende[0], neu[1] - ende[1]) <= WEITER_RADIUS;
 
 // --- Ansatz, Richtung, Folge (je Strich) --------------------------------------------------------------------------
 

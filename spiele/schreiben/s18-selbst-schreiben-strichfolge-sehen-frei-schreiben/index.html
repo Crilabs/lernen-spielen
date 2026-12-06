@@ -30,6 +30,7 @@
   /* Das Blatt: cremeweißes Papier, das Hellste auf dem Tisch, flach (nur Knöpfe tragen Schatten). Feine Fasern als Muster. */
   .blatt {
     position: absolute; left: 50%; top: 20rem; transform: translateX(-50%); transform-origin: 50% 0; z-index: 3;
+    touch-action: none; user-select: none; -webkit-user-select: none; /* das System startet auf dem ganzen Blatt keine Geste */
     overflow: clip; /* Tinte über den Rand bleibt auf dem Blatt (Spielprüfung r2, Befund 1) */
     padding: 3.2rem; background-color: #FFFBF0; border: var(--ls-kontur) solid var(--ls-tinte); border-radius: var(--ls-radius-klein);
     background-image: repeating-linear-gradient(97deg, rgba(150, 120, 80, 0.045) 0 0.18rem, transparent 0.18rem 1.1rem),
@@ -40,6 +41,15 @@
   .zeile { position: absolute; inset: -3rem; border-radius: 2.4rem; touch-action: none; cursor: crosshair; outline-offset: 0.2rem; }
   .zeile:focus-visible { outline: 0.8rem solid var(--ls-sonne); box-shadow: 0 0 0 1.1rem var(--ls-tinte); }
   .zeile.sperre { cursor: default; }
+  /* Schritt-Anzeiger über dem Blatt: Auge (Zeigen), Finger auf Linie (Nachfahren), Stift auf leerer Zeile (Selbst); kein Text, keine Zahl. */
+  .schritte { position: absolute; left: 50%; top: 9.2rem; transform: translateX(-50%); display: flex; gap: 2.6rem; z-index: 6; pointer-events: none; }
+  .schritte > span {
+    width: 8.6rem; height: 8.6rem; border-radius: 50%; display: grid; place-items: center; background: #FFFBF0;
+    border: var(--ls-kontur) solid var(--ls-tinte); opacity: 0.5; transition: transform 0.25s ease-out, opacity 0.25s;
+  }
+  .schritte > span svg { width: 6rem; height: 6rem; overflow: visible; }
+  .schritte > span[aria-current="step"] { opacity: 1; transform: scale(1.14); outline: 0.8rem solid var(--ls-sonne); outline-offset: 0.3rem; }
+  .schritte > span[data-aus] { opacity: 0.22; border-style: dashed; }
   .markiert { filter: drop-shadow(0 0 0.9rem var(--ls-sonne)); }
   .feld.markiert { filter: none; outline: 0.8rem solid var(--ls-sonne); outline-offset: 1.4rem; border-radius: 1.6rem; }
   .wackelt { animation: wackel 0.4s ease-in-out; }
@@ -108,12 +118,18 @@
     <ls-blase id="blase" ohne-text></ls-blase>
     <aside class="heft" id="heft" aria-label="Mein Heft"><div class="heft-seite" id="heft-seite"></div></aside>
     <ls-objekt class="glas" id="glas" art="stiftebecher"></ls-objekt>
+    <div class="schritte" id="schritte" aria-hidden="true">
+      <span data-schritt="zeigen"><svg viewBox="0 0 48 48"><path d="M3 24C10 12 38 12 45 24C38 36 10 36 3 24Z" fill="#fff" stroke="#3b2a6b" stroke-width="3.2" stroke-linejoin="round"/><circle cx="24" cy="24" r="8" fill="#24399A" stroke="#3b2a6b" stroke-width="2.6"/><circle cx="21" cy="21" r="2.4" fill="#fff"/></svg></span>
+      <span data-schritt="nachfahren"><svg viewBox="0 0 48 48"><path d="M5 34C14 10 22 40 30 18S40 14 44 12" fill="none" stroke="#9c93b5" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M10 30C18 18 22 34 30 22" fill="none" stroke="#24399A" stroke-width="4" stroke-linecap="round"/><path d="M30 22L35 8Q37 4 41 5.5Q44 7 42 11L37 25Z" fill="#fff" stroke="#3b2a6b" stroke-width="3" stroke-linejoin="round"/></svg></span>
+      <span data-schritt="selbst"><svg viewBox="0 0 48 48"><path d="M4 40H44" stroke="#9c93b5" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 7"/><path d="M33 5l8 8-21 21-10 2 2-10z" fill="#fffaf0" stroke="#3b2a6b" stroke-width="3" stroke-linejoin="round"/><path d="M29 9l8 8" stroke="#3b2a6b" stroke-width="3"/><path d="M11 29l8 8" stroke="#3b2a6b" stroke-width="3"/></svg></span>
+    </div>
     <div class="blatt" id="blatt">
       <div class="feld" id="feld">
         <ls-buchstabenhaus id="haus" breite="640"></ls-buchstabenhaus>
         <svg id="zeichnung" viewBox="0 0 640 300" preserveAspectRatio="none" aria-hidden="true">
           <g id="ideal"></g>
           <g id="duenn"></g>
+          <g id="vorbild" opacity="0"></g>
           <g id="hinweise"></g>
           <g id="spur-kind"></g>
         </svg>

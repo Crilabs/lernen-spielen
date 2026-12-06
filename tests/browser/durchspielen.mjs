@@ -67,8 +67,8 @@ const MAX_ZUEGE = 60;
 const MAX_WARTEN_MS = 10000;
 const MAX_EINFUEHRUNG_MS = 120000;
 const WILD_TIPPS = 200;
-/** Protokollzeilen, die keinen Fehler bedeuten: fehlende Aufnahmen (Prototyp ohne Audio) und der Vorschau-Vermerk. */
-const ERWARTET_IM_PROTOKOLL = [/Keine Audiodatei/, /nicht in spiele\.json – Vorschau, schreibt nicht/];
+/** Protokollzeilen, die keinen Fehler bedeuten: fehlende Aufnahmen (Prototyp ohne Audio), der Vorschau-Vermerk und die Kontakt-Diagnose der Schreibspiele (stift.js, die ersten 8 je Seite). */
+const ERWARTET_IM_PROTOKOLL = [/Keine Audiodatei/, /nicht in spiele\.json – Vorschau, schreibt nicht/, /Kontakt \d+: pointerType /];
 /**
  * „not-allowed“ der Web-Sprache: WebKit verweigert das Vorlesen ohne Nutzergeste (frisch geladene Seite, noch kein
  * Tipp). Nur in WebKit und nur zwischen Laden und erster Eingabe geduldet, und jede geduldete Zeile steht als Hinweis

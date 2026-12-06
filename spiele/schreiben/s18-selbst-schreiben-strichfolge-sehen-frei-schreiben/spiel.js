@@ -30,7 +30,7 @@ import { gleichmaessig } from "../../schrift/erkennen.js";
 import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
 import {
   BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
-  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, bereit, laenge, saeubere,
+  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, setztWeiter,
 } from "./logik.js";
 
 sperreTouch();
@@ -48,6 +48,8 @@ const idealEl = $("ideal");
 const duennEl = $("duenn");
 const hinweiseEl = $("hinweise");
 const spurKind = $("spur-kind");
+const vorbildEl = $("vorbild");
+const schritteEl = $("schritte");
 const heftEl = $("heft");
 const heftSeite = $("heft-seite");
 const glas = $("glas");
@@ -394,6 +396,15 @@ const B = {
   nr: 0,
   lage: /** @type {"leer" | "start" | "fertig"} */ ("leer"),
   stufe: "material",
+  /** Der Schritt der Aufgabe (Rückmeldung 2026-12-06): zeigen (die Hand schreibt das ganze Zeichen vor), nachfahren, selbst. */
+  schritt: /** @type {"zeigen" | "nachfahren" | "selbst"} */ ("nachfahren"),
+  /** Wie viele Striche der Vorlage die Hand schon ganz gezeigt hat. */
+  gezeigteStriche: 0,
+  /** Darf das Kind schreiben? (Nicht beim Zeigen und nicht beim Wechsel der Schritte.) */
+  eingabe: true,
+  /** Zeit, die nicht dem Kind gehört (Zeigen, Wechsel): zählt nicht für sein Tempo. */
+  fremdMs: 0,
+  /** Ein Strich, den das System abgebrochen hat (pointercancel): bleibt stehen und kann weitergehen. @type {null | NonNullable<typeof B.offen> & { abgebrochen?: number, uhr?: number }} */ halb: null,
   /** @type {any} */ daten: null,
   /** @type {Punkt[][]} */ vor: [],
   frei: false,
@@ -467,11 +478,14 @@ function legeHinweise(vor) {
   });
 }
 
-/** Sichtbarkeit je Stufe: material Ideallinie und Startpunkte, vorstellung nur Startpunkte, kopf nichts (Hilfe zeigt es). */
+/** Schreibt das Kind jetzt frei (ohne graue Spur und ohne Startpunkte, nur die Hilfe zeigt sie)? vorstellung zeigt im Schritt „selbst“ die Startpunkte. */
+const freiSchritt = () => B.schritt === "selbst" && B.stufe !== "vorstellung";
+
+/** Sichtbarkeit je Schritt: zeigen die graue Spur (auf kopf nichts), nachfahren Spur und Startpunkte, selbst nichts (vorstellung: Startpunkte; Hilfe zeigt es). */
 function sicht() {
-  const mat = B.stufe === "material" || B.hilfe2;
-  const hin = B.stufe !== "kopf" || B.hilfe1 || B.hilfe2;
-  return { ideal: mat ? 1 : 0, hinweise: hin ? 1 : 0 };
+  if (B.schritt === "zeigen") return { ideal: B.stufe === "kopf" ? 0 : 1, hinweise: 0 };
+  if (B.schritt === "selbst") return { ideal: B.hilfe2 ? 1 : 0, hinweise: !freiSchritt() || B.hilfe1 || B.hilfe2 ? 1 : 0 };
+  return { ideal: 1, hinweise: 1 };
 }
 function wendeSicht() {
   const s = sicht();
@@ -480,9 +494,9 @@ function wendeSicht() {
   duennEl.replaceChildren();
 }
 
-/** Auf kopf zeigt die Hilfe nur den Startpunkt des nächsten Strichs. @param {number} n */
+/** Beim freien Schreiben zeigt die Hilfe nur den Startpunkt des nächsten Strichs. @param {number} n */
 function zeigeNurHinweis(n) {
-  for (const g of hinweiseEl.children) /** @type {SVGElement} */ (g).style.opacity = !B.hilfe2 && B.stufe === "kopf" && Number(g.getAttribute("data-i")) !== n ? "0" : "1";
+  for (const g of hinweiseEl.children) /** @type {SVGElement} */ (g).style.opacity = !B.hilfe2 && freiSchritt() && Number(g.getAttribute("data-i")) !== n ? "0" : "1";
 }
 function alleHinweise() {
   for (const g of hinweiseEl.children) /** @type {SVGElement} */ (g).style.opacity = "1";
@@ -541,7 +555,7 @@ function tippRing(p) {
 function neueTinte(blass) {
   const g = svgEl("g", {});
   const rand = stil(svgEl("path", { d: "" }), { ...LINIE, stroke: TINTE, "stroke-width": 15, opacity: blass ? 0 : 0.18 });
-  const pfad = stil(svgEl("path", { d: "" }), { ...LINIE, stroke: blass ? BLASS : TINTE, "stroke-width": 9 });
+  const pfad = stil(svgEl("path", { d: "" }), { ...LINIE, stroke: blass ? BLASS : TINTE, "stroke-width": 9, "data-kind": 1 });
   g.append(rand, pfad);
   spurKind.append(g);
   return { g, pfad, rand };
@@ -554,6 +568,8 @@ function setzePfad(t, punkte) {
 }
 
 function raeumeKind() {
+  clearTimeout(B.halb?.uhr);
+  B.halb = null;
   spurKind.replaceChildren();
   duennEl.replaceChildren();
   B.striche = [];
@@ -749,7 +765,7 @@ async function wirkungRichtig(L, striche, nr, { demo = false, nachFaerbung } = {
 }
 
 /** Ein Strich, der gleich geschrieben wird: die Tinte „von unsichtbarer Hand“ (Hilfe 2, Tastatur). @param {Lauf} L @param {Punkt[][]} striche @param {number} gesamtMs */
-async function schreibeVor(L, striche, gesamtMs) {
+async function schreibeVor(L, striche, gesamtMs, beiStrich = () => {}) {
   const { bewege } = mit(L);
   const lang = Math.max(1, striche.reduce((t, s) => t + laenge(s), 0));
   for (const s of striche) {
@@ -758,11 +774,13 @@ async function schreibeVor(L, striche, gesamtMs) {
       spurKind.append(punkt);
       klang.tupf();
       await mit(L).warte(120);
+      beiStrich();
       continue;
     }
     const p = stil(svgEl("path", { d: pfadD(s), pathLength: 1 }), { ...LINIE, stroke: TINTE, "stroke-width": 9, opacity: 0.7, "stroke-dasharray": 1, "stroke-dashoffset": 1 });
     spurKind.append(p);
     await bewege(p, [{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }], (gesamtMs * laenge(s)) / lang, { strokeDashoffset: "0" }, { easing: "ease-in-out" });
+    beiStrich();
   }
 }
 
@@ -772,7 +790,47 @@ function beendeWirkung() {
   ueberspringeAlles();
   raeumeKind();
   wendeSicht();
-  if (B.hilfe1 && B.stufe === "kopf") zeigeNurHinweis(0);
+  if (B.hilfe1 && freiSchritt()) zeigeNurHinweis(0);
+}
+
+/** Das Vorbild klein am linken Rand der Zeile (Schritt „selbst“): nahe am Blattrand, damit das Kind rechts daneben frei schreibt. @param {Punkt[][]} vor */
+function legeVorbild(vor) {
+  vorbildEl.replaceChildren();
+  vorbildEl.removeAttribute("transform");
+  if (!vor.length) return;
+  const alle = vor.flat();
+  const [minX, maxX] = [Math.min(...alle.map((p) => p[0])), Math.max(...alle.map((p) => p[0]))];
+  const [minY, maxY] = [Math.min(...alle.map((p) => p[1])), Math.max(...alle.map((p) => p[1]))];
+  const k = Math.min(0.42, 88 / Math.max(maxX - minX, 1), 120 / Math.max(maxY - minY, 1));
+  vorbildEl.setAttribute("transform", `translate(${(10 - minX * k).toFixed(2)} ${(150 - ((minY + maxY) / 2) * k).toFixed(2)}) scale(${k.toFixed(3)})`);
+  for (const s of vor) {
+    if (s.length === 1) vorbildEl.append(svgEl("circle", { cx: s[0][0], cy: s[0][1], r: 9 / k * 0.5, fill: SPUR_MITTE }));
+    else vorbildEl.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: SPUR_MITTE, "stroke-width": 8 / k }));
+  }
+}
+/** Das Vorbild sichtbar oder verdeckt (kopf: erst nach dem Schreiben aufdecken). @param {boolean} an @param {Lauf} [L] */
+async function zeigeVorbild(an, L) {
+  if (L && typeof vorbildEl.animate === "function" && !L.skip) await mit(L).bewege(vorbildEl, [{ opacity: an ? 0 : 1 }, { opacity: an ? 1 : 0 }], 300, { opacity: an ? "1" : "0" });
+  else vorbildEl.style.opacity = an ? "1" : "0";
+}
+
+/** Setzt den Schritt: Zustand, Seite (für die Prüfung) und Anzeiger oben am Blatt. @param {"zeigen" | "nachfahren" | "selbst"} schritt */
+function setzeSchritt(schritt) {
+  B.schritt = schritt;
+  stand.schritt = schritt;
+  document.body.dataset.schritt = schritt;
+  const aus = B.stufe === "material" ? [] : ["nachfahren"];
+  for (const el of schritteEl.children) {
+    const id = /** @type {HTMLElement} */ (el).dataset.schritt;
+    if (id === schritt) el.setAttribute("aria-current", "step"); else el.removeAttribute("aria-current");
+    el.toggleAttribute("data-aus", aus.includes(String(id)));
+  }
+}
+/** Das Kind darf schreiben (oder nicht): beim Zeigen und beim Wechsel der Schritte nicht. @param {boolean} offen */
+function setzeEingabe(offen) {
+  B.eingabe = offen;
+  stand.eingabe = offen;
+  zeile.classList.toggle("sperre", !offen);
 }
 
 // --- Die Aufgabe ---------------------------------------------------------------------------------------------------
@@ -794,8 +852,12 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   B.daten = daten;
   B.stufe = stufe;
   B.frei = daten.art === "schwung";
-  B.ausrichten = stufe === "kopf";
   B.vor = vorlageImBlatt(daten, stufe);
+  // Zeigen – Nachfahren – Selbst (Rückmeldung 2026-12-06): jede Aufgabe beginnt damit, dass die Hand das ganze Zeichen zeigt. Die
+  // Einführung und „Anleitung“ (demo) zeigen es selbst und fahren gleich los.
+  B.fremdMs = 0;
+  B.gezeigteStriche = demo ? B.vor.length : 0;
+  B.ausrichten = demo ? stufe === "kopf" : false;
   B.hilfe1 = false;
   B.hilfe2 = false;
   feld.classList.remove("markiert");
@@ -803,18 +865,81 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   B.ansatzGesagt = false;
   B.imDaneben = false;
   document.body.dataset.stufe = stufe;
+  B.stufe = stufe;
+  setzeSchritt(demo ? (stufe === "kopf" ? "selbst" : "nachfahren") : "zeigen");
   wendeGroesse(true);
   raeumeKind();
   zeichneHaus(mitLineatur(daten, stufe));
   legeIdeal(B.vor);
   legeHinweise(B.vor);
+  legeVorbild(B.vor);
+  vorbildEl.style.opacity = demo && stufe !== "kopf" && B.schritt === "selbst" ? "1" : "0";
   wendeSicht();
   fluege.replaceChildren();
   B.lage = "start";
-  zeile.classList.remove("sperre");
+  setzeEingabe(demo);
   const miss = () => nr === B.nr;
   void L0;
-  if (!demo) void erzaehler.aufgabe(daten, true);
+
+  /** Schritt 1, ZEIGEN: die unsichtbare Hand schreibt das ganze Zeichen langsam in Strichfolge, der Laut oder das Wort wird gesprochen. */
+  async function zeigen() {
+    const L = neuerLauf();
+    const t0 = performance.now();
+    void erzaehler.aufgabe(daten, true);
+    const ms = Math.min(3200, 1400 + 450 * B.vor.length);
+    await schreibeVor(L, B.vor, ms, () => { B.gezeigteStriche++; });
+    await mit(L).warte(500);
+    if (!miss()) return;
+    B.gezeigteStriche = B.vor.length; // auch wenn ein Tipp die Animation übersprungen hat: sie steht im Endzustand da
+    spurKind.replaceChildren();
+    B.fremdMs += performance.now() - t0;
+    if (stufe === "material") return beginneNachfahren(L);
+    return beginneSelbst(L);
+  }
+
+  /** Schritt 2, NACHFAHREN (material): das Kind fährt die graue Spur nach (Startpunkte, Nummern, Pfeile), das gezeigte Zeichen bleibt sichtbar. @param {Lauf} L */
+  async function beginneNachfahren(L) {
+    setzeSchritt("nachfahren");
+    B.ausrichten = false;
+    wendeSicht();
+    await mit(L).bewege(hinweiseEl, [{ opacity: 0 }, { opacity: 1 }], 250, { opacity: "1" });
+    if (!miss()) return;
+    setzeEingabe(true);
+  }
+
+  /** Schritt 3, SELBST: das Kind schreibt frei in die leere Zeile; das Vorbild steht klein links am Rand (auf kopf verdeckt, bis es fertig ist). @param {Lauf} L */
+  async function beginneSelbst(L) {
+    setzeSchritt("selbst");
+    B.ausrichten = true;
+    B.striche = [];
+    B.offen = null;
+    wendeSicht();
+    if (stufe !== "kopf") await zeigeVorbild(true, L);
+    if (!miss()) return;
+    setzeEingabe(true);
+  }
+
+  /** Das Zeichen ist nachgefahren: die Linie färbt sich kurz nach der Nähe, verblasst, dann wartet die leere Zeile. @param {Punkt[][]} k */
+  async function nachfahrenGelungen(k) {
+    clearTimeout(B.fehltUhr);
+    setzeEingabe(false);
+    const L = neuerLauf();
+    const t0 = performance.now();
+    const wirk = ++B.wirk;
+    const gelebt = () => miss() && wirk === B.wirk;
+    const gruppe = faerbeSpur(k, aufKind(B.vor, k, B.frei, false));
+    idealEl.style.opacity = "0";
+    hinweiseEl.style.opacity = "0";
+    klang.glanz();
+    await mit(L).warte(650);
+    if (!gelebt()) return;
+    await mit(L).bewege(gruppe, [{ opacity: 1 }, { opacity: 0 }], 350, { opacity: "0" });
+    if (!gelebt()) return;
+    raeumeKind();
+    B.fremdMs += performance.now() - t0;
+    await beginneSelbst(L);
+  }
+  if (!demo) void zeigen();
 
   /** Die Sätze nacheinander (kein Satz wird abgeschnitten), ohne zu warten. @param {...("hierFaengt" | "hierWeiter" | "andersherum" | "erstStrich" | "erstBogen" | "nochmal")} keys */
   const sagen = (...keys) => {
@@ -826,13 +951,26 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   function abschluss() {
     const k = saeubere(B.striche, B.vor.filter((s) => s.length === 1).length).striche;
     const u = erkenne(B.striche, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: B.ausrichten });
-    if (u.ok) return richtig(k);
+    if (u.ok) return B.schritt === "nachfahren" && !demo ? nachfahrenGelungen(k) : richtig(k);
     if (u.grund === "spiegel" || u.grund === "richtung") return fehlschlag(u.grund, k, { ganz: true });
     if (u.grund === "reihenfolge") return fehlschlag("reihenfolge", k, { ganz: true });
     return fehlschlag("form", k, { ganz: true });
   }
 
-  /** Ein Strich ist da (material, vorstellung): prüfen. */
+  /** Alle Striche liegen: bewertet wird erst, wenn der Stift 0,8 s oben bleibt; setzt er vorher wieder auf (strichBeginnt), geht es weiter. @param {() => void} bewerte */
+  function planeAbschluss(bewerte) {
+    clearTimeout(B.fehltUhr);
+    B.fehltUhr = window.setTimeout(() => {
+      if (B.lage !== "start" || !miss() || B.offen || B.halb || B.imDaneben) return;
+      bewerte();
+    }, ABSCHLUSS_MS);
+  }
+
+  /**
+   * Ein Strich ist da (nachfahren): Ansatz falsch heißt keine Tinte; ein Tipp ist ein Tupfer oder ein Ring; ein zu kurzer Strich wird
+   * nur sanft angezeigt. Ein Fehlversuch kommt NIE mitten im Zeichen (Rückmeldung 2026-12-06): Richtung, Folge und Form wertet erst
+   * das ganze Zeichen, 0,8 s nachdem der Stift nach dem letzten Strich oben bleibt.
+   */
   function strichFertig() {
     const o = B.offen;
     if (!o) return;
@@ -843,17 +981,14 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     if (o.klasse === "daneben") return ansatzDaneben(n);
     if (l < TIPP) {
       // ein Tipp: nur ein Tupfer, wenn die Vorlage jetzt einen Punkt verlangt
-      if (o.klasse === "richtig" && soll.length === 1) return nimmAn([o.punkte[0]], o, n);
+      if ((o.klasse === "richtig" && soll.length === 1) || (o.klasse === "reihenfolge" && B.vor[o.index]?.length === 1)) return nimmAn([o.punkte[0]], o, n);
       o.g?.remove();
-      if (o.klasse === "reihenfolge" && B.vor[o.index]?.length === 1) return fehlschlag("reihenfolge", [], { strich: o, n });
       return tippRing(o.punkte[0]);
     }
-    if (o.klasse === "reihenfolge") return fehlschlag("reihenfolge", [], { strich: o, n });
+    if (o.klasse === "reihenfolge") return nimmAn(o.punkte, o, n);
     if (soll.length === 1) return nimmAn([o.punkte[0]], o, n);
-    const u = strichUrteil(o.punkte, soll);
-    if (u === "ok") return nimmAn(o.punkte, o, n);
-    if (u === "kurz") return strichKurz(o, n);
-    fehlschlag(u === "richtung" ? "richtung" : "form", [], { strich: o, n });
+    if (strichUrteil(o.punkte, soll) === "kurz") return strichKurz(o, n);
+    nimmAn(o.punkte, o, n);
   }
 
   /** @param {Punkt[]} punkte @param {NonNullable<typeof B.offen>} o @param {number} n */
@@ -863,8 +998,8 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       klang.tupf();
     }
     B.striche.push(punkte);
-    if (B.striche.length >= B.vor.length) return abschluss();
     void n;
+    if (B.striche.length >= B.vor.length) return planeAbschluss(abschluss);
     planeFehlt();
   }
 
@@ -898,14 +1033,17 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     if (!n || n >= B.vor.length) return;
     // Auf kopf ist Vorzeigen sonst nur Hilfe: es zählt wie Hilfe Stufe 1 (nie gekonnt ohne Hilfe).
     // Auf kopf nur Vorzeigen, keine Hilfe: sie zählt erst, wenn das Kind sie antippt oder nach dem 2. Fehlversuch (G6).
-    if (B.stufe === "kopf") { zeigeNurHinweis(n); hinweiseEl.style.opacity = "1"; }
+    if (freiSchritt()) { zeigeNurHinweis(n); hinweiseEl.style.opacity = "1"; }
     const L = neuerLauf();
     void pulsiere(L, n);
     void laufePfeil(L, n);
     sagen("hierWeiter");
   }
 
-  /** Das Kind schreibt frei (kopf): jeder Strich zählt, bis es genug ist (80 % der Länge, jeder Punkt ein Tupfer). */
+  /**
+   * Das Kind schreibt frei (Schritt „selbst“): jeder Strich zählt. Bewertet wird erst, wenn alle Striche der Vorlage da sind
+   * (ganzGeschrieben) und der Stift 0,8 s oben bleibt; der erste Strich einer 7 ist schon über 80 % der Länge und reicht nicht.
+   */
   function kopfFertig() {
     const o = B.offen;
     if (!o || o.klasse === "ignoriert") return;
@@ -915,18 +1053,21 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       o.g?.remove();
       if (punkte > 0 && B.striche.length > 0) { B.striche.push([o.punkte[0]]); const t = neueTinte(false); setzePfad(t, [o.punkte[0]]); klang.tupf(); } else { tippRing(o.punkte[0]); return; }
     } else B.striche.push(o.punkte);
-    if (bereit(B.striche, B.vor)) {
-      const u = erkenne(B.striche, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true });
-      const k = saeubere(B.striche, punkte).striche;
-      if (u.ok) return richtig(k);
-      // hat das Kind neu angesetzt, zählt der letzte Anlauf, wenn er stimmt
-      const letzte = B.striche.slice(-B.vor.length);
-      if (B.striche.length > B.vor.length && erkenne(letzte, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true }).ok) return richtig(saeubere(letzte, punkte).striche);
-      return fehlschlag(u.grund === "spiegel" || u.grund === "richtung" ? u.grund : u.grund === "reihenfolge" ? "reihenfolge" : "form", k, { ganz: true });
-    }
+    if (ganzGeschrieben(B.striche, B.vor)) return planeAbschluss(bewerteFrei);
     planeFehltKopf();
   }
-  /** kopf: ruht das Kind, zeigt der Startpunkt des fehlenden Strichs, wo es weitergeht (zählt nicht als Hilfe). */
+  /** Das ganze frei geschriebene Zeichen: Urteil. */
+  function bewerteFrei() {
+    const punkte = B.vor.filter((s) => s.length === 1).length;
+    const u = erkenne(B.striche, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true });
+    const k = saeubere(B.striche, punkte).striche;
+    if (u.ok) return richtig(k);
+    // hat das Kind neu angesetzt, zählt der letzte Anlauf, wenn er stimmt
+    const letzte = B.striche.slice(-B.vor.length);
+    if (B.striche.length > B.vor.length && erkenne(letzte, B.vor, { frei: B.frei, faktor: B.faktor, ausrichten: true }).ok) return richtig(saeubere(letzte, punkte).striche);
+    return fehlschlag(u.grund === "spiegel" || u.grund === "richtung" ? u.grund : u.grund === "reihenfolge" ? "reihenfolge" : "form", k, { ganz: true });
+  }
+  /** selbst: ruht das Kind, zeigt der Startpunkt des fehlenden Strichs, wo es weitergeht (zählt nicht als Hilfe). */
   function planeFehltKopf() {
     clearTimeout(B.fehltUhr);
     B.fehltUhr = window.setTimeout(() => {
@@ -949,6 +1090,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     const L = neuerLauf();
     const mine = B.nr;
     B.wirk++;
+    if (stufe === "kopf") void zeigeVorbild(true, L); // aufdecken und vergleichen
     wirkungFertig = wirkungRichtig(L, striche, mine, { demo, nachFaerbung: demo ? () => B.demoHalt : undefined });
     B.nachFehler = false;
     melde.geloest(key);
@@ -974,6 +1116,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       const ideal = aufKind(B.vor, kind, B.frei, B.ausrichten);
       // Richtung oder Folge falsch: keine Nähe-Farben; die Linie ist blass, der richtige Pfeil läuft einmal an der Ideallinie entlang
       const nurForm = grund === "form";
+      if (stufe === "kopf") void zeigeVorbild(true, L); // aufdecken und vergleichen
       const gruppe = faerbeSpur(kind, ideal, !nurForm);
       idealEl.style.opacity = "0";
       hinweiseEl.style.opacity = nurForm ? "0" : "1";
@@ -989,7 +1132,8 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
         B.imDaneben = false;
         duennEl.replaceChildren();
         wendeSicht();
-        if (B.hilfe1 && B.stufe === "kopf") zeigeNurHinweis(0);
+        if (B.hilfe1 && freiSchritt()) zeigeNurHinweis(0);
+        if (stufe === "kopf") void zeigeVorbild(false); // wieder verdeckt: das Kind schreibt noch einmal aus dem Kopf
       })();
       return;
     }
@@ -1002,7 +1146,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
 
   /** Enter oder Leertaste auf dem Blatt (Tastatur): die Ideallinie schreibt sich selbst, das Kind fährt nicht; zählt nie als gekonnt. */
   function tastatur() {
-    if (B.lage !== "start" || !miss()) return;
+    if (B.lage !== "start" || !miss() || !B.eingabe) return;
     melde.hilfeAuf?.(2);
     B.hilfe2 = true;
     B.lage = "fertig";
@@ -1025,14 +1169,14 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   const zuege = () => (B.lage === "fertig" ? [] : pruefZuege(B.vor).map((wie) => ({ art: "schreiben", von: "#feld", wie })));
   const richtigerZug = () => (B.lage === "fertig" ? null : { art: "schreiben", von: "#feld", wie: "richtig" });
 
-  B.hand = { pruefe: stufe === "kopf" ? kopfFertig : strichFertig, tastatur };
+  B.hand = { pruefe: () => (B.schritt === "selbst" ? kopfFertig() : strichFertig()), tastatur };
   void planeFehlt;
   return {
     zuege,
     richtigerZug,
     /** @param {1 | 2} s */
     hilfe(s) {
-      if (B.lage === "fertig" || !miss()) return;
+      if (B.lage === "fertig" || !miss() || !B.eingabe) return;
       const L = neuerLauf();
       B.imDaneben = false;
       const n = Math.min(B.striche.length, B.vor.length - 1);
@@ -1070,6 +1214,8 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       B.lage = "leer";
       B.hand = null;
       B.offen = null;
+      clearTimeout(B.halb?.uhr);
+      B.halb = null;
     },
   };
 }
@@ -1079,18 +1225,39 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
 // nur Stift und Maus, eine aufliegende Hand nicht (spiele/schrift/stift.js). Während ein Strich läuft, zählt nur sein Zeiger.
 /** @param {PointerEvent} e */
 function strichBeginnt(e) {
+  // Hand und anderes, was nicht der Stift ist, schreibt nie und stört keinen Strich (stift.js: Auflagefläche).
   if (!zaehltAlsStift(e) || e.button > 0 || B.offen) return;
-  // Tippt das Kind eine Folge weg, schreibt dieser Tipp nicht mit.
-  if (B.lage !== "start" || performance.now() < B.ignoriereBis) return;
+  if (B.halb) {
+    // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 1 s wieder aufsetzt.
+    const h = B.halb;
+    const p = vonClient(e.clientX, e.clientY);
+    if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0))) {
+      clearTimeout(h.uhr);
+      clearTimeout(B.fehltUhr);
+      B.halb = null;
+      h.zeiger = e.pointerId;
+      h.kratz = kratzen();
+      h.t = performance.now();
+      B.offen = h;
+      try { zeile.setPointerCapture(e.pointerId); } catch { /* der Prüfstand sendet Ereignisse ohne echten Zeiger */ }
+      return;
+    }
+    beendeHalb();
+  }
+  // Tippt das Kind eine Folge weg, schreibt dieser Tipp nicht mit. Beim Zeigen und beim Wechsel der Schritte schreibt das Kind nicht.
+  if (B.lage !== "start" || performance.now() < B.ignoriereBis || !B.eingabe) return;
   if (B.imDaneben) beendeWirkung();
   else if (lauf.anims.size) ueberspringeAlles();
   // Wer nach einer langen Pause wiederkommt, fängt frisch an: die angefangene Linie verschwindet.
   if (B.striche.length && performance.now() - B.letzterEnde > 12000) raeumeKind();
   clearTimeout(B.fehltUhr);
+  stand.striche++;
+  stand.zeigenVollstaendig = stand.zeigenVollstaendig !== false && B.gezeigteStriche >= B.vor.length;
+  if (B.gezeigteStriche < B.vor.length) stand.ohneZeigen++;
   const p = vonClient(e.clientX, e.clientY);
   const n = B.striche.length;
-  const kopf = B.stufe === "kopf";
-  const klasse = performance.now() < B.nachFehlBis ? "ignoriert" : kopf ? "frei" : ansatz(p, B.vor, n, B.faktor);
+  const frei = B.schritt === "selbst";
+  const klasse = performance.now() < B.nachFehlBis ? "ignoriert" : frei ? "frei" : ansatz(p, B.vor, n, B.faktor);
   const o = /** @type {NonNullable<typeof B.offen>} */ ({ punkte: [p], zeiger: e.pointerId, klasse, index: n, g: null, pfad: null, rand: null, kratz: null, t: performance.now() });
   if (klasse !== "daneben" && klasse !== "ignoriert") {
     // Ansatz stimmt (oder frei): die Tinte fließt; ein Strich zur falschen Zeit bleibt blass
@@ -1117,24 +1284,54 @@ function strichLaeuft(e) {
   o.punkte.push(p);
   if (o.pfad) setzePfad(o, o.punkte);
 }
-/** @param {PointerEvent} e */
+/** Ein Strich endet nur mit dem pointerup seines eigenen Zeigers. @param {PointerEvent} e */
 function strichEndet(e) {
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   strichLaeuft(e);
+  schliesseStrich(o);
+}
+/** Der Strich ist zu Ende: Tupfer aufräumen, dem Prüfer geben, freigeben. @param {NonNullable<typeof B.offen>} o */
+function schliesseStrich(o) {
   o.kratz?.ende();
   B.letzterEnde = performance.now();
   if (o.punkte.length === 1 || laenge(o.punkte) < TIPP) o.pfad && setzePfad(o, [o.punkte[0]]);
   // nichts angenommen: B.offen wird vom Prüfer gelesen und danach freigegeben
+  B.offen = o;
   B.hand?.pruefe();
   B.offen = null;
+}
+/**
+ * pointercancel (das System bricht den Kontakt ab, etwa wenn die Hand aufliegt): kein Urteil. Der Strich bleibt stehen; setzt der Stift
+ * nahe am Ende innerhalb von 1 s wieder auf, geht derselbe Strich weiter, sonst endet er dann wie mit pointerup.
+ * @param {PointerEvent} e
+ */
+function strichAbbruch(e) {
+  const o = B.offen;
+  if (!o || e.pointerId !== o.zeiger) return;
+  o.kratz?.ende();
+  o.kratz = null;
+  B.letzterEnde = performance.now();
+  B.offen = null;
+  const h = /** @type {NonNullable<typeof B.halb>} */ (o);
+  h.abgebrochen = performance.now();
+  h.uhr = window.setTimeout(beendeHalb, WEITER_MS);
+  B.halb = h;
+}
+/** Der abgebrochene Strich geht nicht weiter: er endet jetzt (ohne Fehlversuch). */
+function beendeHalb() {
+  const h = B.halb;
+  if (!h) return;
+  clearTimeout(h.uhr);
+  B.halb = null;
+  schliesseStrich(h);
 }
 stiftFeld(zeile);
 const stiftPlatz = stiftKnopf();
 zeile.addEventListener("pointerdown", strichBeginnt);
 zeile.addEventListener("pointermove", strichLaeuft);
 zeile.addEventListener("pointerup", strichEndet);
-zeile.addEventListener("pointercancel", strichEndet);
+zeile.addEventListener("pointercancel", strichAbbruch);
 zeile.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
@@ -1184,14 +1381,20 @@ function dichter(striche) {
 // der Nähe, und das i kommt in sein Heft. Nicht gebucht, das Heft bleibt, wie es war.
 
 /** Die Einführung: Sätze, Hilfe und Zug für den Prüfstand (rahmen/einfuehrung-lauf.js). */
-const stand = { phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null) };
+const stand = {
+  phase: "laden", aufgabe: /** @type {string | null} */ (null), nr: 0, versuche: 0, hilfeStufe: 0, vorschau: true, lernstufe: /** @type {string | null} */ (null),
+  /** zeigen | nachfahren | selbst (Rückmeldung 2026-12-06). */ schritt: "nachfahren",
+  /** Darf das Kind gerade schreiben? */ eingabe: true,
+  /** Wie viele Striche das Kind begonnen hat, und wie oft davor noch nicht das ganze Zeichen gezeigt war (muss 0 bleiben). */ striche: 0, ohneZeigen: 0,
+  /** Wurde vor jedem Strich des Kindes immer das ganze Zeichen gezeigt? */ zeigenVollstaendig: /** @type {boolean | undefined} */ (undefined),
+};
 const E = einfuehrungsLauf({ ton: () => leiste.ton, text: () => blase.text, stand });
 // Ohne Ton kürzt nur ein Tipp des Kindes die Lesezeit ab, nie die Einstellung (spielbau.md §8). Hilfe, Pause und Leiste nicht.
 E.verbindeTippen(document, { ausser: [hilfe, pause, leiste, stiftPlatz] });
 
 /** Sonnenring auf Dingen der Einführung (Blatt, Spur, Heft). @param {(Element | null | undefined)[]} els */
 function ring(els) {
-  for (const el of B.ringAuf) { el.classList.remove("ring-sonne"); el.removeAttribute("data-ring"); }
+  for (const el of B.ringAuf) { if (el instanceof SVGElement) /** @type {SVGElement} */ (el).style.filter = ""; el.classList.remove("ring-sonne"); el.removeAttribute("data-ring"); }
   B.ringAuf = /** @type {Element[]} */ (els.filter(Boolean));
   for (const el of B.ringAuf) {
     if (el instanceof SVGElement) { /** @type {SVGElement} */ (el).style.filter = "drop-shadow(0 0 6px #F2C14E) drop-shadow(0 0 3px #F2C14E)"; el.setAttribute("data-ring", "1"); } else el.classList.add("ring-sonne");
@@ -1323,7 +1526,11 @@ meldePruefSchnittstelle({
   /** Die eigene Art „schreiben“: Striche wie ein Stift ziehen (richtig, gegenlauf, reihenfolge); sonst wie die Vorgabe. @param {any} zug */
   async fuehreAus(zug) {
     if (zug.art !== "schreiben") return standardZug(zug);
+    // Das Kind schreibt erst, wenn das ganze Zeichen gezeigt ist und der Schritt offen ist (nicht beim Zeigen und Wechseln).
+    for (let n = 0; n < 400 && !B.eingabe; n++) await warteMs(50);
     await schreibeStriche(dichter(pruefZug(B.vor, zug.wie ?? "richtig")));
+    // Das Urteil kommt erst 0,8 s nach dem letzten Strich; der Zug ist erst danach zu Ende (sonst schriebe der Prüfstand dazwischen).
+    await warteMs(ABSCHLUSS_MS + 150);
   },
 });
 
@@ -1362,7 +1569,7 @@ function spieleAufgabe(aufgabe) {
         hilfeTippen = null;
         offeneAufgabe = null;
         stand.phase = "folge";
-        fertig({ key, versuche, hilfe: stufe, ms: Date.now() - start });
+        fertig({ key, versuche, hilfe: stufe, ms: Math.max(0, Date.now() - start - Math.round(B.fremdMs)) }); // Zeigen und Wechsel gehören nicht zum Tempo des Kindes
       },
     };
     /** @type {ReturnType<typeof stelleAufgabe>} */
