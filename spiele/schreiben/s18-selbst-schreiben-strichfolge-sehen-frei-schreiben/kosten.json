@@ -437,5 +437,68 @@
   "einheit": "keine",
   "menge": 0,
   "notiz": "Freigabe nötig: Christians Vorgabe streicht in S18 jede Figur, §1 verlangt ein Kind der Runde als Held. Gilt für S18 die Ausnahme, dass die eigene Tinte des Kindes der Held ist?"
+ },
+ {
+  "datum": "2026-12-07",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 84,
+  "ausgabe": 34338,
+  "einheit": "tokens",
+  "menge": 5997184,
+  "notiz": "Spielbau pruefung",
+  "cache_lesen": 5636075,
+  "cache_schreiben": 326687
+ },
+ {
+  "datum": "2026-12-07",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 140,
+  "ausgabe": 45535,
+  "einheit": "tokens",
+  "menge": 9366612,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 8129196,
+  "cache_schreiben": 1191741
+ },
+ {
+  "datum": "2026-12-07",
+  "phase": "bau",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 112,
+  "ausgabe": 87083,
+  "einheit": "tokens",
+  "menge": 10566297,
+  "notiz": "Spielbau bau",
+  "cache_lesen": 9331404,
+  "cache_schreiben": 1147698
+ },
+ {
+  "datum": "2026-12-07",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 40,
+  "ausgabe": 14284,
+  "einheit": "tokens",
+  "menge": 1727060,
+  "notiz": "Spielbau Steuerung",
+  "cache_lesen": 1456801,
+  "cache_schreiben": 255935
+ },
+ {
+  "datum": "2026-12-07",
+  "phase": "geparkt",
+  "posten": "status",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "keine",
+  "menge": 0,
+  "notiz": "Nachprüfung rot nach der einen Reparatur: Punkt 1 – nach dem Knopf „Anleitung“ wird die Aufgabe als Vorführung neu hingelegt, ohne Zeigen (kopf) bzw. ohne Selbst-Schreiben (material); Punkt 4 – ein per pointercancel abgebrochener Strich endet nach 1 s per Uhr und wird bewertet (Fehlversuch „Versuch es noch einmal“ ohne pointerup)."
  }
 ]
