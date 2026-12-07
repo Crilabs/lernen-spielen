@@ -2,6 +2,14 @@
 
 ## Unveröffentlicht
 
+## v1.2.10
+
+- **Selbst schreiben – immer gleicher Ablauf:** Jede Aufgabe läuft in denselben drei Schritten: Zeigen (das Zeichen wird groß vorgeschrieben und gesprochen), Nachfahren auf der Linie, dann selbst in eine leere Zeile schreiben, mit dem Vorbild klein am Rand. Drei Symbole oben am Blatt (Auge, Finger, Stift) zeigen den Schritt. Höhere Stufen lassen nur Schritte weg. Auch nach „Anleitung“ beginnt die Aufgabe wieder mit Zeigen.
+- **Selbst schreiben – Hand auflegen:** Eine aufliegende Hand schreibt nie mit und stört keinen Strich. Das Spiel erkennt sie an der großen Auflagefläche.
+- **Selbst schreiben – kein Abbruch mitten im Strich:** Bewertet wird erst, wenn das ganze Zeichen geschrieben ist und der Stift kurz oben bleibt. Bricht das System einen Strich ab, wird er nie als Fehlversuch gewertet, und auf der Seite gibt es keine Systemgesten mehr.
+- **Stift-Modus:** Er erkennt den Stift jetzt auch, wenn er sich wie ein Finger meldet (kleine Auflagefläche), und schaltet sich bei Druck von selbst ein. Die ersten Kontakte im Schreibfeld werden protokolliert, damit sich nachsehen lässt, was ein Stift meldet. Gilt auch in „Leuchtschrift“.
+- **Mit echten Dingen:** neue Anleitungen zu Zahlen mit Null, Null als Platzhalter, Darstellungen bis 1000 und Zerlegen nach Stellen.
+
 ## v1.2.9
 
 - **Selbst schreiben (neu gebaut, zur Probe):** Kein Spielrahmen mehr, sondern ein ruhiges Schreibpult mit Blatt, Stifteglas und Tintenfass. Das Kind fährt die Zeichen mit Stift oder Finger nach: grüner Startpunkt, Nummer und Pfeil je Strich. Wer falsch ansetzt, bei dem fließt keine Tinte; ein Strich in falscher Richtung bleibt grau. Nach jedem Zeichen färbt sich die eigene Linie nach der Nähe zur Ideallinie (sattes Blau, helles Blau, orange gestrichelt). Größe und Genauigkeit steigen von selbst, gelungene Zeichen wandern in „Mein Heft“.
