@@ -30,7 +30,7 @@ import { gleichmaessig } from "../../schrift/erkennen.js";
 import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
 import {
   BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
-  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, setztWeiter,
+  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, startRadius, setztWeiter,
 } from "./logik.js";
 
 sperreTouch();
@@ -425,6 +425,8 @@ const B = {
   ansatzGesagt: false,
   hilfe1: false,
   hilfe2: false,
+  /** Hilfe, die beim Zeigen getippt wurde (0, 1, 2). */ hilfeVorgemerkt: 0,
+  /** Liegt ein Strich in falscher Reihenfolge im Blatt? */ ausOrdnung: false,
   nachFehler: false,
   freude: 0,
   /** Die Wirkung einer Aufgabe: ein Zähler, damit eine abgebrochene nichts mehr hinlegt. */
@@ -688,7 +690,7 @@ async function insHeft(L, gruppe, striche, nr, demo) {
     for (const s2 of striche) glitzer.append(stil(svgEl("path", { d: pfadD(s2), pathLength: 1 }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 5, opacity: 0.9, "stroke-dasharray": "0.16 1.2" }));
     gruppe.append(glitzer);
     klang.glanz();
-    await Promise.all([...glitzer.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ strokeDashoffset: "0.16" }, { strokeDashoffset: "-1.1" }], 400, {}, { easing: "ease-in-out" })));
+    await Promise.all([...glitzer.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ strokeDashoffset: "0.16" }, { strokeDashoffset: "-1.1" }], 300, {}, { easing: "ease-in-out" })));
     await warte(20);
     glitzer.remove();
   }
@@ -697,7 +699,7 @@ async function insHeft(L, gruppe, striche, nr, demo) {
     ? [{ transform: "translate(0px, 0px) scale(1)", offset: 0 }, { transform: `translate(${(dx * 0.7).toFixed(2)}px, ${(dy * 0.7 - 24).toFixed(2)}px) scale(${(1 + (sk - 1) * 0.7).toFixed(3)})`, offset: 0.7 },
       { transform: `translate(${dx.toFixed(2)}px, ${(dy - 12).toFixed(2)}px) scale(${(sk * 1.12).toFixed(3)})`, offset: 0.86 }, { transform: weg, offset: 1 }]
     : [{ transform: "translate(0px, 0px) scale(1)" }, { transform: weg }];
-  await bewege(gruppe, frames, variante === 1 ? 700 : 600, { transform: weg }, { easing: variante === 1 ? "ease-in" : "cubic-bezier(.5,0,.3,1)" });
+  await bewege(gruppe, frames, variante === 1 ? 560 : 480, { transform: weg }, { easing: variante === 1 ? "ease-in" : "cubic-bezier(.5,0,.3,1)" });
   if (nr !== B.nr) { gruppe.remove(); bild.remove(); return; }
   gruppe.remove();
   bild.style.opacity = "1";
@@ -710,7 +712,7 @@ async function insHeft(L, gruppe, striche, nr, demo) {
 /** Der Witz, höchstens jede sechste Wirkung und nie nach einem Fehlversuch: ein Bläschen aus dem Tintenfass macht Plopp, oder ein Stift im Glas kippt. @param {Lauf} L */
 async function witz(L) {
   const { bewege, warte } = mit(L);
-  if (B.freude % 12 === 6) {
+  if (B.freude % 12 === 5) {
     if (typeof glas.animate === "function" && !L.skip) {
       klang.wackeln();
       await bewege(glas, [{ transform: "rotate(0deg)" }, { transform: "rotate(5deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0deg)" }], 700, {}, { easing: "ease-in-out" });
@@ -747,21 +749,20 @@ async function wirkungRichtig(L, striche, nr, { demo = false, nachFaerbung } = {
   idealEl.style.opacity = "0";
   hinweiseEl.style.opacity = "0";
   if (nachFaerbung) await nachFaerbung();
-  await warte(demo ? 200 : 450);
+  await warte(demo ? 200 : 250);
   if (nr !== B.nr) return;
   // trocknen: die nasse Tinte glänzt kurz, dann wird sie matt
   const glanz = svgEl("g", {});
   for (const s of striche) glanz.append(stil(svgEl("path", { d: pfadD(s) }), { ...LINIE, stroke: "#FFFFFF", "stroke-width": 4, opacity: 0 }));
   gruppe.append(glanz);
   klang.glanz();
-  await Promise.all([...glanz.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], 400, {}, { easing: "ease-in-out" })));
+  await Promise.all([...glanz.children].map((p) => bewege(/** @type {SVGElement} */ (p), [{ opacity: 0 }, { opacity: 0.85 }, { opacity: 0 }], 330, {}, { easing: "ease-in-out" })));
   glanz.remove();
-  await bewege(gruppe, [{ opacity: 1 }, { opacity: 0.9 }], 120, { opacity: "0.9" });
-  if (nr !== B.nr) return;
+  gruppe.style.opacity = "0.9";
   duennEl.replaceChildren();
+  // Der Witz läuft neben dem Wandern ins Heft her und hält die Folge nicht auf (§1: Wirkung kurz).
+  if (!demo && !B.nachFehler && (B.freude + 1) % 6 === 0) void witz(L); // insHeft zählt B.freude gleich hoch
   await insHeft(L, gruppe, striche, nr, demo);
-  if (nr !== B.nr || demo) return;
-  if (!B.nachFehler && B.freude % 6 === 0) await witz(L);
 }
 
 /** Ein Strich, der gleich geschrieben wird: die Tinte „von unsichtbarer Hand“ (Hilfe 2, Tastatur). @param {Lauf} L @param {Punkt[][]} striche @param {number} gesamtMs */
@@ -860,6 +861,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   B.ausrichten = demo ? stufe === "kopf" : false;
   B.hilfe1 = false;
   B.hilfe2 = false;
+  B.hilfeVorgemerkt = 0;
   feld.classList.remove("markiert");
   B.ansatzFehl = 0;
   B.ansatzGesagt = false;
@@ -905,6 +907,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     await mit(L).bewege(hinweiseEl, [{ opacity: 0 }, { opacity: 1 }], 250, { opacity: "1" });
     if (!miss()) return;
     setzeEingabe(true);
+    holeHilfeNach();
   }
 
   /** Schritt 3, SELBST: das Kind schreibt frei in die leere Zeile; das Vorbild steht klein links am Rand (auf kopf verdeckt, bis es fertig ist). @param {Lauf} L */
@@ -917,6 +920,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     if (stufe !== "kopf") await zeigeVorbild(true, L);
     if (!miss()) return;
     setzeEingabe(true);
+    holeHilfeNach();
   }
 
   /** Das Zeichen ist nachgefahren: die Linie färbt sich kurz nach der Nähe, verblasst, dann wartet die leere Zeile. @param {Punkt[][]} k */
@@ -938,6 +942,12 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     raeumeKind();
     B.fremdMs += performance.now() - t0;
     await beginneSelbst(L);
+  }
+  /** Eine Hilfe, die beim Zeigen getippt wurde, gilt jetzt, wo das Kind schreiben darf. */
+  function holeHilfeNach() {
+    const v = B.hilfeVorgemerkt;
+    B.hilfeVorgemerkt = 0;
+    if (v) hilfeStufe(/** @type {1 | 2} */ (v));
   }
   if (!demo) void zeigen();
 
@@ -977,7 +987,13 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     const n = B.striche.length;
     const soll = B.vor[n];
     const l = laenge(o.punkte);
-    if (!soll || o.klasse === "ignoriert") return;
+    if (!soll || o.klasse === "ignoriert") {
+      // Ein Tipp oder Strich nach dem letzten Strich (oder gleich nach einem Fehlversuch) darf das Urteil nicht verschlucken:
+      // das Warten von 0,8 s beginnt dann von vorn (sonst bliebe das Zeichen unbewertet liegen).
+      if (!soll) o.g?.remove();
+      if (B.striche.length >= B.vor.length) planeAbschluss(abschluss);
+      return;
+    }
     if (o.klasse === "daneben") return ansatzDaneben(n);
     if (l < TIPP) {
       // ein Tipp: nur ein Tupfer, wenn die Vorlage jetzt einen Punkt verlangt
@@ -998,6 +1014,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       klang.tupf();
     }
     B.striche.push(punkte);
+    if (o.klasse === "reihenfolge") B.ausOrdnung = true;
     void n;
     if (B.striche.length >= B.vor.length) return planeAbschluss(abschluss);
     planeFehlt();
@@ -1046,11 +1063,13 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
    */
   function kopfFertig() {
     const o = B.offen;
-    if (!o || o.klasse === "ignoriert") return;
+    if (!o) return;
+    if (o.klasse === "ignoriert") { if (ganzGeschrieben(B.striche, B.vor)) planeAbschluss(bewerteFrei); return; }
     const punkte = B.vor.filter((s) => s.length === 1).length;
     const l = laenge(o.punkte);
     if (l < TIPP) {
       o.g?.remove();
+      if (ganzGeschrieben(B.striche, B.vor)) { tippRing(o.punkte[0]); return planeAbschluss(bewerteFrei); }
       if (punkte > 0 && B.striche.length > 0) { B.striche.push([o.punkte[0]]); const t = neueTinte(false); setzePfad(t, [o.punkte[0]]); klang.tupf(); } else { tippRing(o.punkte[0]); return; }
     } else B.striche.push(o.punkte);
     if (ganzGeschrieben(B.striche, B.vor)) return planeAbschluss(bewerteFrei);
@@ -1165,18 +1184,14 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     melde.geloest(key);
   }
 
-  /** Das Zeichen, das alle Prüfzüge ausführt (Testbetrieb). */
-  const zuege = () => (B.lage === "fertig" ? [] : pruefZuege(B.vor).map((wie) => ({ art: "schreiben", von: "#feld", wie })));
-  const richtigerZug = () => (B.lage === "fertig" ? null : { art: "schreiben", von: "#feld", wie: "richtig" });
-
-  B.hand = { pruefe: () => (B.schritt === "selbst" ? kopfFertig() : strichFertig()), tastatur };
-  void planeFehlt;
-  return {
-    zuege,
-    richtigerZug,
-    /** @param {1 | 2} s */
-    hilfe(s) {
-      if (B.lage === "fertig" || !miss() || !B.eingabe) return;
+  /** Hilfe Stufe 1 oder 2. Beim Zeigen (Kind darf noch nicht schreiben) wird sie vorgemerkt und zu Beginn des Schreibens nachgeholt; der Sonnenring (.markiert) liegt gleich da. @param {1 | 2} s */
+  function hilfeStufe(s) {
+      if (B.lage === "fertig" || !miss()) return;
+      if (!B.eingabe) {
+        B.hilfeVorgemerkt = Math.max(B.hilfeVorgemerkt ?? 0, s);
+        if (s === 2) feld.classList.add("markiert");
+        return;
+      }
       const L = neuerLauf();
       B.imDaneben = false;
       const n = Math.min(B.striche.length, B.vor.length - 1);
@@ -1207,7 +1222,26 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
         if (!miss()) return;
         spurKind.replaceChildren();
       })();
-    },
+    }
+
+  /** Das Zeichen, das alle Prüfzüge ausführt (Testbetrieb). */
+  const zuege = () => (B.lage === "fertig" ? [] : pruefZuege(B.vor).map((wie) => ({ art: "schreiben", von: "#feld", wie })));
+  // Der richtige Zug steht bereit, sobald das Kind schreiben darf: beim Zeigen und Wechseln der Schritte gibt es noch keinen (die Zeit
+  // dort gehört zur Anzeige der Aufgabe, nicht zum Zug des Kindes).
+  const richtigerZug = () => {
+    if (B.lage === "fertig") return null;
+    const zug = { art: "schreiben", von: "#feld", wie: "richtig" };
+    if (B.eingabe) return zug;
+    return (async () => { for (let n = 0; n < 600 && !B.eingabe && miss() && B.lage !== "fertig"; n++) await warteMs(50); return zug; })();
+  };
+
+  B.hand = { pruefe: () => (B.schritt === "selbst" ? kopfFertig() : strichFertig()), tastatur };
+  void planeFehlt;
+  return {
+    zuege,
+    richtigerZug,
+    /** @param {1 | 2} s */
+    hilfe: hilfeStufe,
     abbau() {
       clearTimeout(B.fehltUhr);
       B.nr++;
@@ -1257,7 +1291,14 @@ function strichBeginnt(e) {
   const p = vonClient(e.clientX, e.clientY);
   const n = B.striche.length;
   const frei = B.schritt === "selbst";
-  const klasse = performance.now() < B.nachFehlBis ? "ignoriert" : frei ? "frei" : ansatz(p, B.vor, n, B.faktor);
+  if (!n) B.ausOrdnung = false;
+  let klasse = performance.now() < B.nachFehlBis ? "ignoriert" : frei ? "frei" : ansatz(p, B.vor, n, B.faktor);
+  // Lag schon ein Strich in falscher Reihenfolge (etwa der Punkt des i zuerst), fängt das Kind mit dem Strich an, der noch fehlt:
+  // der Strich zählt als Reihenfolge-Fehler (das ganze Zeichen wird nach 0,8 s bewertet und beginnt von vorn), statt für immer „daneben“ zu sein.
+  if (klasse === "daneben" && B.ausOrdnung && n < B.vor.length) {
+    const r = startRadius(B.faktor);
+    if (B.vor.slice(0, n).some((s) => Math.hypot(p[0] - s[0][0], p[1] - s[0][1]) <= r )) klasse = "reihenfolge";
+  }
   const o = /** @type {NonNullable<typeof B.offen>} */ ({ punkte: [p], zeiger: e.pointerId, klasse, index: n, g: null, pfad: null, rand: null, kratz: null, t: performance.now() });
   if (klasse !== "daneben" && klasse !== "ignoriert") {
     // Ansatz stimmt (oder frei): die Tinte fließt; ein Strich zur falschen Zeit bleibt blass
@@ -1622,12 +1663,12 @@ async function bereiteAufgabe(aufgabe) {
   try {
     if (neuesThema) {
       // Das Blatt gleitet zur Seite, ein neues herein.
-      await bewege(blatt, [{ transform: "translateX(-50%)" }, { transform: "translateX(-190%)" }], 420, { transform: "translateX(190%)" }, { easing: "ease-in" });
+      await bewege(blatt, [{ transform: "translateX(-50%)" }, { transform: "translateX(-190%)" }], 280, { transform: "translateX(190%)" }, { easing: "ease-in" });
       raeumeKind();
       idealEl.replaceChildren();
       hinweiseEl.replaceChildren();
       leiste.setAttribute("thema", neuesThema.name);
-      await bewege(blatt, [{ transform: "translateX(190%)" }, { transform: "translateX(-50%)" }], 420, { transform: "translateX(-50%)" }, { easing: "ease-out" });
+      await bewege(blatt, [{ transform: "translateX(190%)" }, { transform: "translateX(-50%)" }], 280, { transform: "translateX(-50%)" }, { easing: "ease-out" });
       blatt.style.transform = "";
       B.schonung = true;
     } else if (vorher) {

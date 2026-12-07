@@ -336,6 +336,64 @@ if (!nur || nur === "1") {
   }
 }
 
+// Reparatur nach Prüfstand: Ein zusätzlicher Tipp (oder Strich) nach dem letzten Strich, bevor die 0,8 s um sind, darf die Bewertung
+// nicht verschlucken (das wilde Kind hing sonst in der Einführung, weil nie bewertet wurde).
+if (!nur || nur === "5") {
+  for (const [stufe, thema, key] of [["material", "schwung-senkrecht", "schreiben:schwung-senkrecht"], ["kopf", "schwung-senkrecht", "schreiben:schwung-senkrecht"]]) {
+    const p = await oeffneBei(stufe, thema, key);
+    pruefe(`5 ${stufe}: Aufgabe bereit`, !!p);
+    if (!p) continue;
+    await warteSchreibbar(p, stufe === "material" ? "nachfahren" : "selbst");
+    const v = vorlage(key, stufe);
+    const nr = (await zustand(p)).nr;
+    await schreibe(p, v);
+    await p.waitForTimeout(300);
+    await schreibe(p, [[[300, 150], [301, 150]]], { id: 31 }); // ein Tipp mitten im Blatt, vor Ablauf der 0,8 s
+    let weiter = false;
+    for (let n = 0; n < 60 && !weiter; n++) { const z = await zustand(p); weiter = z.nr !== nr || z.phase !== "aufgabe" || z.schritt === "selbst" && stufe === "material"; await p.waitForTimeout(100); }
+    pruefe(`5 ${stufe}: nach einem Tipp zwischen letztem Strich und Urteil wird trotzdem bewertet`, weiter, JSON.stringify(await zustand(p)));
+    await p.context().close();
+  }
+}
+
+// Der Punkt des i zuerst getippt: der Strich dazu darf nicht für immer „daneben“ sein; das Zeichen wird nach 0,8 s bewertet (Reihenfolge).
+if (!nur || nur === "5") {
+  const p = await oeffneBei("material", "druck-klein-l-i", "schreiben:i");
+  pruefe("5 i: Aufgabe bereit", !!p);
+  if (p) {
+    await warteSchreibbar(p, "nachfahren");
+    const v = vorlage("schreiben:i", "material");
+    const punkt = v.find((s) => s.length === 1) ?? v[1];
+    const strich = v.find((s) => s.length > 1);
+    await schreibe(p, [[punkt[0], punkt[0]]], { id: 41 });
+    await p.waitForTimeout(200);
+    await schreibe(p, [strich], { id: 42 });
+    let bewertet = false;
+    for (let n = 0; n < 50 && !bewertet; n++) { const z = await zustand(p); bewertet = z.versuche >= 1 || z.phase !== "aufgabe"; await p.waitForTimeout(100); }
+    pruefe("5 i: erst der Punkt, dann der Strich: das Zeichen wird bewertet statt für immer daneben zu bleiben", bewertet, JSON.stringify(await zustand(p)));
+    await p.context().close();
+  }
+}
+
+// Hilfe, die schon beim Zeigen getippt wird, gilt später: nach Stufe 2 trägt das Blatt den Sonnenring (.markiert).
+if (!nur || nur === "6") {
+  for (const stufe of ["material", "kopf"]) {
+    const p = await oeffne(stufe, "schwung-senkrecht");
+    for (let n = 0; n < 100 && (await zustand(p)).schritt !== "zeigen"; n++) await p.waitForTimeout(40);
+    const beimZeigen = (await zustand(p)).schritt === "zeigen";
+    await p.evaluate(() => document.getElementById("hilfe").dispatchEvent(new CustomEvent("hilfe")));
+    await p.waitForTimeout(300);
+    await p.evaluate(() => document.getElementById("hilfe").dispatchEvent(new CustomEvent("hilfe")));
+    await p.waitForTimeout(200);
+    const markiert = await p.evaluate(() => !!document.querySelector("#feld.markiert"));
+    pruefe(`6 ${stufe}: Hilfe Stufe 2 beim Zeigen getippt, Sonnenring liegt am Blatt (beim Zeigen: ${beimZeigen})`, beimZeigen && markiert);
+    const z = await warteSchreibbar(p);
+    await p.waitForTimeout(300);
+    pruefe(`6 ${stufe}: der Sonnenring bleibt, wenn das Kind schreiben darf`, z.eingabe !== false && await p.evaluate(() => !!document.querySelector("#feld.markiert")));
+    await p.context().close();
+  }
+}
+
 await browser.close();
 server.close();
 console.log(fehler ? `\n${fehler} Prüfung(en) fehlgeschlagen` : "\nalles ok");
