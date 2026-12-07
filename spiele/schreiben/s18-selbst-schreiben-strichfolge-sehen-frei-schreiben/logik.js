@@ -86,7 +86,7 @@ export function punktBei(s, t) {
 /** Der Stift bleibt so lange oben, dann wird das ganze Zeichen bewertet (nicht eher; setzt er vorher wieder auf, geht es weiter). */
 export const ABSCHLUSS_MS = 800;
 /** Ein abgebrochener Strich (pointercancel) geht weiter, wenn der Stift innerhalb dieser Zeit wieder aufsetzt … */
-export const WEITER_MS = 1000;
+export const WEITER_MS = 3000;
 /** … und zwar nahe seinem Ende (Haus-Einheiten). */
 export const WEITER_RADIUS = 45;
 

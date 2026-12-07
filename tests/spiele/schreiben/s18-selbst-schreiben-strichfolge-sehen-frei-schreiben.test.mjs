@@ -306,11 +306,11 @@ test("ganzGeschrieben: wer viel zu viel schreibt, ist auch fertig (sonst bliebe 
   assert.equal(L.ganzGeschrieben(wirr, v), true);
 });
 
-test("setztWeiter: ein abgebrochener Strich geht weiter, wenn der Stift innerhalb von 1 s nahe am Ende aufsetzt", () => {
+test("setztWeiter: ein abgebrochener Strich geht weiter, wenn der Stift innerhalb von 3 s nahe am Ende aufsetzt", () => {
   assert.equal(L.ABSCHLUSS_MS, 800);
-  assert.equal(L.WEITER_MS, 1000);
+  assert.equal(L.WEITER_MS, 3000);
   assert.equal(L.setztWeiter([200, 150], [210, 160], 400), true);
   assert.equal(L.setztWeiter([200, 150], [200, 150 + L.WEITER_RADIUS], 1000), true, "an der Grenze");
-  assert.equal(L.setztWeiter([200, 150], [210, 160], 1001), false, "zu spät");
+  assert.equal(L.setztWeiter([200, 150], [210, 160], 3001), false, "zu spät");
   assert.equal(L.setztWeiter([200, 150], [300, 150], 300), false, "zu weit weg");
 });

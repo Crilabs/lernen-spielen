@@ -170,9 +170,10 @@ if (!nur || nur === "4") {
       await warteSchreibbar(p, "nachfahren").catch(() => null);
       const v = vorlage("schreiben:o", "material");
       await schreibe(p, [v[0].slice(0, Math.floor(v[0].length * 0.4))], { schluss: "cancel" });
-      await p.waitForTimeout(500);
+      // länger als WEITER_MS: auch wenn der Stift nicht weiterschreibt, wird der halbe Strich nie bewertet (Christian 2026-12-06)
+      await p.waitForTimeout(3800);
       const z1 = await zustand(p);
-      pruefe("(a) o: nach pointercancel bei 40 % kein Fehlversuch, kein „Versuch es noch einmal“", z1.versuche === 0 && !(await nochmal(p)), JSON.stringify(z1));
+      pruefe("(a) o: nach pointercancel bei 40 % auch nach 3,8 s kein Fehlversuch, kein „Versuch es noch einmal“", z1.versuche === 0 && !(await nochmal(p)), JSON.stringify(z1));
       await p.context().close();
     }
   }
@@ -390,6 +391,30 @@ if (!nur || nur === "6") {
     const z = await warteSchreibbar(p);
     await p.waitForTimeout(300);
     pruefe(`6 ${stufe}: der Sonnenring bleibt, wenn das Kind schreiben darf`, z.eingabe !== false && await p.evaluate(() => !!document.querySelector("#feld.markiert")));
+    await p.context().close();
+  }
+}
+
+// =========================================== Punkt 7: nach „Anleitung“ wieder Zeigen – Nachfahren – Selbst ===========================================
+if (!nur || nur === "7") {
+  const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+  if (p) {
+    await warteSchreibbar(p, "nachfahren").catch(() => null);
+    await p.evaluate(() => document.getElementById("anleitung")?.click());
+    let z = null;
+    const schritte = [];
+    for (let i = 0; i < 600; i++) {
+      z = await zustand(p);
+      if (z.phase === "einfuehrung") {
+        const weiter = await p.evaluate(() => { const k = document.querySelector(".einf-weiter.da"); if (k) k.click(); return !!k; });
+        if (!weiter) { const zug = await p.evaluate(() => window.lsPruefen.richtigerZug()); if (zug) await p.evaluate((x) => window.lsPruefen.fuehreAus(x), zug); }
+      } else if (z.phase === "aufgabe" && i > 5) {
+        if (!schritte.includes(z.schritt)) schritte.push(z.schritt);
+        if (z.schritt === "nachfahren" && schritte.length) break;
+      }
+      await p.waitForTimeout(100);
+    }
+    pruefe("7 nach „Anleitung“ beginnt die Aufgabe wieder mit Zeigen", schritte[0] === "zeigen", JSON.stringify(schritte));
     await p.context().close();
   }
 }

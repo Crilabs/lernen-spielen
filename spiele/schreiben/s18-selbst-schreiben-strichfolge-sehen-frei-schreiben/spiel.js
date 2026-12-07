@@ -1235,7 +1235,10 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
     return (async () => { for (let n = 0; n < 600 && !B.eingabe && miss() && B.lage !== "fertig"; n++) await warteMs(50); return zug; })();
   };
 
-  B.hand = { pruefe: () => (B.schritt === "selbst" ? kopfFertig() : strichFertig()), tastatur };
+  // verwerfe: ein vom System abgebrochener Strich, der nicht weiterging, zählt nie als Versuch (Christian 2026-12-06):
+  // er verblasst, der Startpunkt zeigt, wo es weitergeht.
+  B.hand = { pruefe: () => (B.schritt === "selbst" ? kopfFertig() : strichFertig()), tastatur,
+    verwerfe: (/** @type {NonNullable<typeof B.offen>} */ o) => strichKurz(o, B.striche.length) };
   void planeFehlt;
   return {
     zuege,
@@ -1262,7 +1265,7 @@ function strichBeginnt(e) {
   // Hand und anderes, was nicht der Stift ist, schreibt nie und stört keinen Strich (stift.js: Auflagefläche).
   if (!zaehltAlsStift(e) || e.button > 0 || B.offen) return;
   if (B.halb) {
-    // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 1 s wieder aufsetzt.
+    // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 3 s wieder aufsetzt.
     const h = B.halb;
     const p = vonClient(e.clientX, e.clientY);
     if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0))) {
@@ -1344,7 +1347,7 @@ function schliesseStrich(o) {
 }
 /**
  * pointercancel (das System bricht den Kontakt ab, etwa wenn die Hand aufliegt): kein Urteil. Der Strich bleibt stehen; setzt der Stift
- * nahe am Ende innerhalb von 1 s wieder auf, geht derselbe Strich weiter, sonst endet er dann wie mit pointerup.
+ * nahe am Ende innerhalb von 3 s wieder auf, geht derselbe Strich weiter, sonst wird er verworfen (verblasst, nie bewertet).
  * @param {PointerEvent} e
  */
 function strichAbbruch(e) {
@@ -1359,13 +1362,14 @@ function strichAbbruch(e) {
   h.uhr = window.setTimeout(beendeHalb, WEITER_MS);
   B.halb = h;
 }
-/** Der abgebrochene Strich geht nicht weiter: er endet jetzt (ohne Fehlversuch). */
+/** Der abgebrochene Strich geht nicht weiter: er wird verworfen, nie bewertet (kein Fehlversuch, kein „Versuch es noch einmal“). */
 function beendeHalb() {
   const h = B.halb;
   if (!h) return;
   clearTimeout(h.uhr);
   B.halb = null;
-  schliesseStrich(h);
+  h.kratz?.ende();
+  B.hand?.verwerfe(h);
 }
 stiftFeld(zeile);
 const stiftPlatz = stiftKnopf();
@@ -1626,7 +1630,7 @@ function spieleAufgabe(aufgabe) {
       // Nach der Einführung („Anleitung“): dieselbe Aufgabe noch einmal hinlegen; der Stand der Hilfe bleibt.
       neuStellen: () => {
         a.abbau();
-        a = stelleAufgabe(aufgabe, melde, { demo: true });
+        a = stelleAufgabe(aufgabe, melde); // wieder Zeigen – Nachfahren – Selbst, nicht als Vorführung
       } };
     hilfeTippen = () => {
       stufe = Math.min(2, stufe + 1);

@@ -99,6 +99,8 @@
   .eltern .eichung input[type=range] { width: 100%; }
 
   @media (prefers-reduced-motion: reduce) { .wackelt { animation: none; } }
+  /* Keine Systemgeste auf der ganzen Seite: eine aufliegende Hand neben dem Blatt bricht sonst den Stift ab (pointercancel). */
+  html, body { touch-action: none; overscroll-behavior: none; }
 </style>
 </head>
 <body data-stufe="material">
