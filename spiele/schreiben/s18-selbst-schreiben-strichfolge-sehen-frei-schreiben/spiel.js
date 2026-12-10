@@ -27,7 +27,8 @@ import { runde, einmal } from "../../lernsteuerung.js";
 import { starteSpielzeit, amRundenende, sage } from "../../rahmen/spielzeit.js";
 import { aufgabenVon } from "../../aufgabenarten.js";
 import { gleichmaessig } from "../../schrift/erkennen.js";
-import { stiftFeld, stiftKnopf, zaehltAlsStift } from "../../schrift/stift.js";
+import { stiftFeld, stiftKnopf, zaehltAlsStift, stattDessen, kontaktGroesse } from "../../schrift/stift.js";
+import { notiere } from "../../kern/testprotokoll.js";
 import {
   BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
   leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, startRadius, setztWeiter,
@@ -411,14 +412,14 @@ const B = {
   ausrichten: false,
   faktor: 1,
   /** Angenommene Striche des Kindes (Haus-Einheiten). @type {Punkt[][]} */ striche: [],
-  /** Der Strich, der gerade läuft. @type {null | { punkte: Punkt[], zeiger: number, klasse: "richtig" | "reihenfolge" | "daneben" | "frei" | "ignoriert", index: number, g: SVGElement | null, pfad: SVGElement | null, rand: SVGElement | null, kratz: ReturnType<typeof kratzen>, t: number }} */ offen: null,
+  /** Der Strich, der gerade läuft. @type {null | { punkte: Punkt[], zeiger: number, typ: string, groesse: number, klasse: "richtig" | "reihenfolge" | "daneben" | "frei" | "ignoriert", index: number, g: SVGElement | null, pfad: SVGElement | null, rand: SVGElement | null, kratz: ReturnType<typeof kratzen>, t: number }} */ offen: null,
   ignoriereBis: 0,
   /** Nach einem Fehlversuch gehören Striche, die gleich folgen (ein Zug mit mehreren Strichen), zu demselben Versuch. */
   nachFehlBis: 0,
   letzterEnde: 0,
   imDaneben: false,
   fehltUhr: 0,
-  /** @type {null | { pruefe: () => void, tastatur: () => void }} */ hand: null,
+  /** @type {null | { pruefe: () => void, tastatur: () => void, verwerfe: (o: any) => void }} */ hand: null,
   /** @type {string | null} */ letzteStufe: null,
   schonung: false,
   ansatzFehl: 0,
@@ -1263,7 +1264,18 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
 /** @param {PointerEvent} e */
 function strichBeginnt(e) {
   // Hand und anderes, was nicht der Stift ist, schreibt nie und stört keinen Strich (stift.js: Auflagefläche).
-  if (!zaehltAlsStift(e) || e.button > 0 || B.offen) return;
+  if (!zaehltAlsStift(e) || e.button > 0) return;
+  if (B.offen) {
+    // Lag zuerst die Hand auf und kommt jetzt die (deutlich kleinere) Stiftspitze dazu, war der laufende „Strich“ die Hand:
+    // er verschwindet ohne Urteil, der neue Kontakt schreibt (Christian 2026-12-10).
+    if (!stattDessen(e, B.offen)) return;
+    const hand = B.offen;
+    hand.kratz?.ende();
+    hand.g?.remove();
+    try { zeile.releasePointerCapture(hand.zeiger); } catch { /* schon frei */ }
+    B.offen = null;
+    notiere("schreib-hand", { groesse: hand.groesse, neu: kontaktGroesse(e), typ: e.pointerType });
+  }
   if (B.halb) {
     // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 3 s wieder aufsetzt.
     const h = B.halb;
@@ -1302,7 +1314,7 @@ function strichBeginnt(e) {
     const r = startRadius(B.faktor);
     if (B.vor.slice(0, n).some((s) => Math.hypot(p[0] - s[0][0], p[1] - s[0][1]) <= r )) klasse = "reihenfolge";
   }
-  const o = /** @type {NonNullable<typeof B.offen>} */ ({ punkte: [p], zeiger: e.pointerId, klasse, index: n, g: null, pfad: null, rand: null, kratz: null, t: performance.now() });
+  const o = /** @type {NonNullable<typeof B.offen>} */ ({ punkte: [p], zeiger: e.pointerId, typ: e.pointerType, groesse: kontaktGroesse(e), klasse, index: n, g: null, pfad: null, rand: null, kratz: null, t: performance.now() });
   if (klasse !== "daneben" && klasse !== "ignoriert") {
     // Ansatz stimmt (oder frei): die Tinte fließt; ein Strich zur falschen Zeit bleibt blass
     const t = neueTinte(klasse === "reihenfolge");
@@ -1333,6 +1345,7 @@ function strichEndet(e) {
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   strichLaeuft(e);
+  notiere("schreib-strich", { aufgabe: B.daten?.zeichen ?? null, schritt: B.schritt, klasse: o.klasse, punkte: o.punkte.length, laenge: Math.round(laenge(o.punkte)), typ: o.typ, groesse: o.groesse });
   schliesseStrich(o);
 }
 /** Der Strich ist zu Ende: Tupfer aufräumen, dem Prüfer geben, freigeben. @param {NonNullable<typeof B.offen>} o */

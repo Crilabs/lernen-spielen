@@ -131,12 +131,15 @@ Die Werte stehen nur in `grundsaetze-bilder.md` 6.2 (Anschauung: `docs/farbwelt.
 - Im Spiel gibt es **Tippen** und **Ziehen**, in Schreibspielen dazu den **Freihand-Strich**.
 - **Freihand-Strich mit Aufzeichnung** (Christian 2026-11-22, mit S18 und S20): Das Kind schreibt im Schreibfeld;
   aufgezeichnet werden Punkte, Reihenfolge und Absetzen. **Im Schreibfeld schreiben Stift, Maus und Finger.**
-  - **Die Hand schreibt nie (geändert 2026-12-06, immer, auch mit „Stift aktiv“ aus):** Unterschieden wird nach der
-    Auflagefläche. Ein Touch mit großer Fläche (`Math.max(width, height)` > 28 CSS-Pixel: Handballen, aufliegende
-    Hand) schreibt nie und beendet, stört oder bewertet keinen laufenden Strich; ein Kontakt, der beginnt, während
-    schon ein großer aufliegt, wird nicht abgewiesen. Ein kleiner Touch ist der Stift (Eingabestifte melden sich oft
-    als `pointerType` „touch“). Meldet das Gerät keine Fläche (`width` und `height` ≤ 1), zählt der Touch, sonst wäre
-    der Stift ausgesperrt. `pen` und `mouse` zählen immer.
+  - **Die Hand schreibt nie (geändert 2026-12-10, immer, auch mit „Stift aktiv“ aus):** Eine feste kleine Grenze
+    (bis 2026-12-10: 28 CSS-Pixel) sperrte auf Christians Gerät Stift und Finger aus. Darum: Jeder Kontakt darf
+    schreiben, außer einer wirklich großen Fläche (`Math.max(width, height)` > 100 CSS-Pixel, flache Hand). Die
+    aufliegende Hand erkennt das Spiel im Verhältnis: Läuft ein Strich und kommt ein deutlich kleinerer Touch (höchstens
+    60 % der Fläche) oder ein echter Stift (`pen`) dazu, war der laufende die Hand. Er verschwindet ohne Urteil, und der
+    neue Kontakt schreibt (`stattDessen()` in `spiele/schrift/stift.js`). Sonst zählt nur der Zeiger des laufenden
+    Strichs; fremde Kontakte beenden, stören oder bewerten ihn nie. Meldet das Gerät keine Fläche, zählt der Touch.
+    Die ersten 20 Kontakte je Seite gehen als `schreib-kontakt` ins Test-Protokoll (`docs/testprotokoll.md`), jeder
+    Strich als `schreib-strich`, eine abgelöste Hand als `schreib-hand`.
   - **Stift aktiv:** Die Schaltfläche (Nebenknopf mit Stiftsymbol, unten links, spiegelbildlich zur Hilfe, 11 rem,
     verdeckt das Schreibfeld nicht) schaltet sich beim ersten Stiftsignal von selbst ein: `pointerType` „pen“ oder ein
     kleiner Touch mit veränderlichem Druck (`pressure` ungleich 0 und 0,5; aktive Stifte liefern Druck). Tippen (auch

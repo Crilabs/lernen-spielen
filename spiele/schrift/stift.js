@@ -10,12 +10,36 @@
 // Der Zustand gilt je Seite (Modulvariable), nicht am Gerät.
 // Knöpfe und Figuren (Beenden, Hilfe, Pause, Ela, Lena …) sind eigene Elemente und gehen immer mit dem Finger.
 // Die Maus zählt wie ein Stift: am Computer gibt es keinen Stift, und der Prüfstand schreibt mit synthetischen Ereignissen.
-// Diagnose: Die ersten 8 Kontakte je Seite im Schreibfeld gehen ins Protokoll (kern/protokoll.js).
+// Diagnose: Die ersten 20 Kontakte je Seite im Schreibfeld gehen ins Fehlerprotokoll und ins Test-Protokoll des Servers
+// (art „schreib-kontakt“), damit sich am echten Gerät nachsehen lässt, was Stift, Finger und Hand melden.
+//
+// Hand oder Stift? (Christian 2026-12-10: mit fester Grenze von 28 px schrieb auf seinem Gerät weder Stift noch Finger.)
+// Eine feste kleine Grenze passt nicht zu jedem Gerät. Darum: Jeder Kontakt darf schreiben, außer einer wirklich großen
+// Fläche (GROSSER_KONTAKT, etwa eine flache Hand). Die aufliegende Hand erkennt das Spiel im Verhältnis: Kommt zu einem
+// laufenden Strich ein deutlich kleinerer Kontakt oder ein echter Stift dazu, war der laufende die Hand (`stattDessen`).
 
 import { protokoll } from "../kern/protokoll.js";
+import { notiere } from "../kern/testprotokoll.js";
 
-/** Ab dieser Auflagefläche (CSS-Pixel, größte Seite) ist ein Touch die Hand, nicht der Stift. */
-export const GROSSER_KONTAKT = 28;
+/** Ab dieser Auflagefläche (CSS-Pixel, größte Seite, etwa 2,6 cm) ist ein Touch sicher eine Hand. */
+export const GROSSER_KONTAKT = 100;
+/** Ein neuer Kontakt ist „deutlich kleiner“, wenn er höchstens so groß ist wie dieser Anteil des laufenden. */
+export const KLEINER_ANTEIL = 0.6;
+
+/** Größte Seite der Auflagefläche (0, wenn das Gerät keine meldet). @param {PointerEvent} e */
+export const kontaktGroesse = (e) => Math.max(e.width ?? 0, e.height ?? 0);
+
+/**
+ * Löst ein neuer Kontakt den laufenden Strich ab (der laufende war die Hand)? Ja, wenn der neue ein echter Stift ist und
+ * der laufende ein Touch, oder wenn beide Touch sind und der neue deutlich kleiner ist (beide mit gemeldeter Fläche).
+ * @param {PointerEvent} neu @param {{ typ: string, groesse: number }} laufend
+ */
+export function stattDessen(neu, laufend) {
+  if (neu.pointerType === "pen" && laufend.typ === "touch") return true;
+  if (neu.pointerType !== "touch" || laufend.typ !== "touch") return false;
+  const g = kontaktGroesse(neu);
+  return g > 1 && laufend.groesse > 1 && g <= KLEINER_ANTEIL * laufend.groesse;
+}
 
 let stiftAktiv = false;
 /** @type {Set<(an: boolean) => void>} */
@@ -63,10 +87,12 @@ export const kontaktZaehlerNull = () => { kontakte = 0; };
  * Diagnose: Die ersten 8 Kontakte je Seite ins Protokoll: Art, Fläche, Druck, Stift-Modus, gezählt.
  * @param {PointerEvent} e @param {boolean} gezaehlt @param {(text: string) => void} [schreibe]
  */
-export function kontaktProtokoll(e, gezaehlt, schreibe = protokoll) {
-  if (kontakte >= 8) return;
+export function kontaktProtokoll(e, gezaehlt, schreibe = protokoll, server = notiere) {
+  if (kontakte >= 20) return;
   kontakte++;
   schreibe(`Kontakt ${kontakte}: pointerType ${e.pointerType}, width ${e.width}, height ${e.height}, pressure ${e.pressure}, Stift-Modus ${stiftAktiv ? "an" : "aus"}, gezählt ${gezaehlt ? "ja" : "nein"}`);
+  server("schreib-kontakt", { nr: kontakte, typ: e.pointerType, width: e.width, height: e.height, pressure: e.pressure,
+    tiltX: e.tiltX, tiltY: e.tiltY, primaer: e.isPrimary, stiftModus: stiftAktiv, gezaehlt });
 }
 
 /**

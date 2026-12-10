@@ -419,6 +419,37 @@ if (!nur || nur === "7") {
   }
 }
 
+// =========================================== Punkt 8: Gerät meldet große Flächen (Christian 2026-12-10) ===========================================
+if (!nur || nur === "8") {
+  // (i) ein Finger mit 45 px gemeldeter Fläche schreibt
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      await schreibe(p, vorlage("schreiben:schwung-senkrecht", "material"), { art: "touch", flaeche: 45, id: 31 });
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("8 Finger mit 45 px Fläche schreibt und löst die Aufgabe", fertig && z.versuche === 0, JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+  // (ii) die Hand liegt zuerst auf (80 px), dann schreibt die Stiftspitze (meldet sich als touch, 20 px)
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      await ereignis(p, "pointerdown", [520, 260], { pointerType: "touch", pointerId: 40, width: 80, height: 80 });
+      await ereignis(p, "pointermove", [522, 262], { pointerType: "touch", pointerId: 40, width: 80, height: 80 });
+      await schreibe(p, vorlage("schreiben:schwung-senkrecht", "material"), { art: "touch", flaeche: 20, id: 41 });
+      await ereignis(p, "pointerup", [522, 262], { pointerType: "touch", pointerId: 40, width: 80, height: 80 });
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("8 Hand liegt zuerst auf, die Stiftspitze schreibt trotzdem, ohne Fehlversuch", fertig && z.versuche === 0 && !(await nochmal(p)), JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+}
+
 await browser.close();
 server.close();
 console.log(fehler ? `\n${fehler} Prüfung(en) fehlgeschlagen` : "\nalles ok");

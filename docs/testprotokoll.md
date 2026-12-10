@@ -34,6 +34,9 @@ dieser Seite) und `e` (Eingang beim Dienst). Einträge einer Runde tragen `spiel
 | `buch` | Kapitel neu fertig, Buch erstmals ganz gelesen | `id`, `kapitelFertig`, `fertig`, `kapitelZahl`, `gelesen` |
 | `erinnern` | „Weißt du noch?“ gezeigt oder beantwortet | `id`, `kapitel`, `gestellt` |
 | `eltern` | Elternbereich hakt ab, setzt zurück, gibt frei | `aktion`, `themen` (bei `abhaken` auch `gewaehlt`) |
+| `schreib-kontakt` | die ersten 20 Kontakte je Seite im Schreibfeld (S18, S20) | `nr`, `typ` (pointerType), `width`, `height`, `pressure`, `tiltX`, `tiltY`, `primaer`, `stiftModus`, `gezaehlt` |
+| `schreib-strich` | Strich in S18 beendet | `aufgabe`, `schritt`, `klasse` (richtig, reihenfolge, daneben, frei, ignoriert), `punkte`, `laenge`, `typ`, `groesse` |
+| `schreib-hand` | ein laufender Kontakt wurde als Hand verworfen | `groesse`, `neu`, `typ` |
 
 Neue Arten: klein mit Bindestrich, höchstens 40 Zeichen (der Dienst lehnt andere ab).
 
