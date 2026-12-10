@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+## v1.2.11
+
+- **Selbst schreiben und Leuchtschrift – Stift und Finger schreiben wieder:** In v1.2.10 galt jeder Kontakt über 28 Pixel als Hand, auf manchen Geräten schrieb deshalb gar nichts. Jetzt schreibt jeder Kontakt außer einer flachen Hand. Die aufliegende Hand erkennt das Spiel im Verhältnis: Kommt zu einem aufliegenden Kontakt eine deutlich kleinere Spitze dazu, war der erste die Hand.
+- **Test-Protokoll:** Kontakte im Schreibfeld (Art, Fläche, Druck), jeder Strich und jede erkannte Hand gehen ins Test-Protokoll, damit sich nachsehen lässt, was ein Gerät meldet.
+
 ## v1.2.10
 
 - **Selbst schreiben – immer gleicher Ablauf:** Jede Aufgabe läuft in denselben drei Schritten: Zeigen (das Zeichen wird groß vorgeschrieben und gesprochen), Nachfahren auf der Linie, dann selbst in eine leere Zeile schreiben, mit dem Vorbild klein am Rand. Drei Symbole oben am Blatt (Auge, Finger, Stift) zeigen den Schritt. Höhere Stufen lassen nur Schritte weg. Auch nach „Anleitung“ beginnt die Aufgabe wieder mit Zeigen.
