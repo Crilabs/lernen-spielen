@@ -1474,7 +1474,7 @@ async function schreibeStriche(striche) {
     const c1 = nachClient(/** @type {Punkt} */ (pts[pts.length - 1]));
     zeile.dispatchEvent(new PointerEvent("pointerup", { ...o, clientX: c1.x, clientY: c1.y }));
     // wie ein Kind: zwischen zwei Strichen länger als ABRISS_MS oben, und der Zug ist erst fertig, wenn der letzte Strich bewertet ist
-    await warteMs(ABRISS_MS + 60);
+    await warteMs(ABRISS_MS + 20);
   }
 }
 

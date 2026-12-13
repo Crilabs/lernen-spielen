@@ -108,7 +108,7 @@ export const setztWeiter = (ende, neu, vergangenMs, fensterMs = WEITER_MS, radiu
  * pointerdown alle 100–150 ms mitten im Bogen). Setzt der Stift innerhalb dieser Zeit nahe am Ende wieder auf, geht derselbe
  * Strich weiter; erst danach wird der Strich bewertet.
  */
-export const ABRISS_MS = 250;
+export const ABRISS_MS = 200;
 /** … und so nahe am Ende (Haus-Einheiten); enger als beim Abbruch, damit zwei gewollte Striche nicht verschmelzen. */
 export const ABRISS_RADIUS = 25;
 /** Ein einzelner Satz zwischen zwei Messpunkten über diese Weite (Haus-Einheiten) ist kein Schreiben, sondern ein Sprung der

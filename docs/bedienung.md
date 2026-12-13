@@ -143,8 +143,8 @@ Die Werte stehen nur in `grundsaetze-bilder.md` 6.2 (Anschauung: `docs/farbwelt.
     bewegt), wartet ein neuer; bewegt sich der neue zuerst so weit, war der laufende die ruhende Hand und der neue
     schreibt ab seinem Anfang. Ein kurzer Tupfer (unter `TIPP`) ist nie ein falscher Ansatz, und nach einem Fehlansatz
     wird kein Strich mehr gesperrt.
-    **Stift reißt ab oder springt (2026-12-13, Brücke mit Stift):** Setzt ein Kontakt innerhalb von 250 ms nahe am Ende
-    (45 Einheiten) wieder auf, geht derselbe Strich weiter; bewertet wird erst danach. Ein Satz über 120 Einheiten
+    **Stift reißt ab oder springt (2026-12-13, Brücke mit Stift):** Setzt ein Kontakt innerhalb von 200 ms nahe am Ende
+    (25 Einheiten) wieder auf, geht derselbe Strich weiter; bewertet wird erst danach. Ein Satz über 120 Einheiten
     zwischen zwei Messpunkten ist ein Sprung der Position und wird verworfen. Ein kurzer Kontakt (unter 80 Einheiten),
     der weiter als 200 Einheiten vom erwarteten Startpunkt beginnt, ist die Hand und bekommt keinen Hinweis.
     Die ersten 20 Kontakte je Seite gehen als `schreib-kontakt` ins Test-Protokoll (`docs/testprotokoll.md`), jeder

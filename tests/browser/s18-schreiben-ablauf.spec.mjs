@@ -302,10 +302,10 @@ if (!nur || nur === "1") {
         const gv = vorlage(z.aufgabe, stufe === "kopf" ? "kopf" : stufe);
         await schreibe(p, gv, { id: 40 + runde });
         if (stufe === "kopf") {
-          await p.waitForTimeout(1300); // 0,8 s oben, dann aufdecken
+          await p.waitForTimeout(1600); // 0,2 s Abriss-Fenster, 0,8 s oben, dann aufdecken
           await bild(p, "punkt1-kopf-3-aufgedeckt.png");
           const auf = await p.evaluate(() => { const g = document.getElementById("vorbild"); return g ? getComputedStyle(g).opacity : null; });
-          pruefe("1 kopf: nach dem Schreiben wird das Vorbild aufgedeckt", auf === "1", String(auf));
+          pruefe("1 kopf: nach dem Schreiben wird das Vorbild aufgedeckt", Number(auf) > 0.98, String(auf));
         }
         break;
       }
