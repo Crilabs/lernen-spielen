@@ -138,6 +138,11 @@ Die Werte stehen nur in `grundsaetze-bilder.md` 6.2 (Anschauung: `docs/farbwelt.
     60 % der Fläche) oder ein echter Stift (`pen`) dazu, war der laufende die Hand. Er verschwindet ohne Urteil, und der
     neue Kontakt schreibt (`stattDessen()` in `spiele/schrift/stift.js`). Sonst zählt nur der Zeiger des laufenden
     Strichs; fremde Kontakte beenden, stören oder bewerten ihn nie. Meldet das Gerät keine Fläche, zählt der Touch.
+    **Gleich große Kontakte (2026-12-13):** Manche Geräte melden Hand, Finger und Stift gleich (Christians Gerät: immer
+    50 × 50 px, Druck 0,5). Dann entscheidet die Bewegung: Ruht der laufende Kontakt noch (weniger als 20 Haus-Einheiten
+    bewegt), wartet ein neuer; bewegt sich der neue zuerst so weit, war der laufende die ruhende Hand und der neue
+    schreibt ab seinem Anfang. Ein kurzer Tupfer (unter `TIPP`) ist nie ein falscher Ansatz, und nach einem Fehlansatz
+    wird kein Strich mehr gesperrt.
     Die ersten 20 Kontakte je Seite gehen als `schreib-kontakt` ins Test-Protokoll (`docs/testprotokoll.md`), jeder
     Strich als `schreib-strich`, eine abgelöste Hand als `schreib-hand`.
   - **Stift aktiv:** Die Schaltfläche (Nebenknopf mit Stiftsymbol, unten links, spiegelbildlich zur Hilfe, 11 rem,

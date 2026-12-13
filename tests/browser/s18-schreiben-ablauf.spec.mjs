@@ -450,6 +450,41 @@ if (!nur || nur === "8") {
   }
 }
 
+// =========================================== Punkt 9: Hand und Stift gleich groß (Christians Gerät, Protokoll 2026-12-13) ===========================================
+if (!nur || nur === "9") {
+  const G = { pointerType: "touch", width: 50, height: 50, pressure: 0.5 };
+  // (i) die Hand liegt zuerst auf und ruht, dann schreibt der Stift (beide 50 × 50)
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      await ereignis(p, "pointerdown", [560, 270], { ...G, pointerId: 50 });
+      await ereignis(p, "pointermove", [562, 271], { ...G, pointerId: 50 });
+      await schreibe(p, vorlage("schreiben:schwung-senkrecht", "material"), { art: "touch", flaeche: 50, id: 51 });
+      await ereignis(p, "pointerup", [562, 271], { ...G, pointerId: 50 });
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("9 Hand ruht zuerst (50 px), der Stift (50 px) schreibt trotzdem, ohne Fehlversuch", fertig && z.versuche === 0 && !(await nochmal(p)), JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+  // (ii) ein kurzer Tupfer der Hand neben dem Startpunkt, gleich danach der echte Strich: er zählt
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      await ereignis(p, "pointerdown", [500, 250], { ...G, pointerId: 60 });
+      await ereignis(p, "pointermove", [501, 250], { ...G, pointerId: 60 });
+      await ereignis(p, "pointerup", [501, 250], { ...G, pointerId: 60 });
+      await schreibe(p, vorlage("schreiben:schwung-senkrecht", "material"), { art: "touch", flaeche: 50, id: 61 });
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("9 Tupfer der Hand daneben verschluckt den echten Strich danach nicht", fertig && z.versuche === 0, JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+}
+
 await browser.close();
 server.close();
 console.log(fehler ? `\n${fehler} Prüfung(en) fehlgeschlagen` : "\nalles ok");

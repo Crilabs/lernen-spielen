@@ -416,6 +416,7 @@ const B = {
   ignoriereBis: 0,
   /** Nach einem Fehlversuch gehören Striche, die gleich folgen (ein Zug mit mehreren Strichen), zu demselben Versuch. */
   nachFehlBis: 0,
+  /** Kontakte, die warten, ob der laufende die ruhende Hand ist. @type {Map<number, { punkte: Punkt[], typ: string, groesse: number }>} */ wartend: new Map(),
   letzterEnde: 0,
   imDaneben: false,
   fehltUhr: 0,
@@ -848,6 +849,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
   if (!daten) throw new Error(`S18: unbekannte Aufgabe ${key}`);
   const stufe = aufgabe.stufe ?? "material";
   B.nr++;
+  B.wartend.clear();
   const nr = B.nr;
   const L0 = neuerLauf();
   clearTimeout(B.fehltUhr);
@@ -995,7 +997,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       if (B.striche.length >= B.vor.length) planeAbschluss(abschluss);
       return;
     }
-    if (o.klasse === "daneben") return ansatzDaneben(n);
+    if (o.klasse === "daneben" && l >= TIPP) return ansatzDaneben(n);
     if (l < TIPP) {
       // ein Tipp: nur ein Tupfer, wenn die Vorlage jetzt einen Punkt verlangt
       if ((o.klasse === "richtig" && soll.length === 1) || (o.klasse === "reihenfolge" && B.vor[o.index]?.length === 1)) return nimmAn([o.punkte[0]], o, n);
@@ -1268,13 +1270,18 @@ function strichBeginnt(e) {
   if (B.offen) {
     // Lag zuerst die Hand auf und kommt jetzt die (deutlich kleinere) Stiftspitze dazu, war der laufende „Strich“ die Hand:
     // er verschwindet ohne Urteil, der neue Kontakt schreibt (Christian 2026-12-10).
-    if (!stattDessen(e, B.offen)) return;
-    const hand = B.offen;
-    hand.kratz?.ende();
-    hand.g?.remove();
-    try { zeile.releasePointerCapture(hand.zeiger); } catch { /* schon frei */ }
-    B.offen = null;
-    notiere("schreib-hand", { groesse: hand.groesse, neu: kontaktGroesse(e), typ: e.pointerType });
+    if (stattDessen(e, B.offen)) {
+      verwirfHand(e);
+    } else {
+      // Manche Geräte melden Hand, Finger und Stift gleich groß (Christians Gerät: immer 50 × 50, Druck 0,5; Protokoll
+      // 2026-12-13). Dann entscheidet die Bewegung: Ruht der laufende Kontakt noch, wartet der neue; bewegt sich der neue
+      // zuerst um RUHT_WEG, war der laufende die Hand (strichLaeuft).
+      if (laenge(B.offen.punkte) < RUHT_WEG) {
+        B.wartend.set(e.pointerId, { punkte: [vonClient(e.clientX, e.clientY)], typ: e.pointerType, groesse: kontaktGroesse(e) });
+        try { zeile.setPointerCapture(e.pointerId); } catch { /* synthetisch */ }
+      }
+      return;
+    }
   }
   if (B.halb) {
     // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 3 s wieder aufsetzt.
@@ -1303,11 +1310,11 @@ function strichBeginnt(e) {
   stand.striche++;
   stand.zeigenVollstaendig = stand.zeigenVollstaendig !== false && B.gezeigteStriche >= B.vor.length;
   if (B.gezeigteStriche < B.vor.length) stand.ohneZeigen++;
-  const p = vonClient(e.clientX, e.clientY);
+  const p = /** @type {any} */ (e).haus ?? vonClient(e.clientX, e.clientY);
   const n = B.striche.length;
   const frei = B.schritt === "selbst";
   if (!n) B.ausOrdnung = false;
-  let klasse = performance.now() < B.nachFehlBis ? "ignoriert" : frei ? "frei" : ansatz(p, B.vor, n, B.faktor);
+  let klasse = frei ? "frei" : ansatz(p, B.vor, n, B.faktor);
   // Lag schon ein Strich in falscher Reihenfolge (etwa der Punkt des i zuerst), fängt das Kind mit dem Strich an, der noch fehlt:
   // der Strich zählt als Reihenfolge-Fehler (das ganze Zeichen wird nach 0,8 s bewertet und beginnt von vorn), statt für immer „daneben“ zu sein.
   if (klasse === "daneben" && B.ausOrdnung && n < B.vor.length) {
@@ -1326,9 +1333,39 @@ function strichBeginnt(e) {
   B.offen = o;
   try { zeile.setPointerCapture(e.pointerId); } catch { /* der Prüfstand sendet Ereignisse ohne echten Zeiger */ }
 }
+/** So weit (Haus-Einheiten, ein Band = 100) muss sich ein Kontakt bewegen, damit er schreibt und nicht ruhende Hand ist. */
+const RUHT_WEG = 20;
+/** Der laufende Kontakt war die Hand: er verschwindet ohne Urteil. @param {PointerEvent} e der Kontakt, der jetzt schreibt */
+function verwirfHand(e) {
+  const hand = B.offen;
+  if (!hand) return;
+  hand.kratz?.ende();
+  hand.g?.remove();
+  try { zeile.releasePointerCapture(hand.zeiger); } catch { /* schon frei */ }
+  B.offen = null;
+  B.wartend.delete(e.pointerId);
+  notiere("schreib-hand", { groesse: hand.groesse, neu: kontaktGroesse(e), typ: e.pointerType, weg: Math.round(laenge(hand.punkte)) });
+}
 /** @param {PointerEvent} e */
 function strichLaeuft(e) {
   const o = B.offen;
+  if (o && e.pointerId !== o.zeiger) {
+    // Ein wartender Kontakt bewegt sich, der laufende ruht: der laufende war die Hand, der wartende schreibt ab seinem Anfang.
+    const w = B.wartend.get(e.pointerId);
+    if (!w) return;
+    w.punkte.push(vonClient(e.clientX, e.clientY));
+    if (laenge(o.punkte) >= RUHT_WEG) { B.wartend.delete(e.pointerId); return; }
+    if (laenge(w.punkte) < RUHT_WEG) return;
+    verwirfHand(e);
+    const start = w.punkte[0];
+    strichBeginnt(/** @type {PointerEvent} */ (/** @type {unknown} */ ({ pointerId: e.pointerId, pointerType: e.pointerType, width: e.width, height: e.height, button: 0, haus: start })));
+    const neu = B.offen;
+    if (neu && neu.zeiger === e.pointerId) {
+      for (const q of w.punkte.slice(1)) neu.punkte.push(q);
+      if (neu.pfad) setzePfad(neu, neu.punkte);
+    }
+    return;
+  }
   if (!o || e.pointerId !== o.zeiger) return;
   const p = vonClient(e.clientX, e.clientY);
   const l = o.punkte[o.punkte.length - 1];
@@ -1342,10 +1379,12 @@ function strichLaeuft(e) {
 }
 /** Ein Strich endet nur mit dem pointerup seines eigenen Zeigers. @param {PointerEvent} e */
 function strichEndet(e) {
+  B.wartend.delete(e.pointerId);
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   strichLaeuft(e);
-  notiere("schreib-strich", { aufgabe: B.daten?.zeichen ?? null, schritt: B.schritt, klasse: o.klasse, punkte: o.punkte.length, laenge: Math.round(laenge(o.punkte)), typ: o.typ, groesse: o.groesse });
+  notiere("schreib-strich", { aufgabe: B.daten?.zeichen ?? null, schritt: B.schritt, klasse: o.klasse, punkte: o.punkte.length, laenge: Math.round(laenge(o.punkte)), typ: o.typ, groesse: o.groesse,
+    start: o.punkte[0].map(Math.round), abstand: B.vor[o.index] ? Math.round(Math.hypot(o.punkte[0][0] - B.vor[o.index][0][0], o.punkte[0][1] - B.vor[o.index][0][1])) : null, radius: Math.round(startRadius(B.faktor)) });
   schliesseStrich(o);
 }
 /** Der Strich ist zu Ende: Tupfer aufräumen, dem Prüfer geben, freigeben. @param {NonNullable<typeof B.offen>} o */
@@ -1364,6 +1403,7 @@ function schliesseStrich(o) {
  * @param {PointerEvent} e
  */
 function strichAbbruch(e) {
+  B.wartend.delete(e.pointerId);
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   o.kratz?.ende();
