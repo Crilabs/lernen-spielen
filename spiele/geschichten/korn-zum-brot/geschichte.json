@@ -1,0 +1,524 @@
+{
+  "id": "korn-zum-brot",
+  "titel": "Tarek und das Weizenfeld",
+  "art": "sachbuch",
+  "welt": "wer-macht-mein-brot",
+  "familie": null,
+  "kulisse": "garten",
+  "titelbild": { "bild": "bilder/07-03.webp", "fokus": "50% 58%" },
+  "klasse": 2,
+  "quellen": [
+    {
+      "fakt": "Getreide gehört zu den Gräsern: lange, dünne Halme mit langen, schmalen Blättern, oben eine Ähre mit den Körnern.",
+      "quelle": "Klexikon, „Getreide“: https://klexikon.zum.de/wiki/Getreide; Klexikon, „Weizen“: https://klexikon.zum.de/wiki/Weizen; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Brot wird aus den Körnern von Getreide gemacht.",
+      "quelle": "Klexikon, „Getreide“: https://klexikon.zum.de/wiki/Getreide; Klexikon, „Brot“: https://klexikon.zum.de/wiki/Brot – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Getreidefelder darf man von der Saat bis zur Ernte nur auf vorhandenen Wegen betreten; sonst knicken die Halme.",
+      "quelle": "Bayerisches Naturschutzgesetz, Art. 30 Abs. 1: https://www.gesetze-bayern.de/Content/Document/BayNatSchG-30 – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Grannen sind harte Borsten an der Ähre und können stechen.",
+      "quelle": "Klexikon, „Weizen“: https://klexikon.zum.de/wiki/Weizen; Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die vier bekanntesten Getreidearten auf unseren Feldern sind Weizen, Roggen, Gerste und Hafer.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Weizen hat eine meist aufrechte Ähre mit fast keinen Grannen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Gerste hat lange Grannen; ihre Ähren neigen sich oft.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Roggen hat lange Halme, mittellange Grannen und bläulich-grün schimmernde Körner.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Hafer hat keine Ähre, sondern eine Rispe, an der die Körner an dünnen Stielen herunterhängen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Aus Weizen und Roggen backt man Brot; Gerste fressen vor allem Tiere; Hafer wird zu Haferflocken und Pferdefutter und taugt allein nicht zum Brotbacken.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In Deutschland wird am meisten Weizen angebaut, danach Gerste und Roggen.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Auch Mais und Reis sind Getreide; weltweit wachsen Reis, Weizen und Mais am meisten. Dinkel ist ein naher Verwandter des Weizens, aus dem man Brot backt.",
+      "quelle": "Klexikon, „Getreide“: https://klexikon.zum.de/wiki/Getreide; Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Vor der Saat wird der Acker vorbereitet (gepflügt, gelockert); dann wird gesät.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Land schafft Leben, „Vom Korn zum Brot – Entwicklungsstadien Getreidepflanze“: https://www.landschafftleben.at/bildung/unterrichtsmaterial/SAB/Vom-Korn-zum-Brot/SEK1/vorbereitung/LsL-Vom-Korn-zum-Brot-SB-Infotext-Entwicklungsstadien-Getreidepflanze-SEK1.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Wintergetreide wird im Herbst gesät (ab September), Sommergetreide im Frühling (ab März). Winterweizen wird meist Ende September bis Mitte Oktober gesät.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide; Land schafft Leben, „Vom Korn zum Brot – Entwicklungsstadien Getreidepflanze“: https://www.landschafftleben.at/bildung/unterrichtsmaterial/SAB/Vom-Korn-zum-Brot/SEK1/vorbereitung/LsL-Vom-Korn-zum-Brot-SB-Infotext-Entwicklungsstadien-Getreidepflanze-SEK1.pdf; L. Boese (Landesanstalt für Landwirtschaft, Forsten und Gartenbau Sachsen-Anhalt), „Früh, aber nicht zu früh säen!“, Getreidemagazin 5/2015 („Saatzeitspanne 25.09.–15.10. als optimal“): https://llg.sachsen-anhalt.de/fileadmin/Bibliothek/Politik_und_Verwaltung/MLU/LLFG/Dokumente/04_themen/ackpflbau_sonst/15_boese_getr-magazin_aussaat-wigetreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Jedes Getreidekorn ist ein Samen, aus dem eine neue Pflanze wachsen kann.",
+      "quelle": "Klexikon, „Getreide“: https://klexikon.zum.de/wiki/Getreide; Land schafft Leben, „Vom Korn zum Brot – Entwicklungsstadien Getreidepflanze“: https://www.landschafftleben.at/bildung/unterrichtsmaterial/SAB/Vom-Korn-zum-Brot/SEK1/vorbereitung/LsL-Vom-Korn-zum-Brot-SB-Infotext-Entwicklungsstadien-Getreidepflanze-SEK1.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Korn besteht aus Schale, Mehlkörper und Keimling; aus dem Keimling wächst die Pflanze, der Mehlkörper ist ihr Vorrat, bis Wurzeln und Blätter selbst Nahrung holen. Der Keimling sitzt an einem Ende des Korns; man sieht ihn, wenn man das Korn der Länge nach halbiert.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Keimversuch: Körner über Nacht in lauwarmes Wasser legen, im Glas mit Tuch erst dunkel, dann hell stellen und täglich spülen; nach zwei bis sechs Tagen sind die Keimlinge gut zu sehen. Weizen, Roggen oder Gerste eignen sich.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Wintergetreide überwintert als junge grüne Pflanzen auf dem Feld.",
+      "quelle": "Bundessortenamt, Richtlinie Kapitel 4.1 Getreide (Stand Januar 2026): https://www.bundessortenamt.de/bsa/media/Files/RILI_4_1_Getreide_202601.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Wintergetreide braucht eine lange kalte Zeit (Kältereiz), um im nächsten Jahr Ähren und Körner zu bilden.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Frühling wachsen die Halme in die Höhe, die Ähre erscheint; Getreide blüht, und ohne Bestäubung entstehen keine Körner.",
+      "quelle": "Land schafft Leben, „Vom Korn zum Brot – Entwicklungsstadien Getreidepflanze“: https://www.landschafftleben.at/bildung/unterrichtsmaterial/SAB/Vom-Korn-zum-Brot/SEK1/vorbereitung/LsL-Vom-Korn-zum-Brot-SB-Infotext-Entwicklungsstadien-Getreidepflanze-SEK1.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Junge Körner sind grün und weich und spritzen bei der Nagelprobe; die Pflanze ist dann noch grün.",
+      "quelle": "Bayerische Landesanstalt für Landwirtschaft, „Getreideganzpflanzensilage zur Biogaserzeugung“ (Optimaler Erntezeitpunkt): https://lfl.bayern.de/mam/cms07/publikationen/daten/informationen/p_32409.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Beim Reifen werden Ähre und Halm gelb bis goldbraun, die Körner werden hart, reife Ähren neigen sich oft.",
+      "quelle": "Klexikon, „Weizen“: https://klexikon.zum.de/wiki/Weizen; Bundessortenamt, Richtlinie Kapitel 4.1 Getreide (Stand Januar 2026): https://www.bundessortenamt.de/bsa/media/Files/RILI_4_1_Getreide_202601.pdf; Bayerische Landesanstalt für Landwirtschaft, „Getreideganzpflanzensilage zur Biogaserzeugung“ (Optimaler Erntezeitpunkt): https://lfl.bayern.de/mam/cms07/publikationen/daten/informationen/p_32409.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Getreide wird in Deutschland im Sommer geerntet, meist ab Juli; zuerst Gerste, dann Roggen, Winterweizen etwa Mitte August.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Von der Aussaat im Herbst bis zur Ernte vergeht fast ein Jahr.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Körner müssen bei der Ernte trocken sein; die Erntezeit dauert nur wenige Wochen, bei gutem Wetter muss schnell viel geschafft werden.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide; Bundesinformationszentrum Landwirtschaft, „Wie funktioniert ein Mähdrescher?“: https://www.landwirtschaft.de/wirtschaft/beruf-und-betrieb/betrieb-und-technik/wie-funktioniert-ein-maehdrescher – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Oft erntet ein Lohnunternehmen mit dem Mähdrescher für die Höfe.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Kinder werden von Fahrern großer Landmaschinen wegen ihrer Körpergröße schlecht gesehen (toter Winkel); Abstand halten.",
+      "quelle": "Sozialversicherung für Landwirtschaft, Forsten und Gartenbau, Pressemitteilung „Kindersicherheit“ (26.06.2026): https://cdn.svlfg.de/fiona8-blobs/public/svlfgonpremiseproduction/ec646b0c4e955a16/19b56f1f429b/pm-kindersicherheit-20260626.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mähdrescher mäht, drischt und reinigt in einem Arbeitsgang: Schneidwerk, Dreschtrommel, Siebe und Luftstrom trennen die Spreu ab, die Körner kommen in den Korntank, das Stroh fällt hinten aufs Feld und wird gepresst oder gehäckselt; über ein Rohr werden die Körner auf einen Anhänger geladen.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide; Bundesinformationszentrum Landwirtschaft, „Wie funktioniert ein Mähdrescher?“: https://www.landwirtschaft.de/wirtschaft/beruf-und-betrieb/betrieb-und-technik/wie-funktioniert-ein-maehdrescher; Klexikon, „Weizen“: https://klexikon.zum.de/wiki/Weizen – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Früher mähte man mit Sense und Sichel, band Garben und drosch mit dem Dreschflegel; der Wind blies die leichte Spreu fort („die Spreu vom Weizen trennen“).",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Man kann Körner aus einer Ähre herausreiben und die Spreu wegpusten.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In der Mühle wird das Getreide geprüft und gereinigt.",
+      "quelle": "Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Heutige Mühlen zerbrechen die Körner zwischen Stahlwalzen und sieben danach; das geschieht viele Male, bis feines Mehl übrig bleibt.",
+      "quelle": "Klexikon, „Mühle“: https://klexikon.zum.de/wiki/M%C3%BChle; Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Früher drehte sich ein Mühlstein auf einem zweiten; angetrieben wurden Mühlen von Wasser oder Wind.",
+      "quelle": "Klexikon, „Mühle“: https://klexikon.zum.de/wiki/M%C3%BChle; Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Müllerinnen und Müller lernen ihren Beruf drei Jahre.",
+      "quelle": "Verband Deutscher Mühlen, „Aus- und Weiterbildung“: https://www.muehlen.org/beruf/aus-und-weiterbildung/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Helles Mehl wird nur aus dem Mehlkörper gemahlen; die Schale bleibt als Kleie übrig. Vollkornmehl enthält das ganze Korn mit Schale und Keimling.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Vollkorn enthält mehr von dem, was der Körper braucht, weil viele wertvolle Stoffe in Schale und Keimling sitzen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Körner lassen sich zwischen Stein und Holzbrett zu Mehl zerreiben; siebt man Vollkornmehl, bleiben Schalenstückchen im Sieb. Selbst gemahlenes Mehl vom Hof ist nur zum Anschauen, zum Backen nimmt man gekauftes Mehl.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Brotteig besteht aus Mehl, Wasser, Salz und einem Lockerungsmittel: Hefe oder Sauerteig.",
+      "quelle": "Klexikon, „Brot“: https://klexikon.zum.de/wiki/Brot; Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Hefe besteht aus winzigen lebenden Pilzen; im warmen Teig fressen sie Zucker aus dem Mehl und bilden ein Gas, dessen Bläschen den Teig aufgehen lassen; daher kommen die Löcher im Brot.",
+      "quelle": "Klexikon, „Brot“: https://klexikon.zum.de/wiki/Brot; Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel; Bundeszentrum für Ernährung, „Was machen eigentlich Hefe und Sauerteig?“: https://www.bzfe.de/presse/pressemeldungen-archiv/was-machen-eigentlich-hefe-und-sauerteig – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Hefe braucht Wärme, Wasser und Zeit.",
+      "quelle": "Bundeszentrum für Ernährung, „Was machen eigentlich Hefe und Sauerteig?“: https://www.bzfe.de/presse/pressemeldungen-archiv/was-machen-eigentlich-hefe-und-sauerteig – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Hefeteig geht zugedeckt an einem warmen Platz, bis er etwa doppelt so groß ist.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Das Eiweiß im Weizenteig bildet beim Kneten eine zähe, dehnbare Masse (Kleber, Gluten), die die Gasbläschen festhält; darum lässt sich gut gekneteter Weizenteig dünn auseinanderziehen, ohne zu reißen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Planet Wissen, „Verschiedene Getreidesorten“: https://www.planet-wissen.de/gesellschaft/lebensmittel/getreide/pwiewarenkundegetreide100.html; Bundesinstitut für Risikobewertung, Mitteilung 039/2026 „Gluten und glutenhaltige Getreide“: https://www.bfr.bund.de/mitteilung/gluten-und-glutenhaltige-getreide-vorkommen-und-gesundheitliche-relevanz/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Manche Menschen vertragen Gluten nicht; glutenfrei sind zum Beispiel Reis, Mais und Hirse.",
+      "quelle": "Bundesinstitut für Risikobewertung, Mitteilung 039/2026 „Gluten und glutenhaltige Getreide“: https://www.bfr.bund.de/mitteilung/gluten-und-glutenhaltige-getreide-vorkommen-und-gesundheitliche-relevanz/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Rohen Teig soll man nicht essen, auch Spielteig aus Mehl nicht ablecken; im Mehl können Keime sein, erst das Backen macht ihn unbedenklich; nach dem Kneten Hände mit Wasser und Seife waschen.",
+      "quelle": "Bundesinstitut für Risikobewertung, „Escherichia coli in Mehl und Teig“: https://www.bfr.bund.de/de/escherichia_coli_in_mehl_und_teig___was_ist_wichtig_fuer_einen_genuss_ohne_reue_-314171.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Sauerteig arbeiten Hefen und Milchsäurebakterien zusammen; er schmeckt säuerlich, muss länger ruhen als Hefeteig, und ein Stück wird für den nächsten Teig aufgehoben.",
+      "quelle": "Bundeszentrum für Ernährung, „Was machen eigentlich Hefe und Sauerteig?“: https://www.bzfe.de/presse/pressemeldungen-archiv/was-machen-eigentlich-hefe-und-sauerteig; Klexikon, „Brot“: https://klexikon.zum.de/wiki/Brot – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Roggenbrot wird fast immer mit Sauerteig gebacken; die Säure bremst Stoffe im Roggenmehl, die das Brot sonst klebrig machen können, und gibt den kräftigen Geschmack.",
+      "quelle": "Bundeszentrum für Ernährung, „Getreide-ABC: Roggen“: https://www.bzfe.de/presse/pressemeldungen-archiv/getreide-abc-roggen; Zentralverband des Deutschen Bäckerhandwerks, „Roggen rockt: Brot des Jahres 2026 ist das Roggenbrot“: https://www.baeckerhandwerk.de/aktuelles/blog-beitrag/roggen-rockt-brot-des-jahres-2026-ist-das-roggenbrot; F. Longin, C. Grill, „Mein Brot. Einfach. Gut.“, Universität Hohenheim, 2021: https://lsa-weizen.uni-hohenheim.de/fileadmin/einrichtungen/lsa-weizen/Mein_Brot_Einfach_Gut_04_2021_low.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In vielen Bäckereien beginnt die Arbeit mitten in der Nacht, damit morgens frisches Brot im Laden liegt; danach füllt die Verkäuferin die Regale.",
+      "quelle": "Zentralverband des Deutschen Bäckerhandwerks, „Ein Tag in der Bäckerei“: https://www.back-dir-deine-zukunft.de/ein-tag-in-der-baeckerei/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Viele Brote in Deutschland sind Mischbrote aus Weizen und Roggen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Zentralverband des Deutschen Bäckerhandwerks, „Die Deutsche Brotkultur“: https://www.baeckerhandwerk.de/baeckerhandwerk/die-deutsche-brotkultur/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Bäckerinnen und Bäcker wiegen den Teig ab, mischen, formen ihn und lassen ihn noch einmal gehen, bevor er in den Ofen kommt.",
+      "quelle": "Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel; Bundesagentur für Arbeit, BERUFENET-Steckbrief „Bäcker/in“: https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/3626.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Ofen wird aus dem weichen Teig ein festes Brot; die Bläschen bleiben als Löcher in der Krume.",
+      "quelle": "Klexikon, „Brot“: https://klexikon.zum.de/wiki/Brot; Bundeszentrum für Ernährung, „Was machen eigentlich Hefe und Sauerteig?“: https://www.bzfe.de/presse/pressemeldungen-archiv/was-machen-eigentlich-hefe-und-sauerteig – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Beim Backen entsteht eine braune, knusprige Kruste; sie schützt die Krume und enthält den größten Teil des Brotaromas.",
+      "quelle": "Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel; F. Longin, C. Grill, „Mein Brot. Einfach. Gut.“, Universität Hohenheim, 2021: https://lsa-weizen.uni-hohenheim.de/fileadmin/einrichtungen/lsa-weizen/Mein_Brot_Einfach_Gut_04_2021_low.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Bäckerinnen und Bäcker lernen ihren Beruf drei Jahre; als Meisterin oder Meister darf man eine eigene Bäckerei führen und ausbilden.",
+      "quelle": "Klexikon, „Bäcker“: https://klexikon.zum.de/wiki/B%C3%A4cker; Bundesagentur für Arbeit, BERUFENET-Steckbrief „Bäcker/in“: https://rest.arbeitsagentur.de/infosysbub/berufepool-rest/ct/v1/steckbriefe/3626.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Backofen ist sehr heiß; bedienen sollen ihn Erwachsene, immer mit Topflappen; Kinder bleiben nicht allein am Ofen.",
+      "quelle": "Aktion Das Sichere Haus, Kompaktinfo „Die Weihnachtsbäckerei“: https://das-sichere-haus.de/fileadmin/user_data/Sicher-leben/Haushalt/Kompaktinfos/dsh-kompaktinfo-weihnachtsbaeckerei_2016.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "An einem Brot arbeiten viele Menschen mit: Landwirtin oder Landwirt, oft ein Lohnunternehmen mit dem Mähdrescher, Fahrerinnen und Fahrer, Müllerin oder Müller, Bäckerin oder Bäcker, Verkäuferin oder Verkäufer.",
+      "quelle": "information.medien.agrar e. V., „Expedition ins Getreidefeld“ (2013): https://www.dlr.rlp.de/Internet/global/themen.nsf/0/72450866fba55fe8c1257b27003cdbed/$FILE/ima_Expedition_Getreide_2013_Broschuere.pdf; Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide; Bundeszentrum für Ernährung, „Brot: Von der Ernte in den Handel“: https://www.bzfe.de/kueche-und-alltag/vom-acker-bis-zum-teller/brot/brot-von-der-ernte-in-den-handel; Zentralverband des Deutschen Bäckerhandwerks, „Ein Tag in der Bäckerei“: https://www.back-dir-deine-zukunft.de/ein-tag-in-der-baeckerei/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Für ein Weizenbrot von 1 kg braucht man rund 850 g Weizen. Das ist dem Raum nach gut ein Liter Körner (Hektolitergewicht von Weizen um 77 kg je 100 Liter), also deutlich weniger Raum, als das Brot einnimmt.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide; Max Rubner-Institut, „Besondere Ernte- und Qualitätsermittlung (BEE) – Beschaffenheit des inländischen Brotgetreides der Ernte 2025“, Zwischenbericht 8. September 2025 (Weizen: Hektolitergewicht 76,9 kg/hl, Vorjahr 75,4 kg/hl): https://www.mri.bund.de/fileadmin/MRI/Institute/GE/BEE/BEE-Zwischenbericht-MRI-09-2025_final.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "1.000 Weizenkörner wiegen etwa 40 bis 65 Gramm; in 850 g Weizen stecken also viele tausend Körner (rund 13.000 bis 21.000).",
+      "quelle": "Wikipedia, „Tausendkornmasse“ (Tabelle „Durchschnittliche Tausendkornmasse“: Weizen 40–65 g): https://de.wikipedia.org/wiki/Tausendkornmasse; LG Seeds, „Weizenanbau – Erfolg säen und ernten“ (Getreidefibel; Rechenbeispiel TKG 48 g): https://www.Lgseeds.de/fileadmin/user_upload/_Mediathek/LG_Getreidefibel.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Etwa die Hälfte des Getreides in Deutschland wird zu Tierfutter, nur etwa ein Viertel direkt zu Lebensmitteln.",
+      "quelle": "Bundesinformationszentrum Landwirtschaft, landwirtschaft.de, „Getreide“: https://www.landwirtschaft.de/einkauf/lebensmittel/pflanzliche-lebensmittel/getreide – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Brotregister der deutschen Bäcker stehen mehr als 3.000 Brotsorten.",
+      "quelle": "Zentralverband des Deutschen Bäckerhandwerks, „Die Deutsche Brotkultur“: https://www.baeckerhandwerk.de/baeckerhandwerk/die-deutsche-brotkultur/; Deutsches Brotinstitut, „Die Deutsche Brotkultur“: https://www.brotinstitut.de/brotkultur – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die deutsche Brotkultur steht seit 2014 im bundesweiten Verzeichnis des immateriellen Kulturerbes.",
+      "quelle": "Zentralverband des Deutschen Bäckerhandwerks, „Die Deutsche Brotkultur“: https://www.baeckerhandwerk.de/baeckerhandwerk/die-deutsche-brotkultur/; Deutsches Brotinstitut, „Die Deutsche Brotkultur“: https://www.brotinstitut.de/brotkultur – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Vollkornbrot wird aus dem ganzen Korn gebacken; Pumpernickel und Schwarzbrot sind aus Roggen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Zentralverband des Deutschen Bäckerhandwerks, „Roggen rockt: Brot des Jahres 2026 ist das Roggenbrot“: https://www.baeckerhandwerk.de/aktuelles/blog-beitrag/roggen-rockt-brot-des-jahres-2026-ist-das-roggenbrot; Verbraucherzentrale, „Brot und Getreideprodukte“: https://verbraucherzentrale.de/wissen/lebensmittel/ernaehrung-fuer-senioren/brot-und-getreideprodukte-48991 – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Brot gehört nicht in den Kühlschrank, dort wird es schneller altbacken; besser Brotkasten oder Brottopf. Ein Brot mit Schimmel wird ganz weggeworfen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf; Verbraucherzentrale, „Brot und Getreideprodukte“: https://verbraucherzentrale.de/wissen/lebensmittel/ernaehrung-fuer-senioren/brot-und-getreideprodukte-48991 – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Verschiedene Brote kann man vergleichen: erst anschauen, dann probieren und gut kauen.",
+      "quelle": "Hessisches Ministerium für Landwirtschaft und Umwelt, „Werkstatt Ernährung – 7. Getreide“: https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-03/baustein_7-getreide.pdf – abgerufen 2026-12-13"
+    }
+  ],
+  "kapitel": [
+    {
+      "titel": "Brot wächst an einem Gras",
+      "seiten": [
+        {
+          "text": "Hinter Tareks Haus beginnt ein Feldweg. Im Sommer geht Tarek dort gern mit Papa spazieren. Links und rechts stehen hohe, goldene Felder. Wenn der Wind darüber streicht, raschelt es leise.\n\nTarek hat ein Stück Brot in der Hand. Weißt du, woher dein Brot kommt? Es fängt genau hier an, auf so einem Feld. Brot wird aus Körnern gemacht. Und die Körner wachsen an einem Gras.\n\nTarek und Papa bleiben auf dem Weg. Von der Saat bis zur Ernte geht man nicht in ein Feld hinein. Sonst knicken die Halme um. In so einem Feld steckt viel Arbeit.",
+          "bild": "bilder/01-01.webp"
+        },
+        {
+          "text": "Tarek hockt sich an den Rand des Weges. Ganz vorn am Feld steht eine Pflanze. Sie sieht aus wie ein riesiger Grashalm. Das ist kein Zufall: Getreide gehört zu den Gräsern.\n\nUnten steht ein langer, dünner Halm. An ihm wachsen lange, schmale Blätter, wie beim Gras im Garten. Ganz oben sitzt die Ähre. In der Ähre stecken dicht an dicht die Körner.\n\nManche Ähren tragen lange Borsten. Sie heißen Grannen. Grannen sind hart und können stechen. Darum fasst Tarek die Ähre ganz vorsichtig an, nur mit den Fingerspitzen.",
+          "bild": "bilder/01-02.webp"
+        },
+        {
+          "text": "Auf den Feldern am Weg wachsen vier verschiedene Getreidearten. Frau Albers vom Hof hat Tarek von jeder Art einen Halm geschenkt. Sie ist Landwirtin. Tarek legt die Halme nebeneinander auf eine Bank. Wenn du genau hinschaust, kannst du sie unterscheiden.\n\nDer Weizen hat eine Ähre, die meist aufrecht steht. Grannen hat er fast keine. Die Gerste trägt dagegen sehr lange Grannen, fast wie einen Bart. Ihre Ähren neigen sich oft zur Seite. Der Roggen hat besonders lange Halme und mittellange Grannen. Seine Körner schimmern bläulich-grün.\n\nUnd dann ist da noch der Hafer. Er hat gar keine Ähre. Seine Körner hängen an dünnen Stielen herunter, wie kleine Glöckchen. So eine Form heißt Rispe.",
+          "bild": "bilder/01-03.webp"
+        },
+        {
+          "text": "Die Getreidearten werden unterschiedlich genutzt. Aus Weizen und Roggen backt man Brot. Die Gerste fressen vor allem Tiere. Aus Hafer werden Haferflocken, und Pferde bekommen ihn als Futter. Für ein Brot allein taugt Hafer nicht.\n\nBei uns wächst am meisten Weizen. Danach kommen Gerste und Roggen.\n\nEs gibt aber noch mehr Getreide. Auch Mais und Reis sind Getreide! Auf der ganzen Welt wachsen Reis, Weizen und Mais am meisten. Und der Dinkel ist ein naher Verwandter des Weizens. Aus Dinkel backt man ebenfalls Brot.",
+          "bild": "bilder/01-04.webp"
+        },
+        {
+          "text": "Am Ende des Feldwegs liegt der Hof von Frau Albers. Ihre Felder reichen bis an Tareks Weg heran.\n\nIm Herbst will Frau Albers auf dem Acker neben dem Weg Weizen säen. Tarek kann ihn von seinem Fenster aus sehen. Dieses Weizenfeld begleitest du durch ein ganzes Jahr. Du siehst, wie die Körner in die Erde kommen, wachsen und reifen. Dann reisen sie in eine Mühle und in eine Bäckerei. Am Ende liegt ein Brot auf dem Tisch.\n\nViele Menschen arbeiten an diesem Brot mit. Wer das alles ist, erfährst du nach und nach.",
+          "bild": "bilder/01-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wo wachsen die Körner für dein Brot?",
+        "bild": "bilder/01-02.webp",
+        "antworten": [
+          "An einem Strauch, wie Beeren",
+          "Unter der Erde, wie Kartoffeln",
+          "An einem Gras, in der Ähre"
+        ],
+        "richtig": 2,
+        "aufloesung": "Getreide gehört zu den Gräsern. Die Körner stecken oben in der Ähre, dicht an dicht.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Ein Korn ist ein Samen",
+      "seiten": [
+        {
+          "text": "Ende September fährt Frau Albers mit dem Traktor über den Acker neben dem Weg. Hinter dem Traktor wird die Erde aufgebrochen und gelockert. So bereitet sie den Acker vor.\n\nDann sät sie den Weizen. Die Sämaschine legt die Körner in langen Reihen in die Erde. Weizen, der im Herbst gesät wird, heißt Winterweizen. Es gibt auch Sommergetreide. Das sät man erst im Frühling, ab März.\n\nAm Abend schenkt Frau Albers Tarek eine Tüte Weizenkörner vom Hof. Sie sind hart, glatt und hellbraun. Jedes Korn ist ein Samen. Aus jedem kann eine neue Weizenpflanze wachsen.",
+          "bild": "bilder/02-01.webp"
+        },
+        {
+          "text": "Zu Hause weicht Papa ein Korn über Nacht in Wasser ein. Dann schneidet er es vorsichtig der Länge nach durch. Mit einer Lupe schaut Tarek hinein.\n\nAußen sitzt die Schale. Sie umhüllt das Korn wie eine feste Jacke. Innen ist das Korn fast ganz weiß. Das ist der Mehlkörper. An einem Ende sitzt ein winziger Punkt. Das ist der Keimling.\n\nAus dem Keimling wächst die neue Pflanze. Der große Mehlkörper ist ihr Vorrat. Davon lebt die junge Pflanze, bis sie eigene Wurzeln und Blätter hat. Dann holt sie sich ihre Nahrung selbst. Ein Korn ist also ein Samen mit eingepacktem Pausenbrot.",
+          "bild": "bilder/02-02.webp"
+        },
+        {
+          "text": "Das kannst du selbst ausprobieren. Tarek legt eine Handvoll Weizenkörner über Nacht in lauwarmes Wasser. Am Morgen gießt Papa das Wasser ab. Tarek gibt die Körner in ein Glas und spannt ein Tuch darüber.\n\nZuerst stellt er das Glas an einen dunklen Platz, später ins Helle. Jeden Tag spült er die Körner mit frischem Wasser und gießt es wieder ab. Auch Roggen- oder Gerstenkörner kannst du dafür nehmen.\n\nDie Körner liegen still im Glas. Von außen sieht man nichts. Was glaubst du: Was passiert mit den Körnern in den nächsten Tagen?",
+          "bild": "bilder/02-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Nach ein paar Tagen platzt an den Körnern die Schale auf. Kleine weiße Wurzeln schieben sich heraus. Dann folgt ein zarter grüner Spross. Nach zwei bis sechs Tagen sind die Keimlinge gut zu sehen. Die Kraft dafür kommt aus dem Mehlkörper, dem Vorrat im Korn.\n\nGenau das passiert auch draußen auf dem Acker. Unter der Erde keimen die Weizenkörner. Ein paar Wochen nach der Saat ziehen sich feine grüne Reihen über das Feld. Von Tareks Fenster aus sieht es aus, als hätte jemand mit grüner Kreide Linien gezogen.",
+          "bild": "bilder/02-04.webp"
+        },
+        {
+          "text": "Dann kommt der Winter. An einem Morgen im Dezember liegt Raureif auf dem Acker. Die jungen Weizenpflanzen sind noch kurz. Doch sie sind da! Sie bleiben den ganzen Winter auf dem Feld, auch bei Frost und Schnee. Ein Weizenfeld ist im Winter also nicht leer.\n\nWinterweizen braucht die Kälte sogar. Erst nach einer langen kalten Zeit bildet er im nächsten Jahr Ähren und Körner.\n\nTarek steht mit Mütze und Handschuhen am Feldweg. Sein Atem macht kleine Wolken. Vor ihm glitzern die grünen Reihen weiß vom Reif.",
+          "bild": "bilder/02-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wovon lebt die junge Weizenpflanze, bis sie Wurzeln und Blätter hat?",
+        "bild": "bilder/02-02.webp",
+        "antworten": [
+          "Vom Mehlkörper, dem Vorrat im Korn",
+          "Von der Erde rund um das Korn",
+          "Von der Schale außen am Korn"
+        ],
+        "richtig": 0,
+        "aufloesung": "Der Mehlkörper ist der Vorrat der jungen Pflanze. Davon lebt sie, bis sie eigene Wurzeln und Blätter hat.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Von grün zu gold",
+      "seiten": [
+        {
+          "text": "Im Frühling wird es auf dem Feld lebendig. Die Weizenpflanzen wachsen in die Höhe. Oben aus dem Halm schiebt sich die Ähre heraus.\n\nIn der Ähre sitzen viele winzige Blüten. Ja, auch Getreide blüht! Seine Blüten sind klein und unscheinbar. Trotzdem sind sie wichtig. Ohne Bestäubung entstehen keine Körner.\n\nNach der Blüte wachsen in der Ähre die Körner heran. Ein paar Wochen später beginnt der Sommer. Die Körner sind jetzt grün und weich. Frau Albers steht am Feldrand und drückt ein Korn mit dem Fingernagel. Es spritzt ein wenig. Innen ist das Korn noch milchig. Die ganze Pflanze ist noch grün.",
+          "bild": "bilder/03-01.webp"
+        },
+        {
+          "text": "Nun verändert sich das Feld Woche für Woche. Von unten her werden die Pflanzen gelb. Bald sind Ähren und Halme goldgelb, dann goldbraun. Die Körner werden hart. Viele reife Ähren neigen sich ein wenig.\n\nGetreide wird bei uns im Sommer geerntet, meist ab Juli. Zuerst ist die Gerste reif. Danach kommen der Roggen und der Weizen. Der Weizen von Frau Albers ist im August so weit.\n\nRechne einmal nach: Ende September kamen die Körner in die Erde. Jetzt ist August. Fast ein ganzes Jahr hat der Weizen auf dem Feld gestanden.",
+          "bild": "bilder/03-02.webp"
+        },
+        {
+          "text": "Nun ist der Weizen reif. Doch in der Nacht hat es geregnet. Am Morgen hängen Tropfen an den Ähren, und die Halme sind nass.\n\nFrau Albers geht an den Feldrand. Sie reibt ein paar Körner aus einer Ähre und prüft sie zwischen den Fingern. Dann schaut sie zum Himmel. Die Erntezeit dauert nur wenige Wochen. Bei gutem Wetter muss schnell viel geschafft werden.\n\nAuf dem Hof steht schon alles bereit. Was glaubst du: Wird der Weizen heute geerntet?",
+          "bild": "bilder/03-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Heute wird nicht geerntet. Die Körner müssen trocken sein, bevor sie vom Feld kommen. Frau Albers wartet ab.\n\nZwei Tage später scheint die Sonne. Ein warmer Wind weht, und die Ähren rascheln trocken. Am Mittag rollt ein riesiger Mähdrescher heran. Er gehört einem Lohnunternehmen, das für viele Höfe erntet. Bis zum Abend fährt er Bahn um Bahn über das Feld.\n\nTarek und Papa schauen von weitem zu. Sie bleiben auf dem Weg stehen, weit weg vom Mähdrescher. Wer oben am Steuer sitzt, sieht kleine Kinder schlecht. Darum hält man von fahrenden Maschinen immer Abstand.",
+          "bild": "bilder/03-04.webp"
+        },
+        {
+          "text": "Der Mähdrescher macht drei Arbeiten auf einmal. Er mäht, er drischt, und er reinigt.\n\nVorne schneidet das breite Schneidwerk die Halme ab. Innen dreht sich die Dreschtrommel. Sie schlägt die Körner aus den Ähren. Dann rütteln Siebe alles durch, und ein Luftstrom bläst. So fliegt die leichte Spreu davon. Spreu sind die dünnen Hüllen der Körner. Die sauberen Körner sammeln sich im Korntank.\n\nHinten fällt das Stroh aufs Feld. Später wird es zu Ballen gepresst oder klein gehäckselt. Neben dem Mähdrescher fährt ein Traktor mit Anhänger. Aus einem langen Rohr rieseln die Körner hinein.",
+          "bild": "bilder/03-05.webp"
+        },
+        {
+          "text": "Früher gab es keine Mähdrescher. Da mähten die Menschen das Getreide mit Sense und Sichel. Sie banden die Halme zu Bündeln, den Garben. Später schlugen sie die Körner mit dem Dreschflegel heraus. Das war harte Arbeit für viele Leute.\n\nDie leichte Spreu blies der Wind fort, die schweren Körner fielen zu Boden. Daher kommt ein altes Sprichwort: die Spreu vom Weizen trennen.\n\nDas kannst du selbst ausprobieren. Frau Albers schenkt Tarek ein paar Ähren vom Hof. Tarek reibt eine Ähre zwischen den Händen. Dann pustet er sanft. Die Spreu fliegt weg, die Körner bleiben liegen.",
+          "bild": "bilder/03-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Was sammelt sich im Korntank des Mähdreschers?",
+        "bild": "bilder/03-05.webp",
+        "antworten": [
+          "Fertiges Mehl, gleich gemahlen",
+          "Saubere Körner, ohne Spreu",
+          "Ganze Ähren, noch mit Halm"
+        ],
+        "richtig": 1,
+        "aufloesung": "Der Mähdrescher mäht, drischt und reinigt. Die sauberen Körner sammeln sich im Korntank, das Stroh fällt hinten aufs Feld.",
+        "seite": 4
+      }
+    },
+    {
+      "titel": "In der Mühle",
+      "seiten": [
+        {
+          "text": "Vom Hof fährt der Weizen weiter. Ein Lastwagen bringt ihn in eine große Mühle. Dort arbeitet Herr Nowak. Er ist Müller.\n\nZuerst prüft Herr Nowak den Weizen genau. Dann wird er gründlich gereinigt. Steinchen und Staub kommen heraus.\n\nJetzt beginnt das Mahlen. In der Mühle laufen schwere Walzen aus Stahl. Sie drehen sich dicht nebeneinander. Die Körner rieseln dazwischen und werden zerbrochen. Danach wird alles gesiebt. Was noch zu grob ist, kommt wieder zwischen die Walzen. Das geschieht viele Male hintereinander. Am Ende bleibt feines, weiches Mehl übrig.",
+          "bild": "bilder/04-01.webp"
+        },
+        {
+          "text": "Früher sah eine Mühle ganz anders aus. Da lag ein runder, schwerer Mühlstein auf einem zweiten. Der obere Stein drehte sich, der untere lag still. Dazwischen wurden die Körner zermahlen.\n\nAngetrieben wurde der Stein vom Wasser oder vom Wind. In einer Wassermühle drehte ein Bach ein großes Rad. In einer Windmühle drehten sich die Flügel im Wind.\n\nHeute arbeiten Müllerinnen und Müller mit großen Maschinen. Herr Nowak hat seinen Beruf drei Jahre lang gelernt. Er weiß genau, wie fein das Mehl werden soll. Er prüft es immer wieder zwischen den Fingern.",
+          "bild": "bilder/04-02.webp"
+        },
+        {
+          "text": "Erinnerst du dich an das Korn unter der Lupe? Außen die Schale, innen der weiße Mehlkörper, an einem Ende der Keimling. In der Mühle wird das wichtig.\n\nFür helles Mehl mahlt Herr Nowak nur den Mehlkörper. Die Schale wird abgesiebt und bleibt als Kleie übrig. Helles Mehl kommt also nicht von einem anderen, weißen Getreide. Es ist dasselbe Korn, nur ohne Schale und Keimling.\n\nFür Vollkornmehl wird das ganze Korn gemahlen, mit Schale und Keimling. Gerade dort stecken viele wertvolle Stoffe. Darum enthält Vollkorn mehr von dem, was dein Körper braucht.",
+          "bild": "bilder/04-03.webp"
+        },
+        {
+          "text": "Mehl kannst du auch selbst machen. Tarek legt ein paar Körner vom Hof auf ein Holzbrett. Mit einem glatten Stein reibt er fest darüber. Langsam zerbrechen die Körner, und ein feines Pulver entsteht.\n\nDann vergleicht er zwei Mehle aus der Küche. Eines ist helles Mehl, das andere Vollkornmehl. Er schüttet beide nacheinander durch ein feines Sieb. Beim hellen Mehl rieselt alles hindurch. Beim Vollkornmehl bleiben kleine braune Schalenstückchen im Sieb liegen.\n\nDas selbst gemahlene Mehl ist nur zum Anschauen. Zum Backen nimmt man gekauftes Mehl.",
+          "bild": "bilder/04-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Woraus wird helles Mehl gemahlen?",
+        "bild": "bilder/04-03.webp",
+        "antworten": [
+          "Aus einer weißen Getreideart",
+          "Aus dem ganzen Korn mit Schale",
+          "Nur aus dem Mehlkörper im Korn"
+        ],
+        "richtig": 2,
+        "aufloesung": "Für helles Mehl wird nur der Mehlkörper gemahlen. Es ist dasselbe Korn, nur ohne Schale und Keimling.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Ein Teig, der lebt",
+      "seiten": [
+        {
+          "text": "Am Samstag backt Papa mit Tarek ein Brot. Zuerst waschen sich beide die Hände. Dann stellt Papa alles auf den Tisch: Mehl, Wasser, Salz und Hefe.\n\nTarek knetet den Teig mit beiden Händen. Zuerst ist er klebrig und weich. Nach und nach wird er glatt und geschmeidig. Tarek hätte gern ein Stück probiert. Doch rohen Teig nascht man nicht. Auch Knete aus Mehl leckt man nicht ab. Im Mehl können Keime sein. Erst das Backen macht den Teig unbedenklich.\n\nNach dem Kneten wäscht Tarek die Hände mit Wasser und Seife. Papa legt den Teig in eine Schüssel und deckt ihn mit einem Tuch zu. Die Schüssel kommt an einen warmen Platz.",
+          "bild": "bilder/05-01.webp"
+        },
+        {
+          "text": "Damit ein Brot locker wird, braucht der Teig ein Lockerungsmittel. Das ist entweder Hefe oder Sauerteig. Papa hat heute Hefe genommen.\n\nIn einem Würfel Hefe stecken unzählige winzige Lebewesen. Hefe besteht aus Pilzen. Sie sind so klein, dass man einen einzelnen nicht sehen kann. Hefe ist also keine tote Zutat wie Salz. Sie lebt.\n\nJetzt sind die Hefepilze im Teig. Dort ist es warm und feucht. Und im Mehl steckt etwas Zucker, den sie fressen können.\n\nDie Schüssel steht ruhig unter dem Tuch. Eine ganze Weile sieht es so aus, als passiere gar nichts. Was glaubst du: Wie sieht der Teig aus, wenn Papa das Tuch wieder hebt?",
+          "bild": "bilder/05-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Der Teig ist gewachsen! Jetzt ist er etwa doppelt so groß wie vorher. Er wölbt sich bis unter das Tuch.\n\nDas haben die Hefepilze gemacht. Sie haben Zucker aus dem Mehl gefressen. Dabei ist ein Gas entstanden. Es bildet überall im Teig kleine Bläschen. Dadurch wird der Teig größer. Man sagt: Der Teig geht. Aus diesen Bläschen werden später die Löcher im Brot.\n\nDafür braucht die Hefe drei Dinge: Wärme, Wasser und Zeit. Tarek drückt mit dem Finger sanft in den Teig. Er fühlt sich weich und luftig an.",
+          "bild": "bilder/05-03.webp"
+        },
+        {
+          "text": "Warum hält der Weizenteig die Bläschen so gut fest? Papa zieht ein kleines Stück Teig vorsichtig auseinander. Es reißt nicht. Es wird dünn wie eine Haut, und man sieht die Bläschen darin.\n\nBeim Kneten bildet ein Eiweiß aus dem Mehl eine zähe, dehnbare Masse. Sie heißt Kleber oder Gluten. Der Kleber hält die Bläschen fest wie viele winzige Ballons.\n\nManche Menschen vertragen Gluten nicht. Sie essen Brot ohne Gluten, zum Beispiel aus Reis, Mais oder Hirse.",
+          "bild": "bilder/05-04.webp"
+        },
+        {
+          "text": "Frau Demir ist Bäckerin. In ihrer Backstube steht ein Topf mit Sauerteig. Auch im Sauerteig leben Hefen. Mit ihnen arbeiten winzige Milchsäurebakterien zusammen. Darum schmeckt Sauerteig ein wenig säuerlich. Er muss länger ruhen als ein Hefeteig.\n\nVon jedem Sauerteig hebt Frau Demir ein Stück auf. Damit setzt sie den nächsten Teig an. So geht es immer weiter, Teig für Teig.\n\nRoggenbrot wird fast immer mit Sauerteig gebacken. Die Säure bremst Stoffe im Roggenmehl. Sonst könnte das Brot klebrig werden. Und die Säure gibt dem Brot seinen kräftigen Geschmack.",
+          "bild": "bilder/05-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Was ist Hefe?",
+        "bild": "bilder/05-02.webp",
+        "antworten": [
+          "Eine tote Zutat, wie Salz",
+          "Viele winzige Pilze, die leben",
+          "Ein Pulver, in dem Luft steckt"
+        ],
+        "richtig": 1,
+        "aufloesung": "Hefe besteht aus winzigen Pilzen. Sie ist keine tote Zutat wie Salz, sie lebt.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Nachts in der Backstube",
+      "seiten": [
+        {
+          "text": "Es ist mitten in der Nacht. Tarek schläft tief und fest. Doch in der Backstube von Frau Demir brennt schon helles Licht. In vielen Bäckereien beginnt die Arbeit, wenn draußen noch alle schlafen. Nur so liegt am Morgen frisches Brot im Laden.\n\nFrau Demir backt heute Mischbrot. Dafür nimmt sie Weizenmehl aus der Mühle von Herrn Nowak. Vielleicht ist Mehl vom Feld neben Tareks Weg darin. Dazu kommen Roggenmehl und ihr Sauerteig.\n\nSie wiegt alles genau ab. Dann mischt eine große Knetmaschine den Teig.",
+          "bild": "bilder/06-01.webp"
+        },
+        {
+          "text": "Nun teilt Frau Demir den Teig in gleich schwere Stücke. Mit geübten Händen formt sie jedes Stück zu einem Laib. Manche Laibe werden rund, andere lang.\n\nDann ruhen die Laibe noch einmal. Wieder gehen sie auf und werden größer. Erst danach ist der Teig bereit für den Ofen.\n\nAm frühen Morgen öffnet Frau Demir den großen Backofen. Auf einem langen Brett schiebt sie die Laibe hinein. Drinnen ist es sehr heiß. Jetzt wird aus dem Teig ein Brot.",
+          "bild": "bilder/06-02.webp"
+        },
+        {
+          "text": "Im heißen Ofen wird aus dem weichen Teig ein festes Brot. Die Bläschen bleiben im Inneren als kleine Löcher zurück. Das weiche Innere des Brotes heißt Krume.\n\nAußen bildet sich die Kruste. Sie wird braun und knusprig. Die Kruste schützt die weiche Krume. Und in ihr steckt der meiste Geschmack des Brotes.\n\nNach einer Weile holt Frau Demir die Brote mit dem langen Brett wieder heraus. In der ganzen Backstube duftet es nach frischem Brot. Die Brote kommen auf ein Gitter und kühlen ab.",
+          "bild": "bilder/06-03.webp"
+        },
+        {
+          "text": "Draußen wird es hell. Vorne im Laden räumt die Verkäuferin die frischen Brote in die Regale. Bald kommen die ersten Leute und kaufen ein.\n\nFrau Demir hat ihren Beruf drei Jahre lang gelernt. Danach hat sie weitergelernt und ist Bäckermeisterin geworden. Als Meisterin darf sie eine eigene Bäckerei führen. Sie darf auch junge Leute ausbilden. In ihrer Backstube lernt gerade ein junger Mann das Bäckerhandwerk.\n\nWenn Tarek aufwacht, hat Frau Demir schon viele Stunden gearbeitet.",
+          "bild": "bilder/06-04.webp"
+        },
+        {
+          "text": "Auch Papas Brot kommt in den Ofen. Tarek hat den Laib selbst geformt. Nun wartet er am Küchentisch.\n\nEin Backofen wird sehr heiß. Darum bedient ihn Papa. Er nimmt dicke Topflappen, bevor er die Tür öffnet. Dann holt er das Brot heraus. Kinder bleiben nicht allein am Ofen. Tarek hilft beim Teig, und Papa übernimmt den Ofen.\n\nDas Brot liegt auf dem Gitter. Es ist braun und duftet. Tarek wartet, bis es abgekühlt ist. Dann schneidet Papa die erste Scheibe ab. Tarek sieht die vielen kleinen Löcher in der Krume.",
+          "bild": "bilder/06-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Woher kommen die Löcher im Brot?",
+        "bild": "bilder/06-03.webp",
+        "antworten": [
+          "Die Bläschen im Teig bleiben übrig",
+          "Die Bäckerin sticht sie hinein",
+          "Die Ofenhitze brennt sie hinein"
+        ],
+        "richtig": 0,
+        "aufloesung": "Im Teig stecken viele kleine Bläschen. Im heißen Ofen wird der Teig fest, und die Bläschen bleiben als Löcher zurück.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Viele Hände für ein Brot",
+      "seiten": [
+        {
+          "text": "Am Samstagmorgen kauft Tarek bei Frau Demir ein Mischbrot. Er hält es mit beiden Händen. Es ist noch ein bisschen warm.\n\nWer hat alles an diesem Brot mitgearbeitet? Die Landwirtin Frau Albers hat gepflügt, gesät und ihr Feld gepflegt. Ein Lohnunternehmen kam mit dem Mähdrescher. Fahrerinnen und Fahrer brachten das Getreide zur Mühle und das Mehl zur Bäckerei. Der Müller Herr Nowak hat es gemahlen. Die Bäckerin Frau Demir hat in der Nacht gebacken. Und die Verkäuferin reicht Tarek das Brot über die Theke.\n\nIn jeder Scheibe steckt die Arbeit von vielen Händen.",
+          "bild": "bilder/07-01.webp"
+        },
+        {
+          "text": "Die Körner für ein großes Weizenbrot passen in eine Schüssel. Trotzdem sind es viele tausend Körner. Das Brot wird viel größer als die Schüssel voll Körner. Denn im Teig sind Wasser und viele Bläschen dazugekommen.\n\nDoch nicht alles Getreide wird zu Brot. Bei uns fressen Tiere ungefähr die Hälfte davon. Nur etwa ein Viertel wird direkt zu Lebensmitteln für Menschen.\n\nAuf dem Feld neben Tareks Weg ist also viel mehr gewachsen als ein Brot. Vielleicht frisst eine Kuh im Stall einen Teil davon. Ein anderer Teil wurde zu Mehl. Und ein kleines Stück davon liegt jetzt vielleicht in Tareks Händen.",
+          "bild": "bilder/07-02.webp"
+        },
+        {
+          "text": "In Deutschland gibt es sehr viele Brotsorten. Die Bäckerinnen und Bäcker sammeln sie in einem Brotregister. Darin stehen mehr als 3.000 Brote!\n\nSeit 2014 steht die deutsche Brotkultur in einer besonderen Liste in Deutschland. Sie heißt Verzeichnis des immateriellen Kulturerbes. Darin steht, was Menschen über lange Zeit gemeinsam können und pflegen.\n\nViele Brote sind aus Weizen und Roggen gemischt, so wie Tareks Mischbrot. Vollkornbrot wird aus dem ganzen Korn gebacken. Pumpernickel und Schwarzbrot sind aus Roggen.",
+          "bild": "bilder/07-03.webp"
+        },
+        {
+          "text": "Zu Hause legt Tarek das Brot in den Brotkasten. In den Kühlschrank gehört Brot nicht. Dort wird es schneller altbacken. Ein Brotkasten oder ein Brottopf hält es länger frisch.\n\nSitzt auf einem Brot Schimmel, wirft man das ganze Brot weg. Die Stelle nur abzuschneiden reicht nicht.\n\nDas kannst du selbst ausprobieren: Leg zwei oder drei verschiedene Brote nebeneinander. Schau sie dir zuerst genau an. Wie sieht die Kruste aus, wie die Krume? Dann probiere ein Stück von jedem und kaue gut. Schmeckst du den Unterschied?",
+          "bild": "bilder/07-04.webp"
+        },
+        {
+          "text": "Es ist wieder Ende September. Tarek geht mit Papa den Feldweg entlang. Links liegt das Stoppelfeld, rechts der frisch gepflügte Acker. Auf dem Stoppelfeld sind von den Halmen nur kurze Reste übrig. Der Weizen ist längst geerntet und zu Mehl und Brot geworden.\n\nDa kommt Frau Albers mit dem Traktor. Diesmal sät sie auf dem Acker gegenüber. Hinter ihr legt die Sämaschine wieder Körner in die Erde. Jedes Korn ist ein Samen. Im nächsten Sommer wird daraus ein goldenes Feld.\n\nTarek steht neben Papa auf dem Weg und schaut zu. Die Sonne scheint schon tief über die Felder, und die Erde riecht frisch. Alles fängt wieder von vorn an.",
+          "bild": "bilder/07-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wer hat an Tareks Brot mitgearbeitet?",
+        "bild": "bilder/07-01.webp",
+        "antworten": [
+          "Nur die Bäckerin in ihrer Backstube",
+          "Viele Menschen, vom Feld bis zum Laden",
+          "Fast nur Maschinen in einer Fabrik"
+        ],
+        "richtig": 1,
+        "aufloesung": "Die Landwirtin, der Müller, die Bäckerin und noch viele mehr haben mitgearbeitet. In jeder Scheibe steckt die Arbeit von vielen Händen.",
+        "seite": 0
+      }
+    }
+  ]
+}

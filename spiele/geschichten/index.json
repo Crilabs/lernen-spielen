@@ -84,6 +84,13 @@
       "art": "sachbuch",
       "welt": "mond",
       "familie": null
+    },
+    {
+      "id": "korn-zum-brot",
+      "titel": "Tarek und das Weizenfeld",
+      "art": "sachbuch",
+      "welt": "wer-macht-mein-brot",
+      "familie": null
     }
   ]
 }

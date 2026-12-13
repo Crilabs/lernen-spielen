@@ -1155,5 +1155,29 @@
   "notiz": "Prüfer Erinnerungsfragen",
   "cache_lesen": 672590,
   "cache_schreiben": 85298
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 20317,
+  "notiz": "npm run audio · ElevenLabs Wolf Spencer, Abrechnung über das ElevenLabs-Abo (von Hand gebucht: das Werkzeug fand kein texte.json; Korn inkl. einer verworfenen Fassung der Seite 7-5)"
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 109,
+  "ausgabe": 29921,
+  "einheit": "tokens",
+  "menge": 11437278,
+  "notiz": "Steuerung (Hauptsitzung), ein Drittel je Buch",
+  "cache_lesen": 11307674,
+  "cache_schreiben": 99574
  }
 ]
