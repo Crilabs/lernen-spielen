@@ -101,7 +101,21 @@ export const ganzGeschrieben = (striche, vorlage) => bereit(striche, vorlage) &&
  * Geht der abgebrochene Strich weiter? Der Stift setzt innerhalb von WEITER_MS nahe am letzten Punkt wieder auf.
  * @param {Punkt} ende letzter Punkt des abgebrochenen Strichs @param {Punkt} neu Auflagepunkt @param {number} vergangenMs seit dem Abbruch
  */
-export const setztWeiter = (ende, neu, vergangenMs) => vergangenMs <= WEITER_MS && Math.hypot(neu[0] - ende[0], neu[1] - ende[1]) <= WEITER_RADIUS;
+export const setztWeiter = (ende, neu, vergangenMs, fensterMs = WEITER_MS) => vergangenMs <= fensterMs && Math.hypot(neu[0] - ende[0], neu[1] - ende[1]) <= WEITER_RADIUS;
+
+/**
+ * Manche Eingabestifte reißen beim Schreiben ständig kurz ab (Protokoll 2026-12-13, Christians Gerät: pointerup und
+ * pointerdown alle 100–150 ms mitten im Bogen). Setzt der Stift innerhalb dieser Zeit nahe am Ende wieder auf, geht derselbe
+ * Strich weiter; erst danach wird der Strich bewertet.
+ */
+export const ABRISS_MS = 250;
+/** Ein einzelner Satz zwischen zwei Messpunkten über diese Weite (Haus-Einheiten) ist kein Schreiben, sondern ein Sprung der
+ * Position (etwa zwischen Stiftspitze und Hand unter derselben Kennung); der Punkt wird verworfen. */
+export const SPRUNG = 120;
+/** Ein kurzer Kontakt (unter HAND_KURZ Einheiten Weg), der weiter als HAND_WEIT vom erwarteten Startpunkt beginnt, ist die
+ * Hand: kein Hinweis „hier fängt es an“, kein falscher Ansatz. */
+export const HAND_KURZ = 80;
+export const HAND_WEIT = 200;
 
 // --- Ansatz, Richtung, Folge (je Strich) --------------------------------------------------------------------------
 

@@ -31,7 +31,7 @@ import { stiftFeld, stiftKnopf, zaehltAlsStift, stattDessen, kontaktGroesse } fr
 import { notiere } from "../../kern/testprotokoll.js";
 import {
   BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
-  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, startRadius, setztWeiter,
+  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, ABRISS_MS, SPRUNG, HAND_KURZ, HAND_WEIT, startRadius, setztWeiter,
 } from "./logik.js";
 
 sperreTouch();
@@ -405,14 +405,14 @@ const B = {
   eingabe: true,
   /** Zeit, die nicht dem Kind gehört (Zeigen, Wechsel): zählt nicht für sein Tempo. */
   fremdMs: 0,
-  /** Ein Strich, den das System abgebrochen hat (pointercancel): bleibt stehen und kann weitergehen. @type {null | NonNullable<typeof B.offen> & { abgebrochen?: number, uhr?: number }} */ halb: null,
+  /** Ein Strich, den das System abgebrochen hat (pointercancel): bleibt stehen und kann weitergehen. @type {null | NonNullable<typeof B.offen> & { abgebrochen?: number, uhr?: number, abriss?: boolean }} */ halb: null,
   /** @type {any} */ daten: null,
   /** @type {Punkt[][]} */ vor: [],
   frei: false,
   ausrichten: false,
   faktor: 1,
   /** Angenommene Striche des Kindes (Haus-Einheiten). @type {Punkt[][]} */ striche: [],
-  /** Der Strich, der gerade läuft. @type {null | { punkte: Punkt[], zeiger: number, typ: string, groesse: number, klasse: "richtig" | "reihenfolge" | "daneben" | "frei" | "ignoriert", index: number, g: SVGElement | null, pfad: SVGElement | null, rand: SVGElement | null, kratz: ReturnType<typeof kratzen>, t: number }} */ offen: null,
+  /** Der Strich, der gerade läuft. @type {null | { abrisse?: number, spruenge?: number, punkte: Punkt[], zeiger: number, typ: string, groesse: number, klasse: "richtig" | "reihenfolge" | "daneben" | "frei" | "ignoriert", index: number, g: SVGElement | null, pfad: SVGElement | null, rand: SVGElement | null, kratz: ReturnType<typeof kratzen>, t: number }} */ offen: null,
   ignoriereBis: 0,
   /** Nach einem Fehlversuch gehören Striche, die gleich folgen (ein Zug mit mehreren Strichen), zu demselben Versuch. */
   nachFehlBis: 0,
@@ -997,6 +997,7 @@ function stelleAufgabe(aufgabe, melde, { demo = false } = {}) {
       if (B.striche.length >= B.vor.length) planeAbschluss(abschluss);
       return;
     }
+    if (o.klasse === "daneben" && l < HAND_KURZ && Math.hypot(o.punkte[0][0] - soll[0][0], o.punkte[0][1] - soll[0][1]) > HAND_WEIT) { o.g?.remove(); return; }
     if (o.klasse === "daneben" && l >= TIPP) return ansatzDaneben(n);
     if (l < TIPP) {
       // ein Tipp: nur ein Tupfer, wenn die Vorlage jetzt einen Punkt verlangt
@@ -1287,10 +1288,12 @@ function strichBeginnt(e) {
     // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 3 s wieder aufsetzt.
     const h = B.halb;
     const p = vonClient(e.clientX, e.clientY);
-    if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0))) {
+    if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0), h.abriss ? ABRISS_MS : WEITER_MS)) {
       clearTimeout(h.uhr);
       clearTimeout(B.fehltUhr);
       B.halb = null;
+      if (h.abriss) h.abrisse = (h.abrisse ?? 0) + 1;
+      h.abriss = false;
       h.zeiger = e.pointerId;
       h.kratz = kratzen();
       h.t = performance.now();
@@ -1371,6 +1374,7 @@ function strichLaeuft(e) {
   const l = o.punkte[o.punkte.length - 1];
   const d = Math.hypot(p[0] - l[0], p[1] - l[1]);
   if (d < 1.2) return;
+  if (d > SPRUNG) { o.spruenge = (o.spruenge ?? 0) + 1; return; } // Sprung der Position, kein Schreiben
   const jetzt = performance.now();
   o.kratz?.tempo((d / Math.max(8, jetzt - o.t)) * 1000);
   o.t = jetzt;
@@ -1383,9 +1387,22 @@ function strichEndet(e) {
   const o = B.offen;
   if (!o || e.pointerId !== o.zeiger) return;
   strichLaeuft(e);
+  // Erst nach ABRISS_MS bewerten: setzt der Stift so schnell nahe am Ende wieder auf, war es nur ein Abriss (strichBeginnt).
+  try { zeile.releasePointerCapture(o.zeiger); } catch { /* schon frei */ }
+  B.offen = null;
+  B.letzterEnde = performance.now();
+  const h = /** @type {NonNullable<typeof B.halb>} */ (o);
+  h.abgebrochen = performance.now();
+  h.abriss = true;
+  h.abrisse = (h.abrisse ?? 0);
+  h.uhr = window.setTimeout(beendeHalb, ABRISS_MS);
+  B.halb = h;
+}
+/** Protokoll eines fertigen Strichs (docs/testprotokoll.md, schreib-strich). @param {NonNullable<typeof B.offen>} o */
+function protokolliereStrich(o) {
   notiere("schreib-strich", { aufgabe: B.daten?.zeichen ?? null, schritt: B.schritt, klasse: o.klasse, punkte: o.punkte.length, laenge: Math.round(laenge(o.punkte)), typ: o.typ, groesse: o.groesse,
-    start: o.punkte[0].map(Math.round), abstand: B.vor[o.index] ? Math.round(Math.hypot(o.punkte[0][0] - B.vor[o.index][0][0], o.punkte[0][1] - B.vor[o.index][0][1])) : null, radius: Math.round(startRadius(B.faktor)) });
-  schliesseStrich(o);
+    start: o.punkte[0].map(Math.round), abstand: B.vor[o.index] ? Math.round(Math.hypot(o.punkte[0][0] - B.vor[o.index][0][0], o.punkte[0][1] - B.vor[o.index][0][1])) : null, radius: Math.round(startRadius(B.faktor)),
+    abrisse: o.abrisse ?? 0, spruenge: o.spruenge ?? 0 });
 }
 /** Der Strich ist zu Ende: Tupfer aufräumen, dem Prüfer geben, freigeben. @param {NonNullable<typeof B.offen>} o */
 function schliesseStrich(o) {
@@ -1422,6 +1439,8 @@ function beendeHalb() {
   clearTimeout(h.uhr);
   B.halb = null;
   h.kratz?.ende();
+  protokolliereStrich(h);
+  if (h.abriss) { h.abriss = false; schliesseStrich(h); return; }
   B.hand?.verwerfe(h);
 }
 stiftFeld(zeile);

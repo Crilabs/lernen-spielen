@@ -485,6 +485,49 @@ if (!nur || nur === "9") {
   }
 }
 
+// =========================================== Punkt 10: Stift reißt ab und springt (Protokoll 2026-12-13, Brücke) ===========================================
+if (!nur || nur === "10") {
+  const G = { pointerType: "touch", width: 50, height: 50, pressure: 0.5 };
+  // (i) der Strich reißt alle paar Punkte kurz ab (pointerup, 80 ms Pause, pointerdown am selben Ort)
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      const s = vorlage("schreiben:schwung-senkrecht", "material")[0];
+      const stueck = Math.max(2, Math.floor(s.length / 5));
+      for (let i = 0, id = 70; i < s.length - 1; i += stueck, id++) {
+        const teil = s.slice(i, Math.min(s.length, i + stueck + 1));
+        await ereignis(p, "pointerdown", teil[0], { ...G, pointerId: id });
+        for (const q of teil.slice(1)) await ereignis(p, "pointermove", q, { ...G, pointerId: id });
+        await ereignis(p, "pointerup", teil[teil.length - 1], { ...G, pointerId: id });
+        await p.waitForTimeout(80);
+      }
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("10 ein Strich mit fünf kurzen Abrissen zählt als ein Strich und löst die Aufgabe", fertig && z.versuche === 0 && !(await nochmal(p)), JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+  // (ii) die Position springt zwischendurch zur Hand und zurück (dieselbe Kennung)
+  {
+    const p = await oeffneBei("material", "schwung-senkrecht", "schreiben:schwung-senkrecht");
+    if (p) {
+      await warteSchreibbar(p, "nachfahren").catch(() => null);
+      const s = vorlage("schreiben:schwung-senkrecht", "material")[0];
+      await ereignis(p, "pointerdown", s[0], { ...G, pointerId: 80 });
+      for (const [i, q] of s.slice(1).entries()) {
+        await ereignis(p, "pointermove", q, { ...G, pointerId: 80 });
+        if (i % 3 === 1) await ereignis(p, "pointermove", [590, 280], { ...G, pointerId: 80 });
+      }
+      await ereignis(p, "pointerup", s[s.length - 1], { ...G, pointerId: 80 });
+      const fertig = await warteGeloest(p, 5000);
+      const z = await zustand(p);
+      pruefe("10 Sprünge der Position zur Hand werden verworfen, der Strich löst die Aufgabe", fertig && z.versuche === 0, JSON.stringify(z));
+      await p.context().close();
+    }
+  }
+}
+
 await browser.close();
 server.close();
 console.log(fehler ? `\n${fehler} Prüfung(en) fehlgeschlagen` : "\nalles ok");
