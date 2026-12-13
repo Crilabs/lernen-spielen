@@ -2,6 +2,12 @@
 
 ## Unveröffentlicht
 
+## v1.2.13
+
+- **Drei neue Bücher in der Bibliothek, gesprochen von Wolf Spencer:** „Hasel springt durchs Jahr“ (das Eichhörnchen, Tiere › Im Wald), „Kians Mondtagebuch“ (Weltall › Sonne, Erde, Mond) und „Tarek und das Weizenfeld“ (vom Korn zum Brot, Pflanzen und Pilze › Essen vom Feld). Je 7 Kapitel mit Fotos und Erinnerungsfragen; die Bibliothek hat damit die neuen Räume „Weltall“ und „Pflanzen und Pilze“.
+- **Neue Stimme:** Neue Aufnahmen spricht Wolf Spencer; bestehende Aufnahmen bleiben, bis sich ihr Text ändert.
+- **Selbst schreiben – Stift reißt nicht mehr ab:** Setzt der Stift innerhalb von 0,2 s nahe am Strichende wieder auf, geht derselbe Strich weiter. Sprünge der Position (etwa zur Hand und zurück) werden verworfen, und ein kurzer Kontakt weit weg vom Startpunkt gilt als Hand und gibt keinen Hinweis.
+
 ## v1.2.12
 
 - **Selbst schreiben – aufliegende Hand:** Auf Geräten, die Hand und Stift gleich groß melden, erkennt das Spiel die Hand jetzt an der Bewegung. Liegt die Hand zuerst auf und ruht, schreibt der Stift trotzdem. Ein kurzer Tupfer der Hand neben dem Startpunkt verschluckt den echten Strich danach nicht mehr.
