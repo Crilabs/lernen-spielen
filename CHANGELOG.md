@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+## v1.2.12
+
+- **Selbst schreiben – aufliegende Hand:** Auf Geräten, die Hand und Stift gleich groß melden, erkennt das Spiel die Hand jetzt an der Bewegung. Liegt die Hand zuerst auf und ruht, schreibt der Stift trotzdem. Ein kurzer Tupfer der Hand neben dem Startpunkt verschluckt den echten Strich danach nicht mehr.
+- **Test-Protokoll:** Jeder Strich enthält jetzt auch seinen Startpunkt und den Abstand zum grünen Startpunkt.
+
 ## v1.2.11
 
 - **Selbst schreiben und Leuchtschrift – Stift und Finger schreiben wieder:** In v1.2.10 galt jeder Kontakt über 28 Pixel als Hand, auf manchen Geräten schrieb deshalb gar nichts. Jetzt schreibt jeder Kontakt außer einer flachen Hand. Die aufliegende Hand erkennt das Spiel im Verhältnis: Kommt zu einem aufliegenden Kontakt eine deutlich kleinere Spitze dazu, war der erste die Hand.
