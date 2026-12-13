@@ -70,6 +70,20 @@
       "art": "sachbuch",
       "welt": "sinne",
       "familie": null
+    },
+    {
+      "id": "eichhoernchen",
+      "titel": "Hasel springt durchs Jahr",
+      "art": "sachbuch",
+      "welt": "wald-und-teich",
+      "familie": null
+    },
+    {
+      "id": "mond",
+      "titel": "Kians Mondtagebuch",
+      "art": "sachbuch",
+      "welt": "mond",
+      "familie": null
     }
   ]
 }

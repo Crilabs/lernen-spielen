@@ -1,0 +1,457 @@
+{
+  "id": "eichhoernchen",
+  "titel": "Hasel springt durchs Jahr",
+  "art": "sachbuch",
+  "welt": "wald-und-teich",
+  "familie": null,
+  "kulisse": "garten",
+  "titelbild": { "bild": "bilder/01-01.webp", "fokus": "50% 30%" },
+  "klasse": 2,
+  "quellen": [
+    {
+      "fakt": "Das Eurasische Eichhörnchen (Sciurus vulgaris) ist das einzige Eichhörnchen, das in Deutschland lebt; Grauhörnchen gibt es in Deutschland bislang nicht, ein graues Eichhörnchen bei uns trägt meist sein Winterfell.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Körper eines Eichhörnchens ist rund 20 cm lang (etwa ein kurzes Lineal), der buschige Schwanz ist fast so lang wie der Körper.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Eichhörnchen wiegt etwa 200 bis 480 g, rund 300 g (so viel wie drei Tafeln Schokolade à 100 g).",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen klettern mit langen, gebogenen Krallen und laufen kopfüber Baumstämme hinunter.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen können ihre Hinterfüße um fast 180° nach außen drehen, ohne Ober- oder Unterschenkel mitzudrehen; beim Hinunterlaufen liegen die Füße flach am Stamm und die Krallen haken sich nach oben in die Rinde.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Etnier (2025), Functional Measurement of Hind-Foot Reversal in Family Sciuridae, Northeastern Naturalist 32(2): https://www.eaglehill.us/NENAonline/articles/NENA-32-2/14-Etnier.shtml; Wildlife Online, „Squirrel Behaviour – Locomotion“: https://www.wildlifeonline.me.uk/animals/article/squirrel-behaviour-locomotion – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen springen von Ast zu Ast und von Baum zu Baum, bis zu etwa zwei Meter weit; weiche Ballen an den Pfoten fangen die Landung ab.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Wildlife Online, „Squirrel Behaviour – Locomotion“: https://www.wildlifeonline.me.uk/animals/article/squirrel-behaviour-locomotion – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der buschige Schwanz hält beim Sitzen, Laufen und Springen das Gleichgewicht und steuert; im Kobel deckt er das Eichhörnchen zu.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen haben vorn vier Finger und hinten fünf lange Zehen und halten ihr Futter mit den Vorderpfoten.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Deutsche Wildtier Stiftung, Ratgeber „Fährten und Spuren“ (PDF): https://www.deutschewildtierstiftung.de/media/pages/landingpages/ratgeber/450acca148-1707642927/ratgeber-faehrten-und-spuren_ratgeber-faehrten-und-spuren.pdf; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Das Fell kann hellrot, rotbraun, dunkelbraun oder fast schwarz sein, auch unter Geschwistern verschieden; der Bauch ist immer weiß oder hell. Männchen und Weibchen sehen gleich aus.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Winter tragen Eichhörnchen lange Haarbüschel an den Ohren (Pinselohren), im Frühling und Sommer werden sie dünner.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen wechseln ihr Fell im Frühling und im Herbst; das Winterfell ist dichter und oft dunkler oder gräulicher als das Sommerfell.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen leben in Nadel-, Laub- und Mischwäldern, aber auch in Parks, Gärten und auf Friedhöfen mit alten Bäumen; sie sind am Tag unterwegs.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Das Nest des Eichhörnchens heißt Kobel: eine Kugel aus Zweigen, innen gepolstert mit Moos, Gras, Blättern, manchmal Federn.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Kobel sitzt meist in einer Astgabel nahe am Stamm, oft hoch oben; sein Eingang ist schwer zu entdecken.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Eichhörnchen hat mehrere Kobel (zum Schlafen, Ausruhen, für die Jungen), manchmal auch eine Baumhöhle oder einen Nistkasten.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Parasiten wie Flöhe sind der wichtigste Grund, warum Eichhörnchen den Kobel wechseln.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Winterkobel hat dicke Wände (bis etwa 7 cm, etwa eine Kinderhand breit); im Winter schlafen manchmal bis zu vier Eichhörnchen in einem Kobel, sonst leben sie meist allein.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen fressen vor allem Samen und Nüsse (Haselnüsse, Walnüsse, Bucheckern, Samen aus Fichten- und Kiefernzapfen), dazu Knospen, Beeren, Pilze und manchmal Insekten oder ein Vogelei.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen haben Nagezähne, die ihr Leben lang nachwachsen (mehrere Millimeter in der Woche); sie gehören zu den Nagetieren, wie Maus und Biber.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, Ratgeber „Fährten und Spuren“ (PDF): https://www.deutschewildtierstiftung.de/media/pages/landingpages/ratgeber/450acca148-1707642927/ratgeber-faehrten-und-spuren_ratgeber-faehrten-und-spuren.pdf; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Eichhörnchen beißt ein kleines Loch in die Haselnuss und bricht die Schale in zwei fast gleiche Hälften; die Haselmaus nagt ein kreisrundes Loch.",
+      "quelle": "Deutsche Wildtier Stiftung, Ratgeber „Fährten und Spuren“ (PDF): https://www.deutschewildtierstiftung.de/media/pages/landingpages/ratgeber/450acca148-1707642927/ratgeber-faehrten-und-spuren_ratgeber-faehrten-und-spuren.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein Eichhörnchen reißt die Schuppen eines Zapfens ab und holt die Samen heraus; übrig bleibt ein zerfranster Zapfen. Unter Lieblingsbäumen (Fraßplätzen) liegen viele davon.",
+      "quelle": "Deutsche Wildtier Stiftung, Ratgeber „Fährten und Spuren“ (PDF): https://www.deutschewildtierstiftung.de/media/pages/landingpages/ratgeber/450acca148-1707642927/ratgeber-faehrten-und-spuren_ratgeber-faehrten-und-spuren.pdf; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eicheln frisst das Eichhörnchen nur wenige, in großen Mengen bekommen sie ihm nicht; die Herkunft des Namens ist ungeklärt, vielleicht von einem alten Wortstamm für „sich heftig/flink bewegen“.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; DWDS, Etymologisches Wörterbuch des Deutschen (nach Pfeifer), „Eichhörnchen“: https://www.dwds.de/wb/etymwb/Eichh%C3%B6rnchen – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Habicht und Baummarder jagen Eichhörnchen; Nahrungskette Haselnuss – Eichhörnchen – Habicht.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Herbst verstecken Eichhörnchen Nüsse und Samen als Wintervorrat in sehr vielen kleinen Verstecken: im Boden, unter Moos, nahe an Baumstämmen, in Astgabeln und Rindenspalten.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Beim Vergraben trägt das Eichhörnchen die Nuss im Maul, gräbt mit den Vorderpfoten ein Loch, legt die Nuss hinein, deckt sie zu und drückt die Erde mit der Nase fest.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Kobel lagern Eichhörnchen keine Vorräte.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen finden ihre Verstecke mit Nase, Gedächtnis und Merkpunkten wieder, eine vergrabene Nuss riechen sie sogar durch Schnee; den größten Teil finden sie wieder.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Bezirksamt Lichtenberg von Berlin, „Eichhörnchen (Sciurus vulgaris)“: https://www.berlin.de/ba-lichtenberg/auf-einen-lick/freizeit/gruen/wildtiere/artikel.1305011.php – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Eichelhäher schaut manchmal zu und plündert danach das Versteck; auch Mäuse finden Vorräte.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Aus vergessenen Nüssen und Samen wachsen im Frühling neue Bäume und Sträucher; Eichhörnchen helfen so, den Wald zu pflanzen.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; NABU NRW, Naturtipps Winter, „Eichhörnchen“: https://nrw.nabu.de/natur-und-landschaft/natur-erleben/naturtipps/winter/32810.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen halten keinen Winterschlaf wie Igel und Siebenschläfer, sondern Winterruhe: Der Körper kühlt nicht stark ab, sie wachen auf und müssen fressen.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; Klexikon, „Winterschlaf“: https://klexikon.zum.de/wiki/Winterschlaf; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen fressen sich keinen Winterspeck an; im Winter kommen sie fast jeden Tag für kurze Zeit aus dem Kobel, meist früh am Morgen, und holen Futter aus ihren Verstecken.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Bei Sturm, Regen und strenger Kälte bleiben Eichhörnchen im Kobel, manchmal mehrere Tage, eingerollt unter dem Schwanz; schwer wird es, wenn der Boden gefroren ist.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl; NABU NRW, Naturtipps Winter, „Eichhörnchen“: https://nrw.nabu.de/natur-und-landschaft/natur-erleben/naturtipps/winter/32810.html – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchenspuren: vorn vier Zehen, hinten fünf; die großen Hinterfüße landen vor den Vorderfüßen. Das Eichhörnchen hüpft wie ein Hase: Es stößt sich mit den Hinterbeinen ab, setzt zuerst die Vorderpfoten auf, und die längeren Hinterbeine schwingen an ihnen vorbei und werden davor aufgesetzt; so entstehen Gruppen aus vier Abdrücken.",
+      "quelle": "Deutsche Wildtier Stiftung, Ratgeber „Fährten und Spuren“ (PDF): https://www.deutschewildtierstiftung.de/media/pages/landingpages/ratgeber/450acca148-1707642927/ratgeber-faehrten-und-spuren_ratgeber-faehrten-und-spuren.pdf; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Bayerische Akademie für Naturschutz und Landschaftspflege (ANL), „Tiere live – Ein Aktionshandbuch für schulische und außerschulische Umweltbildung“, Kapitel „Tierspuren“ (PDF; Sprungspur: die hinteren Läufe „überfliegen“ die vorderen und werden davor gestellt; Hase setzt die Hinterläufe vor die Vorderläufe, „analog verhält es sich beim Eichhörnchen“): https://www.anl.bayern.de/projekte/tierelive/doc/014_tierspuren_ges_ba.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Januar und Februar jagen sich Eichhörnchen um die Baumstämme: Dann beginnt die Paarungszeit.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Mutter baut einen weich gepolsterten Wurfkobel und zieht die Jungen allein groß; der Vater hilft nicht.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Planet Wissen, „Eichhörnchen“: https://www.planet-wissen.de/natur/tierwelt/tiere_im_wald/pwieeichhoernchen100.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Meist kommen drei bis fünf Junge zur Welt, im Frühling und oft ein zweites Mal im Sommer; sie sind nackt und blind und wiegen etwa 10 g (etwa drei Stück Würfelzucker).",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Jungen trinken Milch, bekommen nach ein, zwei Wochen einen ersten Flaum und öffnen nach etwa einem Monat die Augen.",
+      "quelle": "Klexikon, „Eichhörnchen“: https://klexikon.zum.de/wiki/Eichhörnchen; NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Mit etwa sechs Wochen klettern die Jungen zum ersten Mal aus dem Kobel; entfernt sich eins zu weit, trägt die Mutter es im Maul zurück.",
+      "quelle": "Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Nach etwa zehn Wochen sind die Jungen selbstständig und suchen sich ein eigenes Gebiet.",
+      "quelle": "Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Bündner Naturmuseum / Naturmuseum Winterthur, „Didaktische Unterlagen zur Sonderausstellung Eichhörnchen“ (2024, PDF): https://naturmuseum.gr.ch/de/Angebote/veranstaltungen/DokumenteDidaktischeUnterlagen/Didaktische%20Unterlagen%20Eichh%C3%B6rnchen_20240311.pdf; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen sind Wildtiere, besonders geschützt und dürfen nicht als Haustier gehalten werden; sie sind nicht zahm, können kratzen und beißen. Man fasst sie nicht an und füttert sie nicht aus der Hand.",
+      "quelle": "Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl; Landestierschutzbeauftragte Berlin, „Eichhörnchen“: https://www.berlin.de/lb/tierschutz/eichhoernchen/artikel.720836.php; Bezirksamt Lichtenberg von Berlin, „Eichhörnchen (Sciurus vulgaris)“: https://www.berlin.de/ba-lichtenberg/auf-einen-lick/freizeit/gruen/wildtiere/artikel.1305011.php – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Braucht ein Eichhörnchen scheinbar Hilfe (Junges allein am Boden, verletztes oder schwaches Tier): nicht anfassen, nichts zu fressen oder trinken geben; der Erwachsene schaut aus der Ferne, ob die Mutter ihr Junges zurückholt (das tut sie oft), und ruft eine Eichhörnchen-Hilfe oder Wildtierstation an.",
+      "quelle": "Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl; Landestierschutzbeauftragte Berlin, „Eichhörnchen“: https://www.berlin.de/lb/tierschutz/eichhoernchen/artikel.720836.php; Bezirksamt Lichtenberg von Berlin, „Eichhörnchen (Sciurus vulgaris)“: https://www.berlin.de/ba-lichtenberg/auf-einen-lick/freizeit/gruen/wildtiere/artikel.1305011.php; Eichhörnchenhilfe Berlin/Brandenburg e. V., „Was jeder tun kann“ und „Jungtier folgt Mensch“: https://www.eichhoernchenhilfe-berlin.de/mithelfen/ ; https://www.eichhoernchenhilfe-berlin.de/jungtierfolgt/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Ein junges Eichhörnchen, das einem Menschen nachläuft oder am Bein hochklettert, hat seine Mutter verloren und braucht sofort Hilfe; es ist nicht gefährlich und wird nicht verscheucht; die Eichhörnchen-Hilfe kümmert sich darum.",
+      "quelle": "Landestierschutzbeauftragte Berlin, „Eichhörnchen“: https://www.berlin.de/lb/tierschutz/eichhoernchen/artikel.720836.php; Eichhörnchenhilfe Berlin/Brandenburg e. V., „Was jeder tun kann“ und „Jungtier folgt Mensch“: https://www.eichhoernchenhilfe-berlin.de/mithelfen/ ; https://www.eichhoernchenhilfe-berlin.de/jungtierfolgt/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eine flache Wasserschale im Schatten, mit einem Ast als Ausstieg und täglich frischem Wasser, hilft Eichhörnchen an heißen Tagen; im Sommer brauchen Eichhörnchen dringend Wasser (Eichhörnchenhilfe Berlin/Brandenburg: Wasserschalen „unverzichtbar im Sommer“).",
+      "quelle": "Landeshauptstadt Hannover, „Bei Hitze heimischen Wildtieren helfen“: https://www.hannover.de/Service/Presse-Medien/Hannover.de/Aktuelles/Service-2022/Bei-Hitze-heimischen-Wild%C2%ADtieren-helfen; Eichhörnchenhilfe Berlin/Brandenburg e. V., „Was jeder tun kann“ und „Jungtier folgt Mensch“: https://www.eichhoernchenhilfe-berlin.de/mithelfen/ ; https://www.eichhoernchenhilfe-berlin.de/jungtierfolgt/; BUND Naturschutz in Bayern, KG Bad Tölz-Wolfratshausen, „Jetzt Eichhörnchen im Herbst helfen!“ (PDF): https://bad-toelz.bund-naturschutz.de/fileadmin/kreisgruppen/badtoelz/dokumente/Presse/251024_PM_Eichh%C3%B6rnchen_im_Herbst.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Erwachsene füttern im Winter, vor allem bei Schnee oder gefrorenem Boden: Haselnüsse, Walnüsse, Bucheckern, Sonnenblumenkerne, ungesalzen, ungeröstet, möglichst mit Schale; in einem Futterhäuschen mit Deckel oder an einer trockenen, sauberen Stelle außer Reichweite von Katzen; keine Erdnüsse, keine Mandeln, keine Milch.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; Kreistierschutzbeirat Darmstadt-Dieburg, „Eichhörnchen – Steckbrief, Dos und Don'ts“ (PDF): https://www.ladadi.de/medien/pdfs/kreistierschutzbeauftragte/dos-donts-eichhoernchen.pdf?cid=brl; Eichhörnchenhilfe Berlin/Brandenburg e. V., „Was jeder tun kann“ und „Jungtier folgt Mensch“: https://www.eichhoernchenhilfe-berlin.de/mithelfen/ ; https://www.eichhoernchenhilfe-berlin.de/jungtierfolgt/; BUND Naturschutz in Bayern, KG Bad Tölz-Wolfratshausen, „Jetzt Eichhörnchen im Herbst helfen!“ (PDF): https://bad-toelz.bund-naturschutz.de/fileadmin/kreisgruppen/badtoelz/dokumente/Presse/251024_PM_Eichh%C3%B6rnchen_im_Herbst.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Eichhörnchen sind in Europa nicht bedroht, brauchen aber alte Bäume, Hecken und Nussbäume; wo diese fehlen, können künstliche Kobel helfen.",
+      "quelle": "NABU, „Das Eichhörnchen im Porträt“: https://www.nabu.de/tiere-und-pflanzen/saeugetiere/nager/04566.html; Deutsche Wildtier Stiftung, „Eichhörnchen“: https://www.deutschewildtierstiftung.de/wildtiere/eichhoernchen; Universität Duisburg-Essen, Fakultät für Biologie, „Eichhörnchen“: https://www.uni-due.de/biologie/fakultaet/eichhoernchen.php; BUND Naturschutz in Bayern, KG Bad Tölz-Wolfratshausen, „Jetzt Eichhörnchen im Herbst helfen!“ (PDF): https://bad-toelz.bund-naturschutz.de/fileadmin/kreisgruppen/badtoelz/dokumente/Presse/251024_PM_Eichh%C3%B6rnchen_im_Herbst.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Eichelhäher ist ein rötlich brauner Waldvogel mit einem blau-schwarz gebänderten Feld am Flügel und schwarzem Bartstreif; er sammelt und versteckt selbst Wintervorräte.",
+      "quelle": "NABU, „Eichelhäher“ (Vogelporträt): https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/eichelhaeher/; Wikipedia, „Eichelhäher“ (Abschnitt Aussehen: „blau-schwarz gebänderte Außenfahne“, „schwarzer Bartstreif“): https://de.wikipedia.org/wiki/Eichelh%C3%A4her – abgerufen 2026-12-13"
+    }
+  ],
+  "kapitel": [
+    {
+      "titel": "Gebaut für die Bäume",
+      "seiten": [
+        {
+          "text": "Am Rand eines großen Parks beginnt der Wald. Dort stehen alte Buchen, hohe Fichten und dichte Haselsträucher. Hoch oben in einer Fichte wohnt ein Eichhörnchen. Wir nennen es Hasel.\n\nHasel ist ein Weibchen. Ihr Fell ist rotbraun, ihr Bauch ist schneeweiß. Ihr Körper ist etwa so lang wie das kurze Lineal in deinem Federmäppchen. Dazu kommt der buschige Schwanz. Er ist fast noch einmal so lang.\n\nWie schwer ist so ein Eichhörnchen? Stell dir vor, du hältst drei Tafeln Schokolade in der Hand. So viel wiegt Hasel ungefähr.",
+          "bild": "bilder/01-01.webp"
+        },
+        {
+          "text": "Hasel sitzt unten im Gras. Plötzlich rennt sie los, mitten auf einen Baumstamm zu. Schon ist sie oben, ganz ohne Mühe.\n\nWie macht sie das? An jeder Pfote hat Hasel lange, gebogene Krallen. Sie sind spitz und krumm wie kleine Haken. Bei jedem Schritt haken sie sich in die Rinde. So hält sich Hasel gut fest.\n\nOben auf einem Ast schaut sich Hasel um. Dann will sie wieder hinunter, und zwar mit dem Kopf voran. Was glaubst du: Wie kommt sie kopfüber den Stamm hinunter, ohne abzurutschen?",
+          "bild": "bilder/01-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Hasel hat einen besonderen Trick. Sie kann ihre Hinterfüße fast ganz herumdrehen. Das Bein bleibt dabei, wie es ist. Nur der Fuß dreht sich.\n\nNun läuft sie kopfüber den Stamm hinab. Ihre Hinterfüße liegen flach an der Rinde. Zehen und Krallen zeigen nach oben. Die Krallen haken sich in die Rinde, wie kleine Anker. So hält Hasel sich fest, obwohl ihr Kopf nach unten zeigt.\n\nSchau einmal auf deine eigenen Füße. So weit drehen kannst du sie nicht. Deine Füße sind zum Gehen auf dem Boden gemacht. Hasels Füße sind für die Bäume gemacht.",
+          "bild": "bilder/01-03.webp"
+        },
+        {
+          "text": "Hasel will in die nächste Buche. Sie läuft bis ans Ende eines Astes. Der Ast wippt. Dann springt sie.\n\nEichhörnchen springen von Ast zu Ast und von Baum zu Baum. Bis zu etwa zwei Meter weit kommen sie. Das ist ungefähr so weit, wie ein Bett lang ist. Unter den Pfoten hat Hasel dicke, weiche Ballen. Sie fangen die Landung ab wie kleine Kissen.\n\nBeim Springen hilft auch ihr Schwanz. Er hält Hasel im Gleichgewicht und lenkt sie wie ein Steuer. Auch beim Sitzen und Laufen hält er sie im Gleichgewicht. Und nachts im Nest? Da deckt der Schwanz sie zu wie eine Decke.",
+          "bild": "bilder/01-04.webp"
+        },
+        {
+          "text": "Hasel hat eine Haselnuss gefunden. Sie setzt sich auf die Hinterbeine. Mit den Vorderpfoten hält sie die Nuss fest, fast wie mit Händen. Vorn hat sie vier Finger, hinten fünf lange Zehen.\n\nSchau dir Eichhörnchen im Park einmal genau an. Manche sind hellrot, andere rotbraun, dunkelbraun oder fast schwarz. Sogar Geschwister können ganz verschieden aussehen. Aber eins haben alle gemeinsam: Der Bauch ist immer weiß oder hell.\n\nJetzt, im Spätsommer, sind Hasels Ohren glatt und rund. Im Winter wachsen an den Ohrspitzen lange Haarbüschel. Sie sehen aus wie kleine Pinsel. Darum heißen sie Pinselohren.",
+          "bild": "bilder/01-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie kommt ein Eichhörnchen kopfüber den Stamm hinunter?",
+        "bild": "bilder/01-03.webp",
+        "antworten": [
+          "Es hält sich mit dem Schwanz fest",
+          "Es dreht seine Hinterfüße fast ganz herum",
+          "Es hat klebrige Pfoten wie Saugnäpfe"
+        ],
+        "richtig": 1,
+        "aufloesung": "Das Eichhörnchen dreht seine Hinterfüße fast ganz herum. Die Krallen haken sich in die Rinde, wie kleine Anker.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Ein Kugelhaus aus Zweigen",
+      "seiten": [
+        {
+          "text": "Es ist Herbst geworden. Die Blätter leuchten gelb und orange.\n\nIn Hasels Park stehen alte Buchen und Fichten dicht beieinander. Sie tragen Bucheckern und Zapfen voller Samen. So mögen es Eichhörnchen. Sie leben im Nadelwald, im Laubwald und im Mischwald. Aber auch in Parks, in Gärten und auf Friedhöfen mit alten Bäumen wohnen sie.\n\nEichhörnchen sind am Tag unterwegs, nachts schlafen sie. Darum kannst du sie gut beobachten. Am besten bleibst du ganz still stehen und schaust nach oben. Vielleicht huscht dann ein rotbrauner Schwanz über einen Ast.",
+          "bild": "bilder/02-01.webp"
+        },
+        {
+          "text": "Schau einmal hoch in die Fichte. Dort, wo ein dicker Ast vom Stamm abgeht, sitzt eine dunkle Kugel. Das ist Hasels Nest. Das Nest eines Eichhörnchens heißt Kobel.\n\nVon außen ist der Kobel eine Kugel aus Zweigen. Innen ist er weich gepolstert. Dafür trägt Hasel Moos, Gras und Blätter im Maul hinauf, manchmal auch eine Feder.\n\nEin Kobel sitzt meist in einer Astgabel nah am Stamm, oft hoch oben im Baum. Und wo ist der Eingang? Den findest du kaum. Von unten ist er schwer zu entdecken.",
+          "bild": "bilder/02-02.webp"
+        },
+        {
+          "text": "Hasel hat nicht nur einen Kobel. Eichhörnchen haben mehrere. In einem schläft Hasel nachts. In einem anderen ruht sie sich am Tag aus. Und im Frühling baut sie einen ganz besonderen Kobel für ihre Jungen. Manchmal wohnt ein Eichhörnchen auch in einer Baumhöhle oder in einem Nistkasten.\n\nOft zieht Hasel um, in einen anderen Kobel. Warum macht sie das? Mit der Zeit machen sich im alten Kobel Flöhe und andere kleine Plagegeister breit. Das ist der wichtigste Grund, warum Eichhörnchen den Kobel wechseln. Im anderen Kobel hat Hasel erst einmal Ruhe.",
+          "bild": "bilder/02-03.webp"
+        },
+        {
+          "text": "Für die kalte Zeit braucht Hasel einen besonders warmen Kobel. Sie stopft frisches Moos und trockenes Gras in ihren Winterkobel. Seine Wände sind sehr dick. Sie sind etwa so dick, wie deine Hand breit ist.\n\nMeistens lebt jedes Eichhörnchen für sich allein. Doch im Winter rücken manche zusammen. Dann schlafen bis zu vier Eichhörnchen in einem einzigen Kobel.\n\nHasel rollt sich ein. Ihren buschigen Schwanz legt sie über sich wie eine Decke. Draußen pfeift der kalte Wind durch die Äste. Drinnen im dicken Kobel ist es weich und trocken.",
+          "bild": "bilder/02-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum zieht ein Eichhörnchen oft in einen anderen Kobel um?",
+        "bild": "bilder/02-03.webp",
+        "antworten": [
+          "Im alten Kobel liegen zu viele Nüsse",
+          "Im alten Kobel wird es zu eng",
+          "Im alten Kobel machen sich Flöhe breit"
+        ],
+        "richtig": 2,
+        "aufloesung": "Mit der Zeit machen sich im alten Kobel Flöhe und andere kleine Plagegeister breit. Darum zieht ein Eichhörnchen oft in einen seiner anderen Kobel.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Nüsse knacken, Zapfen zupfen",
+      "seiten": [
+        {
+          "text": "Im Herbst ist der Tisch für Hasel reich gedeckt. Eichhörnchen fressen vor allem Samen und Nüsse. Hasel knabbert Haselnüsse, Walnüsse und die kleinen, dreieckigen Bucheckern. Und sie holt die Samen aus den Zapfen von Fichten und Kiefern.\n\nDazu frisst sie Knospen, Beeren und Pilze. Manchmal frisst ein Eichhörnchen auch ein Insekt oder ein Vogelei.\n\nJetzt sitzt Hasel auf einem Ast. Sie dreht eine Walnuss zwischen den Pfoten hin und her. Die Schale ist hart wie Stein. Doch Hasel hat genau das richtige Werkzeug dafür.",
+          "bild": "bilder/03-01.webp"
+        },
+        {
+          "text": "Vorn im Maul hat Hasel lange, scharfe Nagezähne. Damit nagt sie die harte Schale auf. Dabei nutzen sich die Zähne ab. Doch sie wachsen ihr ganzes Leben lang nach, jede Woche ein kleines Stück. So bleiben sie immer lang genug.\n\nTiere mit solchen Nagezähnen nennt man Nagetiere. Die Maus ist ein Nagetier, der Biber auch, und das Eichhörnchen gehört dazu.\n\nUnter einem Haselstrauch findest du leere Nussschalen. Manche sind in zwei Hälften zerbrochen. In eine andere ist ein kleines, kreisrundes Loch genagt. Was glaubst du: Welche Nüsse hat Hasel gefressen?",
+          "bild": "bilder/03-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Hasel macht es so: Sie beißt ein kleines Loch in die Schale. Dann bricht sie die Schale auf. Übrig bleiben zwei fast gleich große Hälften. Die Nüsse mit den zwei Hälften hat also Hasel gefressen.\n\nDie Nuss mit dem kreisrunden Loch war ein anderes Tier. So nagt die Haselmaus. Jedes Tier öffnet eine Nuss auf seine eigene Weise.\n\nSolche Spuren kannst du selbst suchen. Schau im Herbst unter Haselsträuchern nach. Findest du zwei Hälften? Dann war hier ein Eichhörnchen. Vielleicht hast du es gar nicht gesehen, aber die Schalen verraten es.",
+          "bild": "bilder/03-03.webp"
+        },
+        {
+          "text": "Hasel hat einen Fichtenzapfen gepflückt. Sie hält ihn mit den Vorderpfoten fest und dreht ihn. Schuppe für Schuppe reißt sie ab. Unter den Schuppen sitzen kleine Samen. Die holt sie heraus und frisst sie.\n\nAm Ende bleibt nur die Mitte des Zapfens übrig. Sie sieht zerfranst und zerzaust aus, ein bisschen wie ein abgenagter Apfel. Um sie herum liegen die abgerissenen Schuppen.\n\nEichhörnchen haben Lieblingsplätze zum Fressen. Unter so einem Baum liegen viele zerfranste Zapfen. Wenn du so einen Platz findest, weißt du: Hier frisst oft ein Eichhörnchen.",
+          "bild": "bilder/03-04.webp"
+        },
+        {
+          "text": "Eichhörnchen haben auch Feinde. Der Habicht und der Baummarder jagen sie. So hängen Pflanzen und Tiere zusammen wie die Glieder einer Kette. Die Haselnuss wird vom Eichhörnchen gefressen, das Eichhörnchen vom Habicht. Das nennt man eine Nahrungskette.\n\nUnd die Eicheln? Der Name „Eichhörnchen“ klingt, als würde es vor allem Eicheln fressen. Doch Eicheln frisst ein Eichhörnchen nur wenige. Viele davon bekommen ihm nicht. Woher der Name kommt, weiß niemand genau. Vielleicht kommt er von einem uralten Wort für „sich flink bewegen“. Das würde gut zu Hasel passen.",
+          "bild": "bilder/03-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum bleiben die Nagezähne eines Eichhörnchens immer lang genug?",
+        "bild": "bilder/03-02.webp",
+        "antworten": [
+          "Sie wachsen das ganze Leben lang nach",
+          "Sie sind so hart, dass nichts abgeht",
+          "Sie fallen aus, und neue kommen nach"
+        ],
+        "richtig": 0,
+        "aufloesung": "Beim Nagen nutzen sich die Zähne ab. Doch sie wachsen das ganze Leben lang nach, jede Woche ein kleines Stück.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Verstecken und Wiederfinden",
+      "seiten": [
+        {
+          "text": "Jetzt im Herbst hat Hasel viel zu tun. Sie sammelt Nüsse und Samen für den Winter. Das ist ihr Vorrat.\n\nDoch sie bringt ihn nicht an einen einzigen Ort. Sie verteilt ihn auf sehr viele kleine Verstecke. Eine Nuss steckt sie in die Erde, eine andere unter das Moos. Viele kommen nah an einen Baumstamm. Manchmal klemmt sie eine Nuss in eine Astgabel oder in einen Spalt in der Rinde.\n\nUnd im Kobel? Da liegt keine einzige Nuss. Ihre Vorräte bewahren Eichhörnchen nie im Kobel auf.",
+          "bild": "bilder/04-01.webp"
+        },
+        {
+          "text": "Schau Hasel einmal beim Verstecken zu. Sie trägt eine Haselnuss im Maul. Unter einer Buche hält sie an.\n\nMit den Vorderpfoten gräbt sie schnell ein kleines Loch. Sie legt die Nuss hinein. Dann scharrt sie Erde und Laub darüber. Zum Schluss drückt sie alles mit der Nase fest. Fertig ist das Versteck, und schon flitzt sie zur nächsten Nuss.\n\nSo geht es viele Tage lang. Bald fallen Blätter auf die Verstecke, und im Winter liegt vielleicht Schnee darauf. Was glaubst du: Wie findet Hasel ihre Nüsse dann wieder?",
+          "bild": "bilder/04-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Hasel hat eine feine Nase. Damit riecht sie eine vergrabene Nuss im Boden. Das schafft sie sogar durch den Schnee hindurch.\n\nDazu kommt ihr Gedächtnis. Hasel merkt sich ungefähr, wo sie etwas versteckt hat. Dabei helfen ihr Merkpunkte in der Umgebung. Das kann ein dicker Stein sein oder ein umgefallener Baumstamm. Dort schnuppert sie dann, bis sie die Nuss findet.\n\nMit Nase und Gedächtnis findet ein Eichhörnchen den größten Teil seiner Verstecke wieder. Viele Menschen denken, Eichhörnchen vergessen die meisten Verstecke. Doch so ist es nicht.",
+          "bild": "bilder/04-03.webp"
+        },
+        {
+          "text": "Nicht immer ist Hasel allein. Oben in einer Eiche sitzt ein Eichelhäher. Das ist ein Vogel mit blau und schwarz gestreiften Federn am Flügel. Er schaut genau zu, wo Hasel gräbt.\n\nKaum ist Hasel weg, fliegt der Eichelhäher hinunter. Er holt die Nuss aus dem Versteck. So plündern Eichelhäher manchmal die Verstecke von Eichhörnchen. Auch Mäuse finden ab und zu einen Vorrat und naschen mit.\n\nHasel hat aber sehr viele Verstecke. Darum bleibt ihr genug, auch wenn einmal eine Nuss fehlt.",
+          "bild": "bilder/04-04.webp"
+        },
+        {
+          "text": "Ein paar Verstecke findet Hasel nie wieder. Die Nüsse und Samen bleiben dort in der Erde liegen, den ganzen Winter lang.\n\nIm Frühling passiert dann etwas Erstaunliches. Aus einer vergessenen Haselnuss wächst ein kleiner Keim. Er schiebt sich durch die Erde, und bald zeigen sich die ersten grünen Blätter. Aus einer vergessenen Buchecker kann eine junge Buche wachsen.\n\nSo entstehen aus vergessenen Verstecken neue Bäume und Sträucher. Ganz ohne Absicht pflanzen Eichhörnchen den Wald. Vielleicht ist auch der Haselstrauch am Parkweg so entstanden, aus einer vergessenen Nuss.",
+          "bild": "bilder/04-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wo bewahrt ein Eichhörnchen seinen Wintervorrat auf?",
+        "bild": "bilder/04-01.webp",
+        "antworten": [
+          "In seinem warmen Kobel",
+          "In vielen kleinen Verstecken",
+          "In einer großen Vorratskammer"
+        ],
+        "richtig": 1,
+        "aufloesung": "Ein Eichhörnchen verteilt seinen Vorrat auf sehr viele kleine Verstecke, in der Erde, unter Moos und in Rindenspalten. Im Kobel bewahrt es nie Vorräte auf.",
+        "seite": 0
+      }
+    },
+    {
+      "titel": "Winterruhe statt Winterschlaf",
+      "seiten": [
+        {
+          "text": "Der Winter ist da. Hasel sieht jetzt anders aus als im Sommer. Im Herbst hat sie ihr Fell gewechselt. Das Winterfell ist dichter und dunkler, es schimmert ein bisschen grau. Und an ihren Ohren stehen lange Pinsel. Siehst du im Winter ein graues Eichhörnchen? Dann trägt es meist sein Winterfell.\n\nDer Igel und der Siebenschläfer halten jetzt Winterschlaf. Sie schlafen tief und fest, bis zum Frühling.\n\nHasel kriecht in ihren Winterkobel. Was glaubst du: Schläft sie jetzt auch bis zum Frühling?",
+          "bild": "bilder/05-01.webp",
+          "frage": true
+        },
+        {
+          "text": "Hasel hält keinen Winterschlaf. Eichhörnchen halten Winterruhe. Das ist etwas anderes. Ihr Körper kühlt dabei nicht stark ab. Sie schlafen viel, aber sie wachen immer wieder auf.\n\nUnd sie müssen auch im Winter fressen. Denn Eichhörnchen fressen sich keinen Winterspeck an. Darum kommt Hasel fast jeden Tag kurz aus dem Kobel, meist früh am Morgen.\n\nJetzt braucht sie ihre Verstecke. Sie schnuppert über den Schnee, gräbt mit den Vorderpfoten und holt eine Haselnuss hervor. Ihr Vorrat aus dem Herbst ist ihr Futter für den Winter.",
+          "bild": "bilder/05-02.webp"
+        },
+        {
+          "text": "Manchmal tobt draußen ein Sturm. Regen prasselt, oder es wird bitterkalt. Dann bleibt Hasel im Kobel, manchmal mehrere Tage lang. Sie rollt sich ganz klein zusammen und legt den Schwanz über sich.\n\nSchwer wird es für Eichhörnchen, wenn der Boden gefroren ist. Dann kommen sie schlecht an ihre Verstecke in der Erde. Gut, dass Hasel manche Nüsse auch in Astgabeln und Rindenspalten versteckt hat.\n\nNach ein paar Tagen wird es milder. Die Sonne scheint auf den Schnee. Hasel schaut aus dem Kobel und klettert den Stamm hinunter.",
+          "bild": "bilder/05-03.webp"
+        },
+        {
+          "text": "Über Nacht ist frischer Schnee gefallen. Jetzt kannst du lesen, wo Hasel gelaufen ist. Eichhörnchen hinterlassen besondere Spuren.\n\nSchau genau hin. Die kleinen Abdrücke der Vorderpfoten zeigen vier Zehen. Die großen Abdrücke der Hinterpfoten zeigen fünf Zehen. Und etwas ist seltsam: Die Hinterfüße landen vor den Vorderfüßen! Beim Hüpfen setzt das Eichhörnchen zuerst die Vorderpfoten auf. Dann schwingen die Hinterbeine an ihnen vorbei nach vorn.\n\nSo entsteht immer wieder eine Gruppe aus vier Abdrücken. Die Spur führt über den Schnee, von Baum zu Baum.",
+          "bild": "bilder/05-04.webp"
+        },
+        {
+          "text": "Im Januar wird es im Park plötzlich lebhaft. Zwei Eichhörnchen jagen sich um einen Baumstamm. Rundherum geht es, hinauf und wieder hinunter. Dann springen sie zum nächsten Baum, und alles beginnt von vorn.\n\nDiese wilden Jagden haben einen Grund. Jetzt beginnt die Zeit, in der Eichhörnchen einen Partner suchen.\n\nAuch Hasel saust um die Buche, ein Männchen dicht hinter ihr. Männchen und Weibchen sehen übrigens gleich aus. Du kannst sie von außen kaum unterscheiden. Bald wird es Frühling. Und dann gibt es in Hasels Kobel etwas Neues.",
+          "bild": "bilder/05-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie verbringt ein Eichhörnchen den Winter?",
+        "bild": "bilder/05-02.webp",
+        "antworten": [
+          "Es schläft tief und fest bis zum Frühling",
+          "Es ist den ganzen Winter munter unterwegs",
+          "Es schläft viel und wacht immer wieder auf"
+        ],
+        "richtig": 2,
+        "aufloesung": "Eichhörnchen halten keinen Winterschlaf, sondern Winterruhe. Sie schlafen viel, wachen aber immer wieder auf und holen sich fast jeden Tag Futter.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Hasels Junge",
+      "seiten": [
+        {
+          "text": "Im März baut Hasel einen neuen Kobel. Es ist ein Wurfkobel, ein Kobel für ihre Jungen. Sie polstert ihn besonders dick und weich, mit Moos, Gras und Blättern.\n\nBald darauf kommen die Jungen zur Welt. Es sind vier. Eichhörnchen bekommen meist drei bis fünf Junge. Die Jungen sind nackt und blind und ganz winzig. Jedes wiegt nur etwa so viel wie drei Stück Würfelzucker.\n\nHasel zieht ihre Jungen ganz allein groß. Der Vater hilft nicht mit. Oft bekommen Eichhörnchen im Sommer noch ein zweites Mal Junge.",
+          "bild": "bilder/06-01.webp"
+        },
+        {
+          "text": "Die Jungen trinken Milch bei ihrer Mutter. Sie liegen eng aneinander im weichen Kobel und schlafen viel.\n\nNach ein, zwei Wochen wächst ihnen ein erster, feiner Flaum. Nach etwa einem Monat öffnen sie die Augen. Jetzt sieht man auch, welche Farbe ihr Fell bekommt. Zwei Junge sind rotbraun wie Hasel. Eins wird hellrot, und eins wird fast schwarz. Trotzdem sind alle vier Geschwister.\n\nDraußen wird es grün, die Buchen bekommen frische Blätter. Hasel wechselt jetzt ihr Fell. Ihr Sommerfell wächst, und die Pinsel an ihren Ohren werden dünner.",
+          "bild": "bilder/06-02.webp"
+        },
+        {
+          "text": "Die Jungen sind etwa sechs Wochen alt. Zum ersten Mal klettern sie aus dem Kobel. Vorsichtig tasten sie sich über den Ast. Ihre Krallen halten schon gut in der Rinde.\n\nEin Junges klettert ein Stück zu weit weg. Hasel ist sofort bei ihm. Sie nimmt es vorsichtig ins Maul und trägt es zurück zum Kobel. Das machen Eichhörnchenmütter so, wenn sich ein Junges zu weit entfernt.\n\nJeden Tag klettern die Jungen etwas sicherer. Bald sitzen alle vier wieder nebeneinander am Kobel, dicht bei Hasel.",
+          "bild": "bilder/06-03.webp"
+        },
+        {
+          "text": "Mit etwa zehn Wochen sind die Jungen selbstständig. Sie finden ihr Futter jetzt allein.\n\nEins nach dem anderen zieht los. Jedes sucht sich ein eigenes Gebiet mit Bäumen, Nüssen und Zapfen. Vielleicht wohnt eins davon bald am anderen Ende des Parks. Vielleicht entdeckst du es dort, das fast schwarze Eichhörnchen.\n\nEs ist Sommer geworden. Hasel trägt jetzt ihr leichtes, rotbraunes Sommerfell. Ihre Ohren sind wieder glatt und rund. Ruhig sitzt sie auf ihrem Ast in der Fichte. Sie holt die Samen aus einem Zapfen.",
+          "bild": "bilder/06-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wer zieht junge Eichhörnchen groß?",
+        "bild": "bilder/06-01.webp",
+        "antworten": [
+          "Die Mutter ganz allein",
+          "Mutter und Vater zusammen",
+          "Die ganze Eichhörnchenfamilie gemeinsam"
+        ],
+        "richtig": 0,
+        "aufloesung": "Die Mutter zieht ihre Jungen ganz allein groß, der Vater hilft nicht mit. Für die Jungen baut sie einen weich gepolsterten Wurfkobel.",
+        "seite": 0
+      }
+    },
+    {
+      "titel": "Richtig helfen",
+      "seiten": [
+        {
+          "text": "Im Sommer ist im Park viel los. Hasel kommt oft ganz nah an die Bank, auf der du mit einem Erwachsenen sitzt. Vielleicht möchtest du sie gern streicheln.\n\nDoch Hasel ist ein Wildtier. Auch wenn sie nah herankommt, ist sie nicht zahm. Eichhörnchen sind bei uns besonders geschützt. Niemand darf sie als Haustier halten.\n\nDarum fasst du ein Eichhörnchen nicht an. Du streichelst es nicht, und du fütterst es nicht aus der Hand. Ein Eichhörnchen kann kratzen und beißen. Schau lieber aus der Ferne zu. Dann siehst du, wie Hasel frisst, gräbt und klettert.",
+          "bild": "bilder/07-01.webp"
+        },
+        {
+          "text": "Es ist ein heißer Tag im Juli. Die Sonne brennt, und es hat lange nicht geregnet. Auch Eichhörnchen müssen trinken. An heißen Tagen brauchen sie dringend Wasser.\n\nZusammen mit einem Erwachsenen kannst du helfen. Ihr stellt im Garten eine flache Schale mit Wasser in den Schatten. In die Schale legt ihr einen Ast. An ihm kann ein Tier wieder herausklettern. Jeden Tag kommt frisches Wasser hinein.\n\nAm Nachmittag kommt Hasel vorbei. Sie hält sich am Rand der Schale fest, beugt sich hinunter und trinkt.",
+          "bild": "bilder/07-02.webp"
+        },
+        {
+          "text": "Manchmal sieht es so aus, als bräuchte ein Eichhörnchen Hilfe. Vielleicht sitzt ein junges Eichhörnchen allein am Boden. Oder ein Tier wirkt verletzt oder sehr schwach.\n\nDann gilt: Fass es nicht an. Gib ihm nichts zu fressen und nichts zu trinken. Hol einen Erwachsenen.\n\nDer Erwachsene schaut erst aus der Ferne. Oft kommt die Mutter und holt ihr Junges zurück. Ist das Tier verletzt, oder bleibt das Junge lange allein? Dann ruft der Erwachsene bei einer Eichhörnchen-Hilfe oder einer Wildtierstation an. Dort wissen Menschen genau, was zu tun ist.",
+          "bild": "bilder/07-03.webp"
+        },
+        {
+          "text": "Manchmal passiert etwas Erstaunliches. Ein junges Eichhörnchen läuft einem Menschen hinterher. Vielleicht klettert es sogar an einem Bein hoch.\n\nDas Junge ist nicht gefährlich. Es findet seine Mutter nicht mehr und sucht Hilfe. Verscheuch es nicht.\n\nBleib ruhig stehen und ruf sofort einen Erwachsenen. Das Junge braucht nämlich gleich Hilfe, nicht erst später. Der Erwachsene ruft bei der Eichhörnchen-Hilfe an. Dort kennen sich Menschen mit jungen Eichhörnchen aus. Sie sagen genau, was jetzt zu tun ist, und kümmern sich um das Junge.",
+          "bild": "bilder/07-04.webp"
+        },
+        {
+          "text": "Im Winter, wenn Schnee liegt oder der Boden gefroren ist, finden Eichhörnchen schwer Futter. Dann können Erwachsene ihnen helfen. Füttern ist Sache der Erwachsenen.\n\nIns Futterhäuschen kommen Haselnüsse, Walnüsse, Bucheckern oder Sonnenblumenkerne. Sie sind nicht gesalzen und nicht geröstet. Am besten haben die Nüsse noch ihre Schale. Daran haben die Zähne gut zu tun. Erdnüsse und Mandeln gehören nicht hinein. Milch bekommen Eichhörnchen nie.\n\nDas Futterhäuschen hat einen Deckel. Es hängt an einer trockenen, sauberen Stelle, an die keine Katze herankommt. Vielleicht hängt im nächsten Winter so ein Häuschen im Garten am Park. Dann kannst du Hasel vom Fenster aus beim Knacken zuschauen.",
+          "bild": "bilder/07-05.webp"
+        },
+        {
+          "text": "Hasels Fichte ist schon sehr alt. Solche alten Bäume brauchen Eichhörnchen, dazu dichte Hecken und Nussbäume. Dort finden sie Futter und Platz für ihre Kobel. Wo alte Bäume fehlen, können künstliche Kobel helfen. In Europa sind Eichhörnchen nicht bedroht.\n\nDer Sommer geht langsam zu Ende. Am Haselstrauch werden die Nüsse reif. Hasel sitzt auf ihrem Ast in der Fichte und putzt sich den Schwanz. Bald sammelt sie wieder Nüsse für den Winter. Und bald wachsen ihr wieder Pinsel an den Ohren.\n\nEin ganzes Eichhörnchenjahr ist vorbei. Wenn du das nächste Mal im Park bist, schau nach oben. Vielleicht siehst du dort ein Eichhörnchen wie Hasel.",
+          "bild": "bilder/07-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Ein junges Eichhörnchen sitzt allein am Boden. Was tust du?",
+        "bild": "bilder/07-03.webp",
+        "antworten": [
+          "Es hochheben und mit nach Hause nehmen",
+          "Es nicht anfassen, einen Erwachsenen holen",
+          "Ihm etwas zu fressen und trinken geben"
+        ],
+        "richtig": 1,
+        "aufloesung": "Fass es nicht an, nimm es nicht mit und gib ihm nichts zu fressen oder zu trinken. Hol einen Erwachsenen, der bei einer Eichhörnchen-Hilfe anrufen kann.",
+        "seite": 2
+      }
+    }
+  ]
+}

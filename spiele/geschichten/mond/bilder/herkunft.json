@@ -1,0 +1,596 @@
+{
+ "01-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. A plain white house wall on a clear winter afternoon, seen straight on and filling most of the lower frame; strong low winter sun from the RIGHT outside the frame: the right half of the wall brightly lit, with a clearly visible sharp vertical shadow edge, the left part of the wall (behind a protruding house corner or a wall pillar) clearly in soft blue shade; long shadows of bare branches falling on the wall to the LEFT. Above the wall in the pale blue daytime sky a small pale waxing half moon (first quarter), lit on the RIGHT, straight terminator, realistic small size. No sun visible, no people, no windows with sun reflections.",
+  "usage": {
+   "input_tokens": 491,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 491
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2247
+  }
+ },
+ "01-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Mami: only hands, forearms, legs, no face; fair skin with freckles on the back of the hands, short nails; dark green wool sweater sleeves, brown corduroy trousers; outdoors dark green down jacket and brown lace-up boots. Experiment in a completely dark room: a matte white styrofoam ball on a dark table, seen from the side. A small flashlight held by Mami's freckled fair hand with a dark green knitted sleeve enters from the far RIGHT edge of the frame at the same height as the ball's centre, pointing exactly horizontally to the LEFT at the ball, so the light hits the ball from the side (90 degrees to the camera). The RIGHT half of the ball is brightly lit, the LEFT half is in complete darkness, almost invisible against the black background, with a clear soft vertical boundary through the middle of the ball. The flashlight does not point at the camera. Everything else almost black. No faces.",
+  "usage": {
+   "input_tokens": 541,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 541
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2297
+  }
+ },
+ "01-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Dusk seen from a window: below on the street a switched-on street lamp with warm light, above it in the deep blue sky a small thin waxing crescent moon lit on the RIGHT, low in the southwest, a few first faint stars high up far from the moon. No sun, no light rays, no lamp at the moon, no ball.",
+  "usage": {
+   "input_tokens": 430,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 430
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2186
+  }
+ },
+ "01-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Photo through a window at dusk, looking southwest over a neighbour's gabled roof; low above the roof, near the last orange glow of sunset, a thin waxing crescent moon lit on the RIGHT (lower right), the rest of the disc faintly visible in dim grey (earthshine); moon small, realistic size. In the foreground on a wide pale windowsill a closed dark blue notebook with no writing and a pencil, Kian's hand in a rust-red sleeve resting on it. White wooden window frame.",
+  "usage": {
+   "input_tokens": 529,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 529
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2285
+  }
+ },
+ "01-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up like through a telescope of a thin waxing crescent moon lit on the RIGHT, the rest of the disc clearly but faintly visible in dim grey (earthshine) with the dark maria of the real near side faintly visible; deep blue to black sky, no stars on or in the moon disc, no foreground.",
+  "usage": {
+   "input_tokens": 424,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 424
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2180
+  }
+ },
+ "02-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Mama: only hands, forearms, legs, no face; dark brown skin, short nails, a slim silver ring; light grey knitted cardigan sleeves, black trousers. Dark living room phase experiment: a bare light bulb of a floor lamp at the RIGHT edge of the frame; to the left of it in the picture center Mama's hand (dark brown skin, light grey cardigan sleeve) holds a matte white ball at arm's length slightly above eye level. The bulb is the same distance from the camera as the ball, directly beside it on its right, so the light comes exactly from the side: seen from the camera exactly the RIGHT half of the ball is bright with a straight boundary, like a waxing half moon. Otherwise dark.",
+  "usage": {
+   "input_tokens": 506,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 506
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2262
+  }
+ },
+ "02-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian's moon diary: A5 notebook with a plain dark blue cover without any writing; white pages with a grid of square boxes containing pencil-drawn moon shapes, the lit part coloured in with yellow crayon, the dark part empty or light grey; no numbers, dates or words; waxing shapes lit on the right, waning shapes lit on the left; a pencil next to it. Evening just after sunset: above the bare branches of an apple tree in the south a waxing half moon (first quarter): right half bright, straight terminator, dark blue sky, moon small and clear. In the blurry foreground a windowsill with the open diary showing only crescents and one half moon drawn, two empty boxes. No full moon anywhere, no nearly full moons in the diary.",
+  "usage": {
+   "input_tokens": 517,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 517
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2273
+  }
+ },
+ "02-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Kian's moon diary: A5 notebook with a plain dark blue cover without any writing; white pages with a grid of square boxes containing pencil-drawn moon shapes, the lit part coloured in with yellow crayon, the dark part empty or light grey; no numbers, dates or words; waxing shapes lit on the right, waning shapes lit on the left; a pencil next to it. Open moon diary on a windowsill, close view of the page: a row of square boxes, in order from left to right: thin crescent lit on the right, EMPTY square box with nothing drawn in it, thicker crescent lit on the right, half moon lit on the right, EMPTY square box with nothing drawn in it, nearly full moon, full moon. Pencil-drawn moons, lit part coloured yellow, dark part light grey; all other boxes below are empty. The two empty boxes are plain squares sitting between drawn moons, not at the end. One of Kian's hands holds a pencil. Winter garden visible through the window, small waxing half moon in the sky lit on the right.",
+  "usage": {
+   "input_tokens": 648,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 648
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2404
+  }
+ },
+ "02-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Full moon night: a wintry garden with hoar frost on the lawn in silvery moonlight, a bare apple tree casting a soft shadow, house, hedge and wooden fence; a full moon medium-high in the southeast, small realistic size with no visible detail on the disc; only a few faint stars. No person.",
+  "usage": {
+   "input_tokens": 424,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 424
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2180
+  }
+ },
+ "03-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Late evening before bedtime: view from a window into a clear starry sky over a garden and a neighbour's roof, no moon in the sky at all; Kian's hand in a rust-red sleeve holds the curtain aside. Calm, not eerie, a warm light from a window opposite.",
+  "usage": {
+   "input_tokens": 484,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 484
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2240
+  }
+ },
+ "03-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Fingernail test at dusk, winter with hoar frost. Point of view along a child's outstretched arm in a dark blue winter jacket sleeve with a rust-red knitted cuff, only the bare hand and forearm, no face. The index finger points straight up, the other fingers curled. The full moon hangs right beside the fingertip at the same height, slightly to the upper right, and the moon disc is clearly SMALLER than the fingernail: only about HALF as wide as the fingernail, tiny, as it really appears at arm's length (the fingernail would cover it completely). The finger is large and close, the moon is a tiny pale yellowish dot with faint dark maria of the real near side, low over frosty fields in the east, pink and blue twilight sky, no stars. Finger and moon both sharp. Never make the moon as wide as the fingernail. No sun visible.",
+  "usage": {
+   "input_tokens": 616,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 616
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2372
+  }
+ },
+ "03-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Moonrise: evening twilight over flat fields in the east, pink and blue sky, just above a far line of trees a rising full moon, slightly yellowish, small realistic size (like a fingernail at arm's length), no comparison objects. In the foreground Kian's hand (dark blue jacket cuff) on a wooden fence. No finger in front of the moon, no second moon, no oversized moon.",
+  "usage": {
+   "input_tokens": 510,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 510
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2266
+  }
+ },
+ "04-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian's moon diary: A5 notebook with a plain dark blue cover without any writing; white pages with a grid of square boxes containing pencil-drawn moon shapes, the lit part coloured in with yellow crayon, the dark part empty or light grey; no numbers, dates or words; waxing shapes lit on the right, waning shapes lit on the left; a pencil next to it. The open diary seen from above with two large pencil drawings side by side: left a half moon (right half coloured yellow, left half empty), right a full moon; in both the grey patches (maria) in the same places as on the real near side (on the half moon only on the lit half). Pencil beside it. No writing.",
+  "usage": {
+   "input_tokens": 509,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 509
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2265
+  }
+ },
+ "04-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Side view, completely dark room, matte dark table. The ONLY light source is one bare glowing light bulb at the far left edge. In the middle a matte white styrofoam ball: its left half facing the bulb is brightly lit, its right half is in deep black shadow, with a sharp straight vertical boundary between bright and dark halves, so the ball looks like a half moon lit from the left. At the far right a small globe with its left side faintly lit only, the rest in darkness, no light from the front, no bright reflections on the table, no writing, no labels, no people",
+  "usage": {
+   "input_tokens": 482,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 482
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2238
+  }
+ },
+ "04-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Sharp close-up of the full moon, real near side with maria as in the NASA photo, black sky, no foreground, no stars on the disc, no lamp, no ball.",
+  "usage": {
+   "input_tokens": 395,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 395
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2151
+  }
+ },
+ "05-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up of the waxing half moon along the straight terminator between bright (right) and dark (left): many craters and mountain ranges with long black shadows falling to the left into the dark; black sky.",
+  "usage": {
+   "input_tokens": 401,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 401
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2157
+  }
+ },
+ "05-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. A baking tray with a thick layer of white flour dusted thinly with cocoa; in it several round craters with raised rims where bright flour shows, various sizes, small pebbles in some. Kian's hand (rust-red sleeve) drops a small pebble from above. Kitchen table, bright light.",
+  "usage": {
+   "input_tokens": 489,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 489
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2245
+  }
+ },
+ "05-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Mami: only hands, forearms, legs, no face; fair skin with freckles on the back of the hands, short nails; dark green wool sweater sleeves, brown corduroy trousers; outdoors dark green down jacket and brown lace-up boots. Twilight just after sunset (red glow at the horizon, sun not in the image), in the south a small waxing half moon lit on the RIGHT; in the foreground Mami's hand (dark green sleeve, freckles) holds black binoculars without any print, lowered, resting on a garden fence. No view through binoculars, no moon close-up.",
+  "usage": {
+   "input_tokens": 480,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 480
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2236
+  }
+ },
+ "05-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian's moon diary: A5 notebook with a plain dark blue cover without any writing; white pages with a grid of square boxes containing pencil-drawn moon shapes, the lit part coloured in with yellow crayon, the dark part empty or light grey; no numbers, dates or words; waxing shapes lit on the right, waning shapes lit on the left; a pencil next to it. The open diary under a desk lamp with one large pencil drawing of a half moon lit on the RIGHT, with small craters and shadows along the straight terminator and grey maria; beside it black binoculars and a pencil; outside the window it is night. No writing.",
+  "usage": {
+   "input_tokens": 493,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 493
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2249
+  }
+ },
+ "06-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. A round dark baking tray filled with a thick layer of white flour lightly dusted with cocoa, with several round craters with raised rims, on a kitchen table by a window, soft daylight indoors. Kian's two hands in rust-red knitted sleeves with ribbed cuffs hold the rim of the tray. From the right side a cloud of flour has just puffed up over the tray, the craters at the edge of the cloud are blurred and half covered by flour. Behind: a blurred plain kitchen wall, no landscape, no snow, no sky, no moon, no face. Bright, cheerful.",
+  "usage": {
+   "input_tokens": 536,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 536
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2292
+  }
+ },
+ "04-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up like through a telescope, no foreground: the full moon, the dark maria of the real near side clearly visible, slightly warm yellowish tone against a deep blue night sky, the disc filling about half the image width. No drawn rabbit, no face, nothing added.",
+  "usage": {
+   "input_tokens": 414,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 414
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2170
+  }
+ },
+ "07-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Top-down view from directly above on a light wooden table: one grapefruit seen from above as a round disc, and directly in front of it, touching each other in a perfectly straight row from the left edge of the grapefruit to its right edge, four small whole walnuts in their shells, the row exactly as long as the grapefruit is wide (each walnut a quarter of the grapefruit's width: small walnuts, the grapefruit large). The four walnuts together are not longer than the grapefruit is wide, the row ends exactly at the grapefruit's edge. Simple, uncluttered, soft daylight.",
+  "usage": {
+   "input_tokens": 464,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 464
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2220
+  }
+ },
+ "07-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. At the start of a long hallway (light wooden floor, white walls, at least four meters long) a grapefruit lies on the floor; in the foreground Kian's hand (rust-red sleeve) holds a walnut and a rolled-up yellow tape measure. No walnut further down the hallway.",
+  "usage": {
+   "input_tokens": 483,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 483
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2239
+  }
+ },
+ "06-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Jumping in the garden: Kian's legs in grey winter boots and dark blue trousers in mid-jump above the wintry lawn with hoar frost, no snow, crop down to the hips. Bright winter day.",
+  "usage": {
+   "input_tokens": 470,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 470
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2226
+  }
+ },
+ "07-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. View very close to the floor from the grapefruit (front, sharp) along a long hallway with light wooden floor and white walls; an extended yellow tape measure (only tick marks, no readable numbers) runs to the end of the hallway where a tiny walnut lies.",
+  "usage": {
+   "input_tokens": 411,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 411
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2167
+  }
+ },
+ "07-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Dusk seen through a white-framed window, looking southwest. Outside, directly above the gabled roof of a neighbour's house, the orange glow of the sunset sits right behind and just above the roof ridge; the thin waxing crescent moon (lit on the RIGHT, lower right side, rest of the disc faintly dim grey as earthshine, no stars inside the disc, small realistic size) hangs low just ABOVE AND LEFT of that glow, close to the horizon, so that its bright edge faces the glow at lower right. The sun is not visible. On a wide pale windowsill in the foreground the open, almost full moon diary (A5 notebook with a plain dark blue cover without writing; white pages with a grid of square boxes with pencil-drawn moon shapes, the lit part coloured in yellow crayon, waxing shapes lit on the right, waning shapes lit on the left; about two thirds of the boxes filled, some empty, no numbers or words), a pencil lying in the fold. Kian's hands with rust-red sleeves resting at the edge. Nothing else on the windowsill: no lantern, no figurine, no plants.",
+  "usage": {
+   "input_tokens": 660,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 660
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2416
+  }
+ },
+ "06-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up on the surface of the moon. A single sharp boot print with clear tread ridges in fine grey moon dust, crisp edges, hard black shadows from glaring sunlight coming from the side, scattered small grey pebbles. The horizon is a low, slightly uneven line near the top; above it only completely empty, pure black sky. Nothing in the sky: no moon, no planet, no Earth, no stars. No astronaut, no flag, no rocket, no equipment.",
+  "usage": {
+   "input_tokens": 445,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 445
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2201
+  }
+ },
+ "03-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Bright blue afternoon sky above bare tree crowns; in it, pale, a waxing half moon slightly more than half, lit on the RIGHT, in the southeast, its lit side toward the sun which is outside the frame on the right. No thin crescent. Kian's bare hand (dark blue jacket sleeve) points with one finger at the moon. No binoculars, no sun in the image.",
+  "usage": {
+   "input_tokens": 506,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 506
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2262
+  }
+ },
+ "02-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up like through a telescope of a waxing gibbous, nearly full moon: large, bright on the right and in the middle, with a thin dark curved band along the LEFT edge (night side), curved terminator, real near side with maria, black sky, no foreground, no stars on the disc.",
+  "usage": {
+   "input_tokens": 422,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 422
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2178
+  }
+ },
+ "05-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Close-up of a section of the full moon: large dark grey smooth plains (maria) next to bright cratered highlands, real near side; no blue, no water, black sky.",
+  "usage": {
+   "input_tokens": 398,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 398
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2154
+  }
+ },
+ "03-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Kian (child about 7): only hands, forearms, legs, feet, never face or head; fair slightly rosy skin, short clean fingernails; indoors a rust-red knitted sweater with ribbed cuffs and dark blue jeans; outdoors a dark blue winter jacket with rust-red cuffs and grey winter boots, bare hands. Mami: only hands, forearms, legs, no face; fair skin with freckles on the back of the hands, short nails; dark green wool sweater sleeves, brown corduroy trousers; outdoors dark green down jacket and brown lace-up boots. School walk in the early morning twilight: a sidewalk of a residential street, the sky in the east (LEFT) brighter, above the rooftops in the south a waning half moon (last quarter): LEFT half bright, straight terminator, small realistic size, its lit side facing left toward the coming sun. In the foreground Kian's hand (dark blue jacket, rust-red cuff) in Mami's hand (dark green down jacket, freckled fair hand). No faces.",
+  "usage": {
+   "input_tokens": 575,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 575
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2331
+  }
+ },
+ "06-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Frozen garden, fresh powder snow on a lawn, early morning sunlight. In the lower left foreground a pair of legs in dark blue trousers and grey winter boots stands in the snow, crop below the knees. Directly behind the boots a single straight line of about eight sharply cut boot prints, each with clear crisp edges, an oval sole outline and visible tread ridges, alternating left and right, leading away from the boots across the white lawn toward a bare apple tree with a low hedge behind it. Calm, bright, blue sky. No moon, no moon dust, no wind-blown snow, no animal tracks.",
+  "usage": {
+   "input_tokens": 482,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 482
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2238
+  }
+ },
+ "04-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, natural light, calm and clear, subject centered, bright enough, winter in Germany (bare trees, hoar frost). No text, no letters, no numbers, no logos, no watermarks anywhere in the image. Never show a human face or head: people appear only as hands, forearms, legs, feet. Astronomy must be accurate: Northern Hemisphere, waxing moon is lit on the RIGHT, waning moon lit on the LEFT, the lit side always faces the sun; the unlit part of the moon disc is black or faintly grey, with no stars inside the disc; the moon's dark maria and craters match the real near side of the Moon as in NASA photos, no fantasy craters, no blue seas; in landscape scenes the moon is small and realistically sized (like a fingernail at arm's length), never a huge moon behind roofs or trees; the sun is never visible. Circle game in the garden, low hip-height crop: in the hoar frost on the lawn a ring of small boot footprints around a pair of adult legs in the center (brown corduroy trousers, brown lace-up boots); on the ring a pair of legs in dark blue trousers and grey winter boots. Background house, fence, hedge and bare apple tree. Only legs, no upper bodies, no faces.",
+  "usage": {
+   "input_tokens": 441,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 441
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2197
+  }
+ }
+}

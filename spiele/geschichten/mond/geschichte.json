@@ -1,0 +1,424 @@
+{
+  "id": "mond",
+  "titel": "Kians Mondtagebuch",
+  "art": "sachbuch",
+  "welt": "mond",
+  "familie": null,
+  "kulisse": "garten",
+  "titelbild": { "bild": "bilder/03-03.webp", "fokus": "50% 20%" },
+  "klasse": 2,
+  "quellen": [
+    {
+      "fakt": "Der Mond leuchtet nicht selbst; er ist eine Kugel aus Gestein, die von der Sonne angestrahlt wird, und wir sehen das Sonnenlicht, das von ihm zurückkommt.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; ESO Supernova, „Warum gibt es Mondphasen?“: https://supernova.eso.org/exhibition/0206/?lang=de; IAU OAE, Glossar „Mond“: https://www.astro4edu.org/de/resources/glossary/term/203/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Sonne ist ein Stern und leuchtet selbst wie die Sterne in der Nacht; der Mond ist kein Stern, er leuchtet, weil die Sonne ihn anstrahlt.",
+      "quelle": "Klexikon, „Sonne“: https://klexikon.zum.de/wiki/Sonne; Lehrplan Grundschule Sachunterricht Sachsen, Kl. 1/2 LB 4 „Sterne und Mond als Lichtquelle/Reflektor“: https://ltdata1.informatik.uni-hamburg.de/HCDS/EDU/pdfs/SU_1301_SN_GrS.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Sonne beleuchtet immer eine Hälfte der Mondkugel; die andere Hälfte liegt im Dunkeln.",
+      "quelle": "NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; NASA Space Place, „What Are the Moon's Phases?“: https://spaceplace.nasa.gov/moon-phases/; DLR next, „Die Mondphasen im Obst-Planetarium“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/die-mondphasen-im-obst-planetarium – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im dunklen Zimmer ist eine weiße Kugel nicht zu sehen; mit einer Taschenlampe angestrahlt, wird die beleuchtete Seite hell und die andere bleibt dunkel.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond ist hell genug, um bei Vollmond und klarem Himmel die Nacht zu erhellen, und ist auch in der Stadt gut zu sehen.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Bei einer schmalen Sichel schimmert der dunkle Teil des Mondes oft schwach grau (Erdschein): Sonnenlicht, das von der Erde zum Mond geworfen wird.",
+      "quelle": "NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Gestalt des Mondes ändert sich nicht wirklich; der Mond wandert um die Erde, und wir sehen von seiner immer halb beleuchteten Kugel mal alles, mal die Hälfte, mal einen schmalen Rand und mal nichts.",
+      "quelle": "NASA Space Place, „What Are the Moon's Phases?“: https://spaceplace.nasa.gov/moon-phases/; NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; IAU OAE, Glossar „Mondphase“: https://www.astro4edu.org/de/resources/glossary/term/182/; DLR next, „Die Mondphasen im Obst-Planetarium“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/die-mondphasen-im-obst-planetarium – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Gestalten heißen Neumond (gar nicht zu sehen, die helle Hälfte schaut von uns weg), Sichel, Halbmond (gerade Grenze zwischen Hell und Dunkel) und Vollmond; man kann sie mit einer Lampe und einem Ball nachstellen; den Ball hält man dabei etwas höher als den eigenen Kopf, damit dessen Schatten den „Vollmond“ nicht verdunkelt.",
+      "quelle": "LISA Sachsen-Anhalt, Fachlehrplan Sachunterricht Grundschule (Stand 01.08.2026), Schuleingangsphase: https://www.bildung-lsa.de/files/7c5f6ff122fa27b7eb9822ab54ee6396/FLP_GS_Sachunt_LT_01082026.pdf; IAU OAE, Glossar „Mondphase“: https://www.astro4edu.org/de/resources/glossary/term/182/; DLR next, „Die Mondphasen im Obst-Planetarium“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/die-mondphasen-im-obst-planetarium; NASA JPL Education, „Moon Phases – Science Lesson“ („Make sure they hold their moon high enough so the ‚sunlight‘ is not blocked by their head.“): https://www.jpl.nasa.gov/edu/resources/lesson-plan/moon-phases/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Nach Neumond wird der Mond voller (zunehmend), nach Vollmond schmaler (abnehmend); auf der Nordhalbkugel ist der zunehmende Mond rechts hell, der abnehmende links.",
+      "quelle": "NASA Space Place, „What Are the Moon's Phases?“: https://spaceplace.nasa.gov/moon-phases/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“ (a-Merkhilfe): https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Von einem Vollmond bis zum nächsten vergehen ungefähr 29,5 Tage, also ungefähr ein Monat.",
+      "quelle": "NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; IAU OAE, Glossar „Mondphase“: https://www.astro4edu.org/de/resources/glossary/term/182/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Wörter „Monat“ und „Mond“ stammen aus derselben alten Wurzel; „Monat“ bezeichnete den Zeitraum zwischen Vollmond und Vollmond.",
+      "quelle": "DWDS, Etymologisches Wörterbuch (nach Pfeifer), „Monat“: https://www.dwds.de/wb/Monat – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In einem Mondtagebuch malt man jeden Tag die Gestalt des Mondes; bei Wolken bleibt das Feld leer, manchmal sieht man den Mond nur morgens oder vormittags, und um Neumond ist er ein paar Tage lang auch bei klarem Himmel nicht zu sehen (die erste feine Sichel zeigt sich erst etwa anderthalb Tage nach Neumond).",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; Land Niederösterreich, Kindermagazin „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf; NASA Science, „Moon Phases“ (New Moon „is not visible“): https://science.nasa.gov/moon/moon-phases/; Wikipedia, „Neumond“ („Erst etwa anderthalb Tage nach dem astronomischen Neumondtermin wird der äußerste Rand der Mondscheibe wieder sichtbar“): https://de.wikipedia.org/wiki/Neumond – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der dunkle Teil des Mondes ist kein Schatten der Erde, sondern seine Nachtseite, die gerade keine Sonne bekommt.",
+      "quelle": "OpenStax, Astronomy 2e, Kap. 4.5 „Phases and Motions of the Moon“: https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon; NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond ist oft auch am Tag zu sehen, blass vor dem blauen Himmel.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond geht jeden Tag etwa 50 Minuten später auf als am Tag davor.",
+      "quelle": "OpenStax, Astronomy 2e, Kap. 4.5 „Phases and Motions of the Moon“: https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Am Taghimmel sieht man den Mond am besten um den Halbmond herum: Der zunehmende Halbmond geht ungefähr mittags auf und ist am Nachmittag zu sehen, der etwas vollere zunehmende Mond geht am Nachmittag auf; der abnehmende Halbmond geht ungefähr mittags unter und ist am Vormittag noch zu sehen. Die schmale Sichel steht nah bei der Sonne und zeigt sich erst in der Dämmerung: die zunehmende am Abend nach Sonnenuntergang, die abnehmende früh am Morgen vor Sonnenaufgang.",
+      "quelle": "NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Vollmond steht der Sonne gegenüber: Er geht ungefähr bei Sonnenuntergang auf und bei Sonnenaufgang unter und ist darum die ganze Nacht zu sehen.",
+      "quelle": "NASA Science, „Moon Phases“: https://science.nasa.gov/moon/moon-phases/; OpenStax, Astronomy 2e, Kap. 4.5 „Phases and Motions of the Moon“: https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon; DLR next, „Die Mondphasen im Obst-Planetarium“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/die-mondphasen-im-obst-planetarium – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Dicht über dem Horizont wirkt der Mond größer als hoch am Himmel, doch Fotos zeigen dieselbe Größe; ein Fingernagel am ausgestreckten Arm deckt ihn unten wie oben zu; warum das Gehirn sich täuscht, ist nicht sicher geklärt.",
+      "quelle": "NASA Science, „The Moon Illusion: Why Does the Moon Look So Big Sometimes?“: https://science.nasa.gov/solar-system/moon/the-moon-illusion-why-does-the-moon-look-so-big-sometimes/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Den Mond kann man mit bloßen Augen gefahrlos anschauen; in die Sonne darf man nie schauen, ein Fernglas bündelt die Sonnenstrahlen zusätzlich, und schon wenige Sekunden können die Augen dauerhaft schädigen; Kinder holen das Fernglas darum erst nach Sonnenuntergang heraus.",
+      "quelle": "Deutsche Ophthalmologische Gesellschaft (DOG), Pressemitteilung „Partielle Sonnenfinsternis am 12. August 2026“: https://dog.org/wp-content/uploads/sites/11/2026/08/DOG_PM_Sonnenfinsternis_August_2026_F.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond zeigt der Erde immer dieselbe Seite; die dunklen Flecken liegen immer an derselben Stelle, die Rückseite ist von der Erde aus nie zu sehen.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; DLR next, „Immer dieselbe Seite“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/immer-dieselbe-seite; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond dreht sich genau einmal um sich selbst, während er einmal um die Erde wandert; das kann man nachspielen, indem ein Kind um ein anderes herumgeht und es dabei immer anschaut.",
+      "quelle": "DLR next, „Immer dieselbe Seite“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/immer-dieselbe-seite; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Rückseite des Mondes ist nicht dunkel: Bei Neumond ist sie voll beleuchtet, und jede Stelle des Mondes bekommt im Lauf eines Monats Sonne.",
+      "quelle": "DLR next, „Hat der Mond eine ‚dunkle Seite‘?“: https://www.dlr.de/de/next/raumfahrt/universum/42-astronomische-fragen/hat-der-mond-eine-dunkle-seite; OpenStax, Astronomy 2e, Kap. 4.5 „Phases and Motions of the Moon“: https://openstax.org/books/astronomy-2e/pages/4-5-phases-and-motions-of-the-moon – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "An einer Stelle des Mondes scheint die Sonne ungefähr zwei Wochen lang, dann ist es dort ungefähr zwei Wochen Nacht.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; DLR next, „Hat der Mond eine ‚dunkle Seite‘?“: https://www.dlr.de/de/next/raumfahrt/universum/42-astronomische-fragen/hat-der-mond-eine-dunkle-seite – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In den dunklen Flecken des Mondes sehen Menschen Bilder: in Deutschland den „Mann im Mond“, in China einen Hasen, in Kenia ein Krokodil.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“ (S. 11 und Anhang): https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; DLR next, „Woher stammt der Mann im Mond?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/woher-stammt-der-mann-im-mond – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Mit bloßem Auge sieht man auf dem Mond helle und dunkle Flächen, am besten bei Vollmond.",
+      "quelle": "DLR next, „Woher stammt der Mann im Mond?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/woher-stammt-der-mann-im-mond; NASA Science, „Moon Viewing Tips“: https://science.nasa.gov/moon/viewing-tips/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die dunklen Flächen heißen „Meere“ (lateinisch Mare), haben aber kein Wasser; früher hielt man sie für Meere, heute weiß man: Es sind riesige Ebenen aus erkalteter Lava, dunkler als der Rest des Mondes.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; DLR next, „Woher stammt der Mann im Mond?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/woher-stammt-der-mann-im-mond; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/; Land Niederösterreich, „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Krater sind runde Mulden mit einem Rand in allen Größen; sie entstanden vor sehr langer Zeit durch Gesteinsbrocken aus dem All, nicht durch Vulkane; die größten sieht man mit bloßem Auge.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; DLR next, „Woher stammt der Mann im Mond?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/woher-stammt-der-mann-im-mond; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Mit dem Fernglas sieht man Krater und Berge am besten nicht bei Vollmond, sondern bei Halbmond oder Sichel: An der Grenze zwischen Hell und Dunkel steht die Sonne auf dem Mond tief, und die Ränder werfen lange Schatten; bei Vollmond wirkt alles flach.",
+      "quelle": "NASA Science, „Moon Viewing Tips“: https://science.nasa.gov/moon/viewing-tips/; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Krater kann man selbst machen: Mehl auf ein Blech, etwas Kakao darübersieben, kleine Steinchen hineinfallen lassen.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; Land Niederösterreich, „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Vor gut 400 Jahren schaute Galileo Galilei als einer der Ersten mit einem Fernrohr zum Mond und sah Berge, Täler und Krater.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Auf dem Mond gibt es keine Luft zum Atmen und darum keinen Wind, keinen Regen, keine Wolken, kein Wetter.",
+      "quelle": "Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/; Land Niederösterreich, „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Fußspuren im feinen grauen Mondstaub bleiben sehr lange erhalten, weil kein Wind und kein Regen sie verwischt; die Spuren der Menschen, die vor über 50 Jahren auf dem Mond waren, sind viel später von einer Raumsonde aus der Umlaufbahn fotografiert worden.",
+      "quelle": "Land Niederösterreich, „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf; NASA Science, „Apollo 11 Landing Site“ (LRO-Aufnahme 2010): https://science.nasa.gov/resource/apollo-11-landing-site-2/; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Auch uralte Krater sind auf dem Mond deshalb gut zu sehen; auf der Erde hätten Wind, Wasser und Pflanzen sie längst verwischt.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; Land Niederösterreich, „ForscheN“ Nr. 2 „Mond“: https://noel.gv.at/noe/Wissenschaft-Forschung/ForscheN-Magazin_02_Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "In voller Sonne wird es auf dem Mond etwa 127 °C heiß (heißer als kochendes Wasser), im Dunkeln etwa −173 °C kalt (viel kälter als in der Antarktis mit etwa −90 °C); Ursache sind der zweiwöchige Mondtag und die fehlende Luft.",
+      "quelle": "NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/; Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; Klexikon, „Antarktis“: https://klexikon.zum.de/wiki/Antarktis – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Der Mond zieht weniger stark als die Erde; auf dem Mond fühlt man sich viel leichter und kann viel höher springen.",
+      "quelle": "DLR next, „Wie weit? Wie groß? Wie schwer?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/wie-weit-wie-gross-wie-schwer; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Die Erde ist fast viermal so breit wie der Mond.",
+      "quelle": "DLR next, „Wie weit? Wie groß? Wie schwer?“: https://www.dlr.de/de/next/raumfahrt/sonnensystem/mission-apollo-11-mond-special/was-man-ueber-den-mond-wissen-sollte/wie-weit-wie-gross-wie-schwer; Klexikon, „Mond“: https://klexikon.zum.de/wiki/Mond; Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Zwischen Erde und Mond hätten ungefähr 30 Erden nebeneinander Platz; Bilder in Büchern zeigen den Mond oft viel zu nah an der Erde.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“: https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf; NASA Science, „Earth's Moon: Facts“: https://science.nasa.gov/moon/facts/ – abgerufen 2026-12-13"
+    },
+    {
+      "fakt": "Im Maßstab 1 : 100 000 000 ist die Erde etwa 12,7 cm groß (wie eine Grapefruit), der Mond etwa 3,5 cm (wie eine Walnuss), und er liegt etwa 3,84 m entfernt.",
+      "quelle": "Haus der Astronomie Heidelberg, UNAWE-MINT-Box „Abenteuer Astronomie“, Kapitel „Der Mond“ (Entfernungsmodell): https://www.haus-der-astronomie.de/3844699/UiaB-Kapitel-Der-Mond.pdf – abgerufen 2026-12-13"
+    }
+  ],
+  "kapitel": [
+    {
+      "titel": "Licht von der Sonne",
+      "seiten": [
+        {
+          "text": "Es ist Winter, und draußen wird es früh dunkel. Kian steht am Fenster und schaut in den Garten. Über dem Dach der Nachbarn leuchtet eine ganz schmale Mondsichel. Sie ist rechts hell und sehr dünn.\n\nKian schaut genauer hin. Der Rest des Mondes ist gar nicht ganz weg. Er schimmert schwach grau, wie hinter einem Schleier.\n\nMama legt ein neues Heft auf die Fensterbank. Es soll Kians Mondtagebuch werden. Einen Monat lang will Kian jeden Tag nach dem Mond schauen. Heute malt er die erste Sichel hinein. Den grauen Schimmer malt er mit Bleistift dazu.",
+          "bild": "bilder/01-01.webp"
+        },
+        {
+          "text": "Die Sichel strahlt hell am dunklen Abendhimmel. Hoch oben funkeln die ersten Sterne. Unten auf der Straße geht die Laterne an.\n\nKian überlegt. In der Laterne steckt eine Lampe, darum leuchtet sie. Die Sterne leuchten auch, ganz von allein. Und der Mond? Er ist so hell, dass man ihn sogar mitten in der Stadt gut sieht. In einer klaren Vollmondnacht ist es draußen richtig hell.\n\nWas glaubst du: Leuchtet der Mond selbst, so wie eine Lampe?",
+          "bild": "bilder/01-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Der Mond hat kein eigenes Licht. Er ist eine riesige Kugel aus Stein. Die Sonne strahlt ihn an. Was wir am Himmel sehen, ist Sonnenlicht. Es fällt auf den Mond und kommt von dort zu uns zurück.\n\nMit der Sonne ist es anders. Die Sonne ist ein Stern. Sie leuchtet selbst, so wie die Sterne in der Nacht. Der Mond ist kein Stern.\n\nDenk an eine weiße Hauswand im Sonnenschein. Sie strahlt hell, aber sie leuchtet nicht selbst. In der Nacht ist sie dunkel. Mit dem Mond ist es genauso.",
+          "bild": "bilder/01-03.webp"
+        },
+        {
+          "text": "Das kann Kian selbst ausprobieren. Am Abend macht er sein Zimmer ganz dunkel. Auf dem Tisch liegt ein weißer Ball. Kian sieht ihn nicht. Der Ball leuchtet ja nicht von selbst.\n\nDann knipst Mami, Kians andere Mama, eine Taschenlampe an. Sie leuchtet den Ball von der Seite an. Sofort ist er da! Aber hell ist er nur auf der Seite, die zur Lampe schaut. Die andere Hälfte bleibt dunkel.\n\nSo ist es auch mit dem Mond. Die Sonne macht immer eine Hälfte der Mondkugel hell. Die andere Hälfte liegt im Dunkeln. Kian malt den Ball mit seiner hellen Hälfte ins Tagebuch.",
+          "bild": "bilder/01-04.webp"
+        },
+        {
+          "text": "Und der graue Schimmer vom ersten Abend? Auch er ist Licht, das zurückgeworfen wird.\n\nDie Sonne scheint nicht nur auf den Mond. Sie scheint auch auf die Erde. Die Erde wirft einen Teil dieses Lichts weiter, hinauf zum Mond. So wie der Mond Licht zu uns wirft. Dieses Licht von der Erde macht den dunklen Teil des Mondes schwach grau. Es heißt Erdschein. Am besten siehst du ihn bei einer schmalen Sichel.\n\nDas Licht macht also eine weite Reise. Es fliegt von der Sonne zur Erde und von dort zum Mond. Vom Mond kommt es zurück, bis zu Kian ans Fenster.",
+          "bild": "bilder/01-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum ist der Mond am Himmel so hell?",
+        "bild": "bilder/01-03.webp",
+        "antworten": [
+          "Er leuchtet selbst, wie eine Lampe",
+          "Er ist ein Stern, wie die Sonne",
+          "Die Sonne strahlt ihn an, wie eine Hauswand"
+        ],
+        "richtig": 2,
+        "aufloesung": "Der Mond hat kein eigenes Licht. Die Sonne strahlt ihn an, und ihr Licht kommt vom Mond zu uns zurück.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Sichel, Halbmond, Vollmond",
+      "seiten": [
+        {
+          "text": "Jeden Tag schaut Kian nach dem Mond. Und jeden Abend ist die Sichel ein Stück dicker. An zwei Abenden bleibt das Feld im Tagebuch leer. Da hängen dicke Wolken am Himmel, und vom Mond ist nichts zu sehen.\n\nWenige Tage später ist der Mond ein halber Kreis. Rechts ist er hell, links dunkel. Die Grenze zwischen Hell und Dunkel ist eine gerade Linie. Das ist der Halbmond. Kian malt ihn sorgfältig in sein Heft.\n\nWas glaubst du: Wie sieht der Mond eine Woche später aus?",
+          "bild": "bilder/02-01.webp",
+          "frage": true
+        },
+        {
+          "text": "Eine Woche später steht ein runder, heller Mond über dem Garten. Es ist Vollmond! Der ganze Garten liegt in silbernem Licht.\n\nIst der Mond in dieser Woche gewachsen? Nein, das sieht nur so aus. Der Mond ist immer eine ganze Kugel. Und immer ist eine Hälfte von der Sonne hell. Aber der Mond wandert um die Erde herum. Unterwegs sehen wir mal seine ganze helle Hälfte. Mal sehen wir die Hälfte davon, mal nur einen schmalen Rand. Und manchmal sehen wir gar nichts davon.",
+          "bild": "bilder/02-02.webp"
+        },
+        {
+          "text": "Kian und Mama spielen es im dunklen Wohnzimmer nach. Eine Lampe ohne Schirm ist die Sonne. Kian ist die Erde. Mama trägt den weißen Ball als Mond langsam um Kian herum. Sie hält ihn ein bisschen höher als Kians Kopf. Kian dreht sich mit und schaut immer auf den Ball.\n\nIst der Ball zwischen Kian und der Lampe, sieht Kian nur seine dunkle Seite. Das ist Neumond. Der Mond ist da, aber gar nicht zu sehen. Seine helle Hälfte schaut von uns weg.\n\nSteht der Ball seitlich, ist er halb hell, wie ein Halbmond. Steht er gegenüber der Lampe, leuchtet er ganz rund. Das ist Vollmond.",
+          "bild": "bilder/02-03.webp"
+        },
+        {
+          "text": "Nach Neumond sehen wir jeden Tag ein bisschen mehr von der hellen Hälfte. Der Mond wird voller. Man sagt: Er nimmt zu. Nach Vollmond sehen wir jeden Tag weniger davon. Er nimmt ab.\n\nBei uns ist der zunehmende Mond rechts hell, der abnehmende links. Das kannst du dir gut merken: Rechts hell, er wird voller.\n\nUnd der dunkle Teil des Mondes? Viele denken, dort liegt der Schatten der Erde. Doch es ist die Nachtseite des Mondes. Dort scheint gerade keine Sonne hin, wie auf der dunklen Seite des Balls.",
+          "bild": "bilder/02-04.webp"
+        },
+        {
+          "text": "Wie lange dauert es, bis der Mond wieder genauso aussieht? Von einem Vollmond bis zum nächsten vergeht ungefähr ein Monat. Nicht umsonst klingen Monat und Mond so ähnlich. Die beiden Wörter sind verwandt. Mit Monat meinten die Menschen früher die Zeit von Vollmond zu Vollmond. Sie haben die Zeit also nach dem Mond eingeteilt.\n\nMit einem Mondtagebuch kannst du das selbst herausfinden. Schau jeden Tag nach dem Mond und male ihn. Meist findest du ihn am Abend. Manchmal musst du am Morgen suchen. Ist es bewölkt, bleibt das Feld leer. Ein paar Tage im Monat findest du ihn gar nicht. Dann ist Neumond. Nach ungefähr 30 Tagen ist dieselbe Gestalt wieder da.",
+          "bild": "bilder/02-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum sieht der Mond mal rund und mal wie eine Sichel aus?",
+        "bild": "bilder/02-02.webp",
+        "antworten": [
+          "Der Schatten der Erde deckt ihn zu",
+          "Wir sehen verschieden viel von seiner hellen Hälfte",
+          "Der Mond wächst und wird wieder kleiner"
+        ],
+        "richtig": 1,
+        "aufloesung": "Der Mond ist immer eine ganze Kugel, und eine Hälfte ist immer hell. Er wandert um die Erde, und unterwegs sehen wir mal mehr, mal weniger von seiner hellen Hälfte.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Der Mond am Tag",
+      "seiten": [
+        {
+          "text": "Ein paar Tage nach Vollmond passiert etwas Seltsames. Jeden Abend schaut Kian vor dem Schlafengehen aus dem Fenster. Der Himmel ist klar, die Sterne funkeln. Aber der Mond ist nicht da.\n\nIst er verschwunden? Nein. Der Mond geht jeden Tag ungefähr eine Stunde später auf als am Tag davor.\n\nDer Vollmond steht der Sonne gegenüber. Er geht auf, wenn die Sonne untergeht. Er geht unter, wenn sie aufgeht. Darum sieht man ihn die ganze Nacht. Danach kommt der Mond Tag für Tag später. Jetzt geht er erst auf, wenn Kian schon schläft.",
+          "bild": "bilder/03-01.webp"
+        },
+        {
+          "text": "Ein paar Tage später geht Kian mit Mami zur Schule. Es ist noch früh, und der Himmel wird gerade hell. Da ist er ja! Über den Dächern hängt ein halber Mond. Diesmal ist er links hell. Es ist ein abnehmender Halbmond.\n\nAm Samstag findet Kian ihn sogar am Vormittag. Die Sonne scheint, und der Himmel ist blau. Der Mond steht blass und hell im Blau, wie ein Stück Wolke.\n\nDer Mond gehört also nicht nur zur Nacht. Oft sieht man ihn auch am Tag. Man muss nur wissen, wann man suchen muss.",
+          "bild": "bilder/03-02.webp"
+        },
+        {
+          "text": "Wann sieht man den Mond am Tag? Ist er ungefähr halb und rechts hell, findest du ihn schon am Nachmittag. Ist er ungefähr halb und links hell, steht er noch am Vormittag am Himmel. Die ganz schmale Sichel steht nah bei der Sonne. Sie zeigt sich erst in der Dämmerung, abends oder früh am Morgen.\n\nDen Mond darfst du ohne Gefahr mit bloßen Augen anschauen, am Tag wie nachts. Aber in die Sonne schaust du nie. Ein Fernglas holst du erst heraus, wenn die Sonne untergegangen ist. Ein Fernglas bündelt das Sonnenlicht. Schon wenige Sekunden können den Augen für immer schaden.",
+          "bild": "bilder/03-03.webp"
+        },
+        {
+          "text": "Kian blättert zurück zum Vollmond. An diesem Abend stand er im Garten, als die Sonne hinter ihm unterging. Vor ihm stieg der Mond über den Feldern auf, dicht über dem Horizont. Das ist die Linie, wo Himmel und Erde sich treffen. Der Mond sah riesig aus, wie ein großer runder Teller. Später, hoch am Himmel, wirkte er viel kleiner.\n\nKian hat beide Monde gemalt: einen großen unten und einen kleinen oben.\n\nWas glaubst du: War der Mond dicht über dem Horizont wirklich größer?",
+          "bild": "bilder/03-04.webp",
+          "frage": true
+        },
+        {
+          "text": "Der Mond war unten genauso groß wie später hoch oben. Fotos zeigen das: Unten und oben ist er auf dem Bild gleich groß. Unser Kopf lässt ihn unten nur größer wirken. Warum das so ist, wissen auch Fachleute noch nicht genau.\n\nDu kannst es selbst prüfen. Strecke deinen Arm ganz aus und halte den Zeigefinger vor den Mond. Der Fingernagel deckt ihn ganz zu, unten am Horizont wie hoch am Himmel.\n\nAm Abend nach Vollmond probiert Kian es aus. Der riesige Mond verschwindet hinter seinem Fingernagel. Später, hoch oben, verschwindet er genauso.",
+          "bild": "bilder/03-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wann kann man den Mond am Himmel sehen?",
+        "bild": "bilder/03-02.webp",
+        "antworten": [
+          "Oft auch am Tag, nicht nur nachts",
+          "Nur nachts, am Tag ist er weg",
+          "Jeden Abend, immer zur gleichen Zeit"
+        ],
+        "richtig": 0,
+        "aufloesung": "Der Mond gehört nicht nur zur Nacht. Oft sieht man ihn auch am Tag, blass und hell im Blau.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Immer dasselbe Gesicht",
+      "seiten": [
+        {
+          "text": "Kian legt seine Bilder vom Halbmond und vom Vollmond nebeneinander. Auf beiden hat er die dunklen Flecken gemalt. Und sie liegen an derselben Stelle!\n\nDer Mond zeigt uns immer dieselbe Seite. Jede Nacht sehen seine Flecken gleich aus, bei Halbmond wie bei Vollmond. Bei Halbmond ist nur ein Teil davon hell.\n\nDie andere Seite des Mondes heißt Rückseite. Von der Erde aus kann man sie nie sehen. Wie geht das?",
+          "bild": "bilder/04-01.webp"
+        },
+        {
+          "text": "Dreht sich der Mond also gar nicht? Das probieren Kian, Mama und Mami im Garten aus. Mami stellt sich in die Mitte. Sie ist die Erde. Kian ist der Mond. Er geht langsam im Kreis um Mami herum. Dabei schaut er sie die ganze Zeit an. Mama steht am Rand und schaut zu.\n\nHinter Mami sieht Kian nacheinander das Haus, den Zaun, die Hecke und den Apfelbaum. Dann ist er wieder am Anfang. Mama lacht. Kian hat sich einmal ganz um sich selbst gedreht. Er hat es kaum gemerkt.",
+          "bild": "bilder/04-02.webp"
+        },
+        {
+          "text": "Genau so macht es der Mond. Er dreht sich einmal um sich selbst, während er einmal um die Erde wandert. Darum schaut er uns immer mit derselben Seite an. Seine Rückseite bleibt immer von uns abgewandt.\n\nViele Leute nennen die Rückseite die dunkle Seite des Mondes. Sie glauben, dort ist es immer finster. Kein Licht, nie ein Sonnenstrahl.\n\nWas glaubst du: Ist es auf der Rückseite des Mondes immer dunkel?",
+          "bild": "bilder/04-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Die Rückseite ist nicht dunkel. Sie bekommt genauso viel Sonne wie die Vorderseite. Denk an den Ball und die Lampe. Bei Neumond schaut die helle Hälfte von uns weg. Dann scheint die Sonne voll auf die Rückseite!\n\nJede Stelle des Mondes bekommt im Lauf eines Monats Sonne. Ein Tag auf dem Mond ist aber sehr lang. An einer Stelle scheint die Sonne ungefähr zwei Wochen lang. Dann ist es dort ungefähr zwei Wochen lang Nacht.\n\nStell dir vor, bei dir würde es zwei Wochen lang nicht dunkel. Und danach zwei Wochen lang nicht hell.",
+          "bild": "bilder/04-04.webp"
+        },
+        {
+          "text": "In den dunklen Flecken sehen Menschen Bilder, so wie in Wolken. In Deutschland erzählt man vom Mann im Mond. In China sehen viele Menschen einen Hasen. In Kenia sehen manche ein Krokodil. Oft sehen Menschen darin etwas, das sie gut kennen.\n\nKian betrachtet den Vollmond lange. Erst sieht er nur Flecken. Dann erkennt er zwei Augen und einen runden Mund. Mami sieht etwas ganz anderes, einen springenden Hasen.\n\nSchau beim nächsten Vollmond selbst hinauf. Was siehst du in den Flecken?",
+          "bild": "bilder/04-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum sehen wir vom Mond immer dieselbe Seite?",
+        "bild": "bilder/04-03.webp",
+        "antworten": [
+          "Er dreht sich nie um sich selbst",
+          "Er dreht sich einmal pro Runde um uns",
+          "Seine Rückseite liegt immer im Dunkeln"
+        ],
+        "richtig": 1,
+        "aufloesung": "Der Mond dreht sich einmal um sich selbst, während er einmal um die Erde wandert. Darum schaut er uns immer mit derselben Seite an.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Krater und Meere ohne Wasser",
+      "seiten": [
+        {
+          "text": "Schon mit bloßem Auge siehst du auf dem Mond helle und dunkle Flächen. Am besten klappt das bei Vollmond.\n\nDie dunklen Flächen heißen Meere, auf Lateinisch Mare. Früher hielten die Menschen sie wirklich für Meere voller Wasser. Doch in diesen Meeren gibt es kein Wasser. Die dunklen Flächen sind riesige, flache Ebenen aus Stein. Vor sehr langer Zeit floss dort heiße, flüssige Lava. Sie ist erkaltet und hart geworden. Dieser Stein ist dunkler als der Rest des Mondes.\n\nDie Meere sind auch die Flecken, in denen Kian und Mami ihre Bilder sehen.",
+          "bild": "bilder/05-01.webp"
+        },
+        {
+          "text": "Der Mond ist voller Krater. Nur die größten sieht man mit bloßem Auge. Kian möchte mehr davon sehen. Mami hat ein Fernglas. Damit sieht der Mond viel näher aus.\n\nDas Tagebuch erzählt noch von einem anderen Abend. Eine Woche vor Vollmond steht der Halbmond am Himmel, rechts hell. Die Sonne ist schon untergegangen. Nur dann holen die beiden das Fernglas heraus. Kian würde trotzdem lieber bis Vollmond warten. Dann ist doch der ganze Mond hell!\n\nWas glaubst du: Wann zeigt das Fernglas mehr Krater, bei Halbmond oder bei Vollmond?",
+          "bild": "bilder/05-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Mami schlägt vor, es gleich heute zu probieren. Kian hält das Fernglas ruhig vor die Augen. Und er staunt. An der Grenze zwischen Hell und Dunkel wimmelt es von Kratern und Bergen! Dort steht die Sonne auf dem Mond ganz tief. Die Kraterränder werfen lange Schatten. So sieht man jeden Krater deutlich.\n\nEine Woche später, bei Vollmond, schaut Kian wieder. Jetzt scheint die Sonne von vorn auf den Mond. Fast nirgends gibt es Schatten. Alles wirkt flach und blendend hell.\n\nMit dem Fernglas lohnt sich also ein Halbmond oder eine Sichel am meisten.",
+          "bild": "bilder/05-03.webp"
+        },
+        {
+          "text": "Krater sind runde Mulden mit einem Rand. Es gibt sie in allen Größen, winzig klein und riesengroß. Wie sind sie entstanden? Vor sehr langer Zeit sind Gesteinsbrocken aus dem All auf den Mond geprallt. Jeder Aufprall hat eine Mulde hinterlassen. Die Krater sind also keine Vulkane.\n\nKrater kannst du selbst machen. Streue Mehl dick auf ein Backblech. Siebe etwas Kakao darüber. Dann lass kleine Steinchen hineinfallen. Jedes Steinchen macht einen runden Krater mit Rand. Kian und Mami machen ein ganzes Blech voller Krater, große und kleine.",
+          "bild": "bilder/05-04.webp"
+        },
+        {
+          "text": "Vor gut 400 Jahren schaute ein Forscher mit einem Fernrohr zum Mond. Er hieß Galileo Galilei. Er war einer der Ersten, die das taten. Was er sah, ließ ihn staunen. Auf dem Mond gab es Berge und Täler und Krater, fast wie auf der Erde.\n\nHeute kannst du das mit einem Fernglas selbst entdecken. Kian zeichnet in sein Tagebuch, was er gesehen hat. An die Grenze zwischen Hell und Dunkel malt er kleine runde Krater mit Schatten. Daneben malt er die dunklen Meere, so wie er sie mit bloßem Auge kennt.",
+          "bild": "bilder/05-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Was sind die dunklen Flächen auf dem Mond?",
+        "bild": "bilder/05-01.webp",
+        "antworten": [
+          "Große Meere voller Wasser",
+          "Schatten, den die Erde wirft",
+          "Flache Ebenen aus dunklem Stein"
+        ],
+        "richtig": 2,
+        "aufloesung": "Die dunklen Flächen heißen Meere, aber darin gibt es kein Wasser. Es sind riesige, flache Ebenen aus erkalteter Lava.",
+        "seite": 0
+      }
+    },
+    {
+      "titel": "Spuren, die bleiben",
+      "seiten": [
+        {
+          "text": "In der Nacht hat es geschneit. Am Morgen ist der Garten ganz weiß. Kian stapft durch den frischen Schnee. Hinter ihm bleibt eine Reihe Fußspuren zurück, scharf und deutlich.\n\nAm Nachmittag weht ein kräftiger Wind. Er bläst den lockeren Schnee über die Spuren. In der Nacht darauf regnet es. Am nächsten Morgen sind Kians Spuren verschwunden.\n\nAuf dem Mond gibt es feinen, grauen Staub. Darin kann man auch Fußspuren machen, genau wie im Schnee.\n\nWas glaubst du: Was passiert mit einer Fußspur auf dem Mond?",
+          "bild": "bilder/06-01.webp",
+          "frage": true
+        },
+        {
+          "text": "Auf dem Mond gibt es keine Luft. Ohne Luft gibt es keinen Wind, keinen Regen und keine Wolken. Es gibt dort überhaupt kein Wetter. Nichts weht eine Spur weg, nichts wäscht sie aus.\n\nDarum bleiben Fußspuren im Mondstaub sehr, sehr lange liegen. Vor über 50 Jahren waren Menschen auf dem Mond. Ihre Fußspuren sind heute noch da. Viel später ist eine Raumsonde über diese Stelle geflogen. Auf ihren Fotos von oben sieht man die Spuren.\n\nOhne Luft kann man auf dem Mond auch nicht atmen. Wer dorthin will, muss Luft mitnehmen.",
+          "bild": "bilder/06-02.webp"
+        },
+        {
+          "text": "Auch die Krater sind deshalb so gut zu sehen. Viele von ihnen sind uralt. Auf der Erde hätten Wind und Wasser sie längst verwischt. Pflanzen wären darüber gewachsen. Auf dem Mond gibt es nichts davon. Darum sind dort auch uralte Krater deutlich zu sehen.\n\nKian schaut auf sein Krater-Blech vom Vortag. Die Krater im Mehl sind alle noch da. Dann pustet er einmal kräftig darüber. Eine Mehlwolke stiebt auf, und die Krater verschwimmen. Auf dem Mond pustet kein Wind. Dort bleiben die Krater sehr, sehr lange erhalten.",
+          "bild": "bilder/06-03.webp"
+        },
+        {
+          "text": "Auf dem Mond wird es sehr heiß und sehr kalt. Die Sonne scheint dort zwei Wochen lang ohne Pause. Dann wird es heißer als kochendes Wasser. Danach ist es zwei Wochen lang dunkel. Keine Luft hält die Wärme fest. Dann wird es viel kälter als am Südpol.\n\nUnd noch etwas ist anders. Der Mond zieht weniger stark als die Erde. Auf dem Mond fühlst du dich darum viel leichter. Du könntest viel höher springen als hier.\n\nKian springt im Garten, so hoch er kann. Auf dem Mond, denkt er, käme er viel höher.",
+          "bild": "bilder/06-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum bleiben Fußspuren auf dem Mond so lange liegen?",
+        "bild": "bilder/06-02.webp",
+        "antworten": [
+          "Dort gibt es keine Luft und kein Wetter",
+          "Der Mondstaub ist nass und klebt fest",
+          "Der Boden ist dort immer fest gefroren"
+        ],
+        "richtig": 0,
+        "aufloesung": "Auf dem Mond gibt es keine Luft und darum kein Wetter. Nichts weht eine Spur weg, nichts wäscht sie aus.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Wie groß, wie weit?",
+      "seiten": [
+        {
+          "text": "In Kians Bilderbuch schwebt der Mond dicht neben der Erde. Er ist dort fast so groß wie sie. Doch so ist es nicht.\n\nDer Mond ist viel kleiner als die Erde. Die Erde ist fast viermal so breit wie der Mond. Legt man Monde in einer Reihe quer über die Erde, passen fast vier darauf.\n\nUnd der Mond ist sehr weit weg. Zwischen Erde und Mond hätten ungefähr 30 Erden nebeneinander Platz. So viel Platz hat keine Seite in Kians Bilderbuch.",
+          "bild": "bilder/07-01.webp"
+        },
+        {
+          "text": "Kian will es genau wissen. Mama gibt ihm eine Grapefruit und eine Walnuss. Die Grapefruit ist die Erde. Die Walnuss ist der Mond. Passt das? Die Grapefruit ist fast viermal so breit wie die Walnuss. Genau wie die Erde und der Mond.\n\nKian legt die Grapefruit an ein Ende des langen Flurs. Dann holt er das Maßband. Die Walnuss hält er in der Hand.\n\nWas glaubst du: Wie weit weg von der Grapefruit muss Kian die Walnuss legen?",
+          "bild": "bilder/07-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Fast vier Meter! Kian zieht das Maßband durch den ganzen Flur. Ganz am Ende legt er die Walnuss hin. Dann geht er zurück zur Grapefruit und dreht sich um. Die Walnuss sieht winzig aus, so weit weg ist sie.\n\nDie echte Erde und der echte Mond sind riesig. Macht man beide so klein wie Grapefruit und Walnuss, liegen sie ungefähr so weit auseinander. Kian staunt. Er hätte die Walnuss viel näher hingelegt. Kein Wunder, dass der Mond am Himmel so klein aussieht.",
+          "bild": "bilder/07-03.webp"
+        },
+        {
+          "text": "Ein Monat ist vergangen. Kians Tagebuch ist fast voll. Es ist Abend, und Kian steht wieder am Fenster. Über dem Dach der Nachbarn leuchtet eine feine Sichel, rechts hell. Daneben schimmert der Rest des Mondes schwach grau.\n\nKian blättert zur ersten Seite. Da ist dieselbe Sichel, gemalt vor ungefähr 30 Tagen. Dazwischen liegen Halbmond und Vollmond, leere Wolkenfelder und der Mond am Morgen. Und ein paar leere Felder um Neumond, als der Mond gar nicht zu sehen war.\n\nKian legt den Bleistift in das Heft und schaut noch lange hinaus. Morgen Abend wird die Sichel ein kleines Stück dicker sein.",
+          "bild": "bilder/07-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie weit ist der Mond von der Erde weg?",
+        "bild": "bilder/07-01.webp",
+        "antworten": [
+          "Dicht neben der Erde, wie im Bilderbuch",
+          "Sehr weit, viele Erden hätten dazwischen Platz",
+          "Gleich über den Wolken, ganz nah"
+        ],
+        "richtig": 1,
+        "aufloesung": "Der Mond ist viel kleiner als die Erde und sehr weit weg. Zwischen Erde und Mond hätten ungefähr 30 Erden nebeneinander Platz.",
+        "seite": 0
+      }
+    }
+  ]
+}

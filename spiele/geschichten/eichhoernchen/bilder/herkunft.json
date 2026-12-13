@@ -1,0 +1,614 @@
+{
+ "01-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. Late August, morning sun, green beech trees and hazel bushes with green nuts. The squirrel sits on a spruce branch and shows her whole body: red-brown fur, white belly, bushy tail almost as long as the body. Edge of a park with forest behind. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 439,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 439
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2195
+  }
+ },
+ "01-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. Late August, sunny. The squirrel in mid-leap between two beech branches, body stretched, front paws reaching forward, bushy tail stretched out horizontally behind; green foliage. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 418,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 418
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2174
+  }
+ },
+ "01-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. Late August. The squirrel runs head-first down a tree trunk: hind feet turned outward, flat against the bark, toes and claws pointing up and hooked into the bark, tail stretched upward. Close-up from the side, feet clearly visible. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 430,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 430
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2186
+  }
+ },
+ "01-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. Late August, mid-morning. The squirrel sits high on a branch close to a beech trunk and looks down; the curved claws of her front paws grip the bark. Her hind feet are hidden by the branch; she is NOT head-down on the trunk. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 435,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 435
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2191
+  }
+ },
+ "01-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. Late August. Close-up: the squirrel sits upright on her hind legs holding a hazelnut in both front paws in front of her mouth; four fingers on each front paw visible; ears smooth and round, no tufts; white belly. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 431,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 431
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2187
+  }
+ },
+ "02-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October. View from below up into a spruce: the drey, a dark ball of twigs a bit bigger than a football, sits in a branch fork close to the trunk, entrance not visible. The squirrel climbs up toward it with a tuft of moss in her mouth. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 436,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 436
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2192
+  }
+ },
+ "03-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October, autumn light. The squirrel sits on a branch holding a walnut in its shell in her front paws; in the blurred foreground beechnuts and a spruce cone on the branch. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 417,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 417
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2173
+  }
+ },
+ "02-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October. Two dreys in two neighbouring trees (a spruce and a beech) in autumn; the squirrel sits on a branch between them, calm, not scratching. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 414,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 414
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2170
+  }
+ },
+ "03-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph, close-up of the forest floor under a hazel bush in October. Empty hazelnut shells lie on moss and fallen leaves: several cleanly broken into two halves, and one whole shell with one small, perfectly round hole. Yellow hazel leaves, soft autumn daylight. NO animal, no squirrel, no mouse, no bird, no paw, no fur anywhere in the picture, no gnaw marks, no humans. Subject centered, bright, calm, natural daylight. No text, no letters, no numbers, no watermark, no logos.",
+  "usage": {
+   "input_tokens": 282,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 282
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2038
+  }
+ },
+ "02-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. Late October, cool bright day, beeches with last yellow leaves. Close-up of a thick round winter drey made of twigs, moss and dry grass in a spruce; the squirrel's bushy tail sticks out of the drey as she slips inside. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 433,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 433
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2189
+  }
+ },
+ "03-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October, oak with ripe acorns. The squirrel sits relaxed on an oak branch between twigs with brown acorns and oak leaves, holding a hazelnut (not an acorn) in her front paws; calm bright autumn light. No predator, no looking upward. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 435,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 435
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2191
+  }
+ },
+ "04-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Late autumn coat: denser fur; ears with clearly visible, already fairly long tufts. Late October, leaves on the ground. The squirrel carries a hazelnut in her mouth across the leaf-covered forest floor near a tree trunk; blurred moss and a branch fork behind. No drey in the picture, no nuts in a nest. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 428,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 428
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2184
+  }
+ },
+ "04-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression.  April, forest floor with fresh green. Close-up of a small hazel seedling with its first green leaves growing from the ground between old leaves; at its foot, half in soil and leaves, the whole hazelnut, split open at the tip, from which it grows; no broken or gnawed shells. Spring light. No animal. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 430,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 430
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2186
+  }
+ },
+ "04-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression.  Late October. A Eurasian jay (reddish grey-brown, blue-black barred wing feathers, black moustache stripe) on the forest floor with a hazelnut in its beak; in the blurred background a red squirrel on a tree trunk. Peaceful, no fight. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 417,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 417
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2173
+  }
+ },
+ "05-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Winter coat: dense, slightly darker red-brown with a faint grey shimmer on back and flanks, white belly; long full red-brown ear tufts. December, snow on the spruce branches, bright winter day. The squirrel in winter coat with long ear tufts sits in front of her snowy drey in the spruce. No tracks in the snow, no nut, no digging. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 438,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 438
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2194
+  }
+ },
+ "05-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression.  January, snowfall, soft but bright light. The snowy drey in the spruce in light snow flurry; from the entrance peeks a red squirrel's head with long ear tufts, calm. Not gloomy, not dusk. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 406,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 406
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2162
+  }
+ },
+ "06-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression.  March, view into a thick, soft-lined nursery drey (moss, grass, leaves): four tiny naked pink baby squirrels with closed eyes lie close together, the red-brown fur and bushy tail of the mother frame the nest. Warm and calm. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 413,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 413
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2169
+  }
+ },
+ "06-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. June, sunny summer. The squirrel sits calmly on a spruce branch and extracts the seeds from a spruce cone; in the blurred background a young, almost black squirrel on another tree. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 418,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 418
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2174
+  }
+ },
+ "07-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. July, sunny. A wooden bench in the park: on it only the legs of a child (beige shorts, dark blue sandals, light rosy-beige skin) and of an adult (sand-coloured trousers, deep dark brown skin); the squirrel sits in the grass some metres in front of them. Nobody reaches out a hand. No faces, no heads. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 456,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 456
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2212
+  }
+ },
+ "07-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. July, hot day, dry grass, shade of a deciduous tree in a garden. A shallow clay bowl of water in the shade with a branch lying slanted in it as an exit ramp; the squirrel rests her front paws on the rim and drinks alone; the branch clearly visible. No hands, no people near the bowl. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 449,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 449
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2205
+  }
+ },
+ "07-06.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Summer coat: smooth, bright red-brown, short fur; ears smooth and round with NO ear tufts. End of August, warm evening light, ripening hazelnuts. The squirrel sits on her spruce branch in warm late-summer light grooming her bushy tail; in front a hazel bush with ripening green-brown nuts, behind old park trees. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 434,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 434
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2190
+  }
+ },
+ "07-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Winter coat: dense, slightly darker red-brown with a faint grey shimmer on back and flanks, white belly; long full red-brown ear tufts. January, snow, bright day. A wooden bird-feeder-style squirrel feeder box with a lid on a tree trunk at a safe height; the squirrel sits inside holding a hazelnut in its shell; in the box walnuts and sunflower seeds. No peanuts, no bread, no cat. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 450,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 450
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2206
+  }
+ },
+ "02-01.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. Mid October, warm autumn light, yellow and orange beeches in a park at the forest edge. The squirrel scurries over a branch in the foreground. Below on the path, only the red rubber boots and dark grey trousers of a child (light rosy-beige skin, no face, no head) standing still, legs only. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 448,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 448
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2204
+  }
+ },
+ "04-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Late autumn coat: denser fur; ears with clearly visible, already fairly long tufts. Late October. The squirrel stands on the forest floor under a beech with a hazelnut in her mouth, her front paws beginning to dig; autumn leaves, soil. No snow. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 416,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 416
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2172
+  }
+ },
+ "03-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October. The squirrel opens a hazelnut: the shell splits into two nearly equal halves; beside her on the moss two empty half shells. No human in the picture. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 415,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 415
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2171
+  }
+ },
+ "04-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Autumn coat: denser fur; ears with clearly visible, fairly long tufts. Early November, beeches with last leaves, leaves and first hoar frost on the ground. The squirrel sniffs with her nose close to the leaf-covered ground next to a large mossy stone and begins to scratch with her front paws. No snow. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 427,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 427
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2183
+  }
+ },
+ "03-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Early autumn coat: slightly denser fur; ears with short, just beginning tufts at the tips. October, pines and spruces. The squirrel sits on a tree stump tearing the scales off a spruce cone; around the stump lie frayed, gnawed cones and scales (feeding place). Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 419,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 419
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2175
+  }
+ },
+ "05-05.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Two Eurasian red squirrels (Sciurus vulgaris) in dense winter coat, both identical in colour, dense darker red-brown fur with faint grey shimmer, white bellies, long full red-brown ear tufts clearly visible on both, exactly two ears, four legs and one bushy tail each, chase each other spiralling around the trunk of a large old European beech with SMOOTH silver-grey bark (not rough, not furrowed), one squirrel directly behind the other, only a body length apart, both heading the same way, lively and playful, not aggressive, claws gripping the bark. January, bright sun, a little snow at the foot of the trunk, a few dry copper-brown beech leaves on thin twigs, Central European park with old trees. Subject centered, bright, calm, natural daylight. No text, no letters, no numbers, no watermark, no logos. No people.",
+  "usage": {
+   "input_tokens": 360,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 360
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2116
+  }
+ },
+ "06-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Spring coat: moulting, thinner; ear tufts thinner and sparse. May, lush green foliage. The squirrel carries a young squirrel carefully in her mouth (held at the belly, the youngster curled around her neck) along a branch back to the drey; calm. Mother without long ear tufts. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 421,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 421
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2177
+  }
+ },
+ "05-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph, low sun, fresh deep powder snow in a Central European park with old trees. Close-up from a low angle on a clear red squirrel trail in the snow: three repeating groups of four prints each, every group shows two LARGE hind-paw prints with five long toes side by side in FRONT, and BEHIND them two SMALL front-paw prints with four toes placed one behind the other, the groups are separated by clear gaps of jumping distance, prints large, sharp and clearly countable, side light making the toes cast small shadows. The trail leads from the base of one tree trunk at the left across the snow to another tree trunk in the background. No animal in the picture. At the bottom edge only the tips of a child's red winter boots standing in the snow beside the trail (no legs above the ankle, no face, no person). Bright, calm, natural daylight. No text, no letters, no numbers, no watermark, no logos.",
+  "usage": {
+   "input_tokens": 365,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 365
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2121
+  }
+ },
+ "06-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photo, end of April, fresh light-green beech leaves, a ball-shaped drey of twigs and moss in a tree fork. A red squirrel mother (Sciurus vulgaris, warm red-brown fur, pure white belly, bushy tail almost as long as her body, thin sparse ear tufts, large round dark-brown eyes) sits beside the entrance. At the entrance sit four young red squirrels side by side, short fur, open eyes, white bellies, no ear tufts: the first and third are warm red-brown like the mother, the second is light bright red-orange, and the fourth is dark chocolate-brown to almost black, jet-black fur on back and head, clearly brown-black and NOT grey, NOT blue-grey, NOT a grey squirrel, same red squirrel body shape and bushy tail as its siblings, white belly. Exactly four young, all the same species. Soft natural daylight, calm, no text, no letters, no numbers, no watermark, no humans.",
+  "usage": {
+   "input_tokens": 376,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 376
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2132
+  }
+ },
+ "07-03.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. A young red squirrel (Sciurus vulgaris) of about ten weeks, clearly smaller and rounder than an adult, light red-brown to orange fur (not almost black, not dark), white belly, short thin tail not yet very bushy, ears small, smooth and round with NO ear tufts at all, large round glossy dark brown eyes, exactly two ears, four legs and one tail, unhurt, clean fur, front paws empty and not holding any food or nut, sitting upright but calm and a little lost, alone in short green grass at the foot of a spruce trunk, July, bright daylight. Some metres behind it, out of focus, a child (light rosy-beige skin, cornflower-blue T-shirt, beige shorts, dark blue sandals) and an adult (deep dark brown skin, white short-sleeved linen shirt, sand-coloured trousers) stand hand in hand, seen only as legs, hands and arms, keeping their distance. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 419,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 419
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2175
+  }
+ },
+ "05-02.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Winter coat: dense, slightly darker red-brown with a faint grey shimmer on back and flanks, white belly; long full red-brown ear tufts. January, early morning, low golden sun. The squirrel crouches in the snow holding a freshly dug-up hazelnut in her front paws; a small hole in the snow beside her. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 430,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 430
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2186
+  }
+ },
+ "07-04.png": {
+  "datum": "2026-12-13",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic nature photograph. Eurasian red squirrel (Sciurus vulgaris), adult slim female about two years old, body about 20 cm, uniformly warm chestnut red-brown fur on back, head, legs and tail, belly and chest pure white to cream with a sharp border, large round glossy dark brown eyes with a thin pale ring, long black whiskers, very bushy red-brown tail almost as long as the body, four fingers on the front paws, five long toes on the hind paws with long curved dark claws, hind legs clearly longer than front legs, exactly two ears, four legs and one tail, not a grey squirrel, no stripes, natural animal behaviour without human expression. Young squirrel of the same species, not the adult female. August, summer. A young squirrel, light red-brown to orange (not almost black), unhurt, clean fur, sits in the grass right in front of a child's dark blue sandals and looks up; the child stands calmly (legs only, light rosy-beige skin); beside, the hand of an adult (deep dark brown skin, white linen sleeve) holding a phone to an ear, no screen visible, no text. No faces. Subject centered, bright, calm, natural daylight, Central European park with old trees at the edge of a forest. No text, no letters, no numbers, no watermark, no logos. Humans only as hands, arms or legs, never faces.",
+  "usage": {
+   "input_tokens": 461,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 461
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2217
+  }
+ }
+}
