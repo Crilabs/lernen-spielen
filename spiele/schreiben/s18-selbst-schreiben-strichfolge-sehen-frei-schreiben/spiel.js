@@ -31,7 +31,7 @@ import { stiftFeld, stiftKnopf, zaehltAlsStift, stattDessen, kontaktGroesse } fr
 import { notiere } from "../../kern/testprotokoll.js";
 import {
   BREITE, HOEHE, TIPP, mitLineatur, alsReihe, vorlageImBlatt, startVon, satzZu, punktBei, ansatz, strichUrteil, aufKind, naeheLaeufe,
-  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, ABRISS_MS, SPRUNG, HAND_KURZ, HAND_WEIT, startRadius, setztWeiter,
+  leiterStart, sprosse, nachAufgabe, PX_PRO_MM_STANDARD, heftEintrag, heftMit, heftVoll, HEFT_SEITE, pruefZug, pruefZuege, erkenne, ganzGeschrieben, laenge, saeubere, ABSCHLUSS_MS, WEITER_MS, ABRISS_MS, ABRISS_RADIUS, SPRUNG, HAND_KURZ, HAND_WEIT, startRadius, setztWeiter,
 } from "./logik.js";
 
 sperreTouch();
@@ -1288,7 +1288,7 @@ function strichBeginnt(e) {
     // Ein vom System abgebrochener Strich (pointercancel) geht weiter, wenn der Stift nahe am Ende innerhalb von 3 s wieder aufsetzt.
     const h = B.halb;
     const p = vonClient(e.clientX, e.clientY);
-    if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0), h.abriss ? ABRISS_MS : WEITER_MS)) {
+    if (setztWeiter(h.punkte[h.punkte.length - 1], p, performance.now() - (h.abgebrochen ?? 0), h.abriss ? ABRISS_MS : WEITER_MS, h.abriss ? ABRISS_RADIUS : undefined)) {
       clearTimeout(h.uhr);
       clearTimeout(B.fehltUhr);
       B.halb = null;
@@ -1473,7 +1473,8 @@ async function schreibeStriche(striche) {
     }
     const c1 = nachClient(/** @type {Punkt} */ (pts[pts.length - 1]));
     zeile.dispatchEvent(new PointerEvent("pointerup", { ...o, clientX: c1.x, clientY: c1.y }));
-    await warteMs(40);
+    // wie ein Kind: zwischen zwei Strichen länger als ABRISS_MS oben, und der Zug ist erst fertig, wenn der letzte Strich bewertet ist
+    await warteMs(ABRISS_MS + 60);
   }
 }
 
