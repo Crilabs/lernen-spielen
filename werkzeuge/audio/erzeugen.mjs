@@ -142,18 +142,18 @@ export function speichereAussprache(aussprache) {
  * @param {{ text: string, zeichen: number }[]} erzeugt
  * @returns {{ je: Record<string, number>, ohneSpiel: number }}
  */
-export function trageZeichenEin(erzeugt, { spiel = "", spielordner = findeSpielordner(WURZEL), datum = new Date().toISOString().slice(0, 10) } = {}) {
+export function trageZeichenEin(erzeugt, { spiel = "", spielordner = findeSpielordner(WURZEL), datum = new Date().toISOString().slice(0, 10), stimme = "ElevenLabs" } = {}) {
   if (!erzeugt.length) return { je: {}, ohneSpiel: 0 };
   const el = erzeugt.filter((t) => t.anbieter === "elevenlabs");
   if (el.length && el.length < erzeugt.length) {
     // Je Anbieter ein eigener Eintrag, damit die Notiz stimmt.
-    const a = trageZeichenEin(erzeugt.filter((t) => t.anbieter !== "elevenlabs"), { spiel, spielordner, datum });
-    const b = trageZeichenEin(el, { spiel, spielordner, datum });
+    const a = trageZeichenEin(erzeugt.filter((t) => t.anbieter !== "elevenlabs"), { spiel, spielordner, datum, stimme });
+    const b = trageZeichenEin(el, { spiel, spielordner, datum, stimme });
     const je = { ...a.je };
     for (const [o, n] of Object.entries(b.je)) je[o] = (je[o] ?? 0) + n;
     return { je, ohneSpiel: a.ohneSpiel + b.ohneSpiel };
   }
-  const notiz = el.length ? "npm run audio · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo" : "npm run audio";
+  const notiz = el.length ? `npm run audio · ${stimme}, Abrechnung über das ElevenLabs-Abo` : "npm run audio";
   const alle = erzeugt.reduce((a, t) => a + t.zeichen, 0);
   const { je, ohneSpiel } = spiel
     ? { je: { [spiel]: alle }, ohneSpiel: 0 }
@@ -208,7 +208,7 @@ export async function lauf({ pruefen = false, aufraeumen = false, spiel = "", me
   if (!pruefen) {
     speichereIndex(neu);
     // Bezahlte Zeichen gehören in kosten.json, egal ob Kommandozeile oder Anhör-Seite (§6).
-    kosten = trageZeichenEin(bericht.erzeugt, { spiel });
+    kosten = trageZeichenEin(bericht.erzeugt, { spiel, stimme: e11 ? `ElevenLabs ${e11.name}` : "ElevenLabs" });
   }
   return { neu, bericht, eintraege, offen, kosten };
 }

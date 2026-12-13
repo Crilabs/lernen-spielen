@@ -193,7 +193,7 @@ Ein **Sachbuch** hat statt `seiten` die Liste `kapitel` (`[{ "titel": "…", "se
   ein Pfad innerhalb von `spiele/`, sonst die Startseite).
 - **Auf der Kulisse: Bild links, Text rechts** (Christian, 2026-11-15): das Bild quadratisch und so groß wie möglich,
   der Text auf einer Papierfläche daneben in Andika, beide mit Stufen-Schatten in der Kulissenfarbe; Vorlesen
-  (Florian, vorab aufgenommen, `npm run audio`), Weiter und Zurück per Tipp und Pfeiltaste, Haus; das Bild reagiert nicht auf Berühren (kein Anhalten, kein Wischen; Kinder fassen gern die Bilder an, Christian 2026-11-16); Fortschritt
+  (Erzählstimme nach `docs/stimme.md`, vorab aufgenommen, `npm run audio`), Weiter und Zurück per Tipp und Pfeiltaste, Haus; das Bild reagiert nicht auf Berühren (kein Anhalten, kein Wischen; Kinder fassen gern die Bilder an, Christian 2026-11-16); Fortschritt
   als Punkte ohne Zahl; nach der letzten Seite „Fertig“ (Ereignis `fertig`).
 - **Sachbuch** (`kapitel`, Christian 2026-11-15/16): Am Anfang steht das **Inhaltsverzeichnis**, offen auf Papier und
   ohne Hintergrundbild (Spec 2026-11-16-inhaltsverzeichnis): links das **Titelbild** als Streifen 2 : 1 (`titelbild`),

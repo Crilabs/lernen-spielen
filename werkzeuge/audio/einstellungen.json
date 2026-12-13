@@ -1,5 +1,5 @@
 {
-  "hinweis": "stimme: Azure-Stimmname (Vergleich mit npm run audio:vergleich). ordner: Unterordner in spiele/audio/; bei neuer Stimme neuen Ordner wählen. tempo: für alle Sätze (Florian HD: Höhe lässt sich nicht ändern, Tempo schon). zahlen: false = Texte mit Ziffern bekommen keine Datei. varianten: eigene Dateien für sprich(text, { variante }). elevenlabs: Stimme für neue oder geänderte Texte (seit 2026-11-16); stimme = Voice-Id, ordner = Unterordner, varianten › tempo = ElevenLabs speed. Fehlt der Block, spricht Azure alles. Texte mit SSML-Korrektur spricht immer Azure.",
+  "hinweis": "stimme: Azure-Stimmname (Vergleich mit npm run audio:vergleich). ordner: Unterordner in spiele/audio/; bei neuer Stimme neuen Ordner wählen. tempo: für alle Sätze (Florian HD: Höhe lässt sich nicht ändern, Tempo schon). zahlen: false = Texte mit Ziffern bekommen keine Datei. varianten: eigene Dateien für sprich(text, { variante }). elevenlabs: Stimme für neue oder geänderte Texte (seit 2026-11-16; Wolf Spencer seit 2026-12-13, vorher Livia in livia/); stimme = Voice-Id, ordner = Unterordner, varianten › tempo = ElevenLabs speed. Fehlt der Block, spricht Azure alles. Texte mit SSML-Korrektur spricht immer Azure.",
   "stimme": "de-DE-Florian:DragonHDLatestNeural",
   "ordner": "florian",
   "tempo": "-10%",
@@ -16,11 +16,11 @@
     }
   },
   "elevenlabs": {
-    "name": "Livia",
-    "stimme": "Utm9RYMyBhvkjOgvnWNB",
+    "name": "Wolf Spencer",
+    "stimme": "2OcnG4mH3jIMtWz3vKus",
     "modell": "eleven_multilingual_v2",
     "format": "mp3_44100_128",
-    "ordner": "livia",
+    "ordner": "wolf-spencer",
     "varianten": {
       "diktat": {
         "tempo": 0.85
