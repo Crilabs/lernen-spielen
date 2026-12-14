@@ -90,6 +90,24 @@
    "datei": "schreiben/au-schreiben.md",
    "foto": "schreiben/bilder/au-schreiben.webp"
   },
+  "b-d-p-unterscheiden": {
+   "fach": "lesen",
+   "name": "b, d und p unterscheiden",
+   "titel": "b, d und p beim Lesen auseinanderhalten",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Was kommt in die Brotdose?"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Wörter im Flur"
+    }
+   ],
+   "entwurf": false,
+   "datei": "lesen/b-d-p-unterscheiden.md",
+   "foto": "lesen/bilder/b-d-p-unterscheiden.webp"
+  },
   "darstellungen-bis-1000": {
    "fach": "mathe",
    "name": "Zahlen bis 1000 darstellen",
@@ -165,6 +183,82 @@
    "entwurf": false,
    "datei": "mathe/dreistellige-zahlen-lesen.md",
    "foto": "mathe/bilder/dreistellige-zahlen-lesen.webp"
+  },
+  "druck-gross-d-p-b-r": {
+   "fach": "schreiben",
+   "name": "Stab mit Bauch",
+   "titel": "D, P, B und R: erst der Stab, dann der Bauch",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Ein Buchstabe für die Einladung"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Ich bin der Stab"
+    },
+    {
+     "situation": "unterwegs",
+     "name": "Rückenschrift in der Warteschlange"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/druck-gross-d-p-b-r.md",
+   "foto": "schreiben/bilder/druck-gross-d-p-b-r.webp"
+  },
+  "druck-klein-a-d": {
+   "fach": "schreiben",
+   "name": "Bogen + Stab",
+   "titel": "a und d: erst der Bogen, dann der Stab",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Ein Gruß auf das Bild"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Bis unters Dach"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/druck-klein-a-d.md",
+   "foto": "schreiben/bilder/druck-klein-a-d.webp"
+  },
+  "druck-klein-b-p": {
+   "fach": "schreiben",
+   "name": "Stab + Bauch",
+   "titel": "b und p: erst der Stab, dann der Bauch",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Wer ist auf dem Bild?"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Recken und Hocken"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/druck-klein-b-p.md",
+   "foto": "schreiben/bilder/druck-klein-b-p.webp"
+  },
+  "druck-klein-q": {
+   "fach": "schreiben",
+   "name": "Gerader Kellerstab",
+   "titel": "Das q: Bogen, dann gerade in den Keller",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Ein Frosch sagt quak"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Frösche im Keller"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/druck-klein-q.md",
+   "foto": "schreiben/bilder/druck-klein-q.webp"
   },
   "ei-schreiben": {
    "fach": "schreiben",
@@ -1230,6 +1324,46 @@
    "entwurf": false,
    "datei": "schreiben/silben-schwingen-beim-schreiben.md",
    "foto": "schreiben/bilder/silben-schwingen-beim-schreiben.webp"
+  },
+  "spiegelbuchstaben-b-d-p-q": {
+   "fach": "schreiben",
+   "name": "Spiegel-Rätsel",
+   "titel": "Stab oder Bogen zuerst: b, d, p und q",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Ein Zettel mit Stab und Bogen"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Riesenbuchstaben in der Luft"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/spiegelbuchstaben-b-d-p-q.md",
+   "foto": "schreiben/bilder/spiegelbuchstaben-b-d-p-q.webp"
+  },
+  "spiegelziffern": {
+   "fach": "schreiben",
+   "name": "Spiegel-Ziffern",
+   "titel": "Wo fängt die Ziffer an?",
+   "formen": [
+    {
+     "situation": "tisch",
+     "name": "Preisschilder für den Laden"
+    },
+    {
+     "situation": "bewegung",
+     "name": "Große Ziffern an der Tür"
+    },
+    {
+     "situation": "unterwegs",
+     "name": "Hausnummern nachschreiben"
+    }
+   ],
+   "entwurf": false,
+   "datei": "schreiben/spiegelziffern.md",
+   "foto": "schreiben/bilder/spiegelziffern.webp"
   },
   "stellenweise-rechnen": {
    "fach": "mathe",

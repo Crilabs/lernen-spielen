@@ -10138,5 +10138,603 @@
    "zerlegen-zehner-einer",
    "zerlegen-bis-1000"
   ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 42,
+  "ausgabe": 22072,
+  "einheit": "tokens",
+  "menge": 2301984,
+  "notiz": "spiegelbuchstaben-b-d-p-q, Recherche und Schreiben",
+  "cache_lesen": 2133734,
+  "cache_schreiben": 146136,
+  "themen": 1,
+  "thema": [
+   "spiegelbuchstaben-b-d-p-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 52,
+  "ausgabe": 29056,
+  "einheit": "tokens",
+  "menge": 2846716,
+  "notiz": "spiegelziffern, Recherche und Schreiben",
+  "cache_lesen": 2680915,
+  "cache_schreiben": 136693,
+  "themen": 1,
+  "thema": [
+   "spiegelziffern"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 56,
+  "ausgabe": 34310,
+  "einheit": "tokens",
+  "menge": 3261713,
+  "notiz": "b-d-p-unterscheiden, Recherche und Schreiben",
+  "cache_lesen": 3076386,
+  "cache_schreiben": 150961,
+  "themen": 1,
+  "thema": [
+   "b-d-p-unterscheiden"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 72,
+  "ausgabe": 26732,
+  "einheit": "tokens",
+  "menge": 3976962,
+  "notiz": "druck-gross-d-p-b-r, Recherche und Schreiben",
+  "cache_lesen": 3813010,
+  "cache_schreiben": 137148,
+  "themen": 1,
+  "thema": [
+   "druck-gross-d-p-b-r"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 56,
+  "ausgabe": 29930,
+  "einheit": "tokens",
+  "menge": 3224948,
+  "notiz": "druck-klein-b-p, Recherche und Schreiben",
+  "cache_lesen": 3044559,
+  "cache_schreiben": 150403,
+  "themen": 1,
+  "thema": [
+   "druck-klein-b-p"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 66,
+  "ausgabe": 27811,
+  "einheit": "tokens",
+  "menge": 3937562,
+  "notiz": "druck-klein-a-d, Recherche und Schreiben",
+  "cache_lesen": 3758715,
+  "cache_schreiben": 150970,
+  "themen": 1,
+  "thema": [
+   "druck-klein-a-d"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 52,
+  "ausgabe": 23378,
+  "einheit": "tokens",
+  "menge": 2929952,
+  "notiz": "druck-klein-q, Recherche und Schreiben",
+  "cache_lesen": 2765227,
+  "cache_schreiben": 141295,
+  "themen": 1,
+  "thema": [
+   "druck-klein-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 528,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spiegelbuchstaben-b-d-p-q.png",
+  "themen": 1,
+  "thema": [
+   "spiegelbuchstaben-b-d-p-q"
+  ],
+  "usage": {
+   "input_tokens": 528,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 528
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2284
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 532,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spiegelziffern.png",
+  "themen": 1,
+  "thema": [
+   "spiegelziffern"
+  ],
+  "usage": {
+   "input_tokens": 532,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 532
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2288
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 508,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "b-d-p-unterscheiden.png",
+  "themen": 1,
+  "thema": [
+   "b-d-p-unterscheiden"
+  ],
+  "usage": {
+   "input_tokens": 508,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 508
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2264
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 528,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "druck-gross-d-p-b-r.png",
+  "themen": 1,
+  "thema": [
+   "druck-gross-d-p-b-r"
+  ],
+  "usage": {
+   "input_tokens": 528,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 528
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2284
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 524,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "druck-klein-b-p.png",
+  "themen": 1,
+  "thema": [
+   "druck-klein-b-p"
+  ],
+  "usage": {
+   "input_tokens": 524,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 524
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2280
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 523,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "druck-klein-a-d.png",
+  "themen": 1,
+  "thema": [
+   "druck-klein-a-d"
+  ],
+  "usage": {
+   "input_tokens": 523,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 523
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2279
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 519,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "druck-klein-q.png",
+  "themen": 1,
+  "thema": [
+   "druck-klein-q"
+  ],
+  "usage": {
+   "input_tokens": 519,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 519
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2275
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 579,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "spiegelziffern.png",
+  "themen": 1,
+  "thema": [
+   "spiegelziffern"
+  ],
+  "usage": {
+   "input_tokens": 579,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 579
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2335
+  }
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 24,
+  "ausgabe": 12604,
+  "einheit": "tokens",
+  "menge": 970433,
+  "notiz": "spiegelbuchstaben-b-d-p-q, Prüfung Runde 1",
+  "cache_lesen": 848997,
+  "cache_schreiben": 108808,
+  "themen": 1,
+  "thema": [
+   "spiegelbuchstaben-b-d-p-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 32,
+  "ausgabe": 12376,
+  "einheit": "tokens",
+  "menge": 1379497,
+  "notiz": "spiegelziffern, Prüfung Runde 1",
+  "cache_lesen": 1262983,
+  "cache_schreiben": 104106,
+  "themen": 1,
+  "thema": [
+   "spiegelziffern"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 11555,
+  "einheit": "tokens",
+  "menge": 1106728,
+  "notiz": "b-d-p-unterscheiden, Prüfung Runde 1",
+  "cache_lesen": 987453,
+  "cache_schreiben": 107694,
+  "themen": 1,
+  "thema": [
+   "b-d-p-unterscheiden"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 40,
+  "ausgabe": 17361,
+  "einheit": "tokens",
+  "menge": 2167373,
+  "notiz": "druck-gross-d-p-b-r, Prüfung Runde 1",
+  "cache_lesen": 2027241,
+  "cache_schreiben": 122731,
+  "themen": 1,
+  "thema": [
+   "druck-gross-d-p-b-r"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 28,
+  "ausgabe": 10345,
+  "einheit": "tokens",
+  "menge": 1314272,
+  "notiz": "druck-klein-b-p, Prüfung Runde 1",
+  "cache_lesen": 1190586,
+  "cache_schreiben": 113313,
+  "themen": 1,
+  "thema": [
+   "druck-klein-b-p"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 44,
+  "ausgabe": 13265,
+  "einheit": "tokens",
+  "menge": 1973634,
+  "notiz": "druck-klein-a-d, Prüfung Runde 1",
+  "cache_lesen": 1857377,
+  "cache_schreiben": 102948,
+  "themen": 1,
+  "thema": [
+   "druck-klein-a-d"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 34,
+  "ausgabe": 12643,
+  "einheit": "tokens",
+  "menge": 1570980,
+  "notiz": "druck-klein-q, Prüfung Runde 1",
+  "cache_lesen": 1451542,
+  "cache_schreiben": 106761,
+  "themen": 1,
+  "thema": [
+   "druck-klein-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 30,
+  "ausgabe": 11196,
+  "einheit": "tokens",
+  "menge": 1292538,
+  "notiz": "spiegelziffern, Prüfung Runde 2",
+  "cache_lesen": 1180682,
+  "cache_schreiben": 100630,
+  "themen": 1,
+  "thema": [
+   "spiegelziffern"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 36,
+  "ausgabe": 9068,
+  "einheit": "tokens",
+  "menge": 1623421,
+  "notiz": "druck-klein-q, Prüfung Runde 2",
+  "cache_lesen": 1514506,
+  "cache_schreiben": 99811,
+  "themen": 1,
+  "thema": [
+   "druck-klein-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 38,
+  "ausgabe": 13119,
+  "einheit": "tokens",
+  "menge": 1833939,
+  "notiz": "druck-klein-a-d, Prüfung Runde 2",
+  "cache_lesen": 1708071,
+  "cache_schreiben": 112711,
+  "themen": 1,
+  "thema": [
+   "druck-klein-a-d"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 38,
+  "ausgabe": 14508,
+  "einheit": "tokens",
+  "menge": 1881065,
+  "notiz": "druck-gross-d-p-b-r, Prüfung Runde 2",
+  "cache_lesen": 1759195,
+  "cache_schreiben": 107324,
+  "themen": 1,
+  "thema": [
+   "druck-gross-d-p-b-r"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 22,
+  "ausgabe": 11094,
+  "einheit": "tokens",
+  "menge": 836911,
+  "notiz": "spiegelbuchstaben-b-d-p-q, Prüfung Runde 2",
+  "cache_lesen": 732884,
+  "cache_schreiben": 92911,
+  "themen": 1,
+  "thema": [
+   "spiegelbuchstaben-b-d-p-q"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 13038,
+  "einheit": "tokens",
+  "menge": 1115794,
+  "notiz": "b-d-p-unterscheiden, Prüfung Runde 2",
+  "cache_lesen": 998328,
+  "cache_schreiben": 104402,
+  "themen": 1,
+  "thema": [
+   "b-d-p-unterscheiden"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 40,
+  "ausgabe": 15502,
+  "einheit": "tokens",
+  "menge": 2003890,
+  "notiz": "druck-gross-d-p-b-r, Prüfung Runde 3",
+  "cache_lesen": 1870382,
+  "cache_schreiben": 117966,
+  "themen": 1,
+  "thema": [
+   "druck-gross-d-p-b-r"
+  ]
+ },
+ {
+  "datum": "2026-12-13",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 26,
+  "ausgabe": 13483,
+  "einheit": "tokens",
+  "menge": 1169259,
+  "notiz": "spiegelbuchstaben-b-d-p-q, Prüfung Runde 3",
+  "cache_lesen": 1047294,
+  "cache_schreiben": 108456,
+  "themen": 1,
+  "thema": [
+   "spiegelbuchstaben-b-d-p-q"
+  ]
  }
 ]
