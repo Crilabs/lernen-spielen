@@ -1179,5 +1179,16 @@
   "notiz": "Steuerung (Hauptsitzung), ein Drittel je Buch",
   "cache_lesen": 11307674,
   "cache_schreiben": 99574
+ },
+ {
+  "datum": "2026-12-14",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 20317,
+  "notiz": "npm run audio · ElevenLabs Arthur (Neuaufnahme statt Wolf Spencer), Abrechnung über das ElevenLabs-Abo (von Hand gebucht: das Werkzeug fand kein texte.json)"
  }
 ]
