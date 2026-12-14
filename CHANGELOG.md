@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+## v1.2.14
+
+- **Neue Erzählstimme für die Bücher:** „Hasel springt durchs Jahr“, „Kians Mondtagebuch“ und „Tarek und das Weizenfeld“ liest jetzt die Stimme Arthur vor, samt Erinnerungsfragen. Neue Texte spricht ab jetzt ebenfalls Arthur.
+
 ## v1.2.13
 
 - **Drei neue Bücher in der Bibliothek, gesprochen von Wolf Spencer:** „Hasel springt durchs Jahr“ (das Eichhörnchen, Tiere › Im Wald), „Kians Mondtagebuch“ (Weltall › Sonne, Erde, Mond) und „Tarek und das Weizenfeld“ (vom Korn zum Brot, Pflanzen und Pilze › Essen vom Feld). Je 7 Kapitel mit Fotos und Erinnerungsfragen; die Bibliothek hat damit die neuen Räume „Weltall“ und „Pflanzen und Pilze“.
