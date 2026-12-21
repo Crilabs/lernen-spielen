@@ -55,6 +55,7 @@ const S = {
   wk: null,
   karteZeigen: null,
   ende: null,
+  demo: null, // läuft das Vormachen: { schritt, t, z, hand }
   popT: 1,
   einT: 0,
   knopf: false,
@@ -130,7 +131,7 @@ function neuesWerk() {
     slotX: (k) => cx - ((slots - 1) * slotW) / 2 + k * slotW,
   };
   S.phase = "wahl";
-  S.drag = S.ziel = S.linie = S.halt = S.wk = S.karteZeigen = S.ende = null;
+  S.drag = S.ziel = S.linie = S.halt = S.wk = S.karteZeigen = S.ende = S.demo = null;
   S.gelegt = [];
   S.brettT = 0;
   S.popT = 0;
@@ -225,6 +226,136 @@ function loslassen() {
   S.ziel = null; // sie kriecht still nach Hause; verloren geht nichts
 }
 
+// ───────────────────────── Vormachen ─────────────────────────
+// Beim ersten Start macht eine Hand einen Zug vor, ohne Wort: Rosa in den Apfel, Perlen aufs Brett, Knopf. Danach
+// spielt das Kind. Der Knopf „Anleitung“ (index.html) zeigt es wieder. Ein Tipp des Kindes bricht ab – dann ist es
+// selbst dran (Christian, 2026-12-21). Der vorgemachte Zug gehört zum Werk, wird aber nicht als Zug gemeldet.
+
+const PARAMS = new URLSearchParams(location.search);
+const VORGEMACHT = "ls-spielzeug-raupe-rosa-vorgemacht";
+const merkeVorgemacht = () => { try { localStorage.setItem(VORGEMACHT, "1"); } catch { /* ohne Speicher: bei jedem Start */ } };
+const schonVorgemacht = () => { try { return localStorage.getItem(VORGEMACHT) === "1"; } catch { return false; } };
+
+/** Abstand des Punkts p von der Strecke a–b. */
+function abstand(p, a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const t = klemm(((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1), 0, 1);
+  return Math.hypot(p.x - a.x - dx * t, p.y - a.y - dy * t);
+}
+
+/** Ein freier Apfel, zu dem Rosa vom Blatt aus geradeaus kommt; am liebsten so, dass zwei Perlen hineinpassen. */
+function demoZiel() {
+  const kopf = heim(0);
+  const kand = S.aepfel.filter((a) => !a.benutzt).map((a) => {
+    const b = Math.min(2, a.cap);
+    const u = norm({ x: kopf.x - a.x, y: kopf.y - a.y });
+    const dh = a.R - (b - 0.5) * S.sp;
+    const T = { x: a.x + u.x * dh, y: a.y + u.y * dh };
+    const frei = S.aepfel.every((o) => o === a || abstand(o, kopf, T) > o.R + S.r + 8);
+    return { a, b, T, frei };
+  });
+  return kand.find((k) => k.frei && k.b === 2) || kand.find((k) => k.frei) || kand[0] || null;
+}
+
+function starteDemo() {
+  if (S.demo || S.phase === "wirkung" || S.phase === "ende") return false;
+  // ein angefangener Zug geht zurück: Rosa liegt wieder auf dem Blatt, verloren ist nichts
+  if (S.linie && !S.linie.ap.benutzt) S.linie.ap.gang = null;
+  S.drag = S.ziel = S.linie = S.halt = S.karteZeigen = null;
+  S.gelegt = [];
+  S.knopf = false;
+  S.phase = "wahl";
+  S.perlen = Array.from({ length: S.N }, (_, i) => heim(i));
+  const z = demoZiel();
+  if (!z) return false;
+  const kopf = heim(0);
+  S.demo = { schritt: "warten", t: 0, z, von: null, kopf: null, hand: { x: kopf.x + 230, y: kopf.y - 250, druck: false, alpha: 0 } };
+  return true;
+}
+
+function brichDemoAb() {
+  if (!S.demo) return;
+  S.demo = null;
+  S.halt = null;
+  S.knopf = false;
+  if (S.drag) S.drag = S.ziel = null; // Rosa kriecht nach Hause
+  merkeVorgemacht();
+}
+
+function demoSchritt(dt) {
+  const D = S.demo;
+  if (!D) return;
+  D.t += dt;
+  const H = D.hand;
+  const weiter = (schritt) => { D.schritt = schritt; D.t = 0; D.von = { x: H.x, y: H.y }; };
+  const nach = (ziel, dauer) => {
+    const f = ease(D.t / dauer);
+    H.x = lerp(D.von.x, ziel.x, f);
+    H.y = lerp(D.von.y, ziel.y, f);
+    return D.t >= dauer;
+  };
+  if (D.schritt === "warten") {
+    if (S.einT > 1.7 && S.popT >= 1.6) weiter("hin"); // Äpfel und Rosa sind da
+  } else if (D.schritt === "hin") {
+    H.alpha = Math.min(1, D.t / 0.3);
+    if (nach(S.perlen[0], 0.9)) {
+      H.druck = true;
+      S.drag = { dx: 0, dy: 0 };
+      D.kopf = { ...S.perlen[0] };
+      weiter("ziehen");
+    }
+  } else if (D.schritt === "ziehen") {
+    const f = ease(D.t / 2.2);
+    bewege({ x: lerp(D.kopf.x, D.z.T.x, f), y: lerp(D.kopf.y, D.z.T.y, f) });
+    H.x = S.perlen[0].x;
+    H.y = S.perlen[0].y;
+    if (D.t >= 2.5) {
+      H.druck = false;
+      loslassen();
+      if (S.phase !== "legen") { S.demo = null; return; } // kam nicht an: kein Vormachen, das Kind probiert selbst
+      weiter("zurSchale");
+    }
+  } else if (D.schritt === "zurSchale") {
+    if (nach({ x: TASCHE.schale.x, y: TASCHE.schale.y - 30 }, 0.7) && S.brettT > 0.9) {
+      H.druck = true;
+      S.halt = { x: H.x, y: H.y, von: false, sx: H.x, sy: H.y, moved: true };
+      tock();
+      weiter("legen");
+    }
+  } else if (D.schritt === "legen") {
+    const da = nach({ x: S.brett.slotX(S.gelegt.length), y: S.brett.reihe1 }, 0.65);
+    S.halt.x = H.x;
+    S.halt.y = H.y;
+    if (da) {
+      S.halt = null;
+      H.druck = false;
+      S.gelegt.push({ x: H.x, y: H.y, rot: 0 });
+      tock();
+      weiter(S.gelegt.length < S.linie.b ? "zurSchale" : "zumKnopf");
+    }
+  } else if (D.schritt === "zumKnopf") {
+    if (nach(TASCHE.knopf, 0.8)) {
+      H.druck = true;
+      S.knopf = true;
+      weiter("druecken");
+    }
+  } else if (D.schritt === "druecken") {
+    if (D.t >= 0.3) {
+      S.knopf = false;
+      H.druck = false;
+      startKriechen();
+      S.wk.demo = true;
+      weiter("weg");
+    }
+  } else if (D.schritt === "weg") {
+    H.alpha = Math.max(0, 1 - D.t / 0.4);
+    if (D.t >= 0.4) {
+      S.demo = null;
+      merkeVorgemacht();
+    }
+  }
+}
+
 // ───────────────────────── Legen ─────────────────────────
 
 function brettHit(p) {
@@ -258,7 +389,7 @@ function kriechenFertig(ok) {
   const wk = S.wk;
   if (!wk) return;
   S.wk = null;
-  zugFertig({ stoff: S.stoff, ok });
+  if (!wk.demo) zugFertig({ stoff: S.stoff, ok }); // der vorgemachte Zug ist keiner des Kindes
   const L = S.linie;
   if (ok) {
     L.ap.benutzt = true;
@@ -307,6 +438,7 @@ leinwand.addEventListener("pointerdown", (e) => {
   klangStart();
   leinwand.setPointerCapture(e.pointerId);
   const p = aufBuehne(e);
+  brichDemoAb(); // das Kind übernimmt
   if (S.karteZeigen) {
     S.karteZeigen = null;
     return;
@@ -353,6 +485,7 @@ leinwand.addEventListener("pointerdown", (e) => {
 
 leinwand.addEventListener("pointermove", (e) => {
   const p = aufBuehne(e);
+  if (S.demo) return; // die Hand zieht gerade vor
   if (S.drag) bewege({ x: p.x + S.drag.dx, y: p.y + S.drag.dy });
   if (S.halt) {
     S.halt.x = p.x;
@@ -362,6 +495,7 @@ leinwand.addEventListener("pointermove", (e) => {
 });
 
 function ende(e) {
+  if (S.demo) return;
   const p = aufBuehne(e);
   if (S.drag) loslassen();
   if (S.halt) {
@@ -387,6 +521,7 @@ leinwand.addEventListener("pointercancel", ende);
 
 function fortschreiben(dt) {
   S.t += dt;
+  demoSchritt(dt);
   S.einT = Math.min(3, S.einT + dt);
   S.popT = Math.min(1.6, S.popT + dt * 2.2);
   const lerpe = 1 - Math.exp(-10 * dt);
@@ -626,6 +761,7 @@ function zeichne() {
   zeichneHeraus();
   zeichneDraussen();
   zeichneKarten();
+  if (S.demo) B.hand(c, S.demo.hand.x, S.demo.hand.y, S.demo.hand.druck, S.demo.hand.alpha);
 }
 
 function zeichneEnde() {
@@ -661,9 +797,15 @@ function passeAn() {
 }
 window.addEventListener("resize", passeAn);
 // Nur mit ?pruefen: der Zustand für einen stummen Prüflauf (kein Teil des Spiels)
-if (new URLSearchParams(location.search).has("pruefen")) /** @type {any} */ (globalThis).__S = S;
+if (PARAMS.has("pruefen")) /** @type {any} */ (globalThis).__S = S;
 passeAn();
 neuesWerk();
+// Vormachen: beim ersten Start von selbst (nicht im Prüflauf), mit ?anleitung immer, sonst über den Knopf
+if (PARAMS.has("anleitung") || (!schonVorgemacht() && !PARAMS.has("pruefen"))) starteDemo();
+document.getElementById("anleitung")?.addEventListener("click", () => {
+  klangStart();
+  starteDemo();
+});
 
 let letzte = performance.now();
 function lauf(jetzt) {

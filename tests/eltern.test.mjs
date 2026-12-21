@@ -237,5 +237,6 @@ test("Spielzeug: jede Seite hat das Haus zurück zur Startseite (sonst bleibt de
   for (const s of spielzeugListe(spiele)) {
     const html = readFileSync(new URL(`../spiele/${s.datei}`, import.meta.url), "utf8");
     assert.match(html, /<a [^>]*href="\.\.\/\.\.\/index\.html"[^>]*aria-label="[^"]+"/, s.datei);
+    assert.match(html, /<button id="anleitung"[^>]*aria-label="[^"]+"/, `${s.datei}: Knopf „Anleitung“ fehlt`);
   }
 });
