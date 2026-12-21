@@ -10,10 +10,14 @@ import { CLAUDE_PHASEN } from "../werkzeuge/kosten/kosten.mjs";
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lies = (p) => readFileSync(join(WURZEL, p), "utf8");
 
-test("Blatt: drei Teile, höchstens 60 Zeilen, alle sechs Prototypen", () => {
+// Maßstab „Spiel zuerst“ (Christian, 2026-12-21): eigene Entscheidung, Werk, drei Proben, Schutzregeln S1–S6; die
+// Aufgabenschleife (genau eine Handlung, unter 10 s, Held aus der Runde) steht nicht mehr im Blatt.
+test("Blatt: fünf Teile, höchstens 75 Zeilen, alle sechs Prototypen, Schutzregeln, keine Aufgabenschleife", () => {
   const t = lies("docs/spielideen.md");
-  for (const h of ["## Was Spaß macht", "## Woran man eine langweilige Idee erkennt", "## Spielkern in fünf Zeilen"]) assert.ok(t.includes(h), h);
-  assert.ok(t.trimEnd().split("\n").length <= 60, "höchstens 60 Zeilen");
+  for (const h of ["## Was Spaß macht", "## Woher der Spaß kommt", "## Woran man eine langweilige Idee erkennt", "## Drei Proben", "## Was nie vorkommt"]) assert.ok(t.includes(h), h);
+  assert.ok(t.trimEnd().split("\n").length <= 75, "höchstens 75 Zeilen");
+  assert.doesNotMatch(t, /genau eine Handlung|unter 10 s|Held aus der Runde/);
+  for (const s of ["S1", "S2", "S3", "S4", "S5", "S6"]) assert.ok(t.includes(`**${s}**`), s);
   for (const p of ["Kettenhüpfer", "Perlenbrücke", "Zahlenzauber", "Einhorn-Steine", "Großbuchstaben", "Wimmelbild"]) assert.ok(t.includes(p), p);
 });
 
@@ -26,6 +30,8 @@ test("Skill spielideen: Kopf, Lesen, Verbote, Ergebnis", () => {
   assert.match(s, /^---\nname: spielideen\ndescription: .+\n---/);
   for (const x of ["docs/spielideen.md", "docs/spiele/ideen/", "ideen-", "--ff-only", "--phase ideen", '"ideen"', "Lauf aus der Verwaltung"]) assert.ok(s.includes(x), x);
   assert.doesNotMatch(s, /[Ll]ies.*(Bauheft|G1–G14)/);
+  for (const x of ["**Das Kind entscheidet:**", "**Das Werk:**", "**Wenn es den Stoff schon kann:**", "Drei Proben", "Was nie vorkommt"]) assert.ok(s.includes(x), x);
+  assert.doesNotMatch(s, /\*\*Lerngedanke:\*\*/);
 });
 
 test("Skill spielideen: jeder genannte Pfad im Repo existiert", () => {

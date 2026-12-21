@@ -13,24 +13,27 @@ später der Bau (Phase „Idee“), nicht du. Du arbeitest allein: keine Unterag
 - Den Katalog-Eintrag und die Hauptthemen:
   `node -e 'import("./werkzeuge/spielbau/bauheft.mjs").then(m=>{const e=m.katalogEintrag("<Id>");console.log(e.text);console.log(m.hauptthemen(e.text).join(" "))})'`
 - Für jedes Hauptthema Name, Klasse, Ziel und Zweck aus `spiele/lernplan.json` (`themen[]`, Feld `id`).
-- `docs/spielideen.md` ganz: was Spaß macht, woran man eine langweilige Idee erkennt, der Spielkern in fünf Zeilen.
+- `docs/spielideen.md` ganz: was Spaß macht, woher der Spaß kommt, woran man eine langweilige Idee erkennt, die drei
+  Proben, was nie vorkommt.
 
 Sonst nichts aus `docs/`, kein Bauheft, keine Grenzen und keinen Code vorhandener Spiele. Du sollst frei denken.
 
 ## 2. Drei Skizzen
 
-Je Skizze etwa 8 Zeilen, in dieser Reihenfolge:
+Je Skizze etwa 10 Zeilen, in dieser Reihenfolge:
 
 1. **Titel** (kurz, so wie ein Kind das Spiel nennen würde)
-2. **Held:** wer aus der Runde, und was er tut
-3. **Das Kind:** die eine Handlung (tippen, ziehen, legen), die die Lernhandlung ist
-4. **Dann passiert:** was man sieht und hört, etwa 2,5 s
-5. **Daneben:** was die Sache zeigt, wenn die Antwort falsch ist
-6. **Spaß:** was daran lustig oder spannend ist
-7. **Lerngedanke:** warum Raten oder Abzählen hier langsamer ist
+2. **Held:** wer oder was (Kind der Runde, Tier, Fantasiewesen), und was er tut
+3. **Das Kind entscheidet:** was es selbst wählt oder plant; es gibt mehr als einen guten Zug
+4. **Der Zug:** was es tut (tippen, ziehen, legen), und wo darin der Stoff steckt
+5. **Dann passiert:** was man sieht und hört
+6. **Daneben:** was die Sache zeigt, wenn es nicht passt; nichts geht verloren
+7. **Das Werk:** was am Ende der Runde dasteht (3 bis 5 Minuten)
+8. **Wenn es den Stoff schon kann:** was dann noch Spaß macht
 
 Die drei müssen sich **deutlich** unterscheiden: anderer Held, andere Handlung, andere Bühne, nicht drei Varianten
-einer Idee. Prüfe jede gegen „Woran man eine langweilige Idee erkennt“ und ersetze sie, wenn sie dort hängen bleibt.
+einer Idee. Prüfe jede gegen „Woran man eine langweilige Idee erkennt“, „Drei Proben“ und „Was nie vorkommt“ und
+ersetze sie, wenn sie dort hängen bleibt.
 
 ## 3. Ablegen und mergen
 
@@ -69,7 +72,7 @@ Ist `VERWALTUNG_AUFTRAG` gesetzt, schreib als Letztes `werkzeuge/verwaltung/erge
 
 ```json
 { "status": "geparkt", "zusammenfassung": "<ein Satz: drei Titel, Kosten>", "frage": "Welche Idee soll gebaut werden?",
-  "ideen": [{ "titel": "<Titel>", "text": "<die Zeilen 2–7, mit Zeilenumbrüchen>" }] }
+  "ideen": [{ "titel": "<Titel>", "text": "<die Zeilen 2–8, mit Zeilenumbrüchen>" }] }
 ```
 
 `"ideen"` hat genau drei Einträge in der Reihenfolge der Datei. Bei einem Fehler `"status": "abgebrochen"` mit Grund
