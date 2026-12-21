@@ -1216,5 +1216,16 @@
   "einheit": "zeichen",
   "menge": 8556,
   "notiz": "npm run audio · ElevenLabs Mrs. Sophie, Eleven v4, Neuvertonung begonnen, Kontingent erschöpft; Aufnahmen in .context/sophie-zwischenstand"
+ },
+ {
+  "datum": "2026-12-21",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 11306,
+  "notiz": "npm run audio · ElevenLabs Mrs. Sophie, Eleven v4, Neuvertonung abgeschlossen (von Hand gebucht: kein texte.json)"
  }
 ]
