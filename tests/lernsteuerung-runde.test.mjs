@@ -304,3 +304,90 @@ test("runde: Thema mit einer Aufgabe gekonnt → nächstes Thema in derselben Ru
   const ende = await r.ende();
   assert.equal(ende.gekonnt?.id, "e2");
 });
+
+// --- Rundenende „Werk“ (Spiel zuerst, Christian 2026-12-21): Ein Spiel mit "rundenende": "werk" in spiele.json
+// beendet die Runde selbst, wenn sein Werk fertig ist. Die Lernsteuerung liefert bis dahin Stoff: keine Rundenzeit,
+// kein Ende bei „gekonnt“ (der Stoff wechselt im Hintergrund), und die Einführung ist nur beim ersten Start fällig.
+const { bedient } = await import("../spiele/lernsteuerung.js");
+const WERKSPIEL = { id: "werkspiel", kategorie: "mathe", arten: [{ art: "rechnen", max: 100, gleiche: false, stufen: ["kopf"] }], rundenende: "werk" };
+const CTXW = { plan: CTX.plan, spiele: { ...CTX.spiele, spiele: [...CTX.spiele.spiele, WERKSPIEL] } };
+let jetztW = 1_000_000;
+const uhrW = () => ({ heute: datum, jetzt: jetztW });
+const startW = (spiel, opt = {}) => runde(spiel, { ctx: CTXW, uhr: uhrW, rnd: lcg(7), ...opt });
+const spieleRichtig = (r, n) => {
+  const a = [];
+  for (let i = 0; i < n; i++) { const x = r.naechste(); a.push(x); if (!x) break; r.melde(x.ziel.key, { ok: true, hilfe: 0, ms: 1000 }); }
+  return a;
+};
+const alleGekonnt = () => setzeStand(Object.fromEntries(CTXW.plan.themen.filter((t) => bedient(CTXW, "werkspiel", t.id)).map((t) => [t.id, { z: "kann-ich", k: "2026-11-01", stufe: "kopf" }])));
+
+test("werk: nach der Rundenzeit kommt weiter ein Angebot, im alten Spiel nicht", async () => {
+  jetztW = 1_000_000;
+  const w = await startW("werkspiel");
+  const a = await startW("zahlenzauber");
+  assert.equal(w.werk, true);
+  assert.equal(a.werk, false);
+  w.beginneZeit();
+  a.beginneZeit();
+  jetztW += K.RUNDE_MS + 1;
+  assert.ok(w.naechste());
+  assert.equal(a.naechste(), null);
+});
+
+test("werk: gekonnt beendet die Runde nicht, der Stoff wechselt", async () => {
+  const r = await startW("werkspiel");
+  const erstes = r.thema.id;
+  const a = spieleRichtig(r, 12);
+  assert.equal(a.filter(Boolean).length, 12);
+  await sofortSpeichern();
+  assert.ok(Object.values(stand().themen).filter((t) => t.z === "kann-ich").length >= 2);
+  assert.notEqual(r.thema.id, erstes);
+});
+
+test("werk: altes Spiel endet bei gekonnt wie bisher (Gegenprobe)", async () => {
+  const r = await startW("zahlenzauber");
+  assert.ok(spieleRichtig(r, 12).includes(null));
+});
+
+test("werk: ein Fehlversuch kommt wieder und setzt nichts zurück", async () => {
+  alleGekonnt(); // Wiederholung: keine Probe, die den Fehlversuch anders behandelt
+  setzeStand({ ...stand().themen, "rechnen-10": { z: "dran", stufe: "kopf", seit: "2026-11-01" } });
+  const r = await startW("werkspiel");
+  const x = r.naechste();
+  r.melde(x.ziel.key, { ok: false, hilfe: 0, ms: 1000 });
+  const keys = spieleRichtig(r, K.WIEDER_NACH[1] + 2).map((y) => y?.ziel.key);
+  assert.ok(keys.includes(x.ziel.key), `${x.ziel.key} kam nicht wieder: ${keys}`);
+});
+
+test("werk: sind alle Themen des Spiels gekonnt, kommt Wiederholung über die alte Grenze hinaus", async () => {
+  alleGekonnt();
+  const r = await startW("werkspiel");
+  assert.equal(r.modus, "wiederholung");
+  assert.equal(spieleRichtig(r, 12).filter(Boolean).length, 12); // WIEDERHOLUNG_MAX ist 8
+});
+
+test("werk: gibt es nichts anzubieten, liefert naechste() null statt eines Fehlers", async () => {
+  const leer = { plan: CTX.plan, spiele: { ...CTX.spiele, spiele: [{ id: "leerwerk", kategorie: "mathe", arten: [], rundenende: "werk" }] } };
+  const r = await runde("leerwerk", { ctx: leer, uhr, rnd: lcg(7) });
+  assert.equal(r.werk, true);
+  assert.equal(r.naechste(), null);
+});
+
+test("werk: ersterStart nur, bis ein Thema des Spiels die Einführung gesehen hat", async () => {
+  const r1 = await startW("werkspiel");
+  assert.equal(r1.ersterStart, true);
+  r1.einfuehrungGesehen();
+  spieleRichtig(r1, 12); // der Stoff wechselt
+  await sofortSpeichern();
+  assert.equal((await startW("werkspiel")).ersterStart, false);
+  assert.equal((await startW("zahlenzauber")).ersterStart, false); // altes Spiel: immer false
+});
+
+test("werk: ersterStart endet auch, wenn die Runde als Wiederholung beginnt", async () => {
+  alleGekonnt();
+  const r1 = await startW("werkspiel");
+  assert.equal(r1.ersterStart, true);
+  r1.einfuehrungGesehen();
+  await sofortSpeichern();
+  assert.equal((await startW("werkspiel")).ersterStart, false);
+});
