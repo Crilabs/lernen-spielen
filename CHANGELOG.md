@@ -2,6 +2,11 @@
 
 ## Unveröffentlicht
 
+## v1.2.15
+
+- **Neue Erzählstimme für alle Bücher:** Alle 13 Bücher der Bibliothek liest jetzt dieselbe, deutlich natürlichere Stimme vor, samt Kapiteltiteln und Erinnerungsfragen. Auch neue Texte in Spielen spricht ab jetzt diese Stimme.
+- **Kleinere App:** Nicht mehr benutzte alte Aufnahmen sind entfernt, das Update ist dadurch kleiner.
+
 ## v1.2.14
 
 - **Neue Erzählstimme für die Bücher:** „Hasel springt durchs Jahr“, „Kians Mondtagebuch“ und „Tarek und das Weizenfeld“ liest jetzt die Stimme Arthur vor, samt Erinnerungsfragen. Neue Texte spricht ab jetzt ebenfalls Arthur.
