@@ -202,5 +202,22 @@
   "thema": [
    "m37"
   ]
+ },
+ {
+  "datum": "2026-12-21",
+  "phase": "ideen",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 14334,
+  "einheit": "tokens",
+  "menge": 487029,
+  "notiz": "M16, Ideen (Spiel zuerst)",
+  "cache_lesen": 393363,
+  "cache_schreiben": 79318,
+  "themen": 1,
+  "thema": [
+   "m16"
+  ]
  }
 ]
