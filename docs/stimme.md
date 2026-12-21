@@ -10,7 +10,7 @@ Markierung: **(Christian)** = von Christian entschieden, **(Annahme)** = Vorschl
 - **Eine Stimme: ein Erzähler.** Standard für Geschichten und Spiele ist seit 2026-12-21 ElevenLabs **Mrs. Sophie** (Voice-Id
   `R24r0IV80Iw9eyByq1ps`) mit dem Modell **Eleven v4** (`eleven_v4`), Stability 0,5, Similarity 0,75, Sprache „Auto“
   (kein `language_code`), Ordner `sophie/` **(Christian, 2026-12-21: auf der Website mit v4 „viel besser und
-  natürlicher“)**. Die Neuvertonung aller Bücher ist begonnen (209 von 800 Texten, beiseitegelegt bis zum Rest, damit kein Buch gemischt klingt) und wartet auf ElevenLabs-Kontingent: Eleven v4 verbraucht etwa zwei Credits je Zeichen. Vorher: Arthur (2026-12-14) und Wolf Spencer (2026-12-13), beide
+  natürlicher“)**. Die Neuvertonung aller Bücher ist begonnen (209 von 800 Texten, beiseitegelegt bis zum Rest, damit kein Buch gemischt klingt) und wartet auf ElevenLabs-Kontingent (Monatskontingent 121.569 Credits, etwa ein Credit je Zeichen; für den Rest fehlen rund 165.000). Vorher: Arthur (2026-12-14) und Wolf Spencer (2026-12-13), beide
   mit `eleven_multilingual_v2`, das deutlich künstlicher klingt. Von 2026-11-16 bis 2026-12-12 sprach ElevenLabs **Livia** (Ordner `livia/`, damit sind die Bücher bis
   dahin vertont); diese Aufnahmen bleiben, bis ein Text sich ändert. Ältere Aufnahmen der Spiele
   bleiben Azure `de-DE-Florian:DragonHDLatestNeural` (Originalhöhe, 10 % langsamer, Christian 2026-11-13) –
