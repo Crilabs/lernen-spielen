@@ -318,7 +318,7 @@ details > summary::-webkit-details-marker { display: none; }
 
 <script type="module">
 import { lade, speichere, sofortSpeichern, sperreTouch, protokoll, protokollLesen, esc } from "./lernspiel.js";
-import { pinHash, pinPruefen, pruefeUpdate } from "./eltern.js";
+import { pinHash, pinPruefen, pruefeUpdate, spielzeugListe } from "./eltern.js";
 import { faehigkeiten, appVersion, beende, neuStart, kioskPause } from "./kern/geraet.js";
 import { ladeEinstellungen, setzeEinstellung, einstellung } from "./kern/einstellungen.js";
 import { regeln, aktuell, lage as spielLage, gibZugabe, ZUGABE_MINUTEN } from "./kern/spielzeit.js";
@@ -1505,6 +1505,26 @@ function geraet(spalte) {
   if (!kann.update) ver.appendChild(el("p", "Updates gibt es nur in der installierten App.", "leise"));
   spalte.appendChild(ver);
   if (kann.update) updates(spalte);
+  ausprobieren(spalte);
+}
+
+// „Zum Ausprobieren“: Spielzeuge aus spiele.json (Abschnitt `spielzeug`, eltern.js spielzeugListe) – der Kern eines
+// Spiels ohne Lernteil, bevor es fertig gebaut wird. Erwachsene öffnen es und geben dem Kind das Gerät; auf der
+// Startseite steht es nicht. Ohne Einträge fehlt der Abschnitt.
+function ausprobieren(spalte) {
+  ladeCtx().then((ctx) => {
+    const liste = spielzeugListe(ctx.spiele);
+    if (!liste.length || !spalte.isConnected) return;
+    const karte = el("section", null, "flaeche");
+    karte.append(el("h3", "Zum Ausprobieren"),
+      el("p", "Ein Spielzeug: der Kern eines neuen Spiels, noch ohne Lernteil. Es zählt nicht für den Lernstand. Zurück geht es mit dem Haus.", "text"),
+      reihe(...liste.map((s) => {
+        const k = knopf(s.titel, { art: "haupt" });
+        k.addEventListener("click", async () => { await sofortSpeichern(); location.href = s.datei; });
+        return k;
+      })));
+    spalte.appendChild(karte);
+  }).catch((e) => protokoll("Zum Ausprobieren: " + e));
 }
 
 function updates(spalte) {

@@ -197,3 +197,36 @@ test("eltern.html: Punkt Tagesbrief in der Navigation, Befehle mit Profil, setze
   assert.match(html, /formularEinrichten\(status, brieflaufFreigeben\)/);
   assert.match(html, /TB_ABFRAGE_MS = 10000/);
 });
+
+// --- „Zum Ausprobieren“ (Spiel zuerst, Christian 2026-12-21): Ein Spielzeug ohne Lernsteuerung steht nicht im Lernplan
+// und taucht auf der Startseite nicht auf. Eltern öffnen es im Elternbereich (Updates) und geben dem Kind das Gerät.
+const { spielzeugListe } = await import("../spiele/eltern.js");
+
+test("spielzeugListe: nur vollständige Einträge mit einer Seite im Spielordner", () => {
+  const gut = { id: "raupe", titel: "Raupe Rosa", datei: "mathe/m16-aufgabenfamilie/index.html" };
+  assert.deepEqual(spielzeugListe({ spielzeug: [gut] }), [gut]);
+  assert.deepEqual(spielzeugListe({ spiele: [] }), []);
+  assert.deepEqual(spielzeugListe(null), []);
+  assert.deepEqual(spielzeugListe({ spielzeug: "nein" }), []);
+  for (const datei of ["https://example.org/x/index.html", "../eltern.html", "mathe/../../index.html", "mathe/m16/spiel.js", "/mathe/m16-x/index.html"])
+    assert.deepEqual(spielzeugListe({ spielzeug: [{ ...gut, datei }] }), [], datei);
+  assert.deepEqual(spielzeugListe({ spielzeug: [{ ...gut, titel: "" }, { id: "x", datei: gut.datei }, null, gut] }), [gut]);
+});
+
+test("eltern.html: Abschnitt „Zum Ausprobieren“ in der Ansicht Updates, nur aus spielzeugListe", async () => {
+  const { readFileSync } = await import("node:fs");
+  const html = readFileSync(new URL("../spiele/eltern.html", import.meta.url), "utf8");
+  assert.match(html, /spielzeugListe\(/);
+  assert.match(html, /Zum Ausprobieren/);
+  assert.match(html, /zählt nicht für den Lernstand/);
+});
+
+test("spiele.json: jedes Spielzeug zeigt auf eine vorhandene Seite und ist kein Spiel des Lernplans", async () => {
+  const { readFileSync, existsSync } = await import("node:fs");
+  const spiele = JSON.parse(readFileSync(new URL("../spiele/spiele.json", import.meta.url), "utf8"));
+  assert.equal(spielzeugListe(spiele).length, (spiele.spielzeug ?? []).length, "ungültiger Eintrag unter spielzeug");
+  for (const s of spielzeugListe(spiele)) {
+    assert.ok(existsSync(new URL(`../spiele/${s.datei}`, import.meta.url)), s.datei);
+    assert.ok(!spiele.spiele.some((x) => x.id === s.id || x.datei === s.datei), `${s.id} steht auch unter spiele`);
+  }
+});
