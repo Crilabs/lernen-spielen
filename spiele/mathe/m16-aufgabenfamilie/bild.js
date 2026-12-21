@@ -545,6 +545,23 @@ export function zeichenZ(c, x, y, s, alpha) {
   c.restore();
 }
 
+/** Die Hand, die einen Zug vormacht. (x, y) ist die Fingerspitze; gedrückt ist sie etwas kleiner, mit einem Ring. */
+const HAND = typeof Image === "undefined" ? null : Object.assign(new Image(), { src: new URL("../../symbole/hand.svg", import.meta.url).href });
+export function hand(c, x, y, druck, alpha) {
+  if (alpha <= 0 || !HAND || !HAND.complete || !HAND.naturalWidth) return;
+  const s = druck ? 150 : 170;
+  c.save();
+  c.globalAlpha = alpha;
+  if (druck) {
+    c.strokeStyle = "rgba(255,255,255,0.9)";
+    c.lineWidth = 7;
+    kreis(c, x, y, 34);
+    c.stroke();
+  }
+  c.drawImage(HAND, x - 0.49 * s, y - 0.11 * s, s, s);
+  c.restore();
+}
+
 /** Hinweisring um einen Punkt: „hier ziehen“. */
 export function ring(c, x, y, r, t) {
   c.save();
