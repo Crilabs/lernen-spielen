@@ -9,10 +9,16 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #CFE9F7; overscroll-behavior: none; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  /* Das Haus führt zurück zur Startseite (im Kiosk der einzige Weg hinaus), bis die Lernschicht die Leiste bringt. */
+  #haus { position: fixed; z-index: 1; top: 2.2vmin; left: 2.2vmin; width: 9vmin; height: 9vmin; min-width: 56px; min-height: 56px;
+    box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; background: #FFFDF8; border: 0.5vmin solid #3A2A6B;
+    -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  #haus img { width: 62%; height: 62%; pointer-events: none; }
 </style>
 </head>
 <body>
 <canvas id="buehne" aria-label="Apfelbaum mit der Raupe Rosa"></canvas>
+<a id="haus" href="../../index.html" aria-label="Zurück zu den Spielen" draggable="false"><img alt="" src="../../symbole/haus.svg" draggable="false"></a>
 <script type="module" src="./spielzeug.js"></script>
 </body>
 </html>
