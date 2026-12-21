@@ -79,3 +79,32 @@ test("G14: istWerkSpiel liest das Feld rundenende aus spiele.json, kein Spiel im
   assert.equal(istWerkSpiel("spiele/gibt/es/nicht.html", WURZEL), false);
   assert.equal(istWerkSpiel(join(WURZEL, "spiele", spiele[0].datei), WURZEL), false); // absoluter Pfad
 });
+
+// --- Die drei Aufträge ------------------------------------------------------------------------------------------
+const AUFTRAG = (n) => lies(`.claude/skills/spiel-entwickeln/${n}`);
+
+test("Aufträge: Spielzeug ohne Lernteile, Lernschicht ändert das Spielzeug nicht, Prüfung nennt Proben und S1–S6", () => {
+  const sz = AUFTRAG("spielzeug.md");
+  for (const x of ["{{SPIELZEUGHEFT}}", "naechsterStoff()", "zugFertig(", "spielzeug.js"]) assert.ok(sz.includes(x), x);
+  assert.doesNotMatch(sz, /\{\{BAUHEFT\}\}/);
+  const ls = AUFTRAG("lernschicht.md");
+  for (const x of ['"rundenende": "werk"', "r.ersterStart", "Das Spielzeug bleibt", "G5", "G6", "G12", "G13"]) assert.ok(ls.includes(x), x);
+  const pw = AUFTRAG("pruefen-werk.md");
+  for (const x of ["Spielzeug-Probe", "Verwachsen-Probe", "Aus oder für", "Abschleif-Liste", "S1–S6", "schutzregel"]) assert.ok(pw.includes(x), x);
+});
+
+test("Aufträge: die Prüfung verlangt genau die Felder, die urteilWerk rechnet", async () => {
+  const { FRAGEN_WERK } = await import("../werkzeuge/spielbau/urteil-werk.mjs");
+  const pw = AUFTRAG("pruefen-werk.md");
+  for (const f of [...FRAGEN_WERK, "schutz", "abgeschliffen", "streichen", "befunde", "verdecktKern"]) assert.ok(pw.includes(`\`${f}\``), f);
+});
+
+test("Aufträge: nur bekannte Platzhalter, und keiner drängt oder belohnt", () => {
+  const bekannt = new Set(["ID", "NAME", "WORKTREE", "BRANCH", "BAUHEFT", "IDEE", "SPIELORDNER", "SEITE", "ORDNER", "KLASSE", "ABLAGE", "BEFUNDE", "RUNDE", "PRUEFSTAND", "FILM", "BERICHT", "SPIELZEUGHEFT"]);
+  for (const n of ["spielzeug.md", "lernschicht.md", "pruefen-werk.md"])
+    for (const [, p] of AUFTRAG(n).matchAll(/\{\{([A-Z_]+)\}\}/g)) assert.ok(bekannt.has(p), `${n}: {{${p}}}`);
+  // die Lernschicht darf weder die alte Einführung bei jedem Start noch das Ende bei „gekonnt“ zurückbringen
+  const ls = AUFTRAG("lernschicht.md");
+  assert.match(ls, /gilt hier nicht/);
+  assert.match(ls, /null/);
+});
