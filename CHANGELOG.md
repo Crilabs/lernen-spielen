@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+## v1.2.16
+
+- **Zum Ausprobieren: Raupe Rosa.** Im Elternbereich gibt es unter „Updates“ den neuen Abschnitt „Zum Ausprobieren“. Dort liegt ein Spielzeug: der Kern eines neuen Spiels zum Rechnen bis 10, noch ohne Lernteil. Die Raupe kriecht in einen Apfel, und das Kind legt so viele Perlen hin, wie es im Apfel vermutet. Die Zahlen stehen im Bild (so lang ist die Raupe, so viele schauen heraus, so viele liegen), die Raupe trägt die Montessori-Farbe ihrer Länge. Beim ersten Start macht eine Hand einen Zug vor; der Knopf mit dem Buch zeigt es noch einmal, das Haus führt zurück. Das Spielzeug steht nicht auf der Startseite und zählt nicht für den Lernstand.
+
 ## v1.2.15
 
 - **Neue Erzählstimme für alle Bücher:** Alle 13 Bücher der Bibliothek liest jetzt dieselbe, deutlich natürlichere Stimme vor, samt Kapiteltiteln und Erinnerungsfragen. Auch neue Texte in Spielen spricht ab jetzt diese Stimme.
