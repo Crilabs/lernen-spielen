@@ -48,6 +48,7 @@ import { createRequire } from "node:module";
 import { starteStumm } from "./stumm.mjs";
 import http from "node:http";
 import { starteServer } from "./server.mjs";
+import { g14, istWerkSpiel } from "./g14.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, extname, join, normalize, relative, resolve } from "node:path";
@@ -453,14 +454,16 @@ async function kindSicher(sp, lauf, standVorher) {
   // G14 (docs/spielbau.md): Wer es kann, ist schnell fertig. Ein neues Thema beginnt mit der Probe; wer sie sicher
   // löst, hat das Thema nach höchstens PROBE Aufgaben gekonnt, und die Runde endet in der Pause. Ein Thema mit nur einer
   // Aufgabe lässt die Runde mit dem nächsten Thema weitergehen (Christian, 2026-12-02): die Grenze gilt dann je Thema.
-  const name = "G14: wer es kann, ist schnell fertig (Probe: höchstens 5 Aufgaben je gekonntem Thema, Thema gekonnt, Pause)";
+  // Werk-Spiele ("rundenende": "werk"): Die Runde endet mit dem Werk, der Stoff wechselt im Hintergrund (g14.mjs).
+  const werk = istWerkSpiel(aufruf.pfad, WURZEL);
+  const name = g14({ werk, neuGekonnt: 0, aufgaben: 0, phase: "" }).name;
   if (z.vorschau) { lauf.nichtAnwendbar(name, "Vorschau (--stufe): die Lernsteuerung steuert hier nicht"); return; }
   const plan = (st) => { try { return JSON.parse(st?.["lernstand-kind-1-lernplan"] ?? "{}").themen ?? {}; } catch { return {}; } };
   const alt = plan(standVorher), neu = plan(await sp.speicher());
   const neuGekonnt = Object.entries(neu).filter(([id, t]) => t.z === "kann-ich" && alt[id]?.z !== "kann-ich").map(([id]) => id);
   const ohneProbe = Object.entries(neu).filter(([id, t]) => !alt[id] && t.stufe && t.stufe !== "kopf" && t.z !== "kann-ich");
   if (!neuGekonnt.length && ohneProbe.length) { lauf.nichtAnwendbar(name, `Thema ${ohneProbe.map(([id]) => id)} ohne Stufe kopf: keine Probe`); return; }
-  lauf.pruefe(name, neuGekonnt.length > 0 && runde.aufgaben.length <= 5 * neuGekonnt.length && z.phase === "pause",
+  lauf.pruefe(name, g14({ werk, neuGekonnt: neuGekonnt.length, aufgaben: runde.aufgaben.length, phase: z.phase }).ok,
     `gekonnt: ${neuGekonnt.join(", ") || "keins"}, ${runde.aufgaben.length} Aufgaben, Phase ${z.phase}`);
 }
 
