@@ -1,7 +1,7 @@
 // M16 Spielzeug „Raupe Rosa“ (Idee docs/spiele/mathe/m16-aufgabenfamilie.md).
 // Das Kind zieht Rosas Kopf in einen Apfel und lässt los: draußen sieht man einen Teil der Perlen, den Rest verbirgt der
 // Apfel. Es legt so viele Perlen aufs Brett, wie es drinnen vermutet; dann kriecht Rosa weiter, Perle für Perle kommt
-// auf der anderen Seite heraus. Der Baum ist fertig, wenn jeder Apfel einen Gang und sein Familiendreieck hat.
+// auf der anderen Seite heraus. Der Baum ist fertig, wenn jeder Apfel einen Gang und seinen Anhänger hat.
 import { klangStart, knack, schluck, tock, plop, wackel, dreiklang, wiegenlied, huepf } from "./klang.js";
 import * as B from "./bild.js";
 import { lade, speichere } from "../../kern/speicher.js";
@@ -54,7 +54,6 @@ const S = {
   brett: null,
   brettT: 0,
   wk: null,
-  karteZeigen: null,
   ende: null,
   demo: null, // läuft das Vormachen: { schritt, t, z, hand }
   popT: 1,
@@ -132,7 +131,7 @@ function neuesWerk() {
     slotX: (k) => cx - ((slots - 1) * slotW) / 2 + k * slotW,
   };
   S.phase = "wahl";
-  S.drag = S.ziel = S.linie = S.halt = S.wk = S.karteZeigen = S.ende = S.demo = null;
+  S.drag = S.ziel = S.linie = S.halt = S.wk = S.ende = S.demo = null;
   S.gelegt = [];
   S.brettT = 0;
   S.popT = 0;
@@ -262,7 +261,7 @@ function starteDemo() {
   if (S.demo || S.phase === "wirkung" || S.phase === "ende") return false;
   // ein angefangener Zug geht zurück: Rosa liegt wieder auf dem Blatt, verloren ist nichts
   if (S.linie && !S.linie.ap.benutzt) S.linie.ap.gang = null;
-  S.drag = S.ziel = S.linie = S.halt = S.karteZeigen = null;
+  S.drag = S.ziel = S.linie = S.halt = null;
   S.gelegt = [];
   S.knopf = false;
   S.phase = "wahl";
@@ -381,7 +380,7 @@ function startKriechen() {
     t: 0, b, g, ok, step, qMax, tCrawl, q: 0,
     halt: 1.0, zurueck: 0.6,
     gesamt: ok ? Math.max(2.2, tCrawl + 0.8) : tCrawl + 1.0 + 0.6,
-    ton: new Set(), karteTon: false, wackelTon: false,
+    ton: new Set(), passtTon: false, wackelTon: false,
   };
   S.phase = "wirkung";
 }
@@ -440,10 +439,6 @@ leinwand.addEventListener("pointerdown", (e) => {
   leinwand.setPointerCapture(e.pointerId);
   const p = aufBuehne(e);
   brichDemoAb(); // das Kind übernimmt
-  if (S.karteZeigen) {
-    S.karteZeigen = null;
-    return;
-  }
   if (S.phase === "ende") {
     if (S.ende.t < S.ende.dauer) S.ende.t = S.ende.dauer;
     else {
@@ -460,10 +455,7 @@ leinwand.addEventListener("pointerdown", (e) => {
     if (dist(p, S.perlen[0]) < 100) {
       const kopf = S.perlen[0];
       S.drag = { dx: kopf.x - p.x, dy: kopf.y - p.y };
-      return;
     }
-    const a = S.aepfel.find((o) => o.benutzt && dist(p, o) < o.R + 30);
-    if (a) S.karteZeigen = a;
     return;
   }
   if (S.phase === "legen" && S.brettT > 0.9) {
@@ -570,9 +562,16 @@ function wirkung(dt) {
       knack(k);
     }
   }
-  if (wk.ok && !wk.karteTon && t > wk.tCrawl - 0.3) {
-    wk.karteTon = true;
-    dreiklang();
+  if (wk.ok && t > wk.tCrawl - 0.3) {
+    // Es passt: Am Apfel wächst der Anhänger mit den zwei Teilen (draußen, drinnen). Keine Karte, keine Aufgaben –
+    // was die Zerlegung bedeutet, hat das Kind gerade selbst gelegt (Christian, 2026-12-21).
+    const ap = S.linie.ap;
+    ap.tag = { a: S.N - wk.b, b: wk.b, n: S.N };
+    ap.tagT = ease((t - (wk.tCrawl - 0.3)) / 0.45);
+    if (!wk.passtTon) {
+      wk.passtTon = true;
+      dreiklang();
+    }
   }
   if (!wk.ok && !wk.wackelTon && t > wk.tCrawl) {
     wk.wackelTon = true;
@@ -697,26 +696,6 @@ function zeichneGelegte() {
   });
 }
 
-function zeichneKarten() {
-  const wk = S.wk;
-  const L = S.linie;
-  if (wk && wk.ok && L) {
-    const b = L.b;
-    const a = S.N - b;
-    const pop = ease((wk.t - (wk.tCrawl - 0.3)) / 0.3);
-    const schr = ease((wk.t - (wk.gesamt - 0.45)) / 0.45);
-    if (schr > 0) L.ap.tagT = schr;
-    L.ap.tag = { a, b, n: S.N };
-    const ziel = { x: L.ap.x + L.ap.R * 0.5, y: L.ap.y + L.ap.R * 0.866 + 54 };
-    const s = lerp(pop, 0.14, schr);
-    if (schr < 1) B.karte(c, lerp(960, ziel.x, schr), lerp(430, ziel.y, schr), s, a, b, S.N);
-  }
-  if (S.karteZeigen) {
-    const t = S.karteZeigen.tag;
-    B.karte(c, 960, 430, 1, t.a, t.b, t.n);
-  }
-}
-
 function zeichne() {
   const w = leinwand.clientWidth;
   const h = leinwand.clientHeight;
@@ -761,7 +740,6 @@ function zeichne() {
   if (S.halt) B.perle(c, S.halt.x, S.halt.y - 8, S.r, S.gelegt.length, { scale: 1.12, schatten: false });
   zeichneHeraus();
   zeichneDraussen();
-  zeichneKarten();
   if (S.demo) B.hand(c, S.demo.hand.x, S.demo.hand.y, S.demo.hand.druck, S.demo.hand.alpha);
 }
 

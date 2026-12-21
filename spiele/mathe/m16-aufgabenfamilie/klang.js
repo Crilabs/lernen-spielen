@@ -56,7 +56,7 @@ export function wackel() {
   ton(392, 0, 0.22, { typ: "triangle", vol: 0.4, bis: 370 });
   ton(311, 0.16, 0.3, { typ: "triangle", vol: 0.4, bis: 280 });
 }
-/** Das Familiendreieck hängt: drei helle Töne, der dritte ist die Summe. */
+/** Es passt, der Anhänger hängt: drei helle Töne. */
 export function dreiklang() {
   [0, 1, 2].forEach((k) => ton(hoehe(k + 2, 392), k * 0.11, 0.35, { typ: "triangle", vol: 0.4 }));
 }

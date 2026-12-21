@@ -408,8 +408,7 @@ export function weiter(c, x, y, versatz, an, gedrueckt, t) {
   c.restore();
 }
 
-/** Das Familiendreieck: oben die ganze Zahl, unten die beiden Teile. */
-/** Eine Zahl im Kreis, in der Farbe der Zahl. Für Rosas Länge, die Perlen draußen, die gelegten und das Dreieck. */
+/** Eine Zahl im Kreis, in der Farbe der Zahl. Für Rosas Länge, die Perlen draußen, die gelegten und die Anhänger. */
 export function zahlKreis(c, x, y, r, n, alpha = 1) {
   if (alpha <= 0) return;
   const f = zahlFarbe(n);
@@ -443,64 +442,12 @@ export function schild(c, x, y, n) {
   zahlKreis(c, x, y, 38, n);
 }
 
-export function dreieck(c, cx, cy, s, a, b, n) {
-  c.save();
-  c.translate(cx, cy);
-  c.fillStyle = "#FFE9A8";
-  c.strokeStyle = INK;
-  c.lineWidth = Math.max(3, s * 0.05);
-  c.lineJoin = "round";
-  c.beginPath();
-  c.moveTo(0, -s * 0.6);
-  c.lineTo(-s * 0.68, s * 0.46);
-  c.lineTo(s * 0.68, s * 0.46);
-  c.closePath();
-  c.fill();
-  c.stroke();
-  zahlKreis(c, 0, -s * 0.2, s * 0.18, n);
-  zahlKreis(c, -s * 0.38, s * 0.27, s * 0.18, a);
-  zahlKreis(c, s * 0.38, s * 0.27, s * 0.18, b);
-  c.restore();
-}
-
-export function aufgaben(a, b, n) {
-  return [...new Set([`${a} + ${b} = ${n}`, `${b} + ${a} = ${n}`, `${n} − ${a} = ${b}`, `${n} − ${b} = ${a}`])];
-}
-
-/** Die große Karte mit Dreieck und den vier Aufgaben. t: 0..1 Größe (Aufpoppen). */
-export function karte(c, x, y, t, a, b, n) {
-  if (t <= 0) return;
-  const tx = aufgaben(a, b, n);
-  c.save();
-  c.translate(x, y);
-  c.scale(t, t);
-  c.fillStyle = "rgba(59,42,107,0.18)";
-  c.beginPath();
-  c.roundRect(-366, -146, 740, 308, 40);
-  c.fill();
-  c.fillStyle = "#FFFCF7";
-  c.strokeStyle = INK;
-  c.lineWidth = 7;
-  c.beginPath();
-  c.roundRect(-370, -160, 740, 308, 40);
-  c.fill();
-  c.stroke();
-  dreieck(c, -215, -8, 200, a, b, n);
-  c.fillStyle = INK;
-  c.font = SCHRIFT(50);
-  c.textAlign = "left";
-  c.textBaseline = "middle";
-  const h = 62;
-  tx.forEach((s, i) => c.fillText(s, -48, -6 - ((tx.length - 1) * h) / 2 + i * h));
-  c.restore();
-}
-
-/** Kleiner Anhänger am Apfel. */
+/** Kleiner Anhänger am Apfel: die zwei Teile dieses Gangs, links die Perlen draußen, rechts die im Apfel. */
 export function anhaenger(c, a, t) {
   if (!a.tag || t <= 0) return;
   const px = a.x + a.R * 0.5;
   const py = a.y + a.R * 0.866;
-  const cy = py + 54;
+  const cy = py + 46;
   c.save();
   c.translate(px, py);
   c.scale(t, t);
@@ -509,15 +456,16 @@ export function anhaenger(c, a, t) {
   c.lineWidth = 3.5;
   c.beginPath();
   c.moveTo(px, py);
-  c.lineTo(px, cy - 50);
+  c.lineTo(px, cy - 34);
   c.stroke();
   c.fillStyle = "#FFFCF7";
   c.lineWidth = 5;
   c.beginPath();
-  c.roundRect(px - 56, cy - 50, 112, 104, 16);
+  c.roundRect(px - 62, cy - 34, 124, 68, 18);
   c.fill();
   c.stroke();
-  dreieck(c, px, cy + 2, 74, a.tag.a, a.tag.b, a.tag.n);
+  zahlKreis(c, px - 29, cy, 24, a.tag.a);
+  zahlKreis(c, px + 29, cy, 24, a.tag.b);
   c.restore();
 }
 
