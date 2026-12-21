@@ -562,14 +562,17 @@ export function rundenMs() {
 // (wechsleThema; das Angebot trägt dann `neuesThema`, das Spiel zeigt den Wechsel in einer eigenen Szene, spielbau.md §8).
 // Sonst endet sie dort wie bisher (Bildschirm „Gekonnt“).
 export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt, heute } = {}) {
-  const max = sitzung.modus === "wiederholung" ? Math.min(sitzung.max ?? WIEDERHOLUNG_MAX, WIEDERHOLUNG_MAX) : sitzung.max;
+  // Rundenende „Werk“ (sitzung.werk, Christian 2026-12-21): Das Spiel beendet die Runde selbst, wenn sein Werk fertig
+  // ist. Bis dahin gibt es keine Obergrenze, keine Rundenzeit und kein Ende bei „gekonnt“ – der Stoff wechselt.
+  const werk = sitzung.werk === true;
+  const max = werk ? null : sitzung.modus === "wiederholung" ? Math.min(sitzung.max ?? WIEDERHOLUNG_MAX, WIEDERHOLUNG_MAX) : sitzung.max;
   if (max != null && sitzung.gezeigt >= max) return null;
-  if (jetzt != null && Number.isFinite(sitzung.start) && jetzt - sitzung.start >= rundenMs() - Math.min(K.LETZTE_AUFGABE_MS, rundenMs() / 4)) return null;
+  if (!werk && jetzt != null && Number.isFinite(sitzung.start) && jetzt - sitzung.start >= rundenMs() - Math.min(K.LETZTE_AUFGABE_MS, rundenMs() / 4)) return null;
   /** @type {{ id: string, name: string } | null} */
   let neuesThema = null;
   if (sitzung.ereignis?.typ === "gekonnt") {
-    neuesThema = wechsleThema(ctx, stand, sitzung, rnd, heute);
-    if (!neuesThema) return null;
+    neuesThema = werk ? wechsleImWerk(ctx, stand, sitzung, rnd, heute) : wechsleThema(ctx, stand, sitzung, rnd, heute);
+    if (!neuesThema && !werk) return null;
   }
 
   let ziel = null;
@@ -585,7 +588,7 @@ export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt
       // Wiederholungen gekonnter Themen kommen gebündelt am Ende der Runde, nicht verstreut (Christian, 2026-11-15):
       // Jeder Wechsel des Themas ist im Spiel eine eigene Szene (docs/spielbau.md §8). Den Anteil ANTEIL_THEMA
       // bestimmt die Rundenlänge (max oder RUNDE_MS); erst danach kommen fällige Wiederholungen, Thema für Thema.
-      const anteil = (max != null ? sitzung.gezeigt / max : 0) || (jetzt != null && Number.isFinite(sitzung.start) ? (jetzt - sitzung.start) / rundenMs() : 0);
+      const anteil = werk ? 0 : (max != null ? sitzung.gezeigt / max : 0) || (jetzt != null && Number.isFinite(sitzung.start) ? (jetzt - sitzung.start) / rundenMs() : 0);
       const block = sitzung.wdhThema != null || anteil >= K.ANTEIL_THEMA;
       const w = block ? aufgabeZurWiederholung(ctx, stand, sitzung, rnd, heute, true) : null;
       if (w) sitzung.wdhThema = w.thema;
@@ -611,6 +614,25 @@ function wechsleThema(ctx, stand, sitzung, rnd, heute) {
   Object.assign(sitzung, { thema, modus, stufe: neu.stufe, probe: neu.probe, wieder: [], ereignis: null });
   delete sitzung.wdhThema;
   return { id: thema, name: text(themaVon(ctx, thema)?.name) };
+}
+
+// Rundenende „Werk“: Nach einem gekonnten Thema geht die Sitzung mit dem nächsten Thema weiter (themaFuer, sonst als
+// Vorgriff) oder, wenn keines mehr offen ist, mit der Wiederholung der gekonnten Themen ohne Obergrenze. @returns {{ id: string, name: string } | null} das neue Thema; null bei Wiederholung
+function wechsleImWerk(ctx, stand, sitzung, rnd, heute) {
+  let { thema, modus } = themaFuer(ctx, stand, sitzung.spiel);
+  // themaFuer wählt die Wiederholung vor dem Vorgriff. Im Werk hieße das: wenige gekonnte Aufgaben im Kreis, bis das
+  // Werk fertig ist. Darum hier erst das nächste offene Thema des Spiels, Wiederholung nur, wenn keines mehr offen ist.
+  if (modus === "wiederholung") {
+    const z = zustaende(ctx, stand);
+    const vor = themenVon(ctx).find((t) => z[t.id] !== "kann-ich" && bedient(ctx, sitzung.spiel, t.id));
+    if (vor) { thema = vor.id; modus = "vorgriff"; }
+  }
+  const neuesThema = !!thema && modus !== "wiederholung" && thema !== sitzung.thema;
+  if (neuesThema) startThema(stand, thema, heute);
+  const neu = neueSitzung(ctx, stand, sitzung.spiel, { thema, modus }, { jetzt: sitzung.start, max: null, rnd });
+  Object.assign(sitzung, { thema: neu.thema, modus: neu.modus, stufe: neu.stufe, probe: neu.probe, wieder: [], ereignis: null, max: null });
+  delete sitzung.wdhThema;
+  return neuesThema ? { id: thema, name: text(themaVon(ctx, thema)?.name) } : null;
 }
 
 // ---------- Ergebnis verbuchen ----------
@@ -1067,6 +1089,10 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
   // Vorgriff (Spiel hätte sonst nichts): das Thema wird dran wie ein neues Thema, mit Einführung
   const startet = modus === "thema" || modus === "vorgriff";
   const sitzung = neueSitzung(ctx, stand, spielId, { thema: themaId, modus }, { jetzt: uhr().jetzt, max, rnd });
+  // Rundenende „Werk“ ("rundenende": "werk" am Spiel in spiele.json): siehe naechstesAngebot
+  const werk = spieleVon(ctx).find((s) => s.id === spielId)?.rundenende === "werk";
+  if (werk) sitzung.werk = true;
+  const themenDesSpiels = () => themenVon(ctx).filter((t) => bedient(ctx, spielId, t.id));
   // Test-Protokoll (docs/testprotokoll.md): nur echte Runden, nie die Vorschau der Eltern
   const notiz = nurAnsehen ? () => {} : (/** @type {string} */ art, /** @type {object} */ daten) => notiere(art, { spiel: spielId, ...daten });
   const zaehler = { antworten: 0, richtig: 0, hilfe: 0 };
@@ -1082,14 +1108,20 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
   const r = {
     thema: plan ? { id: plan.id, name: plan.name, stufe: sitzung.probe ? "kopf" : sitzung.stufe, neu } : null,
     modus,
+    werk,
+    /** Werk-Spiel: Noch kein Thema dieses Spiels hat die Einführung gesehen (sie kommt nur beim ersten Start). */
+    ersterStart: werk && !themenDesSpiels().some((t) => stand.themen[t.id]?.e),
     einfuehrungFaellig: startet && !!plan?.einfuehrung && !eintragVorher?.e,
     einfuehrungGesehen() {
-      if (!themaId) return;
-      const t = stand.themen[themaId] || (stand.themen[themaId] = {});
+      // Werk-Spiel in der Wiederholung (kein Thema dran): am ersten Thema des Spiels merken, sonst bliebe ersterStart
+      const id = themaId ?? (werk ? themenDesSpiels()[0]?.id : null);
+      if (!id) return;
+      r.ersterStart = false;
+      const t = stand.themen[id] || (stand.themen[id] = {});
       t.e = uhr().heute;
       r.einfuehrungFaellig = false;
       sichere();
-      notiz("einfuehrung", { thema: themaId });
+      notiz("einfuehrung", { thema: id });
     },
     /** Die Rundenzeit beginnt neu (nach der Einführung); ohne Aufruf zählt sie ab dem Start der Runde. */
     beginneZeit() { sitzung.start = uhr().jetzt; },
