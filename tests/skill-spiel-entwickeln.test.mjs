@@ -180,7 +180,8 @@ test("Skill: Kopf mit Name und Beschreibung; die drei Vorlagen liegen daneben, d
   assert.ok(kopf, "Frontmatter fehlt");
   assert.equal(kopf[1], "spiel-entwickeln");
   assert.ok(kopf[2].length <= 1024, "Beschreibung zu lang");
-  assert.deepEqual(readdirSync(SKILL).sort(), ["SKILL.md", "bauen.md", "idee.md", "pruefen.md"]);
+  // dazu die drei Aufträge des Wegs „Spiel zuerst“ (Probe-Spiel, tests/spiel-zuerst.test.mjs)
+  assert.deepEqual(readdirSync(SKILL).sort(), ["SKILL.md", "bauen.md", "idee.md", "lernschicht.md", "pruefen-werk.md", "pruefen.md", "spielzeug.md"]);
   for (const v of ["idee.md", "bauen.md", "pruefen.md"]) assert.ok(s.includes(`\`${v}\``), `SKILL.md nennt ${v} nicht`);
 });
 
