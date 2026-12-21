@@ -12,7 +12,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { FAECHER, bauheft, hauptthemen, katalogEintrag, ordnername } from "./bauheft.mjs";
+import { FAECHER, bauheft, hauptthemen, katalogEintrag, ordnername, spielzeugHeft } from "./bauheft.mjs";
 
 const git = (args, cwd) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 
@@ -60,6 +60,8 @@ async function main() {
   // Bauheft aus dem Stand des Worktrees (dort gelten die Regeln dieses Laufs)
   const heft = await bauheft(id, worktree, { vorgabe });
   writeFileSync(join(ablage, "bauheft.md"), heft);
+  // Weg „Spiel zuerst“: mit Vorgabe dazu das kleine Heft für das Spielzeug (ohne den Regelblock)
+  if (vorgabe) writeFileSync(join(ablage, "spielzeugheft.md"), await spielzeugHeft(id, worktree, { vorgabe }));
   const plan = JSON.parse(readFileSync(join(worktree, "spiele/lernplan.json"), "utf8"));
   const klassen = hauptthemen(eintrag.text).map((t) => plan.themen.find((x) => x.id === t)?.klasse).filter(Boolean);
 
@@ -71,6 +73,7 @@ async function main() {
     kostenVorher: alt.kostenVorher ?? (existsSync(join(worktree, "spiele", fach, ordner, "kosten.json"))
       ? JSON.parse(readFileSync(join(worktree, "spiele", fach, ordner, "kosten.json"), "utf8")).length : 0),
     start: alt.start ?? new Date().toISOString(), wiederaufnahme: !neu && !!alt.start, vorgabe,
+    spielzeugheft: vorgabe ? join(ablage, "spielzeugheft.md") : null,
   };
   writeFileSync(laufDatei, JSON.stringify(lauf, null, 1));
   console.log(`Bauheft ${heft.length} Zeichen · Worktree ${worktree} · Ablage ${ablage}${lauf.wiederaufnahme ? " · Wiederaufnahme" : ""}`);

@@ -1,0 +1,81 @@
+// Weg „Spiel zuerst“ (Probe-Spiel, Christian 2026-12-21): erst ein Spielzeug nach einem kleinen Heft, dann die
+// Lernschicht, dann eine Prüfung mit drei Proben, Schutzregeln S1–S6 und Abschleif-Liste. Hier: Heft, Kostenphasen,
+// Urteil, G14 für Spiele mit Rundenende „Werk“ und die drei Aufträge.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { spielzeugHeft } from "../werkzeuge/spielbau/bauheft.mjs";
+import { phaseAusTranskript } from "../werkzeuge/spielbau/abschliessen.mjs";
+import { urteilWerk } from "../werkzeuge/spielbau/urteil-werk.mjs";
+import { CLAUDE_PHASEN } from "../werkzeuge/kosten/kosten.mjs";
+import { g14, istWerkSpiel, WERK_MAX } from "./browser/g14.mjs";
+
+const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
+const lies = (p) => readFileSync(join(WURZEL, p), "utf8");
+
+test("Spielzeug-Heft: Vorgabe, Maßstab und Stoff, keine Regeln aus spielbau.md, unter 6 000 Token", async () => {
+  const h = await spielzeugHeft("M16", WURZEL, { vorgabe: "# Vorgabe von Christian\n\nHund hüpft" });
+  for (const x of ["## Vorgabe von Christian", "Hund hüpft", "## Drei Proben", "## Was nie vorkommt", "## Stoff", "rechnen-3"]) assert.ok(h.includes(x), x);
+  for (const x of ["§5 Grenzen", "G14", "§1 Der Spielkern"]) assert.ok(!h.includes(x), x);
+  assert.ok(h.indexOf("## Vorgabe von Christian") < h.indexOf("## Drei Proben") && h.indexOf("## Drei Proben") < h.indexOf("## Stoff"));
+  assert.ok(h.length / 3.6 < 6000, `${Math.round(h.length / 3.6)} Token`);
+});
+
+test("Spielzeug-Heft: ohne Vorgabe ein klarer Fehler", async () => {
+  await assert.rejects(spielzeugHeft("M16", WURZEL, { vorgabe: null }), /braucht eine Vorgabe/);
+  await assert.rejects(spielzeugHeft("M16", WURZEL, { vorgabe: "  " }), /braucht eine Vorgabe/);
+  await assert.rejects(spielzeugHeft("X99", WURZEL, { vorgabe: "Hund hüpft" }), /X99 nicht gefunden/);
+});
+
+test("Kosten: Marken und Phasen spielzeug und lernschicht", () => {
+  for (const ph of ["spielzeug", "lernschicht"]) {
+    assert.ok(CLAUDE_PHASEN.includes(ph), ph);
+    const kopf = JSON.stringify({ type: "user", message: { content: `[spielbau:${ph} M16 spiel-m16]\n\nAuftrag` } });
+    assert.equal(phaseAusTranskript(kopf, "M16", "spiel-m16"), ph);
+    assert.equal(phaseAusTranskript(kopf, "M15", "spiel-m16"), null);
+  }
+});
+
+test("urteilWerk: grün nur ohne Nein, ohne verletzte Schutzregel, ohne grundlos Abgeschliffenes", () => {
+  const ja = { ja: true, beleg: "b" };
+  const gut = {
+    spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja,
+    schutz: [{ nr: "S4", ok: true, beleg: "b" }], abgeschliffen: [{ was: "Uhr", grund: "Zeitdruck", schutzregel: "S4" }], streichen: [], befunde: [],
+  };
+  assert.equal(urteilWerk(gut).gruen, true);
+  const nein = urteilWerk({ ...gut, spielzeug: { ja: false, beleg: "nur antworten" } });
+  assert.equal(nein.gruen, false);
+  assert.deepEqual(nein.nein, ["spielzeug"]);
+  assert.equal(urteilWerk({ ...gut, schutz: [{ nr: "S2", ok: false, beleg: "Sterne" }] }).gruen, false);
+  const ab = urteilWerk({ ...gut, abgeschliffen: [...gut.abgeschliffen, { was: "Murmeln springen", grund: "G4", schutzregel: null }] });
+  assert.equal(ab.gruen, false);
+  assert.deepEqual(ab.abgeschliffen.map((a) => a.was), ["Murmeln springen"]);
+  assert.equal(urteilWerk({ ...gut, streichen: [{ was: "Liste", warum: "x", verdecktKern: true }] }).gruen, false);
+  assert.equal(urteilWerk({ ...gut, streichen: [{ was: "Schleife", warum: "x", verdecktKern: false }] }).gruen, true);
+});
+
+test("urteilWerk: eine erfundene Schutzregel zählt nicht als Grund", () => {
+  const ja = { ja: true, beleg: "b" };
+  const p = { spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja, schutz: [], abgeschliffen: [{ was: "Witz", grund: "G4", schutzregel: "G4" }], streichen: [], befunde: [] };
+  assert.equal(urteilWerk(p).gruen, false);
+});
+
+test("G14: altes Spiel wie bisher, Werk-Spiel endet mit dem Werk", () => {
+  assert.equal(g14({ werk: false, neuGekonnt: 1, aufgaben: 5, phase: "pause" }).ok, true);
+  assert.equal(g14({ werk: false, neuGekonnt: 1, aufgaben: 6, phase: "pause" }).ok, false);
+  assert.match(g14({ werk: false, neuGekonnt: 1, aufgaben: 5, phase: "pause" }).name, /^G14: wer es kann, ist schnell fertig/);
+  assert.equal(g14({ werk: true, neuGekonnt: 2, aufgaben: 14, phase: "pause" }).ok, true);
+  assert.equal(g14({ werk: true, neuGekonnt: 0, aufgaben: 14, phase: "pause" }).ok, false);
+  assert.equal(g14({ werk: true, neuGekonnt: 2, aufgaben: WERK_MAX + 1, phase: "pause" }).ok, false);
+  assert.equal(g14({ werk: true, neuGekonnt: 2, aufgaben: 14, phase: "aufgabe" }).ok, false);
+  assert.match(g14({ werk: true, neuGekonnt: 2, aufgaben: 14, phase: "pause" }).name, /^G14 \(Werk\)/);
+});
+
+test("G14: istWerkSpiel liest das Feld rundenende aus spiele.json, kein Spiel im Bestand hat es", () => {
+  const spiele = JSON.parse(lies("spiele/spiele.json")).spiele;
+  for (const s of spiele) assert.equal(istWerkSpiel(`spiele/${s.datei}`, WURZEL), false, s.id);
+  assert.equal(istWerkSpiel("spiele/gibt/es/nicht.html", WURZEL), false);
+  assert.equal(istWerkSpiel(join(WURZEL, "spiele", spiele[0].datei), WURZEL), false); // absoluter Pfad
+});

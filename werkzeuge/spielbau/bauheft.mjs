@@ -2,7 +2,7 @@
 // Bauheft eines Spiels (docs/spielbau.md §7): alles, was Idee, Bau und Prüfung brauchen, in einer Datei von etwa
 // 10 000–15 000 Token statt der ganzen Dokumente (rund 850 KB). Aus dem Repo zusammengeschnitten, nichts erfunden:
 //
-//   node werkzeuge/spielbau/bauheft.mjs <Katalog-Id> [--aus <datei.md>]
+//   node werkzeuge/spielbau/bauheft.mjs <Katalog-Id> [--aus <datei.md>] [--spielzeug <vorgabe.md>]
 //
 // Inhalt: die Regeln (docs/spielbau.md, Block „regeln“), der Katalog-Eintrag, die Themen des Spiels (Ziel, Beispiele,
 // Stufen, Aufgabenart), was es schon gibt (Bausteine, Objekte, Aufgabenarten, Runde) und ein vorhandenes Spiel derselben Id.
@@ -166,12 +166,68 @@ export async function bauheft(id, wurzel = WURZEL, { vorgabe = null } = {}) {
   ].join("\n");
 }
 
+/**
+ * Das kleine Heft für das Spielzeug (Weg „Spiel zuerst“, Christian 2026-12-21): Christians Skizze, der Maßstab aus
+ * docs/spielideen.md (was Spaß macht, drei Proben, was nie vorkommt) und der Stoff. Kein Regelblock aus
+ * docs/spielbau.md – das Lernhandwerk kommt erst mit der Lernschicht dazu und soll die Idee nicht vorher abschleifen.
+ * @param {{ vorgabe?: string|null }} [opt]
+ */
+export async function spielzeugHeft(id, wurzel = WURZEL, { vorgabe = null } = {}) {
+  const eintrag = katalogEintrag(id, wurzel);
+  if (!eintrag) throw new Error(`Katalog-Id ${id} nicht gefunden (docs/spielkatalog/*.md, „### ${id} …“)`);
+  if (!vorgabe?.trim()) throw new Error("Spielzeug-Heft braucht eine Vorgabe (--vorgabe): ohne Skizze gibt es kein Spielzeug");
+  const fach = FAECHER[id[0]];
+  const ordner = ordnername(id, eintrag.name);
+  const plan = JSON.parse(lies("spiele/lernplan.json", wurzel));
+  const themen = hauptthemen(eintrag.text).map((t) => plan.themen.find((x) => x.id === t)).filter(Boolean);
+  const einstieg = themen.length ? Math.min(...themen.map((t) => t.klasse)) : null;
+  const zuerst = themen.filter((t) => t.klasse === einstieg && t.aufgaben);
+  const spaeter = themen.filter((t) => !zuerst.includes(t));
+  const stoff = (t) => [`- **${t.id}** „${t.name}“ · Kl. ${t.klasse}`, ...(t.ziel ? [`  - Ziel: ${t.ziel}`] : []),
+    ...(t.beispiele?.length ? [`  - Beispiele: ${t.beispiele.join(" · ")}`] : [])].join("\n");
+  const massstab = lies("docs/spielideen.md", wurzel).replace(/^# .*$/m, "## Maßstab (`docs/spielideen.md`)").trim();
+
+  return [
+    `# Spielzeug-Heft ${id} „${eintrag.name}“`,
+    "",
+    `Fach \`${fach}\` · Spielordner \`spiele/${fach}/${ordner}/\` · Idee \`docs/spiele/${fach}/${ordner}.md\`. Erzeugt von ` +
+      "`werkzeuge/spielbau/bauheft.mjs`. Für das Spielzeug gilt nur dieses Heft.",
+    "",
+    "## Vorgabe von Christian",
+    "",
+    "Christian hat diese Idee gewählt oder selbst geschrieben. Held, Handlung, Wirkung und Witz bleiben. Geändert wird nur,",
+    "was gegen „Was nie vorkommt“ (S1–S6) verstößt.",
+    "",
+    vorgabe.replace(/^# Vorgabe von Christian\s*/, "").replace(/^(#+) /gm, "#$1 ").trim(),
+    "",
+    massstab,
+    "",
+    "## Stoff",
+    "",
+    `Das Spielzeug spielt mit dem Stoff dieser Themen (Kl. ${einstieg ?? "?"}), vom ersten zum letzten wird er größer:`,
+    "",
+    ...(zuerst.length ? zuerst : themen).map(stoff),
+    ...(spaeter.length && zuerst.length ? ["", `Später dazu (jetzt nicht bauen, aber nicht verbauen): ${spaeter.map((t) => t.id).join(", ")}.`] : []),
+    "",
+    "## Was es schon gibt",
+    "",
+    "Runde (`spiele/runde/`, Galerie `spiele/runde/galerie.html`): Ela (Brille, klettert), Kofi (rennt, springt), Lena " +
+      "(Hörgeräte, hüpft), Timo (Rollstuhl, schnell, trägt Dinge auf dem Schoß). Eine andere Figur, die die Idee braucht, " +
+      "zeichnest du im selben Stil im Spielordner.",
+    "",
+    `Gemeinsame Objekte (\`spiele/objekte/\`): ${objekte(wurzel).join(", ")}. Stil und Farben: \`spiele/rahmen/stil.js\`.`,
+    "",
+  ].join("\n");
+}
+
 async function main() {
   const argv = process.argv.slice(2);
-  const id = argv.find((a) => !a.startsWith("--"));
+  const id = argv.find((a, i) => !a.startsWith("--") && !["--aus", "--spielzeug"].includes(argv[i - 1]));
   const aus = argv.includes("--aus") ? argv[argv.indexOf("--aus") + 1] : null;
-  if (!id) throw new Error("Aufruf: node werkzeuge/spielbau/bauheft.mjs <Katalog-Id> [--aus <datei.md>]");
-  const text = await bauheft(id.toUpperCase());
+  // --spielzeug <vorgabe.md>: das kleine Heft für das Spielzeug statt des Bauhefts
+  const spielzeug = argv.includes("--spielzeug") ? argv[argv.indexOf("--spielzeug") + 1] : null;
+  if (!id) throw new Error("Aufruf: node werkzeuge/spielbau/bauheft.mjs <Katalog-Id> [--aus <datei.md>] [--spielzeug <vorgabe.md>]");
+  const text = spielzeug ? await spielzeugHeft(id.toUpperCase(), WURZEL, { vorgabe: readFileSync(resolve(spielzeug), "utf8") }) : await bauheft(id.toUpperCase());
   if (aus) {
     mkdirSync(dirname(resolve(aus)), { recursive: true });
     writeFileSync(resolve(aus), text);
