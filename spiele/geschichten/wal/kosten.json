@@ -1008,5 +1008,16 @@
   "einheit": "zeichen",
   "menge": 1389,
   "notiz": "Erinnerungsfragen · ElevenLabs Livia, Abrechnung über das ElevenLabs-Abo"
+ },
+ {
+  "datum": "2026-12-21",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 3533,
+  "notiz": "npm run audio · ElevenLabs Mrs. Sophie, Eleven v4 (~2 Credits je Zeichen), Neuvertonung begonnen, Kontingent erschöpft; Aufnahmen in .context/sophie-zwischenstand"
  }
 ]

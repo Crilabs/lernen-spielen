@@ -4,7 +4,7 @@ Regeln für gesprochene Texte (Erzähler statt sprechender Figuren): `docs/stimm
 
 Die Spiele lesen mit vorab erzeugten Dateien vor (`spiele/audio/`). `spiele/kern/stimme.js` spielt die Datei
 zum Text ab. Gibt es keine, spricht die Systemstimme (weiterhin ohne Zahlen). Erzeugt wird am Mac: neue oder geänderte
-Texte mit **ElevenLabs** (Stimme Arthur seit 2026-12-14, Ordner `arthur/`; vorher Livia, Ordner `livia/`; `einstellungen.json › elevenlabs`),
+Texte mit **ElevenLabs** (Stimme Mrs. Sophie mit Eleven v4 seit 2026-12-21, Ordner `sophie/`; Stimm-Einstellungen in `einstellungen.json › elevenlabs.einstellungen`; vorher Livia, Ordner `livia/`; `einstellungen.json › elevenlabs`),
 Texte mit SSML-Korrektur (`ssml`, Wort mit `ssml`/`sprache`) mit **Azure Speech** (Florian, Ordner `florian/`).
 Vorhandene Aufnahmen bleiben bei ihrer Stimme: Die Prüfsumme `h` hängt am Azure-SSML, ein Wechsel des Anbieters
 erzeugt nichts neu. Fehlt der Block `elevenlabs`, spricht Azure alles Neue. Die App selbst braucht kein Internet

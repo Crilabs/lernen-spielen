@@ -1877,5 +1877,16 @@
   "einheit": "zeichen",
   "menge": 20543,
   "notiz": "npm run audio · ElevenLabs Arthur (Neuaufnahme statt Wolf Spencer), Abrechnung über das ElevenLabs-Abo (von Hand gebucht: das Werkzeug fand kein texte.json)"
+ },
+ {
+  "datum": "2026-12-21",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 7308,
+  "notiz": "npm run audio · ElevenLabs Mrs. Sophie, Eleven v4 (~2 Credits je Zeichen), Neuvertonung begonnen, Kontingent erschöpft; Aufnahmen in .context/sophie-zwischenstand"
  }
 ]
