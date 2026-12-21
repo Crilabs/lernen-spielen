@@ -33,3 +33,14 @@ export async function pruefeUpdate(
     clearTimeout(timer);
   }
 }
+
+// „Zum Ausprobieren“ (Elternbereich, Ansicht Updates): Spielzeuge aus spiele.json, Abschnitt `spielzeug`. Ein
+// Spielzeug ist der Kern eines Spiels ohne Lernsteuerung (Weg „Spiel zuerst“); es gehört zu keinem Thema und steht
+// deshalb nicht auf der Startseite. Nur vollständige Einträge, deren Seite im eigenen Spielordner liegt.
+const SPIELZEUG_SEITE = /^[a-z]+\/[a-z0-9-]+\/index\.html$/;
+/** @param {any} spiele Inhalt von spiele.json @returns {{ id: string, titel: string, datei: string }[]} */
+export function spielzeugListe(spiele) {
+  const roh = Array.isArray(spiele?.spielzeug) ? spiele.spielzeug : [];
+  return roh.filter((s) => s && typeof s.id === "string" && s.id && typeof s.titel === "string" && s.titel
+    && typeof s.datei === "string" && SPIELZEUG_SEITE.test(s.datei));
+}
