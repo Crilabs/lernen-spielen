@@ -1,0 +1,15 @@
+[
+ {
+  "datum": "2026-12-21",
+  "phase": "spielzeug",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 62,
+  "ausgabe": 101327,
+  "einheit": "tokens",
+  "menge": 4887596,
+  "notiz": "Spielbau spielzeug",
+  "cache_lesen": 4558633,
+  "cache_schreiben": 227574
+ }
+]

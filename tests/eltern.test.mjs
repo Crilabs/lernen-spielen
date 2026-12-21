@@ -230,3 +230,12 @@ test("spiele.json: jedes Spielzeug zeigt auf eine vorhandene Seite und ist kein 
     assert.ok(!spiele.spiele.some((x) => x.id === s.id || x.datei === s.datei), `${s.id} steht auch unter spiele`);
   }
 });
+
+test("Spielzeug: jede Seite hat das Haus zurück zur Startseite (sonst bleibt der Kiosk im Spielzeug hängen)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const spiele = JSON.parse(readFileSync(new URL("../spiele/spiele.json", import.meta.url), "utf8"));
+  for (const s of spielzeugListe(spiele)) {
+    const html = readFileSync(new URL(`../spiele/${s.datei}`, import.meta.url), "utf8");
+    assert.match(html, /<a [^>]*href="\.\.\/\.\.\/index\.html"[^>]*aria-label="[^"]+"/, s.datei);
+  }
+});

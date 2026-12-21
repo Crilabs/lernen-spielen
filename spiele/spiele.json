@@ -80,5 +80,8 @@
       "beschreibung": "Lena wirft einen Perlenstab hoch, er teilt sich, sie fängt die Teile. Ein Teil liegt unter dem ganzen Stab, der andere steckt in ihrer Faust. Das Kind tippt den versteckten Teil; der Stab fliegt in Lenas Faust und gleitet aus ihr daneben. Passt er, steht die Zerlegung in der geordneten Liste, sonst steht er über oder lässt eine Lücke.",
       "arten": [{ "art": "zerlegung", "zahlen": [2, 10], "stufen": ["material", "vorstellung", "kopf"] }],
       "regal": null }
+  ],
+  "spielzeug": [
+    { "id": "raupe-rosa", "titel": "Raupe Rosa", "datei": "mathe/m16-aufgabenfamilie/index.html" }
   ]
 }
