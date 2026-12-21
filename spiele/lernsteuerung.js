@@ -42,6 +42,7 @@ export const K = {
   ANTEIL_THEMA: 0.7,         // Anteil des aktuellen Themas in einer Runde
   WIEDER_NACH: [2, 4],       // Fehler kommt nach so vielen anderen Aufgaben wieder (von, bis)
   RUNDE_MS: 240000,          // Rundenlänge
+  WERK_ZUEGE: 12,            // Rundenende „Werk“: Richtwert für die Züge eines Werks; ab ANTEIL_THEMA davon kommen fällige Wiederholungen dazu
   LETZTE_AUFGABE_MS: 30000,  // Reserve: so kurz vor dem Rundenende beginnt keine neue Aufgabe mehr (höchstens ein Viertel der Runde)
   GROSS: 40,                 // ab mehr als so vielen darstellbaren Aufgaben ist ein Thema „groß“ …
   STICHPROBE: 20,            // … und gilt nach dem Üben mit so vielen verschiedenen kk als gekonnt (je Klasse zwei, höchstens vier Klassen)
@@ -570,14 +571,25 @@ export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt
   if (!werk && jetzt != null && Number.isFinite(sitzung.start) && jetzt - sitzung.start >= rundenMs() - Math.min(K.LETZTE_AUFGABE_MS, rundenMs() / 4)) return null;
   /** @type {{ id: string, name: string } | null} */
   let neuesThema = null;
-  if (sitzung.ereignis?.typ === "gekonnt") {
+  // Im Werk am Stand des Themas erkannt, nicht am Ereignis der letzten Meldung: Meldet das Spiel danach noch etwas,
+  // wäre das Ereignis überschrieben und der Stoff bliebe bis zum Ende des Werks stehen.
+  const gekonnt = werk
+    ? sitzung.modus !== "wiederholung" && !!sitzung.thema && stand.themen[sitzung.thema]?.z === "kann-ich"
+    : sitzung.ereignis?.typ === "gekonnt";
+  if (gekonnt) {
     neuesThema = werk ? wechsleImWerk(ctx, stand, sitzung, rnd, heute) : wechsleThema(ctx, stand, sitzung, rnd, heute);
     if (!neuesThema && !werk) return null;
   }
 
   let ziel = null;
   const probe = !!sitzung.probe?.length;
-  if (probe) ziel = aufgabeZu(ctx, sitzung.probe[0]);
+  // Werk: Ein sicheres Kind ist fast immer in einer Probe (jedes neue Thema beginnt mit einer) und käme sonst nie zu
+  // einer Wiederholung. Darum kommen nach den ersten Zügen die fälligen Wiederholungen, bevor eine Probe beginnt
+  // (nie mitten in einer begonnenen Probe, pb).
+  const vorProbe = werk && probe && !stand.themen[sitzung.thema]?.pb && sitzung.gezeigt / K.WERK_ZUEGE >= K.ANTEIL_THEMA
+    ? aufgabeZurWiederholung(ctx, stand, sitzung, rnd, heute, true) : null;
+  if (vorProbe) { sitzung.wdhThema = vorProbe.thema; ziel = vorProbe; }
+  else if (probe) ziel = aufgabeZu(ctx, sitzung.probe[0]);
   if (!ziel) {
     const i = sitzung.wieder.findIndex((w) => w.ab <= sitzung.gezeigt);
     if (i >= 0) ziel = aufgabeZu(ctx, sitzung.wieder.splice(i, 1)[0].key);
@@ -588,7 +600,7 @@ export function naechstesAngebot(ctx, stand, sitzung, rnd = Math.random, { jetzt
       // Wiederholungen gekonnter Themen kommen gebündelt am Ende der Runde, nicht verstreut (Christian, 2026-11-15):
       // Jeder Wechsel des Themas ist im Spiel eine eigene Szene (docs/spielbau.md §8). Den Anteil ANTEIL_THEMA
       // bestimmt die Rundenlänge (max oder RUNDE_MS); erst danach kommen fällige Wiederholungen, Thema für Thema.
-      const anteil = werk ? 0 : (max != null ? sitzung.gezeigt / max : 0) || (jetzt != null && Number.isFinite(sitzung.start) ? (jetzt - sitzung.start) / rundenMs() : 0);
+      const anteil = werk ? sitzung.gezeigt / K.WERK_ZUEGE : (max != null ? sitzung.gezeigt / max : 0) || (jetzt != null && Number.isFinite(sitzung.start) ? (jetzt - sitzung.start) / rundenMs() : 0);
       const block = sitzung.wdhThema != null || anteil >= K.ANTEIL_THEMA;
       const w = block ? aufgabeZurWiederholung(ctx, stand, sitzung, rnd, heute, true) : null;
       if (w) sitzung.wdhThema = w.thema;
@@ -616,17 +628,20 @@ function wechsleThema(ctx, stand, sitzung, rnd, heute) {
   return { id: thema, name: text(themaVon(ctx, thema)?.name) };
 }
 
+// themaFuer wählt die Wiederholung vor dem Vorgriff. Im Werk hieße das: wenige gekonnte Aufgaben im Kreis, bis das Werk
+// fertig ist – beim Wechsel mitten in der Runde wie beim nächsten Start. Darum erst das nächste offene Thema des Spiels;
+// Wiederholung nur, wenn keines mehr offen ist. Fällige Wiederholungen kommen im Werk trotzdem (WERK_ZUEGE).
+function wahlImWerk(ctx, stand, spielId, wahl) {
+  if (wahl.modus !== "wiederholung") return wahl;
+  const z = zustaende(ctx, stand);
+  const vor = themenVon(ctx).find((t) => z[t.id] !== "kann-ich" && bedient(ctx, spielId, t.id));
+  return vor ? { thema: vor.id, modus: "vorgriff" } : wahl;
+}
+
 // Rundenende „Werk“: Nach einem gekonnten Thema geht die Sitzung mit dem nächsten Thema weiter (themaFuer, sonst als
 // Vorgriff) oder, wenn keines mehr offen ist, mit der Wiederholung der gekonnten Themen ohne Obergrenze. @returns {{ id: string, name: string } | null} das neue Thema; null bei Wiederholung
 function wechsleImWerk(ctx, stand, sitzung, rnd, heute) {
-  let { thema, modus } = themaFuer(ctx, stand, sitzung.spiel);
-  // themaFuer wählt die Wiederholung vor dem Vorgriff. Im Werk hieße das: wenige gekonnte Aufgaben im Kreis, bis das
-  // Werk fertig ist. Darum hier erst das nächste offene Thema des Spiels, Wiederholung nur, wenn keines mehr offen ist.
-  if (modus === "wiederholung") {
-    const z = zustaende(ctx, stand);
-    const vor = themenVon(ctx).find((t) => z[t.id] !== "kann-ich" && bedient(ctx, sitzung.spiel, t.id));
-    if (vor) { thema = vor.id; modus = "vorgriff"; }
-  }
+  const { thema, modus } = wahlImWerk(ctx, stand, sitzung.spiel, themaFuer(ctx, stand, sitzung.spiel));
   const neuesThema = !!thema && modus !== "wiederholung" && thema !== sitzung.thema;
   if (neuesThema) startThema(stand, thema, heute);
   const neu = neueSitzung(ctx, stand, sitzung.spiel, { thema, modus }, { jetzt: sitzung.start, max: null, rnd });
@@ -1074,7 +1089,10 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
   const stand = await ladeStand();
   const sichere = () => { if (!nurAnsehen) speichere(STAND_KEY, stand); };
 
-  const { thema: themaId0, modus } = themaFuer(ctx, stand, spielId, { wunsch });
+  // Rundenende „Werk“ ("rundenende": "werk" am Spiel in spiele.json): siehe naechstesAngebot und wahlImWerk
+  const werk = spieleVon(ctx).find((s) => s.id === spielId)?.rundenende === "werk";
+  const wahl = themaFuer(ctx, stand, spielId, { wunsch });
+  const { thema: themaId0, modus } = werk && !wunsch ? wahlImWerk(ctx, stand, spielId, wahl) : wahl;
   let themaId = themaId0; // wechselt, wenn ein Thema mit einer einzigen Aufgabe gekonnt ist und die Runde weitergeht
   const plan = themaId ? themaVon(ctx, themaId) : null;
   const eintragVorher = themaId ? stand.themen[themaId] : null;
@@ -1089,8 +1107,6 @@ export async function runde(spielId, { wunsch = null, max = null, ctx = null, uh
   // Vorgriff (Spiel hätte sonst nichts): das Thema wird dran wie ein neues Thema, mit Einführung
   const startet = modus === "thema" || modus === "vorgriff";
   const sitzung = neueSitzung(ctx, stand, spielId, { thema: themaId, modus }, { jetzt: uhr().jetzt, max, rnd });
-  // Rundenende „Werk“ ("rundenende": "werk" am Spiel in spiele.json): siehe naechstesAngebot
-  const werk = spieleVon(ctx).find((s) => s.id === spielId)?.rundenende === "werk";
   if (werk) sitzung.werk = true;
   const themenDesSpiels = () => themenVon(ctx).filter((t) => bedient(ctx, spielId, t.id));
   // Test-Protokoll (docs/testprotokoll.md): nur echte Runden, nie die Vorschau der Eltern

@@ -391,3 +391,43 @@ test("werk: ersterStart endet auch, wenn die Runde als Wiederholung beginnt", as
   await sofortSpeichern();
   assert.equal((await startW("werkspiel")).ersterStart, false);
 });
+
+// Schlussprüfung 2026-12-21: Vorgriff vor Wiederholung auch beim Start, „gekonnt“ am Stand statt am flüchtigen
+// Ereignis, und fällige Wiederholungen bleiben im Werk erhalten (verteilt über Tage, L3).
+const { markiereGekonnt, neuerStand } = await import("../spiele/lernsteuerung.js");
+const kannIch = (ids) => Object.fromEntries(ids.map((id) => [id, { z: "kann-ich", k: "2026-11-01", stufe: "kopf" }]));
+
+test("werk: der Start wählt das nächste offene Thema vor der Wiederholung, das alte Spiel nicht", async () => {
+  setzeStand(kannIch(["rechnen-3", "rechnen-4", "rechnen-5"]));
+  const w = await startW("werkspiel");
+  assert.equal(w.thema?.id, "rechnen-6");
+  assert.equal(w.modus, "vorgriff");
+  setzeStand(kannIch(["rechnen-3", "rechnen-4", "rechnen-5"]));
+  assert.equal((await startW("zahlenzauber")).modus, "wiederholung");
+});
+
+test("werk: gekonnt wird am Stand erkannt, auch wenn danach noch eine Meldung kommt", async () => {
+  const r = await startW("werkspiel");
+  let erste = null, ereignis = null;
+  for (let i = 0; i < 6 && !ereignis; i++) {
+    const x = r.naechste();
+    erste ??= x;
+    ereignis = r.melde(x.ziel.key, { ok: true, hilfe: 0, ms: 1000 });
+  }
+  assert.deepEqual(ereignis, { typ: "gekonnt", thema: "rechnen-3" });
+  r.melde(erste.ziel.key, { ok: true, hilfe: 0, ms: 1000 }); // eine zweite Meldung vor dem nächsten Angebot
+  assert.equal(r.naechste().ziel.thema, "rechnen-4");
+});
+
+test("werk: fällige Wiederholungen kommen nach den ersten Zügen dazu", async () => {
+  const s = neuerStand();
+  markiereGekonnt(s, "rechnen-3", "2026-11-01", CTXW); // Aufgaben in Fach 1, seit zwölf Tagen fällig
+  s.themen["rechnen-4"] = { z: "dran", stufe: "kopf", seit: "2026-11-12" };
+  speicher.set("lernstand-kind-1-lernplan", JSON.stringify(s));
+  const r = await startW("werkspiel");
+  assert.equal(r.thema.id, "rechnen-4");
+  const themen = spieleRichtig(r, 2 * K.WERK_ZUEGE).map((x) => x?.ziel.thema);
+  assert.ok(!themen.includes(undefined), `Runde endete: ${themen}`);
+  assert.ok(themen.slice(0, 6).every((t) => t !== "rechnen-3"), `zu früh: ${themen}`);
+  assert.ok(themen.includes("rechnen-3"), `keine Wiederholung: ${themen}`);
+});

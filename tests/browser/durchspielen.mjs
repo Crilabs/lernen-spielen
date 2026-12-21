@@ -48,7 +48,7 @@ import { createRequire } from "node:module";
 import { starteStumm } from "./stumm.mjs";
 import http from "node:http";
 import { starteServer } from "./server.mjs";
-import { g14, istWerkSpiel } from "./g14.mjs";
+import { g14, istWerkSpiel, rundenFristMs } from "./g14.mjs";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { dirname, extname, join, normalize, relative, resolve } from "node:path";
@@ -368,9 +368,10 @@ class Spieler {
   async spieleBisPause(strategie) {
     const aufgaben = [];
     const t0 = Date.now();
+    const frist = rundenFristMs(istWerkSpiel(aufruf.pfad, WURZEL));
     let z = await this.warteAufZug();
     while (z.phase !== "pause") {
-      if (Date.now() - t0 > 240000) throw new Haenger("Runde dauert über 4 Minuten");
+      if (Date.now() - t0 > frist) throw new Haenger(`Runde dauert über ${frist / 60000} Minuten`);
       let a = aufgaben.at(-1);
       if (!a || a.nr !== z.nr) {
         a = { nr: z.nr, aufgabe: z.aufgabe, zuege: 0 };

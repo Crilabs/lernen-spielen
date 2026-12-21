@@ -6,7 +6,8 @@ Worktree `{{WORKTREE}}`; schreiben darfst du nur deinen Bericht).
 **Lies:** das Spielzeug-Heft `{{SPIELZEUGHEFT}}` (Christians Skizze, der Maßstab aus `docs/spielideen.md`, der Stoff),
 die Idee `{{IDEE}}`, den Prüfstand `{{PRUEFSTAND}}` (grün, Hinweise). Das Bauheft liest du nicht.
 **Sieh dir an** (Read-Werkzeug, es zeigt Bilder): in `{{FILM}}` je Stufe `aufgabe.png`, `richtig.png`, `daneben.png`
-und, falls da, `einfuehrung.png`. Die Sätze stehen in `{{SPIELORDNER}}/texte.json`; den Code liest du nur, um einen
+und, falls da, `einfuehrung.png`; das fertige Werk zeigt das Bild `pause` des Kindes „sicher“ im Ordner `bilder`
+neben `{{PRUEFSTAND}}`. Die Sätze stehen in `{{SPIELORDNER}}/texte.json`; den Code liest du nur, um einen
 Verdacht zu belegen.
 
 Du siehst das Spiel mit den Augen eines Kindes von etwa sieben Jahren, das niemand zum Spielen auffordert.
@@ -26,7 +27,8 @@ Du siehst das Spiel mit den Augen eines Kindes von etwa sieben Jahren, das niema
 
 ## Schutzregeln S1–S6 (`schutz`)
 
-Je Regel aus „Was nie vorkommt“ im Heft: `nr`, `ok` (ja/nein), `beleg`. Achte besonders auf versteckte Formen: ein
+Für **alle sechs** Regeln aus „Was nie vorkommt“ im Heft je ein Eintrag: `nr`, `ok` (`true` oder `false`), `beleg`.
+Eine ausgelassene Regel gilt als verletzt. Achte besonders auf versteckte Formen: ein
 Zähler als Fortschritt (S2), ein Ziel, das wegläuft (S4), eine Runde, die von selbst weiterläuft (S5).
 
 ## Abschleif-Liste (`abgeschliffen`)
@@ -43,8 +45,8 @@ kein Grund. Fehlt nichts, ist die Liste leer.
 
 ## Streichliste (`streichen`)
 
-Was kann weg, ohne dass Spiel oder Lernen leidet? Je Punkt `was`, `warum` und `verdecktKern` (ja, wenn es den Zug, die
-Wirkung oder das Werk verdeckt).
+Was kann weg, ohne dass Spiel oder Lernen leidet? Je Punkt `was`, `warum` und `verdecktKern` (`true`, wenn es den Zug,
+die Wirkung oder das Werk verdeckt, sonst `false`).
 
 ## Befunde (`befunde`)
 

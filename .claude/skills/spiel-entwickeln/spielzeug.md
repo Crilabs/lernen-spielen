@@ -14,7 +14,8 @@ verwenden willst, liest du gezielt in ihrer Datei nach.
 braucht), für sich lauffähig:
 
 - **Der Zug** des Kindes und was es dabei selbst entscheidet. Es gibt mehr als einen guten Zug.
-- **Die Wirkung:** Sie beginnt sofort, man sieht und hört sie, und sie folgt *aus* dem Zug.
+- **Die Wirkung:** Sie beginnt sofort, man sieht und hört sie, und sie folgt *aus* dem Zug. Sie dauert etwa 2,5 s,
+  höchstens 3 s; der nächste Tipp überspringt sie.
 - **Das Werk:** Es wächst aus den Zügen und ist nach 3 bis 5 Minuten fertig. Dann steht es da, und ein Tipp beginnt
   ein neues. Nichts läuft von selbst weiter.
 - **Daneben:** Die Sache zeigt lebendig, was der Zug wirklich ergibt (es kullert, kippt, steht über). Nichts geht

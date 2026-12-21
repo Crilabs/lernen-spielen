@@ -10,6 +10,9 @@ import { fileURLToPath } from "node:url";
 const WURZEL = resolve(fileURLToPath(import.meta.url), "../../..");
 export const WERK_MAX = 40;
 
+/** So lange darf das Durchspielen einer Runde dauern: ein Werk endet nicht nach der Rundenzeit, sondern wenn es fertig ist. */
+export const rundenFristMs = (werk) => (werk ? 600000 : 240000);
+
 /** @param {{ werk: boolean, neuGekonnt: number, aufgaben: number, phase: string }} lauf @returns {{ ok: boolean, name: string }} */
 export function g14({ werk, neuGekonnt, aufgaben, phase }) {
   if (werk) return {

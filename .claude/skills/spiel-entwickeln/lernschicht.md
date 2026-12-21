@@ -13,12 +13,19 @@ RAHMEN, SPIELWELT). Aus dem Bauheft `{{BAUHEFT}}` nur die Abschnitte „Themen�
 Regeln G5, G6, G7, G12, G13 und §3 Textbudget. **Alles andere im Regelblock gilt hier nicht:** §1 (eine Handlung, Takt
 unter 10 s), §8 Einführung bei jedem Start, G14 Ende bei „gekonnt“, die Wünsche zu Held, Material und Sachwelt.
 
+**Schutzregeln S1–S6** (`docs/spielideen.md`, Abschnitt „Was nie vorkommt“; lies ihn) gelten für alles, was du
+hinzufügst, auch für Stimme, Hilfe und Pause: kein Lob und kein Tadel, keine Belohnung für eine richtige Antwort, kein
+Verlust, kein Zeitdruck, kein Drängen zum Weiterspielen, jede Runde endet hell.
+
 ## Bauen
 
 - `spiel.js` und `index.html` aus `spiele/vorlage/`, das Spielzeug als Spielwelt (`spielzeug.js` bleibt die Welt und
   darf dafür Funktionen exportieren).
 - **Die Naht:** `naechsterStoff()` wird `r.naechste()`, `zugFertig` wird `r.melde(key, { ok, hilfe, ms })`. Jede
-  Aufgabe wird gemeldet; `ok` nur ohne Fehlversuch.
+  Aufgabe wird gemeldet; `ok` nur ohne Fehlversuch. **Ein Angebot, eine Meldung:** Nach jedem `r.naechste()` kommt
+  genau ein `r.melde(…)`, bevor das nächste Angebot geholt wird.
+- Keine Stufen-Ansichten: Das Spiel zeigt den Stoff auf der Stufe des Angebots im Bild des Spielzeugs, ohne eigenes
+  Bild je Stufe.
 - Eintrag in `spiele/spiele.json` mit `"rundenende": "werk"`; `beschreibung` in zwei, drei Sätzen, wie das Spiel
   aussieht und was passiert.
 - **Rundenende:** Das Spiel beendet die Runde, wenn das Werk fertig ist (`r.ende()`, dann die Pause). Keine eigene

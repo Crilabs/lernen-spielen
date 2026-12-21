@@ -61,7 +61,7 @@ function uebend(ctx, spiel, id, stufe, rnd = lcg(1)) {
 
 test("K: feste Werte", () => {
   assert.deepEqual(K, { ABSTAND: [0, 1, 3, 7, 21], GELERNT: 4, IN_SICHT: 2, PROBE: 5, PROBE_SCHWER: 2, AUF_FENSTER: 5,
-    AUF_OK: 4, AB_FEHLER: 2, ANTEIL_THEMA: 0.7, WIEDER_NACH: [2, 4], RUNDE_MS: 240000, LETZTE_AUFGABE_MS: 30000, GROSS: 40, STICHPROBE: 20 });
+    AUF_OK: 4, AB_FEHLER: 2, ANTEIL_THEMA: 0.7, WIEDER_NACH: [2, 4], RUNDE_MS: 240000, WERK_ZUEGE: 12, LETZTE_AUFGABE_MS: 30000, GROSS: 40, STICHPROBE: 20 });
   assert.deepEqual(neuerStand(), { version: 1, themen: {}, aufgaben: {}, verlauf: [] });
 });
 
