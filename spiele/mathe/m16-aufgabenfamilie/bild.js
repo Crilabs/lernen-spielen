@@ -1,7 +1,23 @@
 // Alles, was gezeichnet wird. Flach, mit dicker Tintenlinie wie die Rahmen-Bausteine. Maße in Bühnenpunkten (1920 × 1080).
+import { LERNFARBE } from "../../rahmen/stil.js";
+
 export const TAU = Math.PI * 2;
 export const INK = "#3B2A6B";
-export const ROSA = ["#FF8DB3", "#F9669E"];
+
+// Farbe nach Montessori (grundsaetze-bilder.md M3, LERNFARBE.perle): Die Zahl hat ihre Farbe. Rosa trägt die Farbe
+// ihrer Länge, jede Zahl im Kreis die Farbe ihrer Zahl (Christian, 2026-12-21).
+const hex = (f) => [1, 3, 5].map((i) => parseInt(f.slice(i, i + 2), 16));
+const mische = (f, g, t) => {
+  const a = hex(f), b = hex(g);
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+};
+/** Farbe der Zahl 1 bis 10; größere Zahlen (später) in Gold wie der Zehner. */
+export const zahlFarbe = (n) => LERNFARBE.perle[n] ?? LERNFARBE.perle[10];
+/** Schrift auf der Farbe: Tinte auf hellen, Weiß auf dunklen Perlen. */
+const schriftAuf = (f) => { const [r, g, b] = hex(f); return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? INK : "#FFFFFF"; };
+
+let stab = 3; // Länge von Rosa in diesem Werk: bestimmt die Farbe aller Perlen
+export function setzeStab(n) { stab = n; }
 const SCHRIFT = (px) => `800 ${px}px "Avenir Next Rounded", "Arial Rounded MT Bold", ui-rounded, "Trebuchet MS", system-ui, sans-serif`;
 
 export const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -204,12 +220,14 @@ export function perle(c, x, y, r, idx, o = {}) {
     c.ellipse(0, r * 1.0, r * 0.85, r * 0.26, 0, 0, TAU);
     c.fill();
   }
-  const farbe = ROSA[idx % 2];
+  // jede zweite Perle eine Spur dunkler: dieselbe Farbe, aber die einzelnen Perlen bleiben zu sehen
+  const grund = zahlFarbe(stab);
+  const farbe = idx % 2 ? mische(grund, INK, 0.1) : grund;
   const rot = o.rot || 0;
   const g = c.createRadialGradient(Math.cos(rot - 2.4) * r * 0.45, Math.sin(rot - 2.4) * r * 0.45, r * 0.08, 0, 0, r * 1.05);
-  g.addColorStop(0, "#FFE3EC");
+  g.addColorStop(0, mische(grund, "#FFFFFF", 0.75));
   g.addColorStop(0.3, farbe);
-  g.addColorStop(1, idx % 2 ? "#D63F83" : "#E96B98");
+  g.addColorStop(1, mische(grund, INK, idx % 2 ? 0.3 : 0.22));
   c.fillStyle = g;
   c.strokeStyle = INK;
   c.lineWidth = 4.5;
@@ -391,6 +409,40 @@ export function weiter(c, x, y, versatz, an, gedrueckt, t) {
 }
 
 /** Das Familiendreieck: oben die ganze Zahl, unten die beiden Teile. */
+/** Eine Zahl im Kreis, in der Farbe der Zahl. Für Rosas Länge, die Perlen draußen, die gelegten und das Dreieck. */
+export function zahlKreis(c, x, y, r, n, alpha = 1) {
+  if (alpha <= 0) return;
+  const f = zahlFarbe(n);
+  c.save();
+  c.globalAlpha = alpha;
+  c.fillStyle = f;
+  c.strokeStyle = INK;
+  c.lineWidth = Math.max(3, r * 0.14);
+  kreis(c, x, y, r);
+  c.fill();
+  c.stroke();
+  c.fillStyle = schriftAuf(f);
+  c.font = SCHRIFT(r * (n >= 10 ? 1.08 : 1.3));
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillText(String(n), x, y + r * 0.08);
+  c.restore();
+}
+
+/** Schild am Blatt: so lang ist Rosa. */
+export function schild(c, x, y, n) {
+  c.save();
+  c.strokeStyle = INK;
+  c.lineWidth = 7;
+  c.lineCap = "round";
+  c.beginPath();
+  c.moveTo(x, y + 30);
+  c.lineTo(x, y + 96);
+  c.stroke();
+  c.restore();
+  zahlKreis(c, x, y, 38, n);
+}
+
 export function dreieck(c, cx, cy, s, a, b, n) {
   c.save();
   c.translate(cx, cy);
@@ -405,21 +457,9 @@ export function dreieck(c, cx, cy, s, a, b, n) {
   c.closePath();
   c.fill();
   c.stroke();
-  const zahl = (x, y, text, fuell, schrift) => {
-    c.fillStyle = fuell;
-    c.lineWidth = Math.max(3, s * 0.045);
-    kreis(c, x, y, s * 0.18);
-    c.fill();
-    c.stroke();
-    c.fillStyle = schrift;
-    c.font = SCHRIFT(s * 0.24);
-    c.textAlign = "center";
-    c.textBaseline = "middle";
-    c.fillText(String(text), x, y + s * 0.015);
-  };
-  zahl(0, -s * 0.2, n, INK, "#FFFFFF");
-  zahl(-s * 0.38, s * 0.27, a, ROSA[0], INK);
-  zahl(s * 0.38, s * 0.27, b, ROSA[1], INK);
+  zahlKreis(c, 0, -s * 0.2, s * 0.18, n);
+  zahlKreis(c, -s * 0.38, s * 0.27, s * 0.18, a);
+  zahlKreis(c, s * 0.38, s * 0.27, s * 0.18, b);
   c.restore();
 }
 
@@ -451,7 +491,7 @@ export function karte(c, x, y, t, a, b, n) {
   c.textAlign = "left";
   c.textBaseline = "middle";
   const h = 62;
-  tx.forEach((s, i) => c.fillText(s, -80, -6 - ((tx.length - 1) * h) / 2 + i * h));
+  tx.forEach((s, i) => c.fillText(s, -48, -6 - ((tx.length - 1) * h) / 2 + i * h));
   c.restore();
 }
 

@@ -116,6 +116,7 @@ function setzeAepfel(N, sp) {
 function neuesWerk() {
   S.stoff = naechsterStoff();
   S.N = S.stoff.zahl;
+  B.setzeStab(S.N); // Rosa in der Montessori-Farbe ihrer Länge
   S.sp = klemm(Math.round(440 / S.N), 44, 64);
   S.r = S.sp * 0.46;
   S.aepfel = setzeAepfel(S.N, S.sp);
@@ -466,6 +467,42 @@ function zeichneRosaKette() {
   if (S.phase === "wahl" && !S.drag && S.gebraucht === 0 && S.popT >= 1 && !S.ziel) B.ring(c, S.perlen[0].x, S.perlen[0].y, S.r * 1.6, S.t);
 }
 
+/** Wie viele Perlen schauen aus dem Apfel? Die Zahl steht hinter Rosas letzter Perle – beim Ziehen und beim Legen. */
+function zeichneDraussen() {
+  let n = 0;
+  let p = null;
+  let alpha = 1;
+  const ab = S.r + 46;
+  if (S.phase === "legen" && S.linie) {
+    const L = S.linie;
+    n = S.N - L.b;
+    const dd = (n - 0.5) * S.sp + ab;
+    p = { x: L.E.x - L.d.x * dd, y: klemm(L.E.y - L.d.y * dd, 50, 800) };
+    alpha = ease(L.snapT);
+  } else if (S.drag && S.ziel) {
+    const drin = innen(S.perlen, S.ziel);
+    if (drin < 1) return;
+    n = S.N - drin;
+    const ende = S.perlen[S.N - 1];
+    const d = norm({ x: ende.x - S.perlen[S.N - 2].x, y: ende.y - S.perlen[S.N - 2].y });
+    p = { x: ende.x + d.x * ab, y: klemm(ende.y + d.y * ab, 50, HOEHE - 50) };
+  }
+  if (!p || n < 1) return;
+  B.zahlKreis(c, klemm(p.x, 50, BREITE - 50), p.y, 38, n, alpha);
+}
+
+/** Neben dem Brett: wie viele Perlen liegen oben (gelegt), wie viele sind unten aus dem Apfel gekommen. */
+function zeichneBrettZahlen() {
+  const b = S.brett;
+  const x = b.cx + b.breite / 2 + 50;
+  if (S.gelegt.length) B.zahlKreis(c, x, b.reihe1, 34, S.gelegt.length);
+  const wk = S.wk;
+  if (!wk) return;
+  let da = 0;
+  for (let k = 0; k < wk.b; k++) if (wk.q >= k + 1.9) da++; // gelandet, wie in zeichneHeraus
+  if (da) B.zahlKreis(c, x, b.reihe2, 34, da);
+}
+
 function zeichneLinie() {
   const L = S.linie;
   const ap = L.ap;
@@ -556,6 +593,7 @@ function zeichne() {
   B.baum(c);
   const n = S.N;
   B.blatt(c, HEIM_X0 + ((n - 1) * S.sp) / 2, HEIM_Y + 28, (n - 1) * S.sp + S.sp * 2.4 + 30);
+  B.schild(c, HEIM_X0 - S.r - 44, HEIM_Y - 74, n); // so lang ist Rosa
   S.aepfel.forEach((a, i) => {
     const ein = ease(S.einT * 2 - i * 0.14);
     if (ein <= 0) return;
@@ -581,10 +619,12 @@ function zeichne() {
     c.save();
     c.translate(0, b.versatz);
     zeichneGelegte();
+    zeichneBrettZahlen();
     c.restore();
   }
   if (S.halt) B.perle(c, S.halt.x, S.halt.y - 8, S.r, S.gelegt.length, { scale: 1.12, schatten: false });
   zeichneHeraus();
+  zeichneDraussen();
   zeichneKarten();
 }
 
@@ -620,6 +660,8 @@ function passeAn() {
   leinwand.height = Math.round(leinwand.clientHeight * ansicht.dpr);
 }
 window.addEventListener("resize", passeAn);
+// Nur mit ?pruefen: der Zustand für einen stummen Prüflauf (kein Teil des Spiels)
+if (new URLSearchParams(location.search).has("pruefen")) /** @type {any} */ (globalThis).__S = S;
 passeAn();
 neuesWerk();
 
