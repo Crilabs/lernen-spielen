@@ -4,6 +4,7 @@
 // auf der anderen Seite heraus. Der Baum ist fertig, wenn jeder Apfel einen Gang und sein Familiendreieck hat.
 import { klangStart, knack, schluck, tock, plop, wackel, dreiklang, wiegenlied, huepf } from "./klang.js";
 import * as B from "./bild.js";
+import { lade, speichere } from "../../kern/speicher.js";
 
 const { TAU, ease, klemm } = B;
 const BREITE = 1920;
@@ -232,9 +233,9 @@ function loslassen() {
 // selbst dran (Christian, 2026-12-21). Der vorgemachte Zug gehört zum Werk, wird aber nicht als Zug gemeldet.
 
 const PARAMS = new URLSearchParams(location.search);
-const VORGEMACHT = "ls-spielzeug-raupe-rosa-vorgemacht";
-const merkeVorgemacht = () => { try { localStorage.setItem(VORGEMACHT, "1"); } catch { /* ohne Speicher: bei jedem Start */ } };
-const schonVorgemacht = () => { try { return localStorage.getItem(VORGEMACHT) === "1"; } catch { return false; } };
+// Gemerkt wird es über den Speicher der Plattform (spiele/kern/speicher.js), je Profil.
+const VORGEMACHT = "spielzeug-raupe-rosa";
+const merkeVorgemacht = () => speichere(VORGEMACHT, { vorgemacht: true });
 
 /** Abstand des Punkts p von der Strecke a–b. */
 function abstand(p, a, b) {
@@ -801,7 +802,13 @@ if (PARAMS.has("pruefen")) /** @type {any} */ (globalThis).__S = S;
 passeAn();
 neuesWerk();
 // Vormachen: beim ersten Start von selbst (nicht im Prüflauf), mit ?anleitung immer, sonst über den Knopf
-if (PARAMS.has("anleitung") || (!schonVorgemacht() && !PARAMS.has("pruefen"))) starteDemo();
+const frisch = () => S.phase === "wahl" && !S.drag && S.gebraucht === 0; // das Kind hat noch nicht angefangen
+if (PARAMS.has("anleitung")) starteDemo();
+else if (!PARAMS.has("pruefen")) {
+  lade(VORGEMACHT, { vorgemacht: false })
+    .then((d) => { if (!d.vorgemacht && frisch()) starteDemo(); })
+    .catch(() => { if (frisch()) starteDemo(); }); // nicht lesbar: lieber einmal zu oft vormachen
+}
 document.getElementById("anleitung")?.addEventListener("click", () => {
   klangStart();
   starteDemo();
