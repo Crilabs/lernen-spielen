@@ -299,3 +299,36 @@ test("elevenlabs: Anfrage, Wiederholung bei 429, Fehlertext", async () => {
   await assert.rejects(synth("x"), /ElevenLabs 401: kaputt/);
   assert.throws(() => elevenlabs({ stimme: "V", modell: "m", format: "f" }), /Kein ElevenLabs-Schlüssel/);
 });
+
+test("elevenlabs: Stimm-Einstellungen und Sprache „Auto“ (sprache: null)", async () => {
+  const bodies = [];
+  const ok = () => ({ ok: true, status: 200, arrayBuffer: async () => new TextEncoder().encode("mp3").buffer, text: async () => "" });
+  const synth = elevenlabs({ schluessel: "k", stimme: "V", modell: "eleven_v4", format: "f", sprache: null,
+    einstellungen: { stability: 0.5, similarity_boost: 0.75 }, fetch: async (_u, o) => (bodies.push(JSON.parse(o.body)), ok()), schlafe: async () => {} });
+  await synth("Hallo");
+  await synth("Langsam", { tempo: 0.85 });
+  assert.deepEqual(bodies[0], { text: "Hallo", model_id: "eleven_v4", voice_settings: { stability: 0.5, similarity_boost: 0.75 } });
+  assert.deepEqual(bodies[1].voice_settings, { stability: 0.5, similarity_boost: 0.75, speed: 0.85 });
+  assert.ok(!("language_code" in bodies[0]));
+});
+
+test("erzeuge: bis zu `parallel` Aufnahmen gleichzeitig, nach einem Fehler nichts Neues", async () => {
+  const MIT = { ...EIN, parallel: 3, elevenlabs: { ordner: "neu" } };
+  let jetzt = 0, hoechst = 0;
+  const synthText = async (t) => {
+    jetzt++; hoechst = Math.max(hoechst, jetzt);
+    await new Promise((r) => setTimeout(r, 5));
+    jetzt--;
+    if (t === "Kaputt") throw new Error("ElevenLabs 401: aus");
+    return Buffer.from("e");
+  };
+  const texte = ["A", "B", "C", "D", "E", "F"];
+  const r = await erzeuge({ einstellungen: MIT, eintraege: texte.map((t) => eintrag(t)), aussprache: {}, index: { stimme: "", texte: {} }, synthText, schreibe: () => {} });
+  assert.equal(hoechst, 3);
+  assert.equal(r.bericht.neu, 6);
+  assert.deepEqual(Object.keys(r.index.texte).sort(), texte);
+  const f = await erzeuge({ einstellungen: { ...MIT, parallel: 1 }, eintraege: ["X", "Kaputt", "Y"].map((t) => eintrag(t)), aussprache: {}, index: { stimme: "", texte: {} }, synthText, schreibe: () => {} });
+  assert.equal(f.bericht.neu, 1);
+  assert.match(f.bericht.fehler, /401/);
+  assert.deepEqual(f.bericht.fehlt, ["Kaputt", "Y"]);
+});

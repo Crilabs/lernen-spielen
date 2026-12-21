@@ -7,9 +7,11 @@ Markierung: **(Christian)** = von Christian entschieden, **(Annahme)** = Vorschl
 
 ## Kurz
 
-- **Eine Stimme: ein Erzähler.** Neue Texte spricht seit 2026-12-14 ElevenLabs **Arthur** (Voice-Id
-  `3nMIMZ7RlGwsq1WLgxY3`, `eleven_multilingual_v2`, Ordner `arthur/`) **(Christian, 2026-12-14)**. Wolf Spencer
-  (2026-12-13, nur die Bücher Eichhörnchen, Mond, Korn) „kam gar nicht gut an“ und ist ersetzt. Von 2026-11-16 bis 2026-12-12 sprach ElevenLabs **Livia** (Ordner `livia/`, damit sind die Bücher bis
+- **Eine Stimme: ein Erzähler.** Standard für Geschichten und Spiele ist seit 2026-12-21 ElevenLabs **Mrs. Sophie** (Voice-Id
+  `R24r0IV80Iw9eyByq1ps`) mit dem Modell **Eleven v4** (`eleven_v4`), Stability 0,5, Similarity 0,75, Sprache „Auto“
+  (kein `language_code`), Ordner `sophie/` **(Christian, 2026-12-21: auf der Website mit v4 „viel besser und
+  natürlicher“)**. Alle Bücher sind damit neu vertont. Vorher: Arthur (2026-12-14) und Wolf Spencer (2026-12-13), beide
+  mit `eleven_multilingual_v2`, das deutlich künstlicher klingt. Von 2026-11-16 bis 2026-12-12 sprach ElevenLabs **Livia** (Ordner `livia/`, damit sind die Bücher bis
   dahin vertont); diese Aufnahmen bleiben, bis ein Text sich ändert. Ältere Aufnahmen der Spiele
   bleiben Azure `de-DE-Florian:DragonHDLatestNeural` (Originalhöhe, 10 % langsamer, Christian 2026-11-13) –
   nicht rückwirkend getauscht. Azure bleibt eingerichtet: für Texte mit SSML-Korrektur und als Rückfall.
@@ -130,7 +132,7 @@ Im Elternbereich (Protokoll) steht „Keine Audiodatei: …“, wenn ein Spiel e
   neu, alles muss neu angehört werden, danach `npm run audio -- --aufraeumen`.
 - **ElevenLabs** (`einstellungen.json › elevenlabs`, Schlüssel `ELEVENLABS_API_KEY` in `.env`): Die
   Nutzungsregeln von ElevenLabs verbieten Angebote für unter 18-Jährige ohne schriftliche Freigabe. Christian
-  kennt das und hat sich am 2026-11-16 trotzdem für ElevenLabs entschieden (Livia, seit 2026-12-14 Arthur). Ohne den Block in `einstellungen.json`
+  kennt das und hat sich am 2026-11-16 trotzdem für ElevenLabs entschieden (Livia, seit 2026-12-21 Mrs. Sophie mit Eleven v4). Ohne den Block in `einstellungen.json`
   spricht wieder Azure alles Neue.
 - **Hinweis an die Eltern** (Azure-Vorgabe für Angebote für Kinder): im Elternbereich unter „Hinweise“.
   Er bleibt, solange eine erzeugte Stimme spricht.

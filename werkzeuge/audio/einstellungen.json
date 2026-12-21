@@ -1,5 +1,5 @@
 {
-  "hinweis": "stimme: Azure-Stimmname (Vergleich mit npm run audio:vergleich). ordner: Unterordner in spiele/audio/; bei neuer Stimme neuen Ordner wählen. tempo: für alle Sätze (Florian HD: Höhe lässt sich nicht ändern, Tempo schon). zahlen: false = Texte mit Ziffern bekommen keine Datei. varianten: eigene Dateien für sprich(text, { variante }). elevenlabs: Stimme für neue oder geänderte Texte (seit 2026-11-16; Arthur seit 2026-12-14, vorher Livia in livia/ und kurz Wolf Spencer); stimme = Voice-Id, ordner = Unterordner, varianten › tempo = ElevenLabs speed. Fehlt der Block, spricht Azure alles. Texte mit SSML-Korrektur spricht immer Azure.",
+  "hinweis": "stimme: Azure-Stimmname (Vergleich mit npm run audio:vergleich). ordner: Unterordner in spiele/audio/; bei neuer Stimme neuen Ordner wählen. tempo: für alle Sätze (Florian HD: Höhe lässt sich nicht ändern, Tempo schon). zahlen: false = Texte mit Ziffern bekommen keine Datei. varianten: eigene Dateien für sprich(text, { variante }). elevenlabs: Stimme für neue oder geänderte Texte (seit 2026-11-16; Mrs. Sophie mit Eleven v4 seit 2026-12-21, vorher Livia in livia/, kurz Wolf Spencer und Arthur in arthur/); stimme = Voice-Id, modell = model_id, sprache = language_code (null = Auto), einstellungen = voice_settings wie auf der Website, ordner = Unterordner, varianten › tempo = ElevenLabs speed. Fehlt der Block, spricht Azure alles. Texte mit SSML-Korrektur spricht immer Azure. parallel: so viele Aufnahmen gleichzeitig (ElevenLabs erlaubt je nach Abo mehrere; bei 429 wartet das Werkzeug).",
   "stimme": "de-DE-Florian:DragonHDLatestNeural",
   "ordner": "florian",
   "tempo": "-10%",
@@ -16,15 +16,21 @@
     }
   },
   "elevenlabs": {
-    "name": "Arthur",
-    "stimme": "3nMIMZ7RlGwsq1WLgxY3",
-    "modell": "eleven_multilingual_v2",
+    "name": "Mrs. Sophie",
+    "stimme": "R24r0IV80Iw9eyByq1ps",
+    "modell": "eleven_v4",
     "format": "mp3_44100_128",
-    "ordner": "arthur",
+    "sprache": null,
+    "einstellungen": {
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    },
+    "ordner": "sophie",
     "varianten": {
       "diktat": {
         "tempo": 0.85
       }
     }
-  }
+  },
+  "parallel": 4
 }
