@@ -10,10 +10,11 @@ import { spielzeugHeft } from "../werkzeuge/spielbau/bauheft.mjs";
 import { phaseAusTranskript } from "../werkzeuge/spielbau/abschliessen.mjs";
 import { urteilWerk } from "../werkzeuge/spielbau/urteil-werk.mjs";
 import { CLAUDE_PHASEN } from "../werkzeuge/kosten/kosten.mjs";
-import { g14, istWerkSpiel, WERK_MAX } from "./browser/g14.mjs";
+import { g14, istWerkSpiel, rundenFristMs, WERK_MAX } from "./browser/g14.mjs";
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lies = (p) => readFileSync(join(WURZEL, p), "utf8");
+const AUFTRAG = (n) => lies(`.claude/skills/spiel-entwickeln/${n}`);
 
 test("Spielzeug-Heft: Vorgabe, Maßstab und Stoff, keine Regeln aus spielbau.md, unter 6 000 Token", async () => {
   const h = await spielzeugHeft("M16", WURZEL, { vorgabe: "# Vorgabe von Christian\n\nHund hüpft" });
@@ -38,17 +39,48 @@ test("Kosten: Marken und Phasen spielzeug und lernschicht", () => {
   }
 });
 
+const ALLE_SCHUTZ = ["S1", "S2", "S3", "S4", "S5", "S6"].map((nr) => ({ nr, ok: true, beleg: "b" }));
+
+// Schlussprüfung 2026-12-21: Ein Bericht, der Schutzregeln auslässt oder „ja“ statt true schreibt, darf nicht grün werden.
+test("urteilWerk: fehlende Schutzregeln und unklare Werte machen rot", () => {
+  const ja = { ja: true, beleg: "b" };
+  const gut = { spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja, schutz: ALLE_SCHUTZ, abgeschliffen: [], streichen: [], befunde: [] };
+  assert.equal(urteilWerk(gut).gruen, true);
+  const ohne = urteilWerk({ ...gut, schutz: [] });
+  assert.equal(ohne.gruen, false);
+  assert.deepEqual(ohne.schutz.map((x) => x.nr), ["S1", "S2", "S3", "S4", "S5", "S6"]);
+  assert.deepEqual(urteilWerk({ ...gut, schutz: ALLE_SCHUTZ.slice(0, 3) }).schutz.map((x) => x.nr), ["S4", "S5", "S6"]);
+  assert.equal(urteilWerk({ ...gut, streichen: [{ was: "Liste", warum: "x", verdecktKern: "ja" }] }).gruen, false);
+  assert.equal(urteilWerk({ ...gut, schutz: ALLE_SCHUTZ.map((x) => ({ ...x, ok: "ja" })) }).gruen, false);
+});
+
+test("Durchspielen: ein Werk darf länger dauern als eine alte Runde", () => {
+  assert.equal(rundenFristMs(false), 240000);
+  assert.equal(rundenFristMs(true), 600000);
+});
+
+test("Aufträge: Lernschicht kennt die Schutzregeln, Spielzeug die Dauer der Wirkung, Prüfung klare Werte", () => {
+  const ls = AUFTRAG("lernschicht.md");
+  for (const x of ["S1–S6", "Was nie vorkommt", "docs/spielideen.md", "Ein Angebot, eine Meldung", "Stufen-Ansichten"]) assert.ok(ls.includes(x), x);
+  assert.match(AUFTRAG("spielzeug.md"), /höchstens 3 s/);
+  const pw = AUFTRAG("pruefen-werk.md");
+  assert.match(pw, /`ok` \(`true` oder `false`\)/);
+  assert.match(pw, /`verdecktKern` \(`true`/);
+  assert.match(pw, /alle sechs/);
+  assert.match(pw, /werk\.png|fertige Werk/);
+});
+
 test("urteilWerk: grün nur ohne Nein, ohne verletzte Schutzregel, ohne grundlos Abgeschliffenes", () => {
   const ja = { ja: true, beleg: "b" };
   const gut = {
     spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja,
-    schutz: [{ nr: "S4", ok: true, beleg: "b" }], abgeschliffen: [{ was: "Uhr", grund: "Zeitdruck", schutzregel: "S4" }], streichen: [], befunde: [],
+    schutz: ALLE_SCHUTZ, abgeschliffen: [{ was: "Uhr", grund: "Zeitdruck", schutzregel: "S4" }], streichen: [], befunde: [],
   };
   assert.equal(urteilWerk(gut).gruen, true);
   const nein = urteilWerk({ ...gut, spielzeug: { ja: false, beleg: "nur antworten" } });
   assert.equal(nein.gruen, false);
   assert.deepEqual(nein.nein, ["spielzeug"]);
-  assert.equal(urteilWerk({ ...gut, schutz: [{ nr: "S2", ok: false, beleg: "Sterne" }] }).gruen, false);
+  assert.equal(urteilWerk({ ...gut, schutz: ALLE_SCHUTZ.map((x) => (x.nr === "S2" ? { nr: "S2", ok: false, beleg: "Sterne" } : x)) }).gruen, false);
   const ab = urteilWerk({ ...gut, abgeschliffen: [...gut.abgeschliffen, { was: "Murmeln springen", grund: "G4", schutzregel: null }] });
   assert.equal(ab.gruen, false);
   assert.deepEqual(ab.abgeschliffen.map((a) => a.was), ["Murmeln springen"]);
@@ -58,7 +90,7 @@ test("urteilWerk: grün nur ohne Nein, ohne verletzte Schutzregel, ohne grundlos
 
 test("urteilWerk: eine erfundene Schutzregel zählt nicht als Grund", () => {
   const ja = { ja: true, beleg: "b" };
-  const p = { spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja, schutz: [], abgeschliffen: [{ was: "Witz", grund: "G4", schutzregel: "G4" }], streichen: [], befunde: [] };
+  const p = { spielzeug: ja, verwachsen: ja, ausOderFuer: ja, zeigen: ja, keinRaten: ja, schoen: ja, schutz: ALLE_SCHUTZ, abgeschliffen: [{ was: "Witz", grund: "G4", schutzregel: "G4" }], streichen: [], befunde: [] };
   assert.equal(urteilWerk(p).gruen, false);
 });
 
@@ -81,7 +113,6 @@ test("G14: istWerkSpiel liest das Feld rundenende aus spiele.json, kein Spiel im
 });
 
 // --- Die drei Aufträge ------------------------------------------------------------------------------------------
-const AUFTRAG = (n) => lies(`.claude/skills/spiel-entwickeln/${n}`);
 
 test("Aufträge: Spielzeug ohne Lernteile, Lernschicht ändert das Spielzeug nicht, Prüfung nennt Proben und S1–S6", () => {
   const sz = AUFTRAG("spielzeug.md");
