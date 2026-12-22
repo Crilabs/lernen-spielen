@@ -2,6 +2,10 @@
 
 ## Unveröffentlicht
 
+## v1.2.17
+
+- **Drei neue Bücher in der Bibliothek:** „Idas erster Wackelzahn“ (Zähne, Mein Körper › Gesund bleiben; 7 Kapitel), „Wenn Stein fließt“ (der Vulkan, Erde und Wetter › Steine, Berge, Vulkane; 7 Kapitel) und „Ein Pullover aus Lottes Wolle“ (vom Schaf zum Pullover, Technik und Arbeit › Arbeit; 6 Kapitel). Alle mit Fotos und einer Erinnerungsfrage nach jedem Kapitel, vorgelesen von Mrs. Sophie. Die Bibliothek hat damit den neuen Raum „Technik und Arbeit“.
+
 ## v1.2.16
 
 - **Zum Ausprobieren: Raupe Rosa.** Im Elternbereich gibt es unter „Updates“ den neuen Abschnitt „Zum Ausprobieren“. Dort liegt ein Spielzeug: der Kern eines neuen Spiels zum Rechnen bis 10, noch ohne Lernteil. Die Raupe kriecht in einen Apfel, und das Kind legt so viele Perlen hin, wie es im Apfel vermutet. Die Zahlen stehen im Bild (so lang ist die Raupe, so viele schauen heraus, so viele liegen), die Raupe trägt die Montessori-Farbe ihrer Länge. Beim ersten Start macht eine Hand einen Zug vor; der Knopf mit dem Buch zeigt es noch einmal, das Haus führt zurück. Das Spielzeug steht nicht auf der Startseite und zählt nicht für den Lernstand.
