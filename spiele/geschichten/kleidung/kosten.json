@@ -1,0 +1,1207 @@
+[
+ {
+  "datum": "2026-12-22",
+  "phase": "recherche",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 120,
+  "ausgabe": 73637,
+  "einheit": "tokens",
+  "menge": 10340570,
+  "notiz": "Inhalte (Schritt 1)",
+  "cache_lesen": 10000631,
+  "cache_schreiben": 266182
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 82,
+  "ausgabe": 39213,
+  "einheit": "tokens",
+  "menge": 5700599,
+  "notiz": "Prüfer A",
+  "cache_lesen": 5479125,
+  "cache_schreiben": 182179
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 54,
+  "ausgabe": 77310,
+  "einheit": "tokens",
+  "menge": 4260149,
+  "notiz": "Befunde A + Schreiben (Schritt 2)",
+  "cache_lesen": 3953130,
+  "cache_schreiben": 229655
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 408,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "01-01.png",
+  "usage": {
+   "input_tokens": 408,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 408
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2164
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 282,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "01-04.png",
+  "usage": {
+   "input_tokens": 282,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 282
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2038
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 287,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "01-03.png",
+  "usage": {
+   "input_tokens": 287,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 287
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2043
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 248,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "01-02.png",
+  "usage": {
+   "input_tokens": 248,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 248
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2004
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 440,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-03.png",
+  "usage": {
+   "input_tokens": 440,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 440
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2196
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 44,
+  "ausgabe": 34717,
+  "einheit": "tokens",
+  "menge": 2993429,
+  "notiz": "Prüfer B Runde 1",
+  "cache_lesen": 2774613,
+  "cache_schreiben": 184055
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 335,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-01.png",
+  "usage": {
+   "input_tokens": 335,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 335
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2091
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 42,
+  "ausgabe": 15559,
+  "einheit": "tokens",
+  "menge": 1694018,
+  "notiz": "Befunde B umsetzen",
+  "cache_lesen": 1582672,
+  "cache_schreiben": 95745
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 240,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "01-05.png",
+  "usage": {
+   "input_tokens": 240,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 240
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1996
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 324,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-02.png",
+  "usage": {
+   "input_tokens": 324,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 324
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2080
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 356,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-04.png",
+  "usage": {
+   "input_tokens": 356,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 356
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2112
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 265,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-01.png",
+  "usage": {
+   "input_tokens": 265,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 265
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2021
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 271,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-05.png",
+  "usage": {
+   "input_tokens": 271,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 271
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2027
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 273,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-06.png",
+  "usage": {
+   "input_tokens": 273,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 273
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2029
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 203,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-02.png",
+  "usage": {
+   "input_tokens": 203,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 203
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1959
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 233,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-04.png",
+  "usage": {
+   "input_tokens": 233,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 233
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1989
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 287,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-05.png",
+  "usage": {
+   "input_tokens": 287,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 287
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2043
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 217,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-03.png",
+  "usage": {
+   "input_tokens": 217,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 217
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1973
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 276,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-02.png",
+  "usage": {
+   "input_tokens": 276,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 276
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2032
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 275,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-03.png",
+  "usage": {
+   "input_tokens": 275,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 275
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2031
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 247,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-06.png",
+  "usage": {
+   "input_tokens": 247,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 247
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2003
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 264,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-01.png",
+  "usage": {
+   "input_tokens": 264,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 264
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2020
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 252,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-05.png",
+  "usage": {
+   "input_tokens": 252,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 252
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2008
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 311,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-04.png",
+  "usage": {
+   "input_tokens": 311,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 311
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2067
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 281,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-01.png",
+  "usage": {
+   "input_tokens": 281,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 281
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2037
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 258,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-06.png",
+  "usage": {
+   "input_tokens": 258,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 258
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2014
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 248,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-03.png",
+  "usage": {
+   "input_tokens": 248,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 248
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2004
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 231,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-04.png",
+  "usage": {
+   "input_tokens": 231,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 231
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1987
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 266,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-05.png",
+  "usage": {
+   "input_tokens": 266,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 266
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2022
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 288,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-02.png",
+  "usage": {
+   "input_tokens": 288,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 288
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2044
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 251,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-01.png",
+  "usage": {
+   "input_tokens": 251,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 251
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2007
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 210,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-02.png",
+  "usage": {
+   "input_tokens": 210,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 210
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1966
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 201,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-03.png",
+  "usage": {
+   "input_tokens": 201,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 201
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1957
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 236,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "05-06.png",
+  "usage": {
+   "input_tokens": 236,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 236
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1992
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 401,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-06.png",
+  "usage": {
+   "input_tokens": 401,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 401
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2157
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 262,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-05.png",
+  "usage": {
+   "input_tokens": 262,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 262
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2018
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 226,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "06-04.png",
+  "usage": {
+   "input_tokens": 226,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 226
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1982
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 22,
+  "ausgabe": 7117,
+  "einheit": "tokens",
+  "menge": 866532,
+  "notiz": "Bildmacher",
+  "cache_lesen": 418878,
+  "cache_schreiben": 440515
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 10,
+  "ausgabe": 4260,
+  "einheit": "tokens",
+  "menge": 369849,
+  "notiz": "\"Bildprüfung Kap. 1\"",
+  "cache_lesen": 285989,
+  "cache_schreiben": 79590
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 8,
+  "ausgabe": 7573,
+  "einheit": "tokens",
+  "menge": 323716,
+  "notiz": "\"Bildprüfung Kap. 2\"",
+  "cache_lesen": 226457,
+  "cache_schreiben": 89678
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 12,
+  "ausgabe": 5115,
+  "einheit": "tokens",
+  "menge": 398588,
+  "notiz": "\"Bildprüfung Kap. 3\"",
+  "cache_lesen": 318325,
+  "cache_schreiben": 75136
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 14,
+  "ausgabe": 8927,
+  "einheit": "tokens",
+  "menge": 625313,
+  "notiz": "\"Bildprüfung Kap. 4\"",
+  "cache_lesen": 522804,
+  "cache_schreiben": 93568
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 16,
+  "ausgabe": 6486,
+  "einheit": "tokens",
+  "menge": 634189,
+  "notiz": "\"Bildprüfung Kap. 5\"",
+  "cache_lesen": 545991,
+  "cache_schreiben": 81696
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 16,
+  "ausgabe": 6117,
+  "einheit": "tokens",
+  "menge": 611447,
+  "notiz": "\"Bildprüfung Kap. 6\"",
+  "cache_lesen": 525237,
+  "cache_schreiben": 80077
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 297,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-04.png",
+  "usage": {
+   "input_tokens": 297,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 297
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2053
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 523,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "04-04.png",
+  "usage": {
+   "input_tokens": 523,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 523
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2279
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 290,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "03-06.png",
+  "usage": {
+   "input_tokens": 290,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 290
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2046
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 468,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-04.png",
+  "usage": {
+   "input_tokens": 468,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 468
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2224
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "schreiben",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 14,
+  "ausgabe": 7508,
+  "einheit": "tokens",
+  "menge": 512989,
+  "notiz": "Erinnerungsfragen",
+  "cache_lesen": 417769,
+  "cache_schreiben": 87698
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bild",
+  "posten": "bild",
+  "modell": "gpt-image-2-5-sunburst",
+  "eingabe": 376,
+  "ausgabe": 1756,
+  "einheit": "bilder",
+  "menge": 1,
+  "notiz": "02-02.png",
+  "usage": {
+   "input_tokens": 376,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 376
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2132
+  }
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 12,
+  "ausgabe": 1838,
+  "einheit": "tokens",
+  "menge": 356852,
+  "notiz": "Bildmacher Versuch 2",
+  "cache_lesen": 298123,
+  "cache_schreiben": 56879
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 12,
+  "ausgabe": 3821,
+  "einheit": "tokens",
+  "menge": 398468,
+  "notiz": "Bildprüfung Versuch 2",
+  "cache_lesen": 324959,
+  "cache_schreiben": 69676
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "pruefung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 16,
+  "ausgabe": 7865,
+  "einheit": "tokens",
+  "menge": 594477,
+  "notiz": "Prüfer Erinnerungsfragen",
+  "cache_lesen": 508994,
+  "cache_schreiben": 77602
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "bilder",
+  "posten": "claude",
+  "modell": "claude-sonnet-5-5",
+  "eingabe": 10,
+  "ausgabe": 2324,
+  "einheit": "tokens",
+  "menge": 317895,
+  "notiz": "Titelbild",
+  "cache_lesen": 251720,
+  "cache_schreiben": 63841
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "stimme",
+  "posten": "stimme",
+  "modell": "",
+  "eingabe": 0,
+  "ausgabe": 0,
+  "einheit": "zeichen",
+  "menge": 21533,
+  "notiz": "npm run audio · ElevenLabs Mrs. Sophie, Eleven v4, Abrechnung über das ElevenLabs-Abo (von Hand gebucht: das Werkzeug fand kein texte.json; Zuordnung je Buch aus dem Lauf-Protokoll)"
+ },
+ {
+  "datum": "2026-12-22",
+  "phase": "steuerung",
+  "posten": "claude",
+  "modell": "claude-opus-5-5",
+  "eingabe": 103,
+  "ausgabe": 30513,
+  "einheit": "tokens",
+  "menge": 10450667,
+  "notiz": "Steuerung der drei Bücher Zähne, Vulkan, Kleidung (Sitzung, zu je einem Drittel verteilt)",
+  "cache_lesen": 10322784,
+  "cache_schreiben": 97267
+ }
+]

@@ -1,0 +1,471 @@
+{
+  "id": "kleidung",
+  "titel": "Ein Pullover aus Lottes Wolle",
+  "art": "sachbuch",
+  "welt": "kleidung",
+  "familie": null,
+  "kulisse": "garten",
+  "titelbild": { "bild": "bilder/06-06.webp", "fokus": "50% 22%" },
+  "klasse": 2,
+  "quellen": [
+    {
+      "fakt": "Das Fell der Schafe heißt Wolle und besteht aus Haaren, aus demselben Eiweiß (Keratin) wie die Haare der Menschen.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Klexikon, „Haar“: https://klexikon.zum.de/wiki/Haar – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Wolle geben auch andere Tiere, etwa Alpakas, Kaschmirziegen und Angorakaninchen.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Wollsorten“: https://www.planet-wissen.de/technik/werkstoffe/wolle/pwiewollsorten100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Wollhaare sind gekräuselt; zwischen ihnen steckt viel Luft, die Wärme schlecht leitet. So bleibt die Körperwärme am Schaf, und Schafe frieren im Winter nicht.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Lernhelfer (Duden), Schülerlexikon Physik „Wärmedämmung“: https://www.lernhelfer.de/index.php/schuelerlexikon/physik/artikel/waermedaemmung; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Wolle erzeugt keine Wärme; sie hält die Körperwärme fest. Wind (Luftbewegung) mindert die wärmende Wirkung.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Lernhelfer (Duden), Schülerlexikon Physik „Wärmedämmung“: https://www.lernhelfer.de/index.php/schuelerlexikon/physik/artikel/waermedaemmung; LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280 – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Jedes Wollhaar ist von Wollfett (Lanolin) umhüllt, das die Haut bildet; es hält Nässe von der Haut ab (Regen perlt ab). Frisch geschorene Wolle fühlt sich fettig an.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Wolle kann viel Feuchtigkeit (etwa Schweiß) aufnehmen, ohne sich nass anzufühlen.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280 – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Grobe, steife Wollhaare kratzen auf der Haut, feine Wolle ist weich; bei vielen Schafen sind die äußeren Haare steifer, die feinen darunter halten warm.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Planet Wissen, „Wollsorten“: https://www.planet-wissen.de/technik/werkstoffe/wolle/pwiewollsorten100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Mit der Lupe sieht man, dass ein Wollhaar gewellt ist; an frisch geschorener Wolle kann man fühlen und riechen.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Im Vlies stecken Mist und Erde; nach dem Anfassen von Tieren wäscht man sich gründlich die Hände.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; kindergesundheit-info.de (BIÖG), „Sicherheitsregeln im Umgang mit Tieren“: https://www.kindergesundheit-info.de/fileadmin/user_upload/kindergesundheit-info.de/Download/Haus_und_Garten/Sicherer-Umgang-mit_Tieren_BIOEG_kindergesundheit-info.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die wilden Vorfahren der Schafe (Mufflons) verloren ihr Winterhaar im Frühling von selbst; Hausschafe wurden so gezüchtet, dass ihre Wolle dauerhaft weiterwächst.",
+      "quelle": "Planet Wissen, „Schafe“: https://www.planet-wissen.de/natur/haustiere/schafe/index.html; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280 – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Schafe mit Wolle müssen mindestens einmal im Jahr geschoren werden; sonst wird ihnen im Sommer zu heiß, Ungeziefer nistet sich ein, und Lämmer finden das Euter schwerer.",
+      "quelle": "LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280; Region Hannover, Veterinäramt, „Schafe im Sommer scheren“: https://www.hannover.de/Leben-in-der-Region-Hannover/Gesundheit/Veterinärwesen/Tiergesundheit/Schafe-im-Sommer-scheren; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Kamerunschafe sind Haarschafe; sie verlieren ihr Winterfell von selbst und werden nicht geschoren.",
+      "quelle": "LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280; Region Hannover, Veterinäramt, „Schafe im Sommer scheren“: https://www.hannover.de/Leben-in-der-Region-Hannover/Gesundheit/Veterinärwesen/Tiergesundheit/Schafe-im-Sommer-scheren – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Geschoren wird meist im späten Frühling oder Frühsommer; bis zum Winter ist die Wolle nachgewachsen.",
+      "quelle": "LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Geschoren wird mit einer elektrischen Schermaschine, ähnlich einem Haarschneider beim Friseur; früher mit einer großen Schere.",
+      "quelle": "Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Haare enthalten keine Nerven; das Abschneiden der Wolle spürt das Schaf nicht, und Haareschneiden tut nicht weh.",
+      "quelle": "wissen.de, „Wieso tut Haareschneiden nicht weh?“: https://www.wissen.de/wieso-tut-haareschneiden-nicht-weh; Klexikon, „Haar“: https://klexikon.zum.de/wiki/Haar – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die Schur ist für Schafe anstrengend; ruhiges, schnelles Arbeiten hält sie entspannt, ein geübter Scherer braucht wenige Minuten.",
+      "quelle": "Region Hannover, Veterinäramt, „Schafe im Sommer scheren“: https://www.hannover.de/Leben-in-der-Region-Hannover/Gesundheit/Veterinärwesen/Tiergesundheit/Schafe-im-Sommer-scheren; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Scherwunden sind sofort zu versorgen; scheren dürfen nur sachkundige Personen.",
+      "quelle": "LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280; Region Hannover, Veterinäramt, „Schafe im Sommer scheren“: https://www.hannover.de/Leben-in-der-Region-Hannover/Gesundheit/Veterinärwesen/Tiergesundheit/Schafe-im-Sommer-scheren – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die Wolle kommt bei der Schur in einem Stück ab, dem Vlies; die Wolle eines Schafs reicht für etwa vier Pullover.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Frisch geschorene Schafe brauchen in den ersten Tagen Schatten und Schutz vor Regen und Kälte.",
+      "quelle": "LAVES Niedersachsen, „Tierschutzleitlinie für die Schafhaltung“ (Kap. 11 „Schur“): https://www.laves.niedersachsen.de/download/199280; Region Hannover, Veterinäramt, „Schafe im Sommer scheren“: https://www.hannover.de/Leben-in-der-Region-Hannover/Gesundheit/Veterinärwesen/Tiergesundheit/Schafe-im-Sommer-scheren – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Frisch geschorene Wolle enthält Wollfett, Staub, Erde, Stroh und Heu; sie wird sortiert und in lauwarmem Seifenwasser gewaschen, gedrückt, nicht gerieben.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Beim Waschen verliert die Wolle mindestens die Hälfte ihres Gewichts; aus dem Wollfett (Lanolin) macht man zum Beispiel Cremes.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Wollhaare tragen außen winzige Schuppen wie Dachziegel, sichtbar unter dem Mikroskop; bei Wärme, Nässe, Seife und Reiben verhaken sich die Haare (Filzen).",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ein Wollpullover, der zu warm oder mit zu viel Reiben gewaschen wird, läuft ein: Er verfilzt. Wolle wäscht man kühl (30 Grad), kurz, im Wollprogramm.",
+      "quelle": "Stiftung Warentest, „Wolle waschen: Nicht verfilzen“: https://www.test.de/Wolle-waschen-Nicht-verfilzen-20190-0/; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ungewaschene Wolle nimmt Farbe schlecht an; gefärbt wird nach dem Waschen, als lose Wolle, Garn oder fertiges Stück.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Beim Kardieren wird die Wolle mit zwei Handkarden (Bretter mit kleinen Drahtzähnen) in eine Richtung gezogen, bis sie locker und gleichmäßig ist; Kinder können kardieren.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "In der Fabrik lockert der Krempelwolf die Wolle; die Krempel mit vielen Walzen und feinen Nadeln macht daraus ein gleichmäßiges Band, das Vorgarn. In einem Museum laufen solche über hundert Jahre alten Maschinen noch.",
+      "quelle": "LVR-Industriemuseum Tuchfabrik Müller, „Dauerausstellung“: https://www.lvr.de/industriemuseum/tuchfabrik-mueller/ausstellungen/dauerausstellung/; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Beim Spinnen zieht man Fasern aus der Wollflocke und dreht sie zusammen; durch das Drehen halten die kurzen Haare aneinander, und es entsteht ein langer Faden.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ohne Drehen reißen ausgezogene Fasern auseinander; mit den Fingern gezwirbelt halten sie. Das gilt für jede kurze Faser, auch für Baumwolle (Watte).",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Klexikon, „Baumwolle“: https://klexikon.zum.de/wiki/Baumwolle; Planet Wissen, „Baumwolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/wolle-baumwolle-100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ein Faden wird oft mit anderen zusammengedreht, damit er dicker und fester wird; an einem Wollfaden kann man die einzelnen Fäden sehen.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Menschen spinnen seit mehr als 5000 Jahren; Werkzeuge sind die Handspindel mit Wirtel, das Spinnrad und heute die Spinnmaschine. In einem Museum läuft eine über hundert Jahre alte Spinnmaschine.",
+      "quelle": "Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; LVR-Industriemuseum Tuchfabrik Müller, „Dauerausstellung“: https://www.lvr.de/industriemuseum/tuchfabrik-mueller/ausstellungen/dauerausstellung/ – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Früher färbte man mit Pflanzen: Färberkrapp (Wurzel) gab Rot, Färberwaid (Blätter) Blau, Färberreseda (oberirdische Teile, blühende Stängel) Gelb; heute färbt man meist mit künstlichen Farbstoffen.",
+      "quelle": "TU Braunschweig, Grüne Schule, „Die kunterbunte Welt der Pflanzenfarben“ (2022): https://www.tu-braunschweig.de/fileadmin/Redaktionsgruppen/Institute_Fakultaet_6/IFDN-Biologie/Gruene_Schule/Dokumente/Thema_des_Monats/Februar_Pflanzenfarben.pdf; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Wikipedia, „Färberwaid“ (Farbstoff aus den Blättern): https://de.wikipedia.org/wiki/Färberwaid; Wikipedia, „Färber-Wau“ (oberirdische Pflanzenteile): https://de.wikipedia.org/wiki/Färber-Wau – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Mit grünen Walnussschalen färbt man Wolle kalt: Schalen einen Tag in kaltem Wasser einweichen, Wolle drei bis vier Tage hineinlegen, mit Gummihandschuhen; auch mit Zwiebelschalen kann man färben.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Pullover, Socken, Mützen und Schals werden gestrickt: Aus einem Faden entstehen Maschen, eine neue Schlinge wird durch die alte gezogen; von Hand mit zwei Nadeln oder mit Strickmaschinen.",
+      "quelle": "Wikipedia, „Stricken“: https://de.wikipedia.org/wiki/Stricken; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Teile eines Kleidungsstücks werden oft getrennt gestrickt und durch Vernähen zum Kleidungsstück verbunden.",
+      "quelle": "Wikipedia, „Stricken“: https://de.wikipedia.org/wiki/Stricken – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "T-Shirts sind meist aus Jersey, einer gestrickten Maschenware; Geschirrtücher und Hemden sind gewebt.",
+      "quelle": "Wikipedia, „Jersey (Stoff)“: https://de.wikipedia.org/wiki/Jersey_(Stoff); Planet Wissen, „Stoff“: https://www.planet-wissen.de/technik/werkstoffe/stoff/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Beim Weben laufen Kettfäden längs und ein Schussfaden quer, abwechselnd über und unter den Kettfäden; einen kleinen Webrahmen kann man aus Ästen und Schnur bauen.",
+      "quelle": "Planet Wissen, „Stoff“: https://www.planet-wissen.de/technik/werkstoffe/stoff/index.html; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Große Webstühle weben in Fabriken viele Meter Stoff; in der Tuchfabrik Müller trieb früher eine Dampfmaschine alle Maschinen an, heute laufen sie im Museum.",
+      "quelle": "LVR-Industriemuseum Tuchfabrik Müller, „Dauerausstellung“: https://www.lvr.de/industriemuseum/tuchfabrik-mueller/ausstellungen/dauerausstellung/; Bildungsserver Rheinland-Pfalz, Unterrichtsanregung „Kleidung und Mode“: https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Lernbereiche/Sachunterricht/Unterrichtsanregungen/Gesellschaft_Kleidung_und_Mode_sw.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Gewebter Wollstoff kann gewalkt werden; dann wird er dicht und warm, gut für Mäntel.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Filz entsteht ohne Spinnen mit heißem Wasser, Seife, Drücken und Rollen; Filz hält warm und stößt Wasser ab. Für einen Filzball wickelt man kardierte (gekämmte) Wolle fest zu einem Ball, taucht ihn in heißes Wasser und rollt ihn zwischen eingeseiften Händen.",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Stoff wird nach einer Papiervorlage, dem Schnittmuster, zugeschnitten; die Teile werden zusammengenäht, früher mit Nadel und Faden, heute meist mit der Nähmaschine, die schneller und genauer näht.",
+      "quelle": "Wikipedia, „Schnittmuster“: https://de.wikipedia.org/wiki/Schnittmuster; WDR, Die Sendung mit der Maus, „Nähmaschine“: https://www.wdrmaus.de/filme/sachgeschichten/naehmaschine.php5; Bildungsserver Rheinland-Pfalz, Unterrichtsanregung „Kleidung und Mode“: https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Lernbereiche/Sachunterricht/Unterrichtsanregungen/Gesellschaft_Kleidung_und_Mode_sw.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die meisten Kleidungsstücke haben eine lange Reise hinter sich; viel Wolle für Pullover kommt aus Australien und Neuseeland.",
+      "quelle": "Klexikon, „Kleidung“: https://klexikon.zum.de/wiki/Kleidung; Planet Wissen, „Die Geschichte der Wolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/index.html; Hase und Igel Verlag, Kamishibai „Vom Schaf zum Schal“ (2020), Begleittext: https://www.heidekreis.de/_Resources/Persistent/5/8/d/4/58d4cb0e5e2483e2b2a3494559ca89c49920e5fb/Vom_Schaf_zum_Schal.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Fasern für Kleidung kommen von Tieren, von Pflanzen oder werden in Fabriken gemacht (Kunstfasern).",
+      "quelle": "Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf; Planet Wissen, „Stoff“: https://www.planet-wissen.de/technik/werkstoffe/stoff/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Auf Kleidung muss stehen, aus welchen Fasern sie ist, die größte Menge zuerst; oft sind Fasern gemischt.",
+      "quelle": "Europäische Union, Your Europe, „Kennzeichnung von Textilien“: https://europa.eu/youreurope/business/product-requirements/labels-markings/textile-label/index_de.htm; Schule auf dem Bauernhof (SchuB), „Der Weg der Wolle“ (2008): https://shop.schweizerbauern.ch/wp-content/uploads/2020/07/Weg-der-Wolle.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Baumwolle sind Samenhaare einer Pflanze, die in Kapseln wachsen; sie braucht viel Sonne und Wärme und wächst in warmen Ländern, etwa in Indien und China.",
+      "quelle": "Klexikon, „Baumwolle“: https://klexikon.zum.de/wiki/Baumwolle; Planet Wissen, „Baumwolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/wolle-baumwolle-100.html; Wikipedia, „Baumwolle“: https://de.wikipedia.org/wiki/Baumwolle – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Baumwolle wird gepflückt, entkernt (eine Maschine löst die Samen von den Fasern) und dann gesponnen, gewebt oder gestrickt.",
+      "quelle": "Wikipedia, „Baumwolle“: https://de.wikipedia.org/wiki/Baumwolle; Klexikon, „Baumwolle“: https://klexikon.zum.de/wiki/Baumwolle – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Baumwolle kratzt nicht und nimmt Feuchtigkeit gut auf; darum sind viele T-Shirts und Handtücher daraus.",
+      "quelle": "Klexikon, „Baumwolle“: https://klexikon.zum.de/wiki/Baumwolle; Planet Wissen, „Baumwolle“: https://www.planet-wissen.de/technik/werkstoffe/wolle/wolle-baumwolle-100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Leinen kommt vom Flachs (Lein), einer Pflanze mit himmelblauen Blüten; die Fasern stecken im Stängel, werden herausgelöst und gekämmt. Aus den Samen macht man Leinöl.",
+      "quelle": "NABU, „Öl- und Faserlieferant schon seit der Steinzeit“: https://www.nabu.de/natur-und-artenwissen/pflanzen-und-moose/pflanzenportraets/oel-und-faserlieferant-schon-seit-der-steinzeit; wissen.de Lexikon, „Flachs“: https://www.wissen.de/lexikon/flachs – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Flachs war bei uns seit der Steinzeit und lange die wichtigste Pflanzenfaser, bis Baumwolle und Kunstfasern ihn verdrängten.",
+      "quelle": "NABU, „Öl- und Faserlieferant schon seit der Steinzeit“: https://www.nabu.de/natur-und-artenwissen/pflanzen-und-moose/pflanzenportraets/oel-und-faserlieferant-schon-seit-der-steinzeit; wissen.de Lexikon, „Flachs“: https://www.wissen.de/lexikon/flachs – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Polyester wird in Fabriken aus Erdöl gemacht; Viskose wird aus Holz gemacht.",
+      "quelle": "Planet Wissen, „Stoff“: https://www.planet-wissen.de/technik/werkstoffe/stoff/index.html; Umweltbundesamt, „Textilindustrie“: https://www.umweltbundesamt.de/node/3492; Bayerisches Landesamt für Umwelt, Bürgertipp „Naturfasern“: https://www.lfu.bayern.de/buerger/tipps/naturfasern/index.htm – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Heute ist ein großer Teil der Kleidung aus Kunstfasern; vor gut hundert Jahren war fast alles aus Baumwolle, Wolle oder Leinen.",
+      "quelle": "Planet Wissen, „Stoff“: https://www.planet-wissen.de/technik/werkstoffe/stoff/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Kleidung lange tragen, reparieren, weitergeben oder tauschen hilft der Umwelt, weil weniger neu hergestellt werden muss.",
+      "quelle": "Umweltbundesamt, Umwelttipp „Bekleidung“: https://www.umweltbundesamt.de/umwelttipps-fuer-den-alltag/haushalt-wohnen/bekleidung – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Beim Waschen lösen sich aus Kunstfaser-Kleidung winzige Fasern, die im Abwasser landen; Waschmaschinenfilter und die meisten Kläranlagen halten sie nur zum Teil auf; darum wäscht man sie nur, wenn es wirklich nötig ist.",
+      "quelle": "Bayerisches Landesamt für Umwelt, Bürgertipp „Naturfasern“: https://www.lfu.bayern.de/buerger/tipps/naturfasern/index.htm – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "An Kleidung arbeiten viele Menschen mit, von Hand oder an Maschinen: in der Schafhaltung, beim Scheren, Spinnen, Färben, Weben, Stricken, Nähen und Verkaufen.",
+      "quelle": "LehrplanPLUS Bayern, Fachlehrplan HSU 1/2: https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/1/hsu; LehrplanPLUS Bayern, Fachlehrplan HSU 3/4, Lernbereich 6.1: https://www.lehrplanplus.bayern.de/fachlehrplan/grundschule/3/hsu; Bildungsserver Rheinland-Pfalz, Unterrichtsanregung „Kleidung und Mode“: https://bildung.rlp.de/fileadmin/user_upload/grundschule.bildung.rlp.de/Lernbereiche/Sachunterricht/Unterrichtsanregungen/Gesellschaft_Kleidung_und_Mode_sw.pdf – abgerufen 2026-12-22"
+    }
+  ],
+  "kapitel": [
+    {
+      "titel": "Ein Mantel aus Wolle",
+      "seiten": [
+        {
+          "text": "Am Rand eines Dorfes liegt eine Weide. Dort grasen zwanzig Schafe. Sie gehören Frau Janssen, der Schäferin. Eines der Schafe heißt Lotte. Lotte hat einen schwarzen Kopf und schwarze Beine. Ihr Körper steckt in einem dicken, cremeweißen Mantel.\n\nDieser Mantel ist Lottes Fell. Bei Schafen heißt das Fell Wolle. Wolle besteht aus Haaren. Diese Haare sind aus demselben Stoff wie deine Haare.\n\nWolle wächst nicht nur auf Schafen. Auch Alpakas, Kaschmirziegen und Angorakaninchen geben Wolle. In diesem Buch geht es um die Wolle der Schafe. Du folgst Lottes Wolle auf ihrem Weg bis zu einem Pullover.",
+          "bild": "bilder/01-01.webp"
+        },
+        {
+          "text": "Den ganzen Winter war Lotte draußen auf der Weide. Auch bei Frost hat sie nicht gefroren. Wie geht das?\n\nSchau dir ein Wollhaar genau an. Es ist nicht glatt, sondern gekräuselt, also wellig. Zwischen den vielen welligen Haaren steckt viel Luft. Luft lässt Wärme sehr schlecht hindurch. So bleibt die Wärme von Lottes Körper in der Wolle. Und die Kälte kommt kaum hinein.\n\nEin Wollpullover wirkt genauso. Er macht selbst keine Wärme. Er hält deine eigene Wärme fest. Der Wind kann die warme Luft aber fortblasen. Darum ziehst du bei Wind eine Jacke darüber.",
+          "bild": "bilder/01-02.webp"
+        },
+        {
+          "text": "Frau Janssen gräbt ihre Finger tief in Lottes Wolle. Außen hängen Staub und kleine Halme darin. Innen ist die Wolle hell. Und sie fühlt sich ein bisschen fettig an.\n\nDas kommt vom Wollfett. Die Haut des Schafs bildet es. Jedes Wollhaar ist davon umhüllt. Regen perlt am Wollfett ab, so bleibt die Haut trocken. Und wenn du in einem Wollpullover schwitzt, nimmt die Wolle viel davon auf. Trotzdem fühlt sie sich nicht nass an.\n\nKratzt Wolle eigentlich? Manche schon. Grobe, steife Haare piksen auf der Haut. Feine Wolle ist dagegen weich. Bei vielen Schafen sind die äußeren Haare steifer. Die feinen, weichen Haare darunter halten sie warm.",
+          "bild": "bilder/01-03.webp"
+        },
+        {
+          "text": "Das kannst du selbst ausprobieren. Frag auf einem Hof oder bei einer Schäferin nach einer Flocke frischer Wolle. Leg sie neben ein Wollknäuel aus dem Laden.\n\nFühl beide mit den Fingern. Die frische Wolle ist fettig, das Knäuel nicht. Riech an der frischen Wolle. Wie riecht sie für dich?\n\nDann nimm eine Lupe. Zieh ein einzelnes Haar aus der Flocke und halte es unter das Glas. Du siehst, wie es sich wellt. Die Wolle im Knäuel ist dagegen zu einem Faden gedreht.\n\nIm Vlies stecken auch Erde und Mist. Nach dem Anfassen wäschst du dir darum gründlich die Hände.",
+          "bild": "bilder/01-04.webp"
+        },
+        {
+          "text": "Lottes Wolle wächst und wächst, das ganze Jahr über. Bei Schafen war das nicht immer so.\n\nDie wilden Vorfahren der Schafe heißen Mufflons. Sie hatten im Winter ein feines, warmes Unterhaar. Im Frühling fiel es von selbst aus. Dann trugen sie ein leichteres Sommerfell.\n\nVor sehr langer Zeit begannen Menschen, Schafe zu halten. Über eine lange Zeit wurden die Schafe so gezüchtet, dass ihre Wolle nicht mehr ausfällt. So entstanden die Hausschafe von heute. Ihre Wolle wächst einfach weiter.\n\nDarum braucht Lotte die Hilfe von Menschen. Einmal im Jahr muss ihre dicke Wolle herunter. Wie das geht, erfährst du im nächsten Kapitel.",
+          "bild": "bilder/01-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie hält Wolle ein Schaf im Winter warm?",
+        "bild": "bilder/01-02.webp",
+        "antworten": [
+          "Die Wolle macht selbst Wärme",
+          "Luft zwischen den welligen Haaren hält Wärme",
+          "Die Wolle lässt keinen Wind hinein"
+        ],
+        "richtig": 1,
+        "aufloesung": "Zwischen den welligen Wollhaaren steckt viel Luft. So bleibt die Wärme des Körpers in der Wolle, die Wolle macht selbst keine Wärme.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Die Schur",
+      "seiten": [
+        {
+          "text": "Es ist später Frühling. Die Tage werden warm. Lotte liegt im Schatten einer Hecke. Neben ihr springt ein Lamm herum. In ihrem dicken Mantel ist es Lotte jetzt zu warm.\n\nSchafe mit Wolle müssen mindestens einmal im Jahr geschoren werden. Sonst wird ihnen im Sommer zu heiß. In der langen Wolle nisten sich kleine Tiere ein, das Ungeziefer. Und Lämmer finden das Euter ihrer Mutter schwerer.\n\nDie Schur ist also Pflege. Sie ist nötig, damit es dem Schaf gut geht.\n\nEs gibt auch Schafe, die man nicht schert. Kamerunschafe haben glattes Haar statt Wolle. Ihr Winterfell fällt im Frühling von selbst aus.",
+          "bild": "bilder/02-01.webp"
+        },
+        {
+          "text": "Geschoren wird meist im späten Frühling oder im Frühsommer. Dann ist es warm genug ohne Wolle. Und bis zum Winter ist die Wolle wieder nachgewachsen.\n\nHeute kommt Frau Mensah auf die Weide. Sie ist Schererin. Sie hat ihr Handwerk gelernt und schert jedes Jahr viele Schafe. Auf der Wiese legt sie ein großes Holzbrett aus. Dann packt sie ihre elektrische Schermaschine aus.\n\nDie Schermaschine arbeitet ähnlich wie ein Haarschneider beim Friseur. Sie schneidet die Wolle dicht über der Haut ab. Früher nahm man dafür eine große Schere.",
+          "bild": "bilder/02-02.webp"
+        },
+        {
+          "text": "Frau Mensah holt Lotte aus der Herde. Mit einem geübten Griff setzt sie das Schaf auf das Brett. Lotte sitzt jetzt auf ihrem Hinterteil. Ihr Rücken lehnt an Frau Mensahs Beinen. So hält sie still.\n\nDie anderen Schafe stehen am Zaun und schauen herüber. Die Schermaschine brummt. Frau Mensah setzt sie an Lottes Bauch an. Gleich beginnt die Schur.\n\nWas glaubst du: Tut das Scheren dem Schaf weh?",
+          "bild": "bilder/02-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Das Abschneiden spürt Lotte nicht. Wolle besteht aus Haaren, genau wie deine Haare. Und in Haaren gibt es keine Nerven. Darum tut dir auch Haareschneiden nicht weh.\n\nDas Festhalten ist für ein Schaf aber anstrengend. Darum arbeitet Frau Mensah ruhig und schnell. Dann bleibt das Schaf entspannt. Nach wenigen Minuten ist die Schur vorbei.\n\nScheren dürfen nur Menschen, die es gelernt haben. Sie arbeiten sehr vorsichtig. Gibt es doch einmal einen kleinen Schnitt in der Haut, versorgt die Schererin ihn sofort.\n\nFrau Mensah lässt Lotte los. Lotte springt auf, schüttelt sich und läuft zurück zur Herde.",
+          "bild": "bilder/02-04.webp"
+        },
+        {
+          "text": "Auf dem Brett liegt jetzt Lottes Wolle. Sie ist in einem einzigen Stück abgekommen, wie ein dicker, weicher Teppich. Dieses Stück heißt Vlies.\n\nFrau Janssen breitet das Vlies auf einem Tisch aus. Sie zupft Stroh und grobe, schmutzige Stücke heraus. Dann rollt sie das Vlies zusammen und legt es in einen Sack.\n\nEin Schaf gibt im Jahr eine Menge Wolle. Aus Lottes Vlies könnte man etwa vier Pullover stricken. Einer davon soll nun entstehen. Bis dahin hat die Wolle noch einen langen Weg vor sich. In den nächsten Kapiteln kannst du dabei zusehen.",
+          "bild": "bilder/02-05.webp"
+        },
+        {
+          "text": "Wie anders Lotte jetzt aussieht! Sie ist ganz schmal und hell. Ihre schwarzen Beine wirken auf einmal viel länger.\n\nOhne ihren Mantel ist Lotte empfindlich. In den ersten Tagen braucht sie Schatten gegen die Sonne. Bei Regen und Kälte braucht sie einen Unterstand. Frau Janssen hat auf der Weide einen offenen Stall. Dort finden die Schafe Schutz.\n\nBald wächst Lottes Wolle nach. Den ganzen Sommer und Herbst über wird sie länger. Bis zum Winter hat Lotte wieder einen warmen Mantel. Und im nächsten Frühling kommt Frau Mensah wieder auf die Weide.",
+          "bild": "bilder/02-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum muss ein Schaf mit Wolle jedes Jahr geschoren werden?",
+        "bild": "bilder/02-01.webp",
+        "antworten": [
+          "Damit ihm im Sommer nicht zu heiß wird",
+          "Nur weil Menschen seine Wolle haben wollen",
+          "Damit seine Wolle wieder nachwachsen kann"
+        ],
+        "richtig": 0,
+        "aufloesung": "Ohne Schur wird dem Schaf im Sommer zu heiß, und in der langen Wolle nistet sich Ungeziefer ein. Die Schur ist Pflege, damit es dem Schaf gut geht.",
+        "seite": 0
+      }
+    },
+    {
+      "titel": "Waschen und Kämmen",
+      "seiten": [
+        {
+          "text": "Lottes Wolle ist voller Wollfett, Staub, Erde, Stroh und Heu. So kann man sie noch nicht spinnen. Frau Janssen sortiert sie zuerst. Die feinsten Stücke legt sie auf einen Haufen, die gröberen auf einen anderen.\n\nDann wäscht sie die Wolle in einer Wanne mit lauwarmem Seifenwasser. Sie lässt die Wolle einweichen. Danach drückt sie sie sanft aus. Sie reibt nicht. Warum, erfährst du gleich.\n\nBeim Waschen wird die Wolle viel leichter. Sie verliert mindestens die Hälfte ihres Gewichts. Das Wollfett heißt Lanolin. Daraus macht man zum Beispiel Cremes.",
+          "bild": "bilder/03-01.webp"
+        },
+        {
+          "text": "Unter einem Mikroskop sieht ein Wollhaar erstaunlich aus. Es ist außen mit winzigen Schuppen bedeckt. Sie liegen übereinander wie Dachziegel auf einem Dach. Für eine Lupe sind sie zu klein.\n\nKommen Wärme, Nässe, Seife und Reiben zusammen, verhaken sich die Wollhaare mit ihren Schuppen. Sie greifen ineinander wie viele winzige Haken. Und sie lassen nicht mehr los. Die Wolle wird dann fest und dicht.\n\nDarum drückt Frau Janssen die Wolle beim Waschen nur sanft. So bleibt sie locker und weich. Und man kann sie später gut spinnen.",
+          "bild": "bilder/03-02.webp"
+        },
+        {
+          "text": "Jetzt stell dir einen weichen Wollpullover vor. Er ist schmutzig und soll in die Waschmaschine. Jemand stellt aus Versehen ein heißes Programm ein.\n\nDie Trommel dreht sich lange. Der Pullover wird nass und warm. Waschmittel schäumt, und die Trommel wirft ihn hin und her. So reibt er immer wieder an sich selbst und an der Trommel.\n\nDenk an die winzigen Schuppen auf jedem Wollhaar. Was glaubst du: Wie sieht der Pullover nach dieser Wäsche aus?",
+          "bild": "bilder/03-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Der Pullover ist eingelaufen. Er ist viel kleiner geworden, dazu dick und fest. Die Maschen sind kaum noch zu erkennen.\n\nViele denken, die Hitze hat ihn einfach kleiner gemacht. Doch es waren die Schuppen. In der heißen Wäsche haben sich die Wollhaare fest ineinander verhakt. Davon ist der Pullover so klein und fest geworden. Er ist verfilzt.\n\nDarum waschen Erwachsene Wollsachen kühl, bei 30 Grad, und nur kurz. Dafür hat die Waschmaschine meist ein Wollprogramm. Sie rubbeln die Wolle nicht und wringen sie nicht aus.\n\nDoch dieses Verhaken kann auch nützlich sein. Später im Buch wird daraus mit Absicht ein fester Stoff.",
+          "bild": "bilder/03-04.webp"
+        },
+        {
+          "text": "Lottes Wolle ist jetzt sauber und trocken. Doch die Haare liegen kreuz und quer durcheinander. Zum Spinnen müssen sie locker und gleichmäßig liegen.\n\nDafür nimmt Frau Janssen zwei Handkarden. Das sind zwei Bretter mit Griff. Darauf sitzen viele kleine, gebogene Drahtzähne. Sie legt eine Flocke Wolle auf die eine Karde. Mit der anderen zieht sie immer wieder darüber, immer in dieselbe Richtung. Das heißt kardieren.\n\nNach und nach wird die Wolle luftig wie eine Wolke.\n\nKardieren kannst du auch selbst ausprobieren. Die Drahtzähne sind spitz. Man hält die Karden an den Griffen. Ein Erwachsener zeigt dir, wie es geht.",
+          "bild": "bilder/03-05.webp"
+        },
+        {
+          "text": "In einer Fabrik geht es um viel mehr Wolle. Dort machen große Maschinen diese Arbeit.\n\nZuerst kommt die Wolle in den Krempelwolf. Er reißt die dichten Flocken auseinander und lockert sie. Dann kommt die Wolle in die Krempel. Die Krempel hat viele große Walzen. Auf ihnen sitzen unzählige feine Nadeln, ähnlich wie auf den Handkarden. Die Walzen drehen sich und kämmen die Wolle. Heraus kommt ein gleichmäßiges, dünnes Band. Es heißt Vorgarn.\n\nIn einer alten Tuchfabrik, die heute ein Museum ist, kannst du solche Maschinen erleben. Sie sind über hundert Jahre alt und laufen heute noch.",
+          "bild": "bilder/03-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum wird ein Wollpullover in heißer Wäsche klein und fest?",
+        "bild": "bilder/03-04.webp",
+        "antworten": [
+          "Die Hitze schrumpft jedes Wollhaar einfach",
+          "Das Waschmittel klebt die Maschen zusammen",
+          "Die Wollhaare verhaken sich mit ihren Schuppen"
+        ],
+        "richtig": 2,
+        "aufloesung": "In der heißen Wäsche verhaken sich die Wollhaare mit ihren winzigen Schuppen fest ineinander. Davon wird der Pullover klein und fest, er ist verfilzt.",
+        "seite": 3
+      }
+    },
+    {
+      "titel": "Aus Flocken wird ein Faden",
+      "seiten": [
+        {
+          "text": "Aus Lottes lockerer Wolle soll nun ein Faden werden. Das nennt man spinnen.\n\nEin einzelnes Wollhaar ist kurz. Ein Wollfaden kann dagegen viele Meter lang sein. Wie wird aus kurzen Haaren ein langer Faden?\n\nBeim Spinnen zieht man ein paar Fasern aus der Wollflocke. Gleichzeitig dreht man sie zusammen. Dann zieht man die nächsten Fasern nach und dreht weiter. So wächst der Faden Stück für Stück.\n\nGanz früher spannen Menschen nur mit den Fingern. Das kannst du auch. Auf der nächsten Seite probierst du es aus.",
+          "bild": "bilder/04-01.webp"
+        },
+        {
+          "text": "Du brauchst eine Flocke Wolle oder einen Wattebausch. Ein flaches Wattepad geht nicht. Seine Fasern sind fest zusammengepresst.\n\nHalte die Flocke mit einer Hand fest. Mit der anderen zupfst du ein paar Fasern heraus. Zieh sie langsam in die Länge. Zuerst nur ziehen, nicht drehen.\n\nDie Fasern werden dünner und dünner. Achte genau auf die dünnste Stelle.\n\nWas glaubst du: Was passiert, wenn du weiter ziehst, ohne zu drehen?",
+          "bild": "bilder/04-02.webp",
+          "frage": true
+        },
+        {
+          "text": "Ohne Drehen reißen die Fasern auseinander. Sie rutschen einfach aneinander vorbei. Es entsteht kein Faden.\n\nJetzt versuch es noch einmal. Zieh wieder ein paar Fasern heraus. Diesmal zwirbelst du sie zwischen Daumen und Zeigefinger, immer in dieselbe Richtung. Zieh ein Stück nach und zwirbel weiter. Jetzt hält der Faden! Durch das Drehen halten die kurzen Haare aneinander.\n\nSchau dir danach einen Faden aus einem Wollknäuel an. Oft siehst du mehrere dünne Fäden, die zusammengedreht sind. So wird ein Faden dicker und fester. Wie viele Fäden kannst du zählen?",
+          "bild": "bilder/04-03.webp"
+        },
+        {
+          "text": "Menschen spinnen schon seit mehr als 5000 Jahren. Ein altes Werkzeug dafür ist die Handspindel. Das ist ein Stab mit einem Gewicht, dem Wirtel. Durch das Gewicht dreht sich die Spindel lange und dreht den Faden.\n\nSpäter kam das Spinnrad. Ein großes Rad treibt die Spindel an. Frau Janssen spinnt Lottes Wolle am Spinnrad. Ihr Fuß tritt ein Pedal, und das Rad dreht sich. Ihre Hände lassen die Fasern langsam in den Faden gleiten. Auf der Spule sammelt sich das Garn.\n\nHeute spinnen in Fabriken große Spinnmaschinen. In der alten Tuchfabrik im Museum läuft sogar noch eine alte Spinnmaschine.",
+          "bild": "bilder/04-04.webp"
+        },
+        {
+          "text": "Lottes Garn ist cremeweiß. Frau Janssen möchte einen Teil davon braun färben.\n\nMan kann die lose Wolle färben, das Garn oder das fertige Stück. Aber immer erst nach dem Waschen. Ungewaschene Wolle nimmt die Farbe schlecht an.\n\nFrüher färbten die Menschen mit Pflanzen. Rot kam aus einer Wurzel, Blau aus Blättern, Gelb aus Stängeln. Heute färbt man meist mit künstlichen Farbstoffen.\n\nFrau Janssen färbt mit etwas aus ihrem Garten. Unter ihrem Walnussbaum liegen grüne Nussschalen.",
+          "bild": "bilder/04-05.webp"
+        },
+        {
+          "text": "Frau Janssen zieht Gummihandschuhe an. Sonst werden ihre Finger von den Nussschalen dunkel. Sie legt die grünen Schalen in eine Wanne mit kaltem Wasser. Dort weichen sie einen Tag lang ein.\n\nDann legt sie einen Teil des Garns hinein. Nun heißt es warten. Drei bis vier Tage bleibt das Garn im kalten Wasser. Am Ende ist es braun. Frau Janssen spült es aus und hängt es zum Trocknen auf.\n\nDas kannst du mit einem Erwachsenen selbst ausprobieren. Du brauchst Handschuhe, aber keinen Herd. Auch mit Zwiebelschalen kann man Wolle färben.",
+          "bild": "bilder/04-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie wird aus kurzen Wollhaaren ein langer Faden?",
+        "bild": "bilder/04-03.webp",
+        "antworten": [
+          "Man zieht Fasern heraus und dreht sie",
+          "Man zieht die Haare einfach lang",
+          "Man klebt die Haare aneinander"
+        ],
+        "richtig": 0,
+        "aufloesung": "Beim Spinnen zieht man Fasern heraus und dreht sie zusammen. Durch das Drehen halten die kurzen Haare aneinander, ohne Drehen reißen sie auseinander.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Stricken, Weben, Filzen, Nähen",
+      "seiten": [
+        {
+          "text": "Aus Lottes Garn soll nun ein Pullover werden. Herr Ortiz wohnt neben Frau Janssen. Er strickt gern. Frau Janssen bringt ihm einen Korb mit cremeweißen und braunen Knäueln.\n\nHerr Ortiz nimmt zwei Stricknadeln. Er legt eine Reihe Schlingen auf eine Nadel. Jede Schlinge heißt Masche. Mit der anderen Nadel zieht er den Faden durch eine Masche. So entsteht eine neue Masche. Reihe um Reihe wächst das Strickstück. Jedes Strickstück entsteht so Masche für Masche aus einem langen Faden.\n\nAuch Socken, Mützen und Schals werden gestrickt. Schau dir deinen eigenen Pullover an. Siehst du die kleinen Maschen?",
+          "bild": "bilder/05-01.webp"
+        },
+        {
+          "text": "Herr Ortiz strickt den Pullover nicht in einem Stück. Er strickt vier Teile: das Vorderteil, den Rücken und zwei Ärmel. Mal nimmt er das cremeweiße Garn, mal das braune. So bekommt der Pullover Streifen.\n\nZum Schluss legt er die Teile zusammen. Mit einer dicken Nadel und Wollfaden näht er sie aneinander. Jetzt ist es ein Pullover.\n\nIn Fabriken stricken große Strickmaschinen die Teile für viele Pullover.\n\nÜbrigens ist auch dein T-Shirt gestrickt. Nimm eine Lupe und schau ganz nah hin. Du siehst winzige Maschen, wie bei einem Pullover, nur viel feiner.",
+          "bild": "bilder/05-02.webp"
+        },
+        {
+          "text": "Ein Geschirrtuch oder ein Hemd ist dagegen gewebt. Schau mit der Lupe auf ein grobes Geschirrtuch. Du siehst, wie sich die Fäden kreuzen.\n\nBeim Weben werden viele Fäden längs nebeneinander gespannt. Sie heißen Kette. Dann läuft ein Faden quer hindurch. Er heißt Schuss. Der Schuss geht abwechselnd einmal über und einmal unter einem Kettfaden. In der nächsten Reihe ist es umgekehrt. So entsteht ein fester Stoff, ein Gewebe.\n\nWeben kannst du selbst ausprobieren. Spann Schnur zwischen zwei Äste, das ist deine Kette. Dann fädelst du einen Wollfaden quer hindurch: über, unter, über, unter.",
+          "bild": "bilder/05-03.webp"
+        },
+        {
+          "text": "Von Hand zu weben dauert lange. Darum gibt es den Webstuhl. Mit ihm geht das Weben viel flotter.\n\nIn Fabriken weben große Webstühle viele Meter Stoff. In der alten Tuchfabrik im Museum trieb früher eine Dampfmaschine alle Maschinen an. Die alten Webstühle laufen dort heute noch. Dann rattert und klappert es laut.\n\nGewebter Wollstoff kann danach noch gewalkt werden. Dabei wird er nass bearbeitet, bis er ein wenig verfilzt. So wird der Stoff dicht und warm. Daraus näht man gute Mäntel für den Winter.",
+          "bild": "bilder/05-04.webp"
+        },
+        {
+          "text": "Erinnerst du dich an den eingelaufenen Pullover? Das Verhaken der Wollhaare kann auch nützlich sein. So entsteht Filz, ein Stoff ganz ohne Spinnen.\n\nFür Filz braucht man heißes Wasser, Seife, Drücken und Rollen. Die Wollhaare verhaken sich dabei fest. Filz hält warm, und er stößt Wasser ab.\n\nEinen Filzball kannst du selbst machen. Nimm lockere, kardierte Wolle, wie Frau Janssen sie gekämmt hat. Wickle sie fest zu einem Ball. Ein Erwachsener taucht den Ball kurz in heißes Wasser. Dann kühlt er ein wenig ab, bis du ihn gut anfassen kannst. Dann rollst du ihn zwischen deinen eingeseiften Händen. Erst ganz sanft, dann immer fester. Nach einer Weile ist der Ball fest und rund.",
+          "bild": "bilder/05-05.webp"
+        },
+        {
+          "text": "Hosen, Hemden und Jacken werden meist aus gewebtem Stoff gemacht. Dafür gibt es eine Vorlage aus Papier, das Schnittmuster. Danach wird der Stoff in Teile geschnitten. Dann werden die Teile zusammengenäht.\n\nFrüher nähte man alles mit Nadel und Faden. Heute näht man meist mit einer Nähmaschine. Sie näht viel schneller und genauer.\n\nDie meisten Kleidungsstücke, die wir tragen, haben schon eine lange Reise hinter sich. Viel Wolle für gekaufte Pullover kommt von weit her, oft aus Australien und Neuseeland. Lottes Pullover hatte nur einen kurzen Weg. Er kam von der Weide zu Frau Janssen und zu Herrn Ortiz nebenan.",
+          "bild": "bilder/05-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie entsteht ein Gewebe, zum Beispiel ein Geschirrtuch?",
+        "bild": "bilder/05-03.webp",
+        "antworten": [
+          "Ein Faden bildet Masche für Masche",
+          "Ein Faden geht quer über und unter Längsfäden",
+          "Wollhaare verhaken sich in heißem Wasser"
+        ],
+        "richtig": 1,
+        "aufloesung": "Beim Weben sind viele Fäden längs gespannt, die Kette. Ein Faden läuft quer hindurch, der Schuss, abwechselnd über und unter den Kettfäden.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Baumwolle, Leinen und Kunstfasern",
+      "seiten": [
+        {
+          "text": "Nicht jede Kleidung ist aus Wolle. Die Fasern für Kleidung kommen aus drei Quellen. Manche kommen von Tieren, wie Lottes Wolle. Manche kommen von Pflanzen, wie Baumwolle und Leinen. Und manche werden in Fabriken gemacht. Das sind die Kunstfasern.\n\nWoraus ist deine Kleidung? In fast jedem Kleidungsstück steckt ein kleines Schild, das Etikett. Darauf muss stehen, aus welchen Fasern es ist. Was am meisten drin ist, steht zuerst. Die Zahl davor sagt, wie viel. Oft sind verschiedene Fasern gemischt.\n\nDas kannst du selbst ausprobieren. Lies mit einem Erwachsenen die Etiketten in deinem Pullover, deinen Socken und deinem T-Shirt.",
+          "bild": "bilder/06-01.webp"
+        },
+        {
+          "text": "Baumwolle wächst nicht auf Bäumen. Sie kommt auch nicht von einem Tier. Sie wächst an einer Pflanze. Die Pflanze braucht viel Sonne und Wärme. Darum wächst sie in warmen, sonnigen Ländern weit weg, etwa in Indien oder China.\n\nNach der Blüte wachsen an der Pflanze Kapseln. Wenn sie reif sind, platzen sie auf. Heraus quellen weiße, weiche Bäusche. Das sind Haare an den Samen der Pflanze!\n\nDie Baumwolle wird von Hand oder mit Maschinen gepflückt. Eine Maschine löst die Samen aus den Fasern. Dann wird gesponnen, gewebt oder gestrickt. Baumwolle kratzt nicht und nimmt Feuchtigkeit gut auf. Darum sind viele T-Shirts und Handtücher daraus.",
+          "bild": "bilder/06-02.webp"
+        },
+        {
+          "text": "Eine andere Pflanze für Kleidung ist der Flachs. Man nennt ihn auch Lein. Ein blühendes Flachsfeld leuchtet himmelblau.\n\nBeim Flachs sitzen die Fasern nicht an den Samen. Sie stecken im Stängel. Man löst sie aus dem Stängel und kämmt sie. Dann spinnt man sie und webt daraus Leinen. Aus den Samen des Flachses macht man etwas anderes, nämlich Leinöl.\n\nSchon in der Steinzeit machten Menschen aus Flachs Stoff. Lange war er bei uns die wichtigste Pflanzenfaser. Dann kam die Baumwolle. Später kamen die Kunstfasern dazu. Sie haben den Flachs fast ganz verdrängt.",
+          "bild": "bilder/06-03.webp"
+        },
+        {
+          "text": "Auf vielen Etiketten steht ein Wort, das nach keiner Pflanze und keinem Tier klingt: Polyester. Polyester ist eine Kunstfaser. Sie wird in Fabriken aus Erdöl gemacht.\n\nEs gibt auch Fasern aus der Fabrik, die nicht aus Erdöl sind. Viskose zum Beispiel wird aus Holz gemacht.\n\nHeute ist ein großer Teil unserer Kleidung aus Kunstfasern. Vor gut hundert Jahren war das ganz anders. Damals war fast alle Kleidung aus Baumwolle, Wolle oder Leinen. Schau noch einmal auf deine Etiketten. Findest du Polyester, Baumwolle oder Wolle?",
+          "bild": "bilder/06-04.webp"
+        },
+        {
+          "text": "Für jedes neue Kleidungsstück braucht man Fasern und viel Arbeit. Du kannst selbst etwas dafür tun, dass weniger neu gemacht werden muss.\n\nTrag deine Kleidung lange. Hat dein Pullover ein Loch, kann man es stopfen oder flicken. Ist eine Hose zu klein geworden, kann ein anderes Kind sie weitertragen. Oder du tauschst Kleidung mit anderen Kindern.\n\nAuch Lottes Pullover kann viele Jahre halten, wenn man ihn kühl und sanft wäscht.\n\nBeim Waschen lösen sich aus Kunstfaser-Kleidung winzige Fasern. Sie landen im Abwasser. Filter in der Waschmaschine und Kläranlagen halten sie nur zum Teil auf. Darum wäscht man solche Kleidung nur, wenn es wirklich nötig ist.",
+          "bild": "bilder/06-05.webp"
+        },
+        {
+          "text": "Es ist wieder Winter geworden. Auf der Weide liegt Raureif. Lotte steht draußen und friert nicht. Ihre Wolle ist dick und dicht nachgewachsen.\n\nAm Zaun steht Frau Janssen. Sie trägt einen cremeweißen Pullover mit braunen Streifen. Er ist aus Lottes Wolle.\n\nDenk noch einmal an den langen Weg. Lottes Wolle ist ein Jahr lang gewachsen. Frau Mensah hat sie geschoren. Frau Janssen hat sie gewaschen, kardiert, gesponnen und gefärbt. Herr Ortiz hat gestrickt und genäht.\n\nAuch an deinem Pullover haben viele Hände gearbeitet, von Hand oder an Maschinen. Und im Frühling beginnt bei Lotte alles von vorn.",
+          "bild": "bilder/06-06.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Woher kommt die Baumwolle für dein T-Shirt?",
+        "bild": "bilder/06-02.webp",
+        "antworten": [
+          "Sie wächst auf großen Bäumen",
+          "Sie ist das Fell eines Tieres",
+          "Sie wächst an den Samen einer Pflanze"
+        ],
+        "richtig": 2,
+        "aufloesung": "Baumwolle wächst an einer Pflanze. Die weißen, weichen Bäusche sind Haare an den Samen der Pflanze.",
+        "seite": 1
+      }
+    }
+  ]
+}

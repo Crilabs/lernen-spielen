@@ -1,0 +1,415 @@
+{
+  "id": "vulkan",
+  "titel": "Wenn Stein fließt",
+  "art": "sachbuch",
+  "welt": "vulkanausbruch",
+  "familie": null,
+  "kulisse": "garten",
+  "titelbild": {
+    "bild": "bilder/07-01.webp",
+    "fokus": "50% 55%"
+  },
+  "klasse": 2,
+  "quellen": [
+    {
+      "fakt": "Die Erde ist aus Schalen aufgebaut, ähnlich wie ein hart gekochtes Ei: außen die dünne, feste Kruste wie die Schale, darunter der dicke Erdmantel wie das Eiweiß, in der Mitte der Kern wie das Eigelb.",
+      "quelle": "USGS, Kious & Tilling, „This Dynamic Earth“, „Inside the Earth“: https://pubs.usgs.gov/gip/dynamic/inside.html (gelesen über LibreTexts: https://geo.libretexts.org/Bookshelves/Geology/The_Dynamic_Earth_(Kious_and_Tilling)/01%3A_Historical_Perspective/1.02%3A_Inside_the_Earth); Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Im Vergleich zur ganzen Erde ist die Kruste hauchdünn, so dünn wie die Schale an einem Ei oder dünner.",
+      "quelle": "USGS, Kious & Tilling, „This Dynamic Earth“, „Inside the Earth“: https://pubs.usgs.gov/gip/dynamic/inside.html (gelesen über LibreTexts: https://geo.libretexts.org/Bookshelves/Geology/The_Dynamic_Earth_(Kious_and_Tilling)/01%3A_Historical_Perspective/1.02%3A_Inside_the_Earth); IRIS, „Earth vs. the Egg: Measuring Earth's Layers“: https://www.iris.edu/hq/inclass/video/earth_vs_the_egg_measuring_earths_layers – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Das tiefste Bohrloch Deutschlands liegt bei Windischeschenbach in der Oberpfalz (Bayern); es ist gut neun Kilometer tief, unten war es etwa 265 Grad heiß. Es reicht nur in die Kruste.",
+      "quelle": "GFZ Helmholtz-Zentrum für Geoforschung, „Der Tiefpunkt in Deutschland feierte Jubiläum“: https://www.gfz.de/presse/meldungen/detailansicht/der-tiefpunkt-in-deutschland-feierte-jubilaeum – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Der Erdmantel besteht aus heißem Gestein und ist fast überall fest; der hohe Druck hält ihn fest. Über sehr lange Zeit kann er sich langsam bewegen, zäh wie ein Kaubonbon („taffy“, „solid but stretches and oozes“).",
+      "quelle": "Washington State University, „Ask Dr. Universe“, „Is Earth lava in the middle?“ (19.02.2026): https://askdruniverse.wsu.edu/2026/02/19/earth-lava-middle/; Arianna Soldati, „The Floor Is (Usually) Not Lava“, Scientific American Blog (10.07.2018): https://www.scientificamerican.com/blog/observations/the-floor-is-usually-not-lava/; Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ganz innen ist die Erde aus Metall, vor allem Eisen; nur der äußere Kern ist flüssig, und das ist Metall, keine Lava. Innen ist die Erde kein Meer aus Lava.",
+      "quelle": "Washington State University, „Ask Dr. Universe“, „Is Earth lava in the middle?“ (19.02.2026): https://askdruniverse.wsu.edu/2026/02/19/earth-lava-middle/; USGS, Kious & Tilling, „This Dynamic Earth“, „Inside the Earth“: https://pubs.usgs.gov/gip/dynamic/inside.html (gelesen über LibreTexts: https://geo.libretexts.org/Bookshelves/Geology/The_Dynamic_Earth_(Kious_and_Tilling)/01%3A_Historical_Perspective/1.02%3A_Inside_the_Earth); Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Magma (geschmolzenes Gestein) entsteht nur an wenigen Stellen, wo ein kleiner Teil des Gesteins schmilzt; das Geschmolzene sitzt zwischen festem Gestein wie Wasser in einem nassen Schwamm.",
+      "quelle": "Arianna Soldati, „The Floor Is (Usually) Not Lava“, Scientific American Blog (10.07.2018): https://www.scientificamerican.com/blog/observations/the-floor-is-usually-not-lava/; Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Magma ist leichter als das Gestein drumherum und steigt darum langsam nach oben.",
+      "quelle": "Washington State University, „Ask Dr. Universe“, „Is Earth lava in the middle?“ (19.02.2026): https://askdruniverse.wsu.edu/2026/02/19/earth-lava-middle/; Arianna Soldati, „The Floor Is (Usually) Not Lava“, Scientific American Blog (10.07.2018): https://www.scientificamerican.com/blog/observations/the-floor-is-usually-not-lava/ – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Unter einem Vulkan sammelt sich Magma in einer Magmakammer; ein Gang, der Schlot, führt nach oben zum Krater.",
+      "quelle": "Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; Planet Wissen, „Vulkane“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/index.html; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Im Magma ist Gas gelöst wie Kohlensäure im Sprudel. Lässt beim Aufsteigen der Druck nach, bilden sich Bläschen, die sich ausdehnen und nach oben drängen; eine ungeschüttelte Sprudelflasche zeigt das besser als Backpulver und Essig.",
+      "quelle": "USGS, Volcano Watch, „Bottled soda helps us understand volcanic eruptions“: https://www.usgs.gov/observatories/hvo/news/volcano-watch-bottled-soda-helps-us-understand-volcanic-eruptions; USGS, „Volcanic Gases“: https://www.usgs.gov/natural-hazards/volcano-hazards/volcanic-gases – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Das meiste Gas aus einem Vulkan ist Wasserdampf; die hellen Wolken über einem Vulkan sind vor allem Dampf.",
+      "quelle": "USGS, „Volcanic Gases“: https://www.usgs.gov/natural-hazards/volcano-hazards/volcanic-gases – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ein Vulkan brennt nicht wie ein Feuer: Was am Vulkan leuchtet, ist heißes, glühendes Gestein; Vulkanasche ist kein Verbrennungsprodukt.",
+      "quelle": "USGS, FAQ „How hot is a Hawaiian volcano?“: https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano; USGS, Hawaiian Volcano Observatory, „Volcanic Ash and Tephra at Kīlauea“: https://www.usgs.gov/observatories/hawaiian-volcano-observatory/volcanic-ash-and-tephra-kilauea – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ausbrüche sind verschieden: Bei manchen fließt Lava ruhig aus, bei anderen reißt das Gas das Magma in kleine Stücke, aus denen Asche und Bims werden.",
+      "quelle": "Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; Planet Wissen, „Vulkane“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Nicht jeder Vulkan ist ein spitzer Berg: Schildvulkane sind breit und flach, Maare sind Löcher im Boden; viele Vulkane liegen unter dem Meer, und nicht jeder Berg ist ein Vulkan.",
+      "quelle": "Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; Planet Wissen, „Vulkane“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/index.html; wissen.de, „Maar“: https://wissen.de/artikel/maar; Ravensburger, „Wieso? Weshalb? Warum? Band 4: Wir erforschen die Vulkane“ (2024), Händlerangaben: https://www.exlibris.ch/de/buecher-buch/deutschsprachige-buecher/sandra-noa/wieso-weshalb-warum-wir-erforschen-die-vulkane/id/9783473600564/ – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Magma, das aus einem Vulkan austritt, heißt Lava.",
+      "quelle": "Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; wissen.de, „Lava“: https://wissen.de/artikel/lava – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Lava ist so heiß, dass sie leuchtet: am heißesten gelb, dann orange, kühler rot; an der Farbe lässt sich die Hitze grob ablesen, außerdem mit Kameras, die Wärme sehen.",
+      "quelle": "USGS, FAQ „How hot is a Hawaiian volcano?“: https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Lava kühlt an der Luft ab, wird dunkler und fest und ist wieder Stein; ein häufiger dunkler Lavastein ist Basalt.",
+      "quelle": "Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; wissen.de, „Lava“: https://wissen.de/artikel/lava – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Erstarrte Lava ist mal glatt mit Falten wie gedrehte Stricke (Stricklava, Pahoehoe), mal rau aus lauter Brocken (Aa-Lava, Brockenlava).",
+      "quelle": "U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; wissen.de, „Lava“: https://wissen.de/artikel/lava – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Basalt schrumpft beim Abkühlen und zerspringt dabei manchmal in lange, meist sechseckige Säulen, zum Beispiel am Parkstein in der Oberpfalz.",
+      "quelle": "Bayerisches Landesamt für Umwelt, Bayerns schönste Geotope Nr. 20 „Basaltkegel Hoher Parkstein“: https://www.lfu.bayern.de/geologie/bayerns_schoenste_geotope/20/index.htm; Bayerisches Landesamt für Umwelt, „Jüngster Vulkan Bayerns“: https://www.lfu.bayern.de/geologie/geologie_bayerns/vulkanismus/juengster_vulkan/index.htm – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ein Vulkanberg wächst Schicht für Schicht aus erkalteter Lava und Asche.",
+      "quelle": "Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Vulkanasche ist keine Asche vom Feuer: Sie besteht aus winzigen Splittern aus Stein und Glas, ist hart und löst sich im Wasser nicht auf.",
+      "quelle": "USGS, Hawaiian Volcano Observatory, „Volcanic Ash and Tephra at Kīlauea“: https://www.usgs.gov/observatories/hawaiian-volcano-observatory/volcanic-ash-and-tephra-kilauea; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Der Wind trägt Vulkanasche weit; je höher sie fliegt, desto weiter kommt sie.",
+      "quelle": "Klexikon, „Vulkan“: https://klexikon.zum.de/wiki/Vulkan; Landesamt für Geologie und Bergbau Rheinland-Pfalz, „Boden des Jahres 2019 – Der Kippenboden“: https://www.lgb-rlp.de/fileadmin/service/lgb_downloads/boden/boden_des_jahres/boden_des_jahres_2019.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Bims ist aufgeschäumtes Gestein: Das Magma kühlt so schnell ab, dass die Gasbläschen gefangen bleiben; darum ist Bims voller kleiner Löcher.",
+      "quelle": "U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; Carl von Ossietzky Universität Oldenburg, ICBM, Gesteinsgalerie „Bimsstein“: https://uol.de/icbm/geooekologie/lehre/gesteinsgalerie/bimsstein – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Bims ist so leicht, dass er auf Wasser schwimmt, obwohl er ein Stein ist. Das liegt an seinen zahlreichen Poren, die meist nicht miteinander verbunden sind: Beim Erstarren sind die Gase ausgewandert und haben Hohlräume hinterlassen.",
+      "quelle": "U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; Carl von Ossietzky Universität Oldenburg, ICBM, Gesteinsgalerie „Bimsstein“ (Poren, Hohlräume aus ausgewanderten Gasen): https://uol.de/icbm/geooekologie/lehre/gesteinsgalerie/bimsstein – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Bims dient zum Abreiben rauer Haut und als Schleifmittel; aus Bims macht man leichte Bausteine. In der Eifel gibt es viel Bims von Ausbrüchen vor sehr langer Zeit.",
+      "quelle": "Carl von Ossietzky Universität Oldenburg, ICBM, Gesteinsgalerie „Bimsstein“: https://uol.de/icbm/geooekologie/lehre/gesteinsgalerie/bimsstein; Landesamt für Geologie und Bergbau Rheinland-Pfalz, „Boden des Jahres 2019 – Der Kippenboden“: https://www.lgb-rlp.de/fileadmin/service/lgb_downloads/boden/boden_des_jahres/boden_des_jahres_2019.pdf; Planet Wissen (WDR/SWR/BR), „Gibt es auch in Deutschland aktive Vulkane?“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/pwiegibtesauchindeutschlandaktivevulkane100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die runden Seen der Eifel, die Maare, sind Vulkane: Aufsteigendes Magma traf auf Grundwasser, das Wasser wurde schlagartig zu Dampf und sprengte einen Trichter; das ausgeworfene Gestein liegt als Wall ringsum, später füllte sich das Loch mit Wasser.",
+      "quelle": "wissen.de, „Maar“: https://wissen.de/artikel/maar; U.S. Geological Survey (USGS), Volcano Hazards Program Glossary (ash, basalt, lava, magma, maar, pahoehoe, aa, pumice): https://www.usgs.gov/glossary/volcano-hazards-program-glossary; Natur- und Geopark Vulkaneifel, Startseite und „Maare und Kraterseen“: https://www.geopark-vulkaneifel.de/ ; https://www.geopark-vulkaneifel.de/eifel/landschaft/maare-und-kraterseen.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Die Maare heißen „Augen der Eifel“; nur ein Teil von ihnen ist heute ein See, andere sind Wiesen, Wald oder Moor.",
+      "quelle": "Natur- und Geopark Vulkaneifel, Startseite und „Maare und Kraterseen“: https://www.geopark-vulkaneifel.de/ ; https://www.geopark-vulkaneifel.de/eifel/landschaft/maare-und-kraterseen.html; Planet Wissen (WDR/SWR/BR), „Gibt es auch in Deutschland aktive Vulkane?“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/pwiegibtesauchindeutschlandaktivevulkane100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "In der Eifel kommt an vielen Stellen kohlensäurehaltiges Mineralwasser aus dem Boden; das Gas kommt aus der Tiefe. In Wallenborn spritzt ein kalter Sprudel (Wallender Born, „Brubbel“) etwa alle 35 bis 40 Minuten hoch, angetrieben von Kohlensäure, nicht von Hitze.",
+      "quelle": "Natur- und Geopark Vulkaneifel, „Die Entstehung der Vulkaneifel“: https://www.geopark-vulkaneifel.de/bildung-und-wissenschaft/geologie-erdgeschichte.html; Planet Wissen (WDR/SWR/BR), „Gibt es auch in Deutschland aktive Vulkane?“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/pwiegibtesauchindeutschlandaktivevulkane100.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Der Parkstein in der Oberpfalz ist der Förderschlot eines uralten Vulkans (etwa 24 Millionen Jahre); das Magma ist im Schlot zu Basalt erstarrt. Der Vulkanberg ringsum ist durch Erosion abgetragen; der Basalt verwittert weniger leicht als die weichen Gesteine der Umgebung und blieb darum als Hügel stehen.",
+      "quelle": "Bayerisches Landesamt für Umwelt, Bayerns schönste Geotope Nr. 20 „Basaltkegel Hoher Parkstein“: https://www.lfu.bayern.de/geologie/bayerns_schoenste_geotope/20/index.htm – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Der bisher letzte Vulkanausbruch in Deutschland schuf vor rund 10.900 Jahren das Ulmener Maar, das jüngste Maar der Eifel.",
+      "quelle": "Natur- und Geopark Vulkaneifel, Startseite und „Maare und Kraterseen“: https://www.geopark-vulkaneifel.de/ ; https://www.geopark-vulkaneifel.de/eifel/landschaft/maare-und-kraterseen.html; Natur- und Geopark Vulkaneifel, „Die Entstehung der Vulkaneifel“: https://www.geopark-vulkaneifel.de/bildung-und-wissenschaft/geologie-erdgeschichte.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Für Eltern: Die Eifel gilt als „nicht erloschen“, sondern „langzeitschlafend“; Ausbrüche sind in Zukunft nicht auszuschließen. Magma sammelt sich über Zeiträume von mindestens 50.000 Jahren vor einem Ausbruch. Ein erneutes Erwachen würde sich höchstwahrscheinlich durch deutliche Vorläufersignale (hochfrequente Erdbebenschwärme) ankündigen; solche Signale wurden bislang nicht beobachtet. Seit 2022 überwacht ein Vulkanobservatorium des GFZ Potsdam die Eifel mit Seismometern, GPS-Stationen und Gasmessung.",
+      "quelle": "GFZ Helmholtz-Zentrum für Geoforschung, FAQ zum Eifel-Großexperiment (Stand 17.09.2025): https://www.gfz.de/fileadmin/gfz/sec21/projects/Eifel/FAQ_eifel_public_17092025.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Vulkanforscherinnen und Vulkanforscher beobachten Vulkane mit Messgeräten, die Tag und Nacht messen: winzige Bewegungen im Boden (Erdbeben), ob sich der Boden hebt (mit GPS und Satelliten) und welche Gase austreten.",
+      "quelle": "USGS, Volcano Hazards Program, „Monitoring“: https://www.usgs.gov/natural-hazards/volcano-hazards/monitoring; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf; GFZ Helmholtz-Zentrum für Geoforschung, FAQ zum Eifel-Großexperiment (Stand 17.09.2025): https://www.gfz.de/fileadmin/gfz/sec21/projects/Eifel/FAQ_eifel_public_17092025.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Ein Vulkan wird meist vorher unruhig, wenn Magma aufsteigt, und die Messgeräte zeigen das; den Tag eines Ausbruchs kann man aber nicht zuverlässig vorhersagen.",
+      "quelle": "GFZ Helmholtz-Zentrum für Geoforschung, FAQ zum Eifel-Großexperiment (Stand 17.09.2025): https://www.gfz.de/fileadmin/gfz/sec21/projects/Eifel/FAQ_eifel_public_17092025.pdf; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf; Planet Wissen, „Vulkane“: https://www.planet-wissen.de/natur/naturgewalten/vulkane/index.html – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Fließt Lava ins Meer, erstarrt sie, und die Küste wächst; so ist auf der Insel Hawaii neues Land entstanden. Die Inseln von Hawaii sind Schildvulkane über einem Hotspot.",
+      "quelle": "USGS, Volcano Watch, „Creation of new land: awesome, unstable, and full of surprises“: https://www.usgs.gov/news/volcano-watch-creation-new-land-awesome-unstable-and-full-surprises; Bayerisches Staatsministerium für Umwelt und Verbraucherschutz, „Lernort Geologie“, Modul C, Schüleraktivitäten C1 „Aufbau der Erde“, C7 „Vulkantypen“, C9 „Messmethoden von Vulkanologen“, C10 „Hot Spots und untermeerische Berge“: https://www.stmuv.bayern.de/themen/boden/lernort_geologie/cd/2-schueleraktivitaeten/schueleraktivitaeten_modul_c/lernort_geologie_sa_c_gesamt.pdf – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Vor Island wuchs bei Ausbrüchen von November 1963 bis Juni 1967 die neue Insel Surtsey aus dem Meer; nur Forschende dürfen sie betreten.",
+      "quelle": "IUCN World Heritage Outlook, „Surtsey“: https://worldheritageoutlook.iucn.org/node/1155 – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Auf Surtsey kamen Pflanzen und Tiere von selbst: Samen trieben mit dem Meer heran, die erste Gefäßpflanze wuchs 1965, noch während der Ausbrüche; später kamen viele Vogelarten und viele Arten kleiner Tiere. Grün ist die Insel vor allem um die Vogelkolonien, der größte Teil ist noch spärlich bewachsen.",
+      "quelle": "IUCN World Heritage Outlook, „Surtsey“: https://worldheritageoutlook.iucn.org/node/1155 – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "Aus Lava und Asche wird mit der Zeit sehr fruchtbarer Boden, wenn das Gestein langsam zerfällt und verwittert.",
+      "quelle": "USGS, FAQ „What are some benefits of volcanic eruptions?“: https://www.usgs.gov/faqs/what-are-some-benefits-volcanic-eruptions – abgerufen 2026-12-22"
+    },
+    {
+      "fakt": "In der Eifel werden Böden aus Bims heute als Felder genutzt.",
+      "quelle": "Landesamt für Geologie und Bergbau Rheinland-Pfalz, „Boden des Jahres 2019 – Der Kippenboden“: https://www.lgb-rlp.de/fileadmin/service/lgb_downloads/boden/boden_des_jahres/boden_des_jahres_2019.pdf – abgerufen 2026-12-22"
+    }
+  ],
+  "kapitel": [
+    {
+      "titel": "Tief unter unseren Füßen",
+      "seiten": [
+        {
+          "text": "Tante Rana ist zu Besuch. Sie ist Vulkanforscherin. Beim Frühstück liegt ein hart gekochtes Ei vor Juna. Tante Rana schneidet es mit dem Messer längs durch.\n\nJuna schaut sich die beiden Hälften an. Außen ist die dünne Schale. Darunter liegt das feste, weiße Eiweiß. In der Mitte sitzt das gelbe Eigelb.\n\nSo ähnlich ist auch die Erde gebaut. Ganz außen hat sie eine dünne, feste Haut aus Stein. Das ist die Kruste, wie die Eierschale. Darunter liegt der dicke Erdmantel, wie das Eiweiß. In der Mitte steckt der Kern, wie das Eigelb.",
+          "bild": "bilder/01-01.webp"
+        },
+        {
+          "text": "Auf der Kruste stehen Häuser und Bäume, Berge und ganze Städte. Auch die Meere liegen auf ihr. Jeden Tag läufst du auf der Kruste herum. Sie kommt uns riesig und dick vor.\n\nDoch verglichen mit der ganzen Erde ist die Kruste hauchdünn.\n\nJuna tippt mit dem Finger an die Eierschale. Sie ist ganz dünn und leicht zu zerbrechen. Wäre die Erde so groß wie dieses Ei, wäre die Kruste dünner als die Schale. Alles, was wir kennen, liegt auf dieser dünnen Haut.",
+          "bild": "bilder/01-02.webp"
+        },
+        {
+          "text": "Viele Menschen glauben, unter der Kruste sei alles flüssig. Sie stellen sich ein riesiges Meer aus glühender Lava vor. Auch Juna hat das gedacht.\n\nTief unten ist es tatsächlich sehr heiß. Das tiefste Loch in Deutschland wurde in Bayern gebohrt, in der Oberpfalz. Es ist gut neun Kilometer tief. Ganz unten war es schon viel heißer als kochendes Wasser. Und doch reicht das Loch nur in die Kruste. In den Erdmantel hat noch nie ein Mensch geschaut.\n\nWas glaubst du: Ist der Erdmantel flüssig wie Suppe?",
+          "bild": "bilder/01-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Nein, der Erdmantel ist fast überall fest. Er besteht aus heißem Gestein. Von oben drückt das ganze Gestein darauf, und dieser Druck hält es fest.\n\nTrotzdem kann sich der Mantel bewegen. Er tut es ganz, ganz langsam, über sehr lange Zeit. Er ist zäh wie ein Kaubonbon, das man langsam auseinanderzieht.\n\nGanz innen in der Erde ist Metall, vor allem Eisen. Nur ein Teil davon ist flüssig. Und das ist Metall, keine Lava. Die Erde ist innen also kein Meer aus Lava. Unter der Kruste liegt vor allem fester, heißer Stein.",
+          "bild": "bilder/01-04.webp"
+        },
+        {
+          "text": "Woher kommt dann die Lava? Nur an wenigen Stellen schmilzt tief unten ein kleiner Teil des Gesteins. Dieses geschmolzene Gestein heißt Magma.\n\nDas Magma sitzt zwischen festem Gestein, wie Wasser in einem nassen Schwamm. Magma ist leichter als das Gestein drumherum. Darum steigt es ganz langsam nach oben.\n\nJuna isst ihre Eihälfte auf. Unter dem Frühstückstisch liegt der Boden, darunter die feste Kruste. Noch tiefer liegt der Mantel aus festem, heißem Stein. Nur an wenigen Orten der Welt steigt dort Magma auf.",
+          "bild": "bilder/01-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Woraus besteht der Erdmantel unter der Kruste?",
+        "bild": "bilder/01-04.webp",
+        "antworten": [
+          "Aus glühender, flüssiger Lava",
+          "Aus kaltem Stein, wie im Keller",
+          "Aus festem, heißem Stein"
+        ],
+        "richtig": 2,
+        "aufloesung": "Der Erdmantel besteht aus heißem Gestein und ist fast überall fest. Die Erde ist innen kein Meer aus Lava.",
+        "seite": 3
+      }
+    },
+    {
+      "titel": "Wie ein Vulkan ausbricht",
+      "seiten": [
+        {
+          "text": "Manchmal steigt Magma weit nach oben. Unter einem Vulkan sammelt es sich in einer Magmakammer. Sie liegt tief im Gestein unter dem Berg.\n\nVon der Magmakammer führt ein Gang nach oben. Dieser Gang heißt Schlot. Oben endet er in einer Öffnung, dem Krater.\n\nTante Rana zeichnet das für Juna auf ein Blatt Papier. Unten malt sie die Kammer, in der Mitte den langen Schlot, oben den Krater. Auf diesem Weg kommt das Magma bei einem Ausbruch nach draußen.",
+          "bild": "bilder/02-01.webp"
+        },
+        {
+          "text": "Im Magma steckt Gas. Das kennst du vom Sprudel. Juna holt eine Flasche Mineralwasser. Solange sie zu ist, sieht man kaum Bläschen. Das Gas ist im Wasser versteckt.\n\nJuna dreht den Deckel ganz langsam auf. Es zischt leise. Sofort steigen überall Bläschen auf und drängen nach oben. Aber Vorsicht: Die Flasche vorher nicht schütteln, sonst spritzt es.\n\nBeim Magma ist es ähnlich. Tief unten drückt viel Gestein darauf. Dann bleibt das Gas im Magma. Steigt das Magma nach oben, wird der Druck kleiner. Dann bilden sich Bläschen. Sie dehnen sich aus und drängen nach oben.",
+          "bild": "bilder/02-02.webp"
+        },
+        {
+          "text": "Tante Rana zeigt Juna ein Foto. Darauf ist ein Vulkan in weiter Ferne zu sehen. Er steht in einer kahlen Landschaft aus dunklem Gestein. Über seinem Krater steigt eine große, helle Wolke in den blauen Himmel.\n\nViele Menschen denken bei einem Vulkan an Feuer und Rauch. Juna auch. Brennt da oben etwas? Kommt die Wolke von einem Feuer, so wie der Rauch aus einem Schornstein?\n\nWas glaubst du: Woraus besteht die helle Wolke über dem Vulkan?",
+          "bild": "bilder/02-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Die helle Wolke ist vor allem Wasserdampf. Das meiste Gas aus einem Vulkan ist Wasserdampf. Dazu kommen noch andere Gase, aber viel weniger.\n\nEin Vulkan brennt nicht wie ein Lagerfeuer. Was am Vulkan leuchtet, ist kein Feuer. Es ist heißes Gestein. Es ist so heiß, dass es von selbst glüht.\n\nJuna denkt an den Kochtopf zu Hause. Wenn das Nudelwasser kocht, steigt eine weiße Wolke auf. Auch das ist Wasserdampf. Über dem Vulkan ist es ganz ähnlich, nur viel, viel größer.",
+          "bild": "bilder/02-04.webp"
+        },
+        {
+          "text": "Nicht jeder Ausbruch ist gleich. Bei manchen Vulkanen fließt die Lava ruhig heraus, wie dicker Brei aus einem Topf. Bei anderen reißt das Gas das Magma in viele kleine Stücke. Die fliegen in die Luft. Aus ihnen werden Asche und Bims.\n\nAuch Vulkane sehen verschieden aus. Manche sind steile, kegelförmige Berge. Andere sind breit und flach wie ein Schild. Manche sind nur ein rundes Loch im Boden. Und viele Vulkane liegen versteckt unter dem Meer.\n\nÜbrigens ist nicht jeder Berg ein Vulkan. Ein Vulkan ist ein Ort, an dem Magma herauskommt oder herausgekommen ist.",
+          "bild": "bilder/02-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Was macht das Gas im Magma, wenn das Magma nach oben steigt?",
+        "bild": "bilder/02-02.webp",
+        "antworten": [
+          "Es bildet Bläschen und drängt nach oben",
+          "Es fängt Feuer und brennt lichterloh",
+          "Es bleibt still im Magma versteckt"
+        ],
+        "richtig": 0,
+        "aufloesung": "Steigt das Magma nach oben, wird der Druck kleiner. Dann bilden sich Bläschen und drängen nach oben, wie beim Öffnen einer Sprudelflasche.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Stein, der fließt",
+      "seiten": [
+        {
+          "text": "Kommt Magma aus dem Vulkan heraus, bekommt es einen neuen Namen. Dann heißt es Lava. Lava ist flüssiger Stein.\n\nFrische Lava ist so heiß, dass sie leuchtet. Ganz besonders heiße Lava leuchtet gelb. Etwas weniger heiße Lava leuchtet orange. Noch kühlere Lava glüht rot. Kühlt sie weiter ab, wird sie dunkel.\n\nAn der Farbe können Fachleute ungefähr ablesen, wie heiß die Lava ist. Beim Toaster ist es ähnlich. Ist er an, glühen darin dünne Drähte orange und rot. Auch sie leuchten, weil sie so heiß sind.",
+          "bild": "bilder/03-01.webp"
+        },
+        {
+          "text": "Fließt die Lava weiter, kühlt sie an der Luft ab. Zuerst bekommt sie eine dunkle Haut. Darunter leuchtet es noch. Schließlich wird sie ganz fest. Aus der Lava ist wieder Stein geworden.\n\nTante Rana legt Juna einen dunkelgrauen, schweren Stein in die Hand. Er heißt Basalt. Basalt entsteht aus erkalteter Lava. Dieser Stein war also einmal flüssig.\n\nJuna kennt so etwas von Kerzen. Ist die Kerze ausgeblasen, wird das flüssige Wachs am Rand wieder fest. So ist es auch mit der Lava. Sie muss dafür nicht kalt werden. Wie das Wachs wird sie schon fest, während sie noch warm ist.",
+          "bild": "bilder/03-02.webp"
+        },
+        {
+          "text": "Erstarrte Lava sieht nicht immer gleich aus. Manchmal ist sie glatt und glänzt ein wenig. Auf ihr liegen Falten wie gedrehte Stricke. Diese Lava nennt man Stricklava. Andere Lava erstarrt ganz rau. Dann besteht sie aus lauter Brocken mit scharfen Kanten.\n\nEin Vulkanberg wächst Schicht für Schicht. Bei einem Ausbruch legt sich neue Lava oder Asche auf den Berg. Sie wird fest. Beim nächsten Ausbruch kommt wieder eine Schicht obendrauf.\n\nJuna denkt an einen Stapel Pfannkuchen. Einer liegt auf dem anderen. So ähnlich wächst ein Vulkanberg. Nur dauert es sehr, sehr lange.",
+          "bild": "bilder/03-03.webp"
+        },
+        {
+          "text": "Basalt kann noch etwas Erstaunliches. Beim Abkühlen schrumpft er ein kleines bisschen. Dabei zerspringt er manchmal in lange Säulen. Die meisten Säulen haben sechs Ecken.\n\nSolche Säulen kann man in Bayern sehen, am Parkstein in der Oberpfalz. Dort stehen graue Säulen dicht an dicht, wie riesige Bleistifte in einer Schachtel. Der Parkstein ist der Rest eines uralten Vulkans.\n\nTante Rana zeigt Juna ein Foto vom Parkstein. Juna holt ihren Bleistift und schaut genau auf sein Ende. Es hat auch sechs Ecken. Sie zählt: eins, zwei, drei, vier, fünf, sechs. So sehen die Säulen aus, nur riesig.",
+          "bild": "bilder/03-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Was geschieht mit Lava, wenn sie an der Luft abkühlt?",
+        "bild": "bilder/03-02.webp",
+        "antworten": [
+          "Sie zerfällt zu weicher, grauer Asche",
+          "Sie wird wieder zu festem Stein",
+          "Sie bleibt weich wie Knete"
+        ],
+        "richtig": 1,
+        "aufloesung": "Lava kühlt an der Luft ab und wird fest. Aus der Lava ist wieder Stein geworden, zum Beispiel Basalt.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Steine, die fliegen und schwimmen",
+      "seiten": [
+        {
+          "text": "Wenn das Gas das Magma zerreißt, entsteht Vulkanasche. Der Name klingt nach Ofen oder Lagerfeuer. Aber Vulkanasche ist etwas ganz anderes.\n\nAsche aus dem Ofen bleibt übrig, wenn Holz verbrennt. Sie ist weich und zerfällt zwischen den Fingern. Vulkanasche ist nicht verbrannt. Sie besteht aus winzigen Splittern aus Stein und Glas. Sie ist hart und löst sich im Wasser nicht auf.\n\nTante Rana hat ein kleines Glas mit grauer Vulkanasche dabei. Juna dreht das Glas langsam hin und her. Die feinen Körnchen rieseln wie feiner Sand.",
+          "bild": "bilder/04-01.webp"
+        },
+        {
+          "text": "Vulkanasche ist fein und leicht. Darum kann der Wind sie mitnehmen. Je höher die Asche fliegt, desto weiter kommt sie. Der Wind kann sie sehr weit tragen, weit weg vom Vulkan.\n\nWohin die Asche zieht, bestimmt der Wind. Weht er aufs Meer hinaus, zieht auch die Asche aufs Meer.\n\nAuf einem Foto sieht Juna einen fernen Vulkan am Meer. Über ihm steigt eine graue Wolke aus Asche auf. Oben biegt sie zur Seite ab und zieht als langer Streifen davon. Sie folgt dem Wind, so wie eine Fahne am Mast.",
+          "bild": "bilder/04-02.webp"
+        },
+        {
+          "text": "Manchmal fliegen auch hellere Brocken aus dem Vulkan. Das ist Bims. Bims ist ein aufgeschäumter Stein.\n\nIm Magma bilden sich viele Gasbläschen, wie im Sprudel. Fliegt das Magma in die Luft, kühlt es sehr schnell ab. Es wird so schnell fest, dass die Bläschen im Stein gefangen bleiben. Darum ist Bims voller kleiner Löcher.\n\nJuna hat so einen Stein im Badezimmer. Papa reibt damit raue Haut an den Füßen ab. Juna holt eine Schüssel mit Wasser. Daneben legt sie einen runden Kieselstein und den Bimsstein.\n\nWas glaubst du: Was passiert, wenn Juna beide Steine ins Wasser legt?",
+          "bild": "bilder/04-03.webp",
+          "frage": true
+        },
+        {
+          "text": "Der Kieselstein plumpst hinein und sinkt sofort auf den Boden. Der Bimsstein aber bleibt oben. Er schwimmt! Ein Stein, der schwimmt.\n\nDas liegt an den vielen kleinen Löchern. In ihnen steckt Luft. Darum ist Bims so leicht, dass er auf dem Wasser schwimmt.\n\nJuna drückt den Bimsstein mit dem Finger unter Wasser. Sie lässt los. Gleich taucht er wieder auf und schaukelt auf den kleinen Wellen. Sie probiert es noch einmal und noch einmal. Jedes Mal kommt der Stein wieder nach oben.",
+          "bild": "bilder/04-04.webp"
+        },
+        {
+          "text": "Menschen nutzen Bims schon lange. Die vielen kleinen Löcher haben scharfe Ränder. Darum ist Bims rau wie Schmirgelpapier. Man kann damit Dinge glatt schleifen, oder eben raue Haut an den Füßen.\n\nIn der Eifel gibt es viel Bims, von Ausbrüchen vor sehr, sehr langer Zeit. Er wird dort aus dem Boden geholt. Daraus macht man leichte Bausteine für Häuser.\n\nJuna trocknet ihren Bimsstein ab und legt ihn auf die Fensterbank. Er ist so leicht, dass sie ihn in der Hand kaum spürt. Ein Stein, der einmal durch die Luft geflogen ist. Und jetzt kann er schwimmen.",
+          "bild": "bilder/04-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum schwimmt Bims auf dem Wasser?",
+        "bild": "bilder/04-04.webp",
+        "antworten": [
+          "Er ist klein, und Kleines schwimmt immer",
+          "Er ist gar kein Stein, sondern Holz",
+          "In seinen vielen Löchern steckt Luft"
+        ],
+        "richtig": 2,
+        "aufloesung": "Bims ist voller kleiner Löcher, und in ihnen steckt Luft. Darum ist er so leicht, dass er auf dem Wasser schwimmt.",
+        "seite": 3
+      }
+    },
+    {
+      "titel": "Alte Vulkane in Deutschland",
+      "seiten": [
+        {
+          "text": "In den Herbstferien fährt Juna mit ihrer Familie in die Eifel. Tante Rana kommt mit. Am ersten Tag wandern sie zu einem See. Er ist fast kreisrund. Ringsum steigt ein grüner Wall an, mit Wald und Wiesen.\n\nTante Rana sagt, dass dieser stille See ein Vulkan ist. In der Eifel gibt es viele solcher runden Seen. Man nennt sie Maare.\n\nJuna schaut auf das ruhige Wasser. Am Ufer wächst Schilf, ein paar Enten ziehen ihre Bahnen. Ein Vulkan, ganz ohne spitzen Berg? Juna kann es sich kaum vorstellen.",
+          "bild": "bilder/05-01.webp"
+        },
+        {
+          "text": "Vor sehr, sehr langer Zeit stieg hier Magma aus der Tiefe auf. Dabei traf es auf Wasser im Boden, das Grundwasser. Das Wasser wurde schlagartig zu Dampf. Der Dampf sprengte ein rundes Loch in den Boden.\n\nDas herausgeschleuderte Gestein fiel rings um das Loch herab. Dort liegt es bis heute als Wall. Später füllte sich das Loch mit Wasser.\n\nSeitdem ist sehr viel Zeit vergangen. Heute liegt dort ein stiller, runder See zwischen Wald und Wiesen. Man nennt die Maare auch die Augen der Eifel. Nur ein Teil von ihnen ist heute ein See. Andere sind Wiesen, Wald oder Moor.",
+          "bild": "bilder/05-02.webp"
+        },
+        {
+          "text": "Am nächsten Tag besucht die Familie den Ort Wallenborn. Dort gibt es ein kleines, rundes Wasserbecken im Boden. Zuerst liegt das Wasser ganz ruhig da. Dann blubbert es. Erst kommen ein paar Blasen, dann immer mehr. Und dann spritzt das Wasser in die Höhe!\n\nDas Wasser ist kalt. Es wird nicht von Hitze hochgedrückt, sondern von Gas. Dieses Gas ist Kohlensäure, wie im Sprudel. Sie kommt aus der Tiefe. Nach einer guten halben Stunde spritzt das Wasser wieder.\n\nIn der Eifel kommt an vielen Stellen Sprudel aus dem Boden. Es ist Mineralwasser mit Kohlensäure.",
+          "bild": "bilder/05-03.webp"
+        },
+        {
+          "text": "Auch in Bayern stehen Reste uralter Vulkane. Einer davon ist der Parkstein in der Oberpfalz. Juna kennt ihn schon von Tante Ranas Foto, mit seinen grauen Säulen aus Basalt.\n\nVom Vulkan selbst ist dort nicht mehr viel übrig. Übrig ist nur der Basalt aus seinem Schlot. Dort ist das Magma im Gang stecken geblieben und fest geworden. Wind und Wetter haben den Berg ringsum abgetragen, Krümel für Krümel. Das hat viele Millionen Jahre gedauert.\n\nHeute ragt der Parkstein als steiler Hügel aus Wiesen und Wäldern. Bäume wachsen an seinen Hängen. Und an einer Seite sieht man die grauen Säulen, dicht an dicht.",
+          "bild": "bilder/05-04.webp"
+        },
+        {
+          "text": "In Deutschland ist seit ungefähr elftausend Jahren kein Vulkan mehr ausgebrochen. Damals entstand in der Eifel das Ulmener Maar. Es ist das jüngste Maar.\n\nFachleute wollen trotzdem genau wissen, was tief unter der Eifel geschieht. Darum hören sie dort Tag und Nacht in den Boden. Magma sammelt sich ganz langsam, über viele tausend Jahre. Bevor ein Vulkan ausbricht, steigt es nach oben. Dann zittert der Boden ganz fein und auf besondere Weise. Die Messgeräte würden das deutlich zeigen. Dieses Zeichen haben die Fachleute in der Eifel bis heute nicht gemessen.\n\nAm Abend sitzt Juna am Maar. Das Wasser liegt glatt und still.",
+          "bild": "bilder/05-05.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie ist ein Maar, ein runder See in der Eifel, entstanden?",
+        "bild": "bilder/05-02.webp",
+        "antworten": [
+          "Ein Fluss hat das Loch gegraben",
+          "Heißer Dampf hat das Loch gesprengt",
+          "Menschen haben einen Teich gegraben"
+        ],
+        "richtig": 1,
+        "aufloesung": "Aufsteigendes Magma traf auf Grundwasser, das schlagartig zu Dampf wurde. Der Dampf sprengte ein rundes Loch, das sich später mit Wasser füllte.",
+        "seite": 1
+      }
+    },
+    {
+      "titel": "Fachleute hören dem Vulkan zu",
+      "seiten": [
+        {
+          "text": "Am letzten Ferientag darf Juna Tante Rana zur Arbeit begleiten. Sie fahren zu einer Wiese mitten in der Eifel. Dort steht ein kleiner grauer Kasten. Daneben glänzt eine kleine Solarplatte für den Strom.\n\nIm Boden neben dem Kasten steckt ein Messgerät. Es spürt winzige Bewegungen im Boden. So feine Bewegungen, dass kein Mensch sie merkt. Es misst Tag und Nacht, bei Sonne und bei Regen.\n\nSolche Messstationen baut ein Forschungsinstitut aus Potsdam seit ein paar Jahren in der Eifel auf. Tante Rana arbeitet dort. Sie schaut sich die Messungen jeden Tag an.",
+          "bild": "bilder/06-01.webp"
+        },
+        {
+          "text": "Vulkanforscherinnen und Vulkanforscher beobachten viele Vulkane auf der Welt. Rund um einen Vulkan stellen sie dafür Messgeräte auf. Jedes Gerät achtet auf etwas anderes.\n\nLeg einmal deine Hand auf den Tisch. Stößt jemand dagegen, spürst du ein Zittern. Ein Messgerät spürt noch viel feineres Zittern im Boden. Ein anderes Gerät prüft wie eine feine Nase, welche Gase aus dem Boden kommen.\n\nAuf Tante Ranas Wiese steht außerdem ein kleiner Empfänger. Er ist mit Satelliten hoch über der Erde verbunden. So merkt er, ob sich der Boden ein kleines bisschen hebt. Juna legt ihre Hand auf den grauen Kasten. Er ist warm von der Sonne.",
+          "bild": "bilder/06-02.webp"
+        },
+        {
+          "text": "Warum messen die Fachleute so genau? Bevor ein Vulkan ausbricht, wird er meist unruhig. Dann steigt Magma nach oben. Der Boden zittert ganz fein. Er hebt sich ein kleines bisschen. Und es kommt mehr Gas aus dem Boden als sonst.\n\nDie Messgeräte zeigen das. So merken die Fachleute früh, wenn ein Vulkan unruhig wird. Den Tag eines Ausbruchs können sie nicht genau sagen. Aber die Zeichen können sie messen.\n\nIn der Eifel haben die Fachleute diese Zeichen bisher nicht gemessen. Sie hören trotzdem weiter zu. Juna winkt dem grauen Kasten zum Abschied.",
+          "bild": "bilder/06-03.webp"
+        },
+        {
+          "text": "An Vulkanen, aus denen gerade Lava fließt, messen Fachleute auch die Hitze. Du weißt schon: An der Farbe sieht man ungefähr, wie heiß Lava ist. Fachleute können das noch genauer.\n\nSie haben besondere Kameras. Diese Kameras sehen Wärme. Auf ihrem Bild leuchten heiße Stellen hell und kühle Stellen dunkel. So messen die Fachleute aus sicherer Entfernung, wie heiß die Lava ist.\n\nAm Abend zeigt Tante Rana Juna ein Bild aus so einer Kamera. Ein heller, gelber Streifen schlängelt sich durch dunkles Gestein. Das ist ein Lavastrom. Ringsum ist alles dunkel, denn das Gestein dort ist schon abgekühlt.",
+          "bild": "bilder/06-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Warum messen Fachleute an einem Vulkan so genau?",
+        "bild": "bilder/06-03.webp",
+        "antworten": [
+          "Um früh zu merken, wenn er unruhig wird",
+          "Um den Tag des Ausbruchs genau zu wissen",
+          "Um den Ausbruch rechtzeitig aufzuhalten"
+        ],
+        "richtig": 0,
+        "aufloesung": "Mit den Messgeräten merken die Fachleute früh, wenn ein Vulkan unruhig wird. Den Tag eines Ausbruchs können sie nicht genau sagen.",
+        "seite": 2
+      }
+    },
+    {
+      "titel": "Neues Land, neues Leben",
+      "seiten": [
+        {
+          "text": "Fließt Lava ins Meer, zischt es laut. Weißer Dampf steigt auf. Die Lava kühlt im Wasser ab und wird fest. So wächst die Küste ein Stück ins Meer hinaus. Es ist neues Land entstanden, das es vorher nicht gab.\n\nAuf der Insel Hawaii ist das schon oft geschehen. Sie liegt weit weg, mitten im großen Pazifischen Ozean. Dort hat Lava ganz neue Küsten gebaut.\n\nDie Inseln von Hawaii sind sogar ganz aus Vulkanen gewachsen. Lava legte sich Schicht für Schicht übereinander. Vom Meeresboden wuchsen die Berge bis über das Wasser. So entstanden Inseln mitten im Meer.",
+          "bild": "bilder/07-01.webp"
+        },
+        {
+          "text": "Vor Island geschah im Jahr 1963 etwas Seltenes. Mitten im Meer brach ein Vulkan aus. Fast vier Jahre lang kamen immer neue Lava und Asche aus dem Vulkan. Daraus wuchs eine ganz neue Insel. Sie heißt Surtsey.\n\nAm Anfang war Surtsey nur dunkler, nackter Stein. Keine Pflanze wuchs dort, kein Tier lebte dort.\n\nWas würde auf so einer neuen Insel geschehen? Das wollten Forscherinnen und Forscher genau wissen. Darum dürfen nur sie die Insel betreten. So können sie beobachten, wie neues Land lebendig wird.",
+          "bild": "bilder/07-02.webp"
+        },
+        {
+          "text": "Das Leben kam von selbst. Samen trieben mit dem Meer heran und landeten am Ufer. Die erste Pflanze wuchs schon, als der Vulkan noch ausbrach.\n\nSpäter kamen Seevögel. Sie bauten ihre Nester auf der Insel. Rund um die Nester wurde es grün, mit Gras und Moos. Viele Vogelarten haben Surtsey inzwischen besucht. Dazu kamen viele Arten kleiner Tiere, zum Beispiel Insekten.\n\nNoch heute ist ein großer Teil der Insel dunkel und kahl. Aber an vielen Stellen leuchten grüne Flecken. Aus einem Vulkan im Meer ist eine Insel voller Leben geworden.",
+          "bild": "bilder/07-03.webp"
+        },
+        {
+          "text": "Auch aus Lava und Asche wird mit der Zeit Boden. Das Gestein zerfällt ganz langsam in winzige Krümel. Das dauert lange. Aber dann wird daraus ein sehr fruchtbarer Boden. In der Eifel liegen heute Felder auf Böden aus Bims.\n\nZu Hause legt Juna ihre Schätze auf die Fensterbank. Den schweren, dunklen Basalt. Den leichten Bimsstein voller Löcher. Daneben ein Foto vom stillen Maar.\n\nTief unten in der Erde liegt fester Stein. Nur an wenigen Stellen wird er zu Magma. Aus Lava wird wieder Stein, und aus Stein wird Boden. Draußen färbt die Abendsonne die Wolken rosa.",
+          "bild": "bilder/07-04.webp"
+        }
+      ],
+      "erinnern": {
+        "frage": "Wie kamen Pflanzen und Tiere auf die neue Insel Surtsey?",
+        "bild": "bilder/07-03.webp",
+        "antworten": [
+          "Forschende haben sie dorthin gebracht",
+          "Gar nicht, die Insel ist ganz kahl",
+          "Von selbst, mit dem Meer und Vögeln"
+        ],
+        "richtig": 2,
+        "aufloesung": "Das Leben kam von selbst. Samen trieben mit dem Meer heran, später bauten Seevögel Nester, und rund um die Nester wurde es grün.",
+        "seite": 2
+      }
+    }
+  ]
+}

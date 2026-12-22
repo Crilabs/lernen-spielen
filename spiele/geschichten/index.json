@@ -91,6 +91,27 @@
       "art": "sachbuch",
       "welt": "wer-macht-mein-brot",
       "familie": null
+    },
+    {
+      "id": "zaehne",
+      "titel": "Idas erster Wackelzahn",
+      "art": "sachbuch",
+      "welt": "zaehne",
+      "familie": null
+    },
+    {
+      "id": "vulkan",
+      "titel": "Wenn Stein fließt",
+      "art": "sachbuch",
+      "welt": "vulkanausbruch",
+      "familie": null
+    },
+    {
+      "id": "kleidung",
+      "titel": "Ein Pullover aus Lottes Wolle",
+      "art": "sachbuch",
+      "welt": "kleidung",
+      "familie": null
     }
   ]
 }

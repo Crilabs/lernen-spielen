@@ -1,0 +1,632 @@
+{
+ "01-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Spring: green meadow at the edge of a village with wooden fence, hedge, an open wooden shelter, village roofs in the background without signs. A flock of about twenty sheep of the same type (white wool, black heads). In the foreground Lotte: adult ewe, Blackface-type meat sheep: body in dense, creamy-white, curly wool (outside slightly grey-beige with dust, inside light); head and ears black, black face without wool, a small creamy-white wool tuft on the forehead; no horns; ears sticking out horizontally; legs black from the knee down; calm dark eyes; a small yellow ear tag with no readable writing in the left ear; no collar; no skin folds. She stands calmly in thick wool, showing that wool is the sheep's coat. At the picture edge only a hand and forearm of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. resting on the wooden fence. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 408,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 408
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2164
+  }
+ },
+ "01-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table: a tuft of fresh, unwashed sheep wool next to a ball of knitting wool with no band and no writing. Small hands and forearms of a young person (only hands, no face): warm caramel-brown skin with golden undertone, small hands, short clean nails; orange sweater with cuffs. Her hands hold a magnifying glass over a single wavy wool hair. No face. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 282,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 282
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2038
+  }
+ },
+ "01-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Fingers of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. dig deep into the fleece of Lotte, a Blackface sheep with creamy-white curly wool. Outside the wool is slightly grey-beige with one small straw stalk; inside it is light and slightly glossy. Close-up, only fingers and a bit of wrist. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 287,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 287
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2043
+  }
+ },
+ "01-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Close-up of the thick creamy-white wool of Lotte (curly creamy-white wool), parted with two fingers so that the curly, wavy hairs and the air gaps between them are visible. Soft light. Only two fingers visible, no face. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 248,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 248
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2004
+  }
+ },
+ "02-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Lotte: adult ewe, Blackface-type meat sheep: body in dense, creamy-white, curly wool (outside slightly grey-beige with dust, inside light); head and ears black, black face without wool, a small creamy-white wool tuft on the forehead; no horns; ears sticking out horizontally; legs black from the knee down; calm dark eyes; a small yellow ear tag with no readable writing in the left ear; no collar; no skin folds. She sits calmly and relaxed on her rump on the large wooden board on the meadow, her back leaning against the legs of Frau Mensah (sheep shearer, about 35), only hands, arms, legs, feet, never face or head: deep dark brown skin with cool undertone, strong forearms, short nails; dark grey sleeveless work shirt (arms bare); dark blue work trousers; sturdy brown leather shoes. (only legs and feet visible, no body above the hips, no head). Her hand holds the electric shearing machine with cable still held above the wool at the belly, not yet cutting. Lotte is fully woolly, no shorn spot yet, relaxed, no sign of fear. Peaceful. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 440,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 440
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2196
+  }
+ },
+ "02-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Late spring, sunlight on the meadow: Lotte: adult ewe, Blackface-type meat sheep: body in dense, creamy-white, curly wool (outside slightly grey-beige with dust, inside light); head and ears black, black face without wool, a small creamy-white wool tuft on the forehead; no horns; ears sticking out horizontally; legs black from the knee down; calm dark eyes; a small yellow ear tag with no readable writing in the left ear; no collar; no skin folds. She lies in the shade of a hedge, calm and a bit warm in her thick wool. Next to her a lamb (short white curly wool, black head, black legs). Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 335,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 335
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2091
+  }
+ },
+ "01-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A mouflon, wild sheep: short smooth brown coat, light saddle patch, ram with large backward-curved horns, on a rocky slope in a forest. Calm, not threatening, no wool fleece. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 240,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 240
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1996
+  }
+ },
+ "02-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a meadow a large empty wooden board lies on the grass; no sheep on the board, no wool on it. Only the hands, arms, hips, legs and feet of Frau Mensah (sheep shearer, about 35), never face or head, torso cropped at the chest: deep dark brown skin with cool undertone, strong forearms, short nails; dark grey sleeveless work shirt (arms bare); dark blue work trousers; sturdy brown leather shoes. She stands beside the board and holds an electric sheep shearing machine (handpiece with comb attachment, black cable trailing to the ground) in one hand, switched off, pointing down, just unpacked. In the background the flock (about twenty sheep of the same type: white wool, black heads) stands calmly at the wooden fence. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere. No faces. No sheep being shorn, no pile of wool.",
+  "usage": {
+   "input_tokens": 376,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 376
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2132
+  }
+ },
+ "02-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Just after shearing, meadow at the edge of a village. Lotte, shorn: adult ewe, Blackface-type meat sheep, black head and ears, black face without wool, no horns, ears sticking out horizontally, black legs; her body is clearly slim and light creamy-white with very short, even, close-cropped wool so that her body shape, ribs line and thin neck are visible; no wounds, no blood, no red spots, no skin folds. She leaps off a large flat wooden board lying on the grass (the board is only a few centimetres high, lying on the ground) and runs toward the flock (about twenty sheep of the same type: white wool, black heads) on the meadow, all four legs visible. On the board lies the removed fleece in one coherent piece, spread like a thick carpet, cut side creamy-white, outside slightly grey-beige. Only the hands and forearms of Frau Mensah (sheep shearer, about 35), only hands, arms, legs, feet, never face or head: deep dark brown skin with cool undertone, strong forearms, short nails; dark grey sleeveless work shirt (arms bare); dark blue work trousers; sturdy brown leather shoes; she is just letting go, hands open at the edge of the picture, no face. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 468,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 468
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2224
+  }
+ },
+ "03-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Washing wool: the hands of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. gently press wool in a tub of lukewarm soapy water; next to it a basket with sorted, unwashed wool. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 265,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 265
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2021
+  }
+ },
+ "02-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table a coherent sheep fleece spread out like a carpet, cut side creamy-white, outside slightly grey-beige. The hands of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. pluck a piece of straw out of it. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 271,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 271
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2027
+  }
+ },
+ "02-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Lotte shorn: same black head and same black legs; body slim, light creamy-white with very short, even wool, no wounds, no blood, no red spots. She stands with other freshly shorn sheep (same type, black heads, black legs) in the shade of an open wooden shelter on the meadow, her black legs look long. No wounds. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 273,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 273
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2029
+  }
+ },
+ "03-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Scanning electron microscope style image, grey-white: a single wool hair, its outside covered with overlapping scales like roof tiles. Nothing else. No text, no scale bar, no numbers.",
+  "usage": {
+   "input_tokens": 203,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 203
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1959
+  }
+ },
+ "03-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table, two identical creamy-white wool sweaters side by side, same colour and same shape: on the left one normal size with clearly visible knit stitches and a cable pattern; on the right one shrunk to less than half the size after a hot wash: the wool is dense, thick, stiff and felted like a flat compressed mat, the surface is closed and matted, the stitches and the cable pattern are almost completely gone, sleeves short and stubby. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No person. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 297,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 297
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2053
+  }
+ },
+ "03-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: The hands of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. hold two hand carders (rectangular wooden boards with handle, set with fine bent wire teeth) by the handles and draw them over a tuft of white wool that is already airy like a cloud; beside it a few loose rolls of carded wool. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 287,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 287
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2043
+  }
+ },
+ "03-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A creamy-white wool sweater, large and loose, in normal size, inside the drum of a washing machine behind the glass door, soap suds. Control panel out of frame or without numbers. No text, no logos. Photorealistic, bright.",
+  "usage": {
+   "input_tokens": 217,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 217
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1973
+  }
+ },
+ "04-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Small hands and forearms of a young person (only hands, no face): warm caramel-brown skin with golden undertone, small hands, short clean nails; orange sweater with cuffs. Her hands slowly pull a few fibres in length from a ball of cotton wool (not a pad); the fibres get thinner but are still connected, not twisted, not broken, no finished thread yet. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 276,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 276
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2032
+  }
+ },
+ "04-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Small hands and forearms of a young person (only hands, no face): warm caramel-brown skin with golden undertone, small hands, short clean nails; orange sweater with cuffs. Her hands twist between thumb and forefinger a thin, firm thread out of cotton wool; next to it on the table a wool yarn from a ball whose end unwinds into several thin strands. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 275,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 275
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2031
+  }
+ },
+ "03-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: An old carding machine in a bright museum hall with big windows: a long machine with several large rollers set with fine needles, driven by leather belts from the ceiling shafts. From the last roller a thin, narrow, even ribbon of white wool, about as wide as a hand, runs out and is guided down into a tall round metal can on the floor; the ribbon is smooth and uniform, not a thick fluffy pile. No people, no signs. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 290,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 290
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2046
+  }
+ },
+ "04-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Spinning = pulling and twisting: the hands of Frau Janssen (only hands and forearms, no face): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up. draw a few fibres out of a tuft of wool and twist them into a thin thread. Close-up. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 264,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 264
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2020
+  }
+ },
+ "04-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table three skeins of wool in red, blue and yellow, in front of each one a plant: madder roots (reddish), woad leaves (green), weld stalks (yellow-green); beside them a skein of creamy-white yarn. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 252,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 252
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2008
+  }
+ },
+ "04-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Frau Janssen (only hands, forearms, lap and legs, no face, no head, torso cropped at the waist): light rosy skin with many freckles, strong working hands, short nails, bottle-green knitted sweater sleeves pushed up to the forearms, dark brown work trousers (trousers, not a skirt, no apron), feet in thick cream-grey hand-knitted wool socks. She sits to the side of a wooden Saxony-type spinning wheel and spins creamy-white wool. The spinning wheel is shown fully correct and working: one large wooden wheel with spokes and a grooved rim; one single drive band as a closed loop running around the rim groove of the wheel and around the small whorl on the flyer; the flyer with its hooks and a bobbin full of creamy-white yarn mounted horizontally on the maidenhead on top of the frame at the left, pointing toward the spinner; a flat wooden foot treadle at the bottom with a slender wooden connecting rod running from the treadle up to a crank on the wheel axle, clearly visible; her right foot in the wool sock rests on the treadle. Her left hand holds a loose cloud of unspun white wool, her right hand lets a few fibres slide into a thin twisted yarn which runs straight into the flyer orifice. Beside the wheel, on a plain wooden floor, a hand spindle: a slim wooden stick with a round wooden whorl at the lower end and some creamy-white yarn wound above it. A wicker basket of white wool, a plain wall in the background, no rug pattern, no flowers or vase. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere. No faces.",
+  "usage": {
+   "input_tokens": 523,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 523
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2279
+  }
+ },
+ "05-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: The hands of Herr Ortiz (neighbour, about 45), only hands and forearms, never face: light golden-beige skin with yellowish undertone, fine dark hair on the forearms, short nails; dark blue shirt with sleeves rolled up. knit with two knitting needles a creamy-white strip with a brown stripe; stitches clearly visible; beside it a basket with creamy-white and brown balls of yarn. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 281,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 281
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2037
+  }
+ },
+ "04-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Outdoors in a garden: a tub of cold brown water with green walnut husks and a skein of yarn; hands in yellow rubber gloves (forearm in bottle-green sweater sleeve, only hands and arms) lift out a brown-dyed skein. No stove, no pot, no steam. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 258,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 258
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2014
+  }
+ },
+ "05-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Close-up seen through a magnifying glass on a coarse woven tea towel: warp threads lengthwise, weft threads crosswise going over and under; beside it a small weaving frame made of two branches with stretched string and a few rows of wool. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 248,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 248
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2004
+  }
+ },
+ "05-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A row of old mechanical looms in a bright museum hall, drive belts from the ceiling, on one loom fabric is being woven. No people, no signs. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 231,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 231
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1987
+  }
+ },
+ "05-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Small hands and forearms of a young person (only hands, no face): warm caramel-brown skin with golden undertone, small hands, short clean nails; orange sweater with cuffs. Her hands roll a wool ball with soap suds between the palms over a bowl; next to it a finished firm round felt ball. No steam. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 266,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 266
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2022
+  }
+ },
+ "05-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table the four striped sweater parts (front, back, two sleeves, creamy-white with broad brown stripes) side by side; the hands of Herr Ortiz (neighbour, about 45), only hands and forearms, never face: light golden-beige skin with yellowish undertone, fine dark hair on the forearms, short nails; dark blue shirt with sleeves rolled up. sew a sleeve on with a thick wool needle. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 288,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 288
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2044
+  }
+ },
+ "06-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a wooden table side by side: a tuft of sheep wool, an open cotton boll with a white fluffy tuft, and a piece of glossy synthetic fabric; beside them a folded sweater with a small sewn-in label showing only unreadable abstract symbols, no letters. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 251,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 251
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2007
+  }
+ },
+ "06-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A cotton plant with burst open bolls and white soft tufts, sunny field in a warm country. It is a bushy plant, not a tree. No people. Photorealistic, bright, no text.",
+  "usage": {
+   "input_tokens": 210,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 210
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1966
+  }
+ },
+ "06-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A blooming flax field, slender stems with sky-blue flowers; in the foreground a bundle of harvested, dried stems. No people. Photorealistic, bright, no text.",
+  "usage": {
+   "input_tokens": 201,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 201
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1957
+  }
+ },
+ "05-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: On a table a paper sewing pattern (blank, no writing) on woven fabric, scissors beside it; in the background a sewing machine with two fabric pieces under the needle. No person. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 236,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 236
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1992
+  }
+ },
+ "06-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Winter: meadow with hoar frost, green meadow at the edge of a village with wooden fence, hedge, an open wooden shelter, village roofs in the background without signs. Lotte: adult ewe, Blackface-type meat sheep: body in dense, creamy-white, curly wool (outside slightly grey-beige with dust, inside light); head and ears black, black face without wool, a small creamy-white wool tuft on the forehead; no horns; ears sticking out horizontally; legs black from the knee down; calm dark eyes; a small yellow ear tag with no readable writing in the left ear; no collar; no skin folds. (winter version: thick creamy-white wool again, with hoar frost on her back) stands at the fence. In front, only the arms of Frau Janssen (only hands and forearms, no face) (no face, no head) in a creamy-white sweater with brown stripes made of Lotte's wool, dark brown trousers, one hand on the fence. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 401,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 401
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2157
+  }
+ },
+ "06-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Small hands and forearms of a young person (only hands, no face): warm caramel-brown skin with golden undertone, small hands, short clean nails; orange sweater with cuffs. Her hands hold a sweater with a colourful patch sewn on at the elbow; beside it a basket of folded clothes to pass on. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere.",
+  "usage": {
+   "input_tokens": 262,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 262
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2018
+  }
+ },
+ "06-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A stack of sports clothing and fleece jackets of smooth glossy fabrics on a shelf, beside it a roll of fine synthetic yarn. Photorealistic photo, bright, calm, natural light, subject centred, Central European setting. No text, no letters, no numbers, no logos anywhere. No logos.",
+  "usage": {
+   "input_tokens": 226,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 226
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 1982
+  }
+ }
+}

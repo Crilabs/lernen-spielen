@@ -63,10 +63,13 @@ for (const typ of [chromium, webkit]) {
       const rs = t.map((x) => x.querySelector(".bogen").getBoundingClientRect());
       const titel = document.querySelector(".bib-titel").getBoundingClientRect();
       const reiter = document.querySelector("ls-kopf").shadowRoot.querySelector('a.reiter[aria-current="page"]');
+      const spalten = getComputedStyle(document.querySelector(".halle")).gridTemplateColumns.split(" ").length;
+      // Die Räume brechen in Reihen um (bibliothek.html, Halle); ab sieben Räumen im Format 4:3 wird gescrollt.
+      // Im Bild heißt darum: keine Kachel seitlich angeschnitten, die erste Reihe ganz sichtbar.
       return { tueren: t.map((x) => x.dataset.raum), bilder: t.every((x) => x.querySelector(".bogen img")?.complete),
         links: Math.abs(rs[0].left - titel.left) < 2, quer: rs.every((r) => r.width > r.height), reiter: reiter?.dataset.reiter ?? null,
-        imBild: rs.every((r) => r.bottom <= innerHeight && r.top >= 0),
-        spalten: getComputedStyle(document.querySelector(".halle")).gridTemplateColumns.split(" ").length };
+        imBild: rs.every((r) => r.left >= 0 && r.right <= innerWidth) && rs.slice(0, spalten).every((r) => r.bottom <= innerHeight && r.top >= 0),
+        spalten };
     });
     pruefe(halle.tueren[0] === "tiere" && halle.tueren.includes("zahlen-buchstaben") && halle.bilder && halle.links && halle.quer && halle.imBild && halle.reiter === "wissen",
       `${L} Halle: Reiter Wissen aktiv, Raum-Kacheln mit Bild, quer, linksbündig, ganz im Bild`, JSON.stringify(halle));

@@ -1,0 +1,704 @@
+{
+ "01-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Milk-teeth teaching model: upper and lower jaw of a child made of plastic, pink gums, small white milk teeth (flat incisors in front, pointier canines beside them, broad molars with cusps at the back), about the size of a child's fist, slightly open, on a light wooden table. Seen at an angle from the front. A child's index finger (Ida, warm light brown skin with olive undertone, mustard-yellow sweater cuff) points at the flat incisors in the front; beside them the pointier canines and at the back the broad molars with cusps are clearly recognizable. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 344,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 344
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2100
+  }
+ },
+ "01-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Autumn morning at a kitchen table: Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Only her small child's hand (mustard-yellow sleeve) is visible, holding a red apple with a fresh bite mark. Bright breakfast table softly blurred behind. No mouth, no person other than the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 334,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 334
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2090
+  }
+ },
+ "01-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Top-down view of the lower jaw of a child's milk-teeth teaching model (tooth row shaped like a U), plastic, pink gums, light wooden table. Exactly ten small white milk teeth in the lower jaw: four flat incisors in the middle, one slightly pointier canine on each side of them, and only two broad molars with low cusps on each side behind the canines (so five teeth per side, ten in total); no third molar, no permanent teeth; all teeth small and evenly sized for a young child; the upper jaw is hinged open and mostly out of frame or blurred, if visible also only ten milk teeth. A child's index finger (Ida, a 6-year-old girl: warm light brown skin with an olive undertone, small child's hand, short clean nails, mustard-yellow knitted sweater cuff with ribbed cuff) taps one single tooth at the side; the hand has a thumb and four fingers. No numbers, no counting marks, no stickers on the model. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 423,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 423
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2179
+  }
+ },
+ "01-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Jaw and gums: Milk-teeth teaching model: upper and lower jaw of a child made of plastic, pink gums, small white milk teeth (flat incisors in front, pointier canines beside them, broad molars with cusps at the back), about the size of a child's fist, slightly open, on a light wooden table. Seen from the side, upper and lower jaw clearly visible; the pink gum hugs every tooth tightly. Beside it lies a small round hand mirror with the mirror surface facing down on the table. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 325,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 325
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2081
+  }
+ },
+ "02-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Autumn afternoon indoors at a kitchen table in grey-white daylight from a window on the left. Only a small child's hand is visible: warm light brown skin with an olive undertone, short clean nails, mustard-yellow knitted sleeve with ribbed cuff pushed up a little over the wrist, holding a waffle cone with one scoop of strawberry ice cream from which a small piece has been bitten off. Plain wooden kitchen table, a bowl with an apple and a mug softly blurred behind; through the window only a hint of bare autumn branches. No tooth model, no mouth, no face, no person other than the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 339,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 339
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2095
+  }
+ },
+ "02-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Inside the tooth: Cross-section tooth model: the same tooth model cut in half: a thin white layer (enamel) on the outside of the crown, yellowish dentin beneath, inside a narrow pink-red canal (pulp) down to the root tip, with fine red and blue lines (vessels) and one yellow line (nerve). Teaching model, not bloody. Standing on a bright table; white enamel outside the crown, yellowish dentin, inside the pink-red pulp with fine red, blue and yellow lines down into the root. Factual, clean, not bloody. No person. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 342,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 342
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2098
+  }
+ },
+ "02-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Protecting the enamel: a child's toothbrush with soft bristles and a tooth-brushing cup on the edge of a bathroom sink in bright morning light, ready for brushing. Toothbrush has no print. No person except at most Ida's small hand (warm light brown skin, olive undertone, mustard-yellow sleeve) at the cup. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 284,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 284
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2040
+  }
+ },
+ "02-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Crown and root: Large single tooth model: a permanent canine with one root, about hand-sized: glossy white crown on top, ivory-colored long pointed root below (about twice as long as the crown), in a simple stand. Standing on the counter of a bright, friendly dentist's practice; glossy white crown on top, long ivory root below, about twice as long as the crown. Practice softly blurred in the background, no instruments in focus, no person. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 310,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 310
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2066
+  }
+ },
+ "03-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Close-up photograph of a clean plastic dental teaching model of a child's lower jaw, held on the flat palm of a hand in a light-blue disposable glove, white coat sleeve visible (the person has dark brown skin at the wrist); no face. The model is cut open in one smooth rectangular window at the front of the jaw: in the pink gum on top sit the small, rounded white milk teeth (crowns only, flat incisors, tiny); directly beneath each milk tooth, inside the pink-beige plastic jaw, lies one clearly larger permanent tooth crown, waiting side by side, tightly packed like people in a queue. Behind the milk molars one larger permanent molar crown. Smooth plastic, no bone texture, no skull look, no X-ray, only one jaw, only crowns of the waiting teeth. Gloved hand has natural fingers, four fingers and a thumb, supporting the model from below. Bright friendly dental practice softly blurred behind. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood, no drill, no syringe, no pliers. The lower jaw has exactly six small milk teeth visible in the window (four incisors and the two canines), each with one larger waiting permanent crown directly under it.",
+  "usage": {
+   "input_tokens": 452,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 452
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2208
+  }
+ },
+ "04-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: The wobbly tooth: close-up of mouth and chin only of Ida (6 years): lips naturally rosy-brown, small white milk teeth with small natural gaps; warm light brown skin with olive undertone. Mouth and chin only, the image edge is below the nose; no eyes, no nose. Lips slightly open; the lower middle incisor right of the center (right of the middle in the image) stands slightly crooked, tilted forward; the tip of the tongue touches it from behind (not stuck out). Gums pink, no blood. Four upper and four lower front teeth visible. Photorealistic photograph, square, bright, calm, natural warm light, subject centered. No text, no letters, no numbers, no logos. No eyes, no nose, no grimace, no tongue stuck out, no makeup. Healthy rosy gums, no blood, no pliers, no thread, no drill, no needle.",
+  "usage": {
+   "input_tokens": 355,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 355
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2111
+  }
+ },
+ "03-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Small jaw, small teeth: on a bright table next to each other the small milk-teeth teaching model and the clearly larger adult dentition model. Models: Milk-teeth teaching model: upper and lower jaw of a child made of plastic, pink gums, small white milk teeth (flat incisors in front, pointier canines beside them, broad molars with cusps at the back), about the size of a child's fist, slightly open, on a light wooden table. Adult dentition model: like the milk-teeth model but clearly larger, with large permanent teeth. No person. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 337,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 337
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2093
+  }
+ },
+ "04-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: The fallen-out tooth: Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Her flat child's hand (warm light brown skin, olive undertone, mustard-yellow sleeve, five fingers) holds a small open wooden box close to the camera. Macro close-up: the tiny white milk **incisor** lying in the box fills a good third of the picture. Shape of a lower front incisor: a small, flat, rectangular-to-slightly-rounded crown with one straight cutting edge on top, smooth enamel on the front; at the bottom **no root at all**, only a short, thin, irregular rim, like a ragged, hollow shell, nothing that looks like prongs or two roots, not a molar. Bright, clean, no blood. Nothing else next to it: no permanent tooth, no jaw model, no cross-section, no broken root. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 451,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 451
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2207
+  }
+ },
+ "04-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Mixed-dentition teaching model for children, made of smooth pink-beige plastic, seen from the front and slightly from above, close-up on the lower jaw front only: the row of small white milk incisors, and directly **behind** one of the lower milk incisors (on the tongue side, as a clearly visible second row) a larger permanent incisor crown pushing up through the pink plastic gum, its edge visible behind the milk tooth. Clean, smooth, not a skull, no bone look, no cut-open windows in the model, no other teeth with exposed roots. An adult index finger in a light-blue disposable glove (Frau Osei, dentist, about 45, dark brown skin, white coat with long sleeves; only the gloved hand and a sliver of the white sleeve visible) points at the second row. Bright friendly dentist's practice softly blurred behind, no instruments in the picture, no tray. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood, no pliers, no thread, no drill, no needle.",
+  "usage": {
+   "input_tokens": 419,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 419
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2175
+  }
+ },
+ "05-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Evening in the bathroom, warm light: Mami (about 40): warm medium-brown skin, slender hands, short nails, no jewelry, dark-red knitted cardigan. Mami's hand (dark-red knitted cardigan) holds a small switched-on flashlight; Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand (light-green pajama sleeve) holds her toothbrush over the sink; a cup beside it. Only hands. No mouth, no tooth model, no molar in the image. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 377,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 377
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2133
+  }
+ },
+ "04-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: The root dissolves: Mixed-dentition teaching model: like the milk-teeth model but cut open at the side/front: in the pink-beige plastic jaw beneath the milk teeth the larger crowns of the permanent teeth are visible; behind the milk molars a larger permanent molar. Clean, smooth, no bone look, no skull. Lower jaw at the front in cross-section: a milk incisor with a short root irregularly dissolved at the bottom, directly beneath it the crown of the larger permanent incisor pushing upward. Clean teaching model, no blood, bright table. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 334,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 334
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2090
+  }
+ },
+ "05-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Grooves in the chewing surface: Molar tooth model: large permanent molar, chewing surface with cusps, deep grooves and pits, glossy, healthy, no stains. Seen from above, deep grooves and pits; beside it a child's toothbrush whose bristles are visibly wider than the grooves. Healthy, without stains. Brush has no print. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 286,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 286
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2042
+  }
+ },
+ "05-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. A prepared shark jaw as a museum exhibit, resting on a small simple stand inside a brightly lit glass display case in a calm, quiet museum. The jaw is nearly closed, the upper and lower jaw only slightly apart, and is seen from the side at a gentle angle from slightly above, as a small close-up filling the picture. The focus is on the lower front teeth: clearly visible are three to four parallel rows of white, triangular, smaller teeth standing one behind the other, the front row largest, the rows behind it smaller and slightly tilted, like a conveyor belt of teeth. Calm, scientific, friendly look, soft museum light, no dramatic shadows. No open maw facing the camera, no living shark, no water, no people. No signs, no labels, no writing anywhere. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 377,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 377
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2133
+  }
+ },
+ "06-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Brushing in the morning: bright morning light in the bathroom; Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand (light-green pajama sleeve) reaches for her toothbrush in the cup. Only the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 321,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 321
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2077
+  }
+ },
+ "06-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Gummy bears: a small plain paper bag without any writing with colorful gummy bears on a kitchen table; Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand lies beside it; calm afternoon light. Friendly, everyday. No dessert plate, no glass of water, no empty bag. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 335,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 335
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2091
+  }
+ },
+ "06-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Sugar and tooth: a large, clean, healthy single tooth model (Large single tooth model: a permanent canine with one root, about hand-sized: glossy white crown on top, ivory-colored long pointed root below (about twice as long as the crown), in a simple stand.) on a kitchen table next to a small bowl of sugar cubes. No holes, no stains, no bacteria figures. No person. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 299,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 299
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2055
+  }
+ },
+ "06-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Fluoride in toothpaste: Mama (about 38): light skin with a rosy undertone, freckles on the back of the hand, short nails, petrol-blue (teal) sweater. Mama's hand (petrol-blue sweater, freckles on the back of the hand) squeezes from a plain white tube without any print a strip of toothpaste onto the child's toothbrush held in Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand. Only hands. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 368,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 368
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2124
+  }
+ },
+ "07-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Check-up: bright friendly dentist's practice; Frau Osei (dentist, about 45): dark brown skin, light-blue disposable gloves, white coat with long sleeves. Frau Osei's gloved hand holds a small dental mirror with a long handle; in the background the light treatment chair with lamp, on it Ida's legs in dark-blue jeans and white sneakers. Legs only, no upper body, no face. No drill, no needle, no other instruments. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 312,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 312
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2068
+  }
+ },
+ "07-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: K-A-I: Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand brushes with a child's toothbrush the chewing surfaces of the molars of a milk-teeth teaching model. Model: Milk-teeth teaching model: upper and lower jaw of a child made of plastic, pink gums, small white milk teeth (flat incisors in front, pointier canines beside them, broad molars with cusps at the back), about the size of a child's fist, slightly open, on a light wooden table. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 380,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 380
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2136
+  }
+ },
+ "07-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: New brush: Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand holds an old child's toothbrush with bristles splayed and bent in all directions; beside it lies a new one with straight bristles. No print on brushes. Only the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 328,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 328
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2084
+  }
+ },
+ "02-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Hard, shiny enamel: Molar tooth model: large permanent molar, chewing surface with cusps, deep grooves and pits, glossy, healthy, no stains. Close-up macro photo, light glistens on the smooth white crown; on the chewing surface cusps with grooves and pits between them. Light neutral background. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 282,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 282
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2038
+  }
+ },
+ "03-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A memory of Ida's baby time: Mama (about 38): light skin with a rosy undertone, freckles on the back of the hand, short nails, petrol-blue (teal) sweater. Only Mama's hand holds an old photo print without any writing; on the photo a baby's hand holding a teething ring (small, a little faded). On the table beside it lies a light-green teething ring. Only the hand, no face. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 309,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 309
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2065
+  }
+ },
+ "05-04.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. Bright friendly dental practice. Frau Osei, a dentist (about 45), is seen only as two gloved hands and forearms: light-blue disposable gloves, white coat with long sleeves, the skin visible at the wrist is dark brown. One hand steadies a large molar tooth model on a small pink gum-colored stand; the model is tilted toward the camera so that its chewing surface with cusps, deep grooves and pits is clearly visible. The other hand holds a fine brush with a clear glossy varnish on its tip and strokes it into the grooves. Beside it on the clean white counter stands a slim handheld curing light with a softly glowing blue-white tip in a small holder. Nothing else on the counter except one small dental mirror lying flat. No other instruments, no probe, no pointed tools, no tray, no drill, no needle, no syringe. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 393,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 393
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2149
+  }
+ },
+ "05-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A lifetime: at a bathroom sink side by side Oma (about 72): light skin, age spots on the back of the hand, thin skin, short nails, lavender knitted cardigan. Oma's hand and Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand (light-green pajama sleeve), each holding her own toothbrush. Only hands. No faces. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 350,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 350
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2106
+  }
+ },
+ "06-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Chewing: a wooden board with a slice of bread, carrot sticks and apple wedges; Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers. Ida's hand takes a carrot stick. Only the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 316,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 316
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2072
+  }
+ },
+ "07-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Two minutes: on the edge of a bathroom sink a small hourglass with trickling sand; in front of it a child's hand (warm light brown skin, olive undertone, light-green sleeve) holding a toothbrush with toothpaste. Bright bathroom, calm. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 268,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 268
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2024
+  }
+ },
+ "05-02.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. A clean plastic teaching model of a child's LOWER jaw (pink gum, small white milk teeth, no skull, no bone look) standing on a light wooden table, seen exactly from the side. Teeth stand upright with their chewing surfaces facing UP and roots hidden in the gum. From left (front) to right (back): small flat milk incisors, a pointed milk canine, two small milk molars with little cusps, and at the very back one clearly much larger and broader permanent molar whose crown has four to five rounded cusps and deep grooves, only half emerged so that the pink gum still partly covers its back side. Compared with the milk molars in front of it, this molar is about twice as wide. The jaw is not cut open at the front; at most a small clean window in the side of the jaw at the back shows the large molar's roots inside the gum, crowns pointing up, never upside down. Ida's index finger (warm light brown skin with olive undertone, small child's hand, short clean nails, mustard-yellow knitted sleeve with ribbed cuff) points from above at the large back molar. Only the hand. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 454,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 454
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2210
+  }
+ },
+ "07-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: At the bathroom sink an adult hand (light skin, rosy undertone, freckles on the back of the hand, petrol-blue sweater sleeve) takes a child's toothbrush from a child's hand (warm light brown skin, olive undertone, light-green sleeve). Only hands, bright bathroom. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 273,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 273
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2029
+  }
+ },
+ "06-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Sweets for dessert: after dinner a small plate with a few gummy bears on a kitchen table, beside it a glass of water which a child's hand (warm light brown skin, olive undertone, mustard-yellow sleeve) lifts. Friendly, everyday. Only the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 271,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 271
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2027
+  }
+ },
+ "01-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Biting off at the front: an apple wedge on a small wooden board held in a child's hand (Ida, a 6-year-old girl: skin tone warm light brown with an olive undertone, small child's hands, short clean nails; daytime she wears a mustard-yellow knitted sweater with ribbed cuffs; in the evening in the bathroom a light-green long-sleeved pajama; in the dentist's practice dark-blue jeans and white sneakers.), showing the smooth arched bite mark of incisors; next to it more apple wedges. Only the hand visible. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 331,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 331
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2087
+  }
+ },
+ "04-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Dental documentation macro photo, tightly cropped on teeth and lips only: the top edge of the image runs through the upper lip's philtrum, well below the nose; no nostrils, no nose, no cheeks above the mouth corners, no eyes, no eyelids, no eyelashes, the bottom edge just below the lower lip and a little chin. A young schoolchild (Malik, 7 years): skin tone deep dark brown, natural lips, calm, slightly open mouth, relaxed, not smiling broadly. Two large new upper middle incisors with a wavy cutting edge (three small bumps), beside them clearly smaller milk teeth; healthy pink gums. Neutral clinical style, soft daylight. Photorealistic photograph, square, bright, calm, natural warm light, subject centered. No text, no letters, no numbers, no logos. No eyes, no nose, no grimace, no tongue stuck out, no makeup. Healthy rosy gums, no blood, no pliers, no thread, no drill, no needle.",
+  "usage": {
+   "input_tokens": 375,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 375
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2131
+  }
+ },
+ "03-03.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Milk tooth small, permanent tooth large: Mami (about 40): warm medium-brown skin, slender hands, short nails, no jewelry, dark-red knitted cardigan. On Mami's flat open palm (dark-red knitted cardigan sleeve) lie side by side a small milk-tooth model with a short root and a clearly larger model of a permanent tooth with a long root. White, clean, teaching models. Only the hand. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 305,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 305
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2061
+  }
+ },
+ "04-05.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Dental documentation photo, front teeth only, tightly cropped on the lower row of teeth and gums, no face: milk teeth of a young child, small white, healthy pink gums. Lower front, right of the center in the image, a small gap where one lower incisor fell out; three lower incisors visible; the gum in the gap is pink and smooth. Neutral clinical style, soft daylight. Photorealistic photograph, square, bright, calm, natural warm light, subject centered. No text, no letters, no numbers, no logos. No eyes, no nose, no grimace, no tongue stuck out, no makeup. Healthy rosy gums, no blood, no pliers, no thread, no drill, no needle.",
+  "usage": {
+   "input_tokens": 315,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 315
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2071
+  }
+ },
+ "07-06.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: Dental documentation photo, tightly cropped on the lower row of teeth and gums only, no lips, no face: exactly four small, short, slightly translucent white milk teeth in the lower front with small natural gaps; in the gap right of the center in the image, a new, clearly wider and taller permanent incisor pushes about halfway up through the healthy pink gum between the smaller milk teeth; its biting edge is wavy with three small rounded bumps; it is visibly larger than the milk teeth next to it. Neutral clinical style, soft daylight. Photorealistic photograph, square, bright, calm, natural warm light, subject centered. No text, no letters, no numbers, no logos. No eyes, no nose, no tongue. Healthy rosy gums, no blood, no pliers, no thread, no drill, no needle.",
+  "usage": {
+   "input_tokens": 334,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 334
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2090
+  }
+ },
+ "03-01.png": {
+  "datum": "2026-12-22",
+  "modell": "gpt-image-2-5-sunburst",
+  "prompt": "Photorealistic photograph for a children's learning app (ages 6 to 9), like a calm, high-quality nature or documentary photo.\nNatural daylight, soft and friendly, true-to-life colours and proportions, sharp focus on the subject, gentle background blur.\nEverything must be anatomically and factually correct (correct number of legs, ears, eyes; real species; real objects).\nBright, calm and safe: nothing scary, no injury, no danger, no darkness. No text, no letters, no numbers, no logos, no brands,\nno watermarks. People only if the scene needs them: ordinary, diverse, natural, never stereotyped, no recognizable real persons.\nSquare format (1:1), the subject clearly visible and centred, uncluttered composition.\n\nScene: A light-green silicone teething ring on a soft cream play blanket in a bright living room; a small hand with a light-blue sleeve rests on the ring, and a slightly larger hand with a mustard-yellow knitted sleeve lies beside it. Warm light brown skin, olive undertone. Cozy, calm, only the ring and the two hands. Photorealistic photograph, square, bright, calm, natural light, subject centered, shallow depth of field. No text, no letters, no numbers, no logos, no brand names anywhere. No faces, no heads, no eyes. No blood.",
+  "usage": {
+   "input_tokens": 285,
+   "input_tokens_details": {
+    "image_tokens": 0,
+    "text_tokens": 285
+   },
+   "output_tokens": 1756,
+   "output_tokens_details": {
+    "image_tokens": 1756,
+    "text_tokens": 0
+   },
+   "total_tokens": 2041
+  }
+ }
+}
